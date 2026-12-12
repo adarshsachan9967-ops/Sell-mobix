@@ -10,7 +10,7 @@ import {
   Sparkles,
   Zap,
   ShoppingBag,
-  RefreshCw,
+  Wrench,
   ShieldCheck,
 } from 'lucide-react';
 
@@ -84,7 +84,7 @@ export default function DeviceEcosystemShowcase() {
             Complete ReCommerce Ecosystem
           </div>
           <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            One Platform to <span className="bg-gradient-to-r from-emerald-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">Sell, Buy &amp; Exchange</span> All Tech
+            One Platform to <span className="bg-gradient-to-r from-emerald-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">Sell, Buy &amp; Repair</span> All Tech
           </h2>
           <p className="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
             Whether upgrading your daily smartphone, liquidating studio gear, or picking up a certified MacBook, Sell Mobix delivers peak value with 100% security.
@@ -159,12 +159,12 @@ export default function DeviceEcosystemShowcase() {
                   </Link>
 
                   <Link
-                    href={item.exchangeUrl}
+                    href="/repair-device"
                     className="flex items-center justify-between p-2 rounded-xl text-xs font-bold text-purple-700 hover:bg-purple-50 transition-colors"
                   >
                     <span className="flex items-center gap-1.5">
-                      <RefreshCw size={13} className="text-purple-600" />
-                      1-Step Device Exchange
+                      <Wrench size={13} className="text-purple-600" />
+                      Book Doorstep Repair
                     </span>
                     <ArrowRight size={13} />
                   </Link>

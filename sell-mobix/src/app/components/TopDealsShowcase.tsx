@@ -185,10 +185,23 @@ export default function TopDealsShowcase() {
     }
   };
 
-  // Filter products based on active category & mode
+  // Filter products based on active category & mode (Smartphones first when 'all')
   const filteredSellProducts = useMemo(() => {
-    if (activeCategory === 'all') return deviceModels;
-    return deviceModels.filter((m) => m.categoryId === activeCategory);
+    const priority: Record<string, number> = {
+      'cat-smartphone': 1,
+      'cat-laptop': 2,
+      'cat-tablet': 3,
+      'cat-dslr': 4,
+      'cat-lens': 5,
+      'cat-video-camera': 6,
+      'cat-action-camera': 7,
+      'cat-gimbal': 8,
+    };
+    const list =
+      activeCategory === 'all'
+        ? [...deviceModels].sort((a, b) => (priority[a.categoryId] || 99) - (priority[b.categoryId] || 99))
+        : deviceModels.filter((m) => m.categoryId === activeCategory);
+    return list;
   }, [activeCategory]);
 
   const filteredBuyProducts = useMemo(() => {
@@ -217,7 +230,7 @@ export default function TopDealsShowcase() {
             {dealMode === 'sell' && (
               <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100/80 border border-emerald-300 text-xs font-black text-emerald-800 mb-2.5">
                 <Zap size={13} className="text-emerald-600 fill-emerald-600" />
-                <span>HIGHEST RESALE PAYOUTS FOR TECH &amp; CAMERAS THIS WEEK</span>
+                <span>HIGHEST RESALE PAYOUTS FOR SMARTPHONES &amp; TECH THIS WEEK</span>
               </div>
             )}
             {dealMode === 'buy' && (
@@ -238,7 +251,7 @@ export default function TopDealsShowcase() {
                 <>
                   Top Selling{' '}
                   <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
-                    Devices &amp; Cameras
+                    Smartphones &amp; Devices
                   </span>
                 </>
               )}
@@ -306,25 +319,6 @@ export default function TopDealsShowcase() {
                 <span>Top Buying</span>
                 <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${dealMode === 'buy' ? 'bg-indigo-700/80 text-white' : 'bg-slate-100 text-slate-500'}`}>
                   {defaultRefurbishedProducts.length}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setDealMode('exchange');
-                  setActiveCategory('all');
-                }}
-                className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
-                  dealMode === 'exchange'
-                    ? 'bg-purple-600 text-white shadow-md shadow-purple-600/25'
-                    : 'text-slate-600 hover:text-purple-700 hover:bg-purple-50/50'
-                }`}
-              >
-                <ArrowLeftRight size={14} className={dealMode === 'exchange' ? 'text-white' : 'text-purple-600'} />
-                <span>Exchange Deals</span>
-                <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${dealMode === 'exchange' ? 'bg-purple-700/80 text-white' : 'bg-slate-100 text-slate-500'}`}>
-                  {curatedExchangeDeals.length}
                 </span>
               </button>
             </div>
