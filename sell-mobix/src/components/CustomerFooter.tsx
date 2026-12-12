@@ -160,16 +160,16 @@ export default function CustomerFooter() {
 
             {/* Social Icons */}
             <div className="flex items-center gap-2.5">
-              <a href="https://facebook.com/sellmobix" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-purple-600 flex items-center justify-center text-slate-300 hover:text-white transition-colors" aria-label="Facebook">
+              <a href="https://facebook.com/sellmobix" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-[#0B2545] hover:bg-[#15803D] flex items-center justify-center text-white transition-all hover:-translate-y-0.5" aria-label="Facebook">
                 <FacebookIcon size={14} />
               </a>
-              <a href="https://twitter.com/sellmobix" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-purple-600 flex items-center justify-center text-slate-300 hover:text-white transition-colors" aria-label="Twitter">
+              <a href="https://twitter.com/sellmobix" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-[#0B2545] hover:bg-[#15803D] flex items-center justify-center text-white transition-all hover:-translate-y-0.5" aria-label="Twitter">
                 <TwitterIcon size={14} />
               </a>
-              <a href="https://instagram.com/sellmobix" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-purple-600 flex items-center justify-center text-slate-300 hover:text-white transition-colors" aria-label="Instagram">
+              <a href="https://instagram.com/sellmobix" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-[#0B2545] hover:bg-[#15803D] flex items-center justify-center text-white transition-all hover:-translate-y-0.5" aria-label="Instagram">
                 <InstagramIcon size={14} />
               </a>
-              <a href="https://youtube.com/sellmobix" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-purple-600 flex items-center justify-center text-slate-300 hover:text-white transition-colors" aria-label="YouTube">
+              <a href="https://youtube.com/sellmobix" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-[#0B2545] hover:bg-[#15803D] flex items-center justify-center text-white transition-all hover:-translate-y-0.5" aria-label="YouTube">
                 <YoutubeIcon size={14} />
               </a>
             </div>
@@ -178,7 +178,7 @@ export default function CustomerFooter() {
           {/* Dynamic Link Columns */}
           {Object.entries(footerLinks).map(([title, links]) => (
             <div key={title}>
-              <h4 className="font-bold text-white text-xs uppercase tracking-wider mb-4 border-b border-slate-800/80 pb-2">
+              <h4 className="font-black text-[#0B2545] text-xs uppercase tracking-wider mb-4 border-b border-slate-200 pb-2">
                 {title}
               </h4>
               <ul className="space-y-2.5">
@@ -186,7 +186,7 @@ export default function CustomerFooter() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-xs text-slate-400 hover:text-purple-400 transition-colors block leading-relaxed"
+                      className="text-xs font-medium text-slate-600 hover:text-[#15803D] transition-colors block leading-relaxed"
                     >
                       {link.label}
                     </Link>
@@ -198,15 +198,15 @@ export default function CustomerFooter() {
         </div>
 
         {/* Operating Cities Tag Cloud */}
-        <div className="mt-12 pt-8 border-t border-slate-800">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
-            Popular Cities for Free Doorstep Pickup & Certified Delivery:
+        <div className="mt-10 pt-8 border-t border-slate-200">
+          <p className="text-xs font-black uppercase tracking-wider text-[#0B2545] mb-3">
+            Popular Cities for Free Doorstep Pickup &amp; Certified Delivery:
           </p>
-          <div className="flex flex-wrap gap-2 text-xs text-slate-400">
+          <div className="flex flex-wrap gap-2 text-xs">
             {popularCities.map((city) => (
               <span
                 key={city}
-                className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 hover:border-purple-500/40 hover:text-white transition-colors cursor-default"
+                className="px-3 py-1 rounded-lg bg-white border border-slate-200 text-[#0B2545] font-semibold hover:border-[#16A34A] hover:text-[#15803D] hover:bg-green-50/50 transition-all cursor-default"
               >
                 {city}
               </span>
@@ -215,13 +215,13 @@ export default function CustomerFooter() {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="mt-8 pt-6 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© 2026 Sell Mobix Electronics Pvt. Ltd. All rights reserved.</p>
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <Link href="/privacy" className="hover:text-slate-300 transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-slate-300 transition-colors">Terms of Service</Link>
-            <Link href="/disclaimer" className="hover:text-slate-300 transition-colors">Valuation Disclaimer</Link>
-            <Link href="/sitemap" className="hover:text-slate-300 transition-colors">Sitemap</Link>
+        <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <p className="font-medium text-slate-600">© 2026 SellMobix Electronics Pvt. Ltd. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6 font-medium">
+            <Link href="/privacy" className="hover:text-[#15803D] transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-[#15803D] transition-colors">Terms of Service</Link>
+            <Link href="/disclaimer" className="hover:text-[#15803D] transition-colors">Valuation Disclaimer</Link>
+            <Link href="/sitemap" className="hover:text-[#15803D] transition-colors">Sitemap</Link>
           </div>
         </div>
       </div>

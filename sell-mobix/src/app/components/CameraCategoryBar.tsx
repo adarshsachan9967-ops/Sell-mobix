@@ -29,11 +29,11 @@ export default function CameraCategoryBar() {
               href={`/sell-device-get-quote?cat=${cat.id}`}
               className="group flex flex-col items-center text-center"
             >
-              <div className="w-full aspect-[4/3] rounded-xl sm:rounded-2xl bg-[#F0FDF4] group-hover:bg-[#DCFCE7] border border-[#DCFCE7] group-hover:border-[#16A34A] flex items-center justify-center p-2 sm:p-3 transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-md">
+              <div className="w-full h-20 sm:h-24 rounded-xl sm:rounded-2xl bg-[#F0FDF4] group-hover:bg-[#DCFCE7] border border-[#DCFCE7] group-hover:border-[#16A34A] flex items-center justify-center p-2.5 overflow-hidden transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-md">
                 <img
                   src={cat.image}
                   alt={cat.alt}
-                  className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform"
+                  className="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-110 transition-transform duration-300"
                 />
               </div>
               <span className="mt-1.5 text-[11px] sm:text-xs font-semibold text-[#0B2545] group-hover:text-[#15803D] leading-tight line-clamp-2">

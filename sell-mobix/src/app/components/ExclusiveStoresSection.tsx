@@ -115,7 +115,7 @@ export default function ExclusiveStoresSection() {
             {visibleStores.map((store) => (
               <div
                 key={store.id}
-                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#16A34A] p-4 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-3"
+                className="card-3d rounded-2xl bg-white border border-slate-200/90 hover:border-[#16A34A] p-4 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between gap-3"
               >
                 <div className="space-y-2">
                   <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#0B2545] text-white text-[10px] font-black tracking-wider">

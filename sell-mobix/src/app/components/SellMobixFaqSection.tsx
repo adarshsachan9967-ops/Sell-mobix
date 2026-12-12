@@ -1,7 +1,7 @@
 'use client';
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown, HelpCircle, PhoneCall, Search, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
+import { ChevronDown, HelpCircle, Search, Sparkles, ArrowRight } from 'lucide-react';
 
 interface FAQ {
   id: string;
@@ -89,122 +89,109 @@ export default function SellMobixFaqSection() {
 
   return (
     <section className="py-12 lg:py-16 bg-slate-50 border-t border-slate-200/80">
-      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Sticky Info & Filter Column */}
-          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
-            <div className="rounded-3xl bg-gradient-to-br from-[#0B2545] via-[#0F3460] to-[#14532D] text-white p-7 sm:p-8 shadow-xl relative overflow-hidden">
-              <div className="absolute -top-12 -right-12 w-40 h-40 bg-green-400/15 rounded-full blur-2xl pointer-events-none" />
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-green-300 mb-4">
-                <HelpCircle size={13} />
-                <span>FREQUENTLY ASKED QUESTIONS</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-black leading-tight mb-3">
-                Got Questions? We&apos;ve Got Clear Answers.
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
-                Everything you need to know about selling devices for instant cash, buying 45-point certified refurbished tech, and booking 60-minute doorstep repairs.
-              </p>
-
-              {/* Search inside FAQ */}
-              <div className="relative mb-5">
-                <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300" />
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search a question..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder:text-slate-300 focus:outline-none focus:border-[#4ADE80]"
-                />
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/15">
-                <Link
-                  href="/contact-us"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#15803D] to-[#65A30D] text-white text-xs font-extrabold shadow-md hover:opacity-95 transition-opacity"
-                >
-                  <PhoneCall size={14} /> Contact Support
-                </Link>
-                <span className="inline-flex items-center gap-1.5 text-xs text-green-300 font-semibold">
-                  <ShieldCheck size={14} /> 9 AM – 9 PM Daily
-                </span>
-              </div>
-            </div>
-
-            {/* Category Filter Pills */}
-            <div className="flex flex-wrap gap-2">
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setActiveCategory(cat)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
-                    activeCategory === cat
-                      ? 'bg-[#0B2545] text-white shadow-md'
-                      : 'bg-white border border-slate-200 text-slate-700 hover:border-[#16A34A]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Centered Header (Zero Blank Space!) */}
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-green-50 border border-green-200 text-xs font-black uppercase tracking-wider text-[#15803D] mb-3">
+            <HelpCircle size={13} className="text-[#16A34A]" />
+            <span>Frequently Asked Questions</span>
           </div>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0B2545] tracking-tight">
+            Got Questions?{' '}
+            <span className="bg-gradient-to-r from-[#15803D] to-[#65A30D] bg-clip-text text-transparent">
+              Clear Answers
+            </span>
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 mt-2">
+            Quick answers on selling for instant cash, buying certified refurbished devices, and doorstep repairs.
+          </p>
+        </div>
 
-          {/* Right Accordion List */}
-          <div className="lg:col-span-7 space-y-3">
-            {filtered.map((faq) => {
-              const isOpen = openId === faq.id;
-              return (
-                <div
-                  key={faq.id}
-                  className={`rounded-2xl border transition-all duration-200 bg-white ${
-                    isOpen
-                      ? 'border-[#16A34A] shadow-lg shadow-green-900/5'
-                      : 'border-slate-200 hover:border-slate-300'
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenId(isOpen ? '' : faq.id)}
-                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4"
-                  >
-                    <div>
-                      <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-[#15803D] mb-1">
-                        <Sparkles size={10} /> {faq.category}
-                      </span>
-                      <h3 className="font-extrabold text-sm sm:text-base text-[#0B2545]">
-                        {faq.question}
-                      </h3>
-                    </div>
-                    <span
-                      className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                        isOpen
-                          ? 'bg-[#16A34A] text-white rotate-180'
-                          : 'bg-slate-100 text-slate-600'
-                      }`}
-                    >
-                      <ChevronDown size={16} />
-                    </span>
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-0 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 mt-1 pt-4">
-                      {faq.answer}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-
-            <div className="pt-3 text-right">
-              <Link
-                href="/faq"
-                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#15803D] hover:text-[#0B2545]"
+        {/* Search + Category Pills Bar */}
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-6">
+          <div className="flex flex-wrap gap-2">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+                  activeCategory === cat
+                    ? 'bg-[#0B2545] text-white shadow-md scale-[1.02]'
+                    : 'bg-white border border-slate-200 text-slate-700 hover:border-[#16A34A] hover:text-[#15803D]'
+                }`}
               >
-                <span>View All FAQs</span>
-                <ArrowRight size={14} />
-              </Link>
-            </div>
+                {cat}
+              </button>
+            ))}
           </div>
+
+          <div className="relative md:w-64 shrink-0">
+            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search FAQs..."
+              className="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-[#0B2545] focus:outline-none focus:border-[#16A34A]"
+            />
+          </div>
+        </div>
+
+        {/* Clean Centered Accordion List */}
+        <div className="space-y-3">
+          {filtered.map((faq) => {
+            const isOpen = openId === faq.id;
+            return (
+              <div
+                key={faq.id}
+                className={`rounded-2xl border transition-all duration-300 bg-white ${
+                  isOpen
+                    ? 'border-[#16A34A] shadow-lg shadow-green-900/5'
+                    : 'border-slate-200 hover:border-[#16A34A]/60 hover:-translate-y-0.5'
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpenId(isOpen ? '' : faq.id)}
+                  className="w-full p-5 text-left flex items-center justify-between gap-4"
+                >
+                  <div>
+                    <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-[#15803D] mb-1">
+                      <Sparkles size={10} /> {faq.category}
+                    </span>
+                    <h3 className="font-extrabold text-sm sm:text-base text-[#0B2545]">
+                      {faq.question}
+                    </h3>
+                  </div>
+                  <span
+                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                      isOpen
+                        ? 'bg-[#16A34A] text-white rotate-180'
+                        : 'bg-slate-100 text-slate-600'
+                    }`}
+                  >
+                    <ChevronDown size={16} />
+                  </span>
+                </button>
+                {isOpen && (
+                  <div className="px-5 pb-5 pt-3 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 animate-in fade-in duration-200">
+                    {faq.answer}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="pt-6 text-center">
+          <Link
+            href="/faq"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#16A34A] text-xs font-extrabold text-[#0B2545] hover:text-[#15803D] shadow-xs transition-all"
+          >
+            <span>View All FAQs</span>
+            <ArrowRight size={14} />
+          </Link>
         </div>
       </div>
     </section>
