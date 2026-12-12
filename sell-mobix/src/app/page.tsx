@@ -5,7 +5,6 @@ import HeroBannerCarousel from '@/app/components/HeroBannerCarousel';
 import QuickActionHub from '@/app/components/QuickActionHub';
 import CameraCategoryBar from '@/app/components/CameraCategoryBar';
 import TopDealsShowcase from '@/app/components/TopDealsShowcase';
-import RentalShowcaseSection from '@/app/components/RentalShowcaseSection';
 import DeviceEcosystemShowcase from '@/app/components/DeviceEcosystemShowcase';
 import SellMobixTrustScore from '@/app/components/SellMobixTrustScore';
 import WhySellMobix from '@/app/components/WhySellMobix';
@@ -25,19 +24,16 @@ export default function CustomerHomePage() {
       {/* 1. Hero Banner Promo Carousel with search & live navigation */}
       <HeroBannerCarousel />
 
-      {/* 2. Three Action Hub: Sell, Buy, Exchange (Prominent world-class boxes below banners) */}
+      {/* 2. Three Action Hub: Sell, Buy, Repair */}
       <QuickActionHub />
 
       {/* 3. Explore All 8 Device Categories Bar (Phones, Laptops, Tablets, Cameras, etc.) */}
       <CameraCategoryBar />
 
-      {/* 4. Top Deals Showcase: Top Selling, Top Buying (Refurbished) & Top Exchange with Category Filters */}
+      {/* 4. Top Deals Showcase: Top Selling & Top Buying (Refurbished) with Category Filters */}
       <TopDealsShowcase />
 
-      {/* 4.5. Pro Rental Camera & Cinema Gear Showcase */}
-      <RentalShowcaseSection />
-
-      {/* 5. Complete Device Ecosystem (Smartphones, MacBooks, DSLRs, iPads with Sell/Buy/Exchange tags) */}
+      {/* 5. Complete Device Ecosystem (Smartphones, MacBooks, DSLRs, iPads) */}
       <DeviceEcosystemShowcase />
 
       {/* 6. Live Trust & ReCommerce Stats (₹18,400+ Cr disbursed, 3.4L+ devices handled) */}

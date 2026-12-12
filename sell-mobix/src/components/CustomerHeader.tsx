@@ -21,6 +21,7 @@ import {
   User,
   Package,
   LogOut,
+  Wrench,
 } from 'lucide-react';
 import { deviceModels, brands, categories } from '@/lib/sellMobixData';
 import { getCurrentUser, logoutUser, CustomerUser } from '@/lib/auth';
@@ -202,21 +203,20 @@ export default function CustomerHeader() {
           <div className="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4 lg:gap-6">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2 sm:gap-3 flex-shrink-0 group">
-              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-purple-700 via-indigo-600 to-blue-600 flex items-center justify-center shadow-lg shadow-purple-500/25 group-hover:scale-105 transition-transform duration-200 flex-shrink-0">
-                <div className="relative flex items-center justify-center">
-                  <Camera className="w-5 h-5 sm:w-6 sm:h-6 text-white" strokeWidth={2.2} />
-                  <span className="absolute -top-1 -right-1 w-2 h-2 sm:w-2.5 sm:h-2.5 bg-emerald-400 rounded-full border-2 border-white animate-pulse" />
-                </div>
-              </div>
+              <img
+                src="/assets/images/app_logo.png"
+                alt="Sell Mobix Logo"
+                className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl object-cover shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform duration-200 flex-shrink-0"
+              />
               <div className="flex flex-col">
-                <div className="flex items-center tracking-tight leading-none">
-                  <span className="font-black text-xl sm:text-2xl text-slate-900">CAM</span>
-                  <span className="font-black text-xl sm:text-2xl bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
-                    SIK
+                <div className="flex items-center tracking-tight leading-none gap-1">
+                  <span className="font-black text-xl sm:text-2xl text-slate-900">SELL</span>
+                  <span className="font-black text-xl sm:text-2xl bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
+                    MOBIX
                   </span>
                 </div>
                 <span className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-slate-400 mt-0.5 leading-none hidden xs:block">
-                  Electronics & Cameras
+                  Smartphones &amp; Tech ReCommerce
                 </span>
               </div>
             </Link>
@@ -348,7 +348,7 @@ export default function CustomerHeader() {
                         className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition-colors"
                       >
                         <Package size={15} className="text-purple-600" />
-                        <span>My Orders & Exchanges</span>
+                        <span>My Orders</span>
                       </Link>
                       <Link
                         href="/track-order"
@@ -579,18 +579,12 @@ export default function CustomerHeader() {
                 Buy Refurbished
               </Link>
               <Link
-                href="/rental-cameras"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-bold text-rose-600 hover:text-rose-700 hover:bg-rose-50/70 transition-colors"
+                href="/repair-device"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-bold text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50/70 transition-colors"
               >
-                <Camera size={14} className="text-rose-600" />
-                <span>Rent Cameras</span>
-                <span className="px-1.5 py-0.5 rounded-md bg-rose-100 text-[10px] font-black text-rose-700 uppercase">NEW</span>
-              </Link>
-              <Link
-                href="/exchange-device"
-                className="px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-purple-600 hover:bg-purple-50/60 transition-colors"
-              >
-                Exchange Device
+                <Wrench size={14} className="text-emerald-600" />
+                <span>Repair Device</span>
+                <span className="px-1.5 py-0.5 rounded-md bg-emerald-100 text-[10px] font-black text-emerald-700 uppercase">NEW</span>
               </Link>
               <Link
                 href="/my-orders"
@@ -756,9 +750,7 @@ export default function CustomerHeader() {
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-purple-600 flex items-center justify-center text-white font-black text-sm">
-                    C
-                  </div>
+                  <img src="/assets/images/app_logo.png" alt="Sell Mobix" className="w-8 h-8 rounded-xl object-cover" />
                   <span className="font-extrabold text-lg text-slate-900">SELL MOBIX</span>
                 </div>
                 <button
@@ -808,27 +800,20 @@ export default function CustomerHeader() {
                   Buy Refurbished Gear
                 </Link>
                 <Link
-                  href="/rental-cameras"
+                  href="/repair-device"
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-3 p-2.5 rounded-xl text-sm font-bold text-rose-600 hover:bg-rose-50"
+                  className="flex items-center gap-3 p-2.5 rounded-xl text-sm font-bold text-emerald-700 hover:bg-emerald-50"
                 >
-                  <Camera size={16} className="text-rose-600" />
-                  <span>Rent Cameras &amp; Gear</span>
-                  <span className="px-1.5 py-0.5 rounded-md bg-rose-100 text-[10px] font-black text-rose-700 ml-auto">NEW</span>
-                </Link>
-                <Link
-                  href="/exchange-device"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-3 p-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-purple-50"
-                >
-                  Exchange Device
+                  <Wrench size={16} className="text-emerald-600" />
+                  <span>Repair Device</span>
+                  <span className="px-1.5 py-0.5 rounded-md bg-emerald-100 text-[10px] font-black text-emerald-700 ml-auto">NEW</span>
                 </Link>
                 <Link
                   href="/my-orders"
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center gap-3 p-2.5 rounded-xl text-sm font-medium text-purple-700 hover:bg-purple-50 font-bold"
                 >
-                  My Orders & Exchanges
+                  My Orders
                 </Link>
                 <Link
                   href="/track-order"

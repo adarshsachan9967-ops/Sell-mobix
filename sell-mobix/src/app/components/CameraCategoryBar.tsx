@@ -19,7 +19,7 @@ export default function CameraCategoryBar() {
               Explore All <span className="bg-gradient-to-r from-purple-600 via-indigo-600 to-emerald-600 bg-clip-text text-transparent">8 Tech Categories</span>
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              Select your gadget category to calculate instant AI sell value, browse certified refurbished units, or initiate exchange
+              Select your gadget category to calculate instant AI sell value, browse certified refurbished units, or book a doorstep repair
             </p>
           </div>
 

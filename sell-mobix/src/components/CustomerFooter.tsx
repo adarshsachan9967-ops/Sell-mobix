@@ -38,12 +38,11 @@ const footerLinks = {
     { label: 'Sell Camera Lenses', href: '/sell-device-get-quote?cat=cat-lens' },
     { label: 'Sell Action Cameras & Gimbals', href: '/sell-device-get-quote?cat=cat-action-camera' },
   ],
-  'Buy & Exchange': [
-    { label: 'Rent Cinema & DSLR Cameras', href: '/rental-cameras' },
-    { label: 'Buy Refurbished iPhones', href: '/buy-refurbished?category=Smartphones' },
+  'Buy & Repair': [
+    { label: 'Buy Refurbished Smartphones', href: '/buy-refurbished?category=Smartphones' },
     { label: 'Buy Refurbished MacBooks', href: '/buy-refurbished?category=Laptops' },
     { label: 'Buy Pre-Owned Cameras', href: '/buy-refurbished?category=Cameras' },
-    { label: '1-Step Device Exchange', href: '/exchange-device' },
+    { label: 'Doorstep Device Repair', href: '/repair-device' },
     { label: 'Track Order Status', href: '/track-order' },
     { label: 'Customer Order History', href: '/my-orders' },
   ],
