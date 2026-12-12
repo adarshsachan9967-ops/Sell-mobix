@@ -4,18 +4,18 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 const serviceTiles = [
-  { label: 'Sell Phone', href: '/sell-device-get-quote?cat=cat-smartphone', img: '/assets/images/refurbished/iphone-15-pro.png' },
-  { label: 'Buy Gadgets', href: '/buy-refurbished', img: '/assets/images/refurbished/macbook-air-m2.png' },
-  { label: 'Buy Phone', href: '/buy-refurbished?category=Smartphones', img: '/assets/images/refurbished/galaxy-s24-ultra.png' },
-  { label: 'Buy Laptops', href: '/buy-refurbished?category=Laptops', img: '/assets/images/refurbished/macbook-pro-14.png' },
-  { label: 'Repair Phone', href: '/repair-device', img: '/assets/images/refurbished/iphone-14-pro-max.png' },
-  { label: 'Repair Laptop', href: '/repair-device', img: '/assets/images/refurbished/dell-xps-15.png' },
-  { label: 'Buy Tablets', href: '/buy-refurbished?category=Tablets', img: '/assets/images/refurbished/ipad-pro-m2.jpg' },
+  { label: 'Sell Phone', href: '/sell-device-get-quote?cat=cat-smartphone', img: '/assets/images/categories/smartphone.png' },
+  { label: 'Buy Gadgets', href: '/buy-refurbished', img: '/assets/images/categories/smartphone-banner.png' },
+  { label: 'Buy Phone', href: '/buy-refurbished?category=Smartphones', img: '/assets/images/categories/smartphone-banner.png' },
+  { label: 'Buy Laptops', href: '/buy-refurbished?category=Laptops', img: '/assets/images/categories/laptop.png' },
+  { label: 'Repair Phone', href: '/repair-device', img: '/assets/images/services/repair-phone.png' },
+  { label: 'Repair Laptop', href: '/repair-device', img: '/assets/images/services/repair-laptop.png' },
+  { label: 'Buy Tablets', href: '/buy-refurbished?category=Tablets', img: '/assets/images/categories/tablet.png' },
   { label: 'Sell Laptop', href: '/sell-device-get-quote?cat=cat-laptop', img: '/assets/images/categories/laptop.png' },
-  { label: 'Sell Tablet', href: '/sell-device-get-quote?cat=cat-tablet', img: '/assets/images/refurbished/galaxy-tab-s9.jpg' },
-  { label: 'Find Phone', href: '/buy-refurbished?category=Smartphones', img: '/assets/images/refurbished/pixel-8-pro.png' },
-  { label: 'Nearby Stores', href: '#exclusive-stores', img: '/assets/images/app_logo.png' },
-  { label: 'Track Order', href: '/track-order', img: '/assets/images/refurbished/oneplus-12.png' },
+  { label: 'Sell Tablet', href: '/sell-device-get-quote?cat=cat-tablet', img: '/assets/images/categories/tablet.png' },
+  { label: 'Sell Camera', href: '/sell-device-get-quote?cat=cat-dslr', img: '/assets/images/categories/dslr.png' },
+  { label: 'Nearby Stores', href: '#exclusive-stores', img: '/assets/images/services/nearby-store.png' },
+  { label: 'Track Order', href: '/track-order', img: '/assets/images/services/track-order.png' },
 ];
 
 export default function QuickActionHub() {
