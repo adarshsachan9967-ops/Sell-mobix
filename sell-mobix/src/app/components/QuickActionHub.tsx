@@ -37,7 +37,7 @@ export default function QuickActionHub() {
           <h2 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
             Our Services
           </h2>
-          <Link href="/sell-device-get-quote" className="text-xs font-bold text-teal-600 hover:text-teal-700 flex items-center gap-1">
+          <Link href="/sell-device-get-quote" className="text-xs font-bold text-[#15803D] hover:text-[#0B2545] flex items-center gap-1">
             Explore All <ArrowRight size={13} />
           </Link>
         </div>
@@ -46,10 +46,10 @@ export default function QuickActionHub() {
             <Link
               key={tile.label}
               href={tile.href}
-              className="group relative flex flex-col items-center p-3 sm:p-4 rounded-2xl bg-slate-50 hover:bg-teal-50/70 border border-slate-200/80 hover:border-teal-400 transition-all duration-200 hover:-translate-y-1 hover:shadow-md text-center"
+              className="group relative flex flex-col items-center p-3 sm:p-4 rounded-2xl bg-slate-50 hover:bg-green-50/70 border border-slate-200/80 hover:border-green-500 transition-all duration-200 hover:-translate-y-1 hover:shadow-md text-center"
             >
               {tile.badge && (
-                <span className="absolute -top-2 right-2 px-2 py-0.5 rounded-full bg-teal-600 text-white text-[9px] font-black uppercase shadow-sm">
+                <span className="absolute -top-2 right-2 px-2 py-0.5 rounded-full bg-[#15803D] text-white text-[9px] font-black uppercase shadow-sm">
                   {tile.badge}
                 </span>
               )}
@@ -192,7 +192,7 @@ export default function QuickActionHub() {
           {/* CTA Button */}
           <Link
             href="/buy-refurbished"
-            className="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 hover:from-indigo-700 hover:to-blue-700 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-indigo-600/20 hover:shadow-lg hover:shadow-indigo-600/30 flex items-center justify-center gap-2 transition-all duration-200 group-hover:scale-[1.02]"
+            className="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#0B2545] to-[#1E3A5F] hover:from-[#081B33] hover:to-[#0B2545] text-white font-extrabold text-xs sm:text-sm shadow-md shadow-slate-900/20 hover:shadow-lg flex items-center justify-center gap-2 transition-all duration-200 group-hover:scale-[1.02]"
           >
             <span>Shop Refurbished Store</span>
             <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
@@ -258,7 +258,7 @@ export default function QuickActionHub() {
           {/* CTA Button */}
           <Link
             href="/repair-device"
-            className="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-purple-600/20 hover:shadow-lg hover:shadow-purple-600/30 flex items-center justify-center gap-2 transition-all duration-200 group-hover:scale-[1.02]"
+            className="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#15803D] to-[#65A30D] hover:from-[#166534] hover:to-[#4D7C0F] text-white font-extrabold text-xs sm:text-sm shadow-md shadow-green-700/20 hover:shadow-lg flex items-center justify-center gap-2 transition-all duration-200 group-hover:scale-[1.02]"
           >
             <span>Book Doorstep Repair</span>
             <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />

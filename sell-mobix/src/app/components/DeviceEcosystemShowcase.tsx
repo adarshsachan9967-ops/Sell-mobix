@@ -84,7 +84,7 @@ export default function DeviceEcosystemShowcase() {
             Complete ReCommerce Ecosystem
           </div>
           <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            One Platform to <span className="bg-gradient-to-r from-emerald-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">Sell, Buy &amp; Repair</span> All Tech
+            One Platform to <span className="bg-gradient-to-r from-[#0B2545] via-[#15803D] to-[#65A30D] bg-clip-text text-transparent">Sell, Buy &amp; Repair</span> All Tech
           </h2>
           <p className="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
             Whether upgrading your daily smartphone, liquidating studio gear, or picking up a certified MacBook, Sell Mobix delivers peak value with 100% security.

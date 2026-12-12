@@ -45,8 +45,8 @@ const slides: HeroSlide[] = [
     ctaText: 'Check Phone Price',
     ctaLink: '/sell-device-get-quote?cat=cat-smartphone',
     categoryFilter: 'cat-smartphone',
-    bgGradient: 'from-blue-950 via-slate-900 to-indigo-950',
-    accentColor: '#3b82f6',
+    bgGradient: 'from-[#0B2545] via-[#0F3460] to-[#134E4A]',
+    accentColor: '#16A34A',
     image: '/assets/images/categories/smartphone-banner.png',
     imageAlt: 'Sell Used Smartphones and iPhones on Sell Mobix',
     stats: [
@@ -129,8 +129,8 @@ const slides: HeroSlide[] = [
     ctaText: 'Sell Camera Lens',
     ctaLink: '/sell-device-get-quote?cat=cat-lens',
     categoryFilter: 'cat-lens',
-    bgGradient: 'from-blue-950 via-slate-900 to-indigo-950',
-    accentColor: '#3b82f6',
+    bgGradient: 'from-[#0B2545] via-[#0F3460] to-[#134E4A]',
+    accentColor: '#16A34A',
     image: 'https://camsik.com/img/Category/808ecde1-f8e7-45b3-ab62-8ec69183b2b7.png',
     imageAlt: 'Sell Camera Lenses on Sell Mobix',
     stats: [
@@ -217,7 +217,7 @@ export default function HeroBannerCarousel() {
       onMouseLeave={() => setIsPaused(false)}
     >
       <div className="max-w-screen-2xl mx-auto px-3 sm:px-6 lg:px-8 xl:px-10">
-      {/* Rounded Cashify-style Promo Banner Canvas */}
+      {/* Rounded Promo Banner Canvas */}
       <div className={`relative rounded-2xl sm:rounded-3xl min-h-[420px] sm:min-h-[460px] lg:min-h-[500px] bg-gradient-to-br ${activeSlide.bgGradient} transition-all duration-700 flex items-center overflow-hidden shadow-xl`}>
         {/* Subtle Decorative Glows */}
         <div className="absolute -top-24 -left-24 w-96 h-96 bg-teal-500/15 rounded-full blur-3xl pointer-events-none" />
@@ -237,7 +237,7 @@ export default function HeroBannerCarousel() {
               {/* Title */}
               <h1 className="text-2xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-white leading-tight tracking-tight text-balance">
                 {activeSlide.titlePrefix}
-                <span className="bg-gradient-to-r from-teal-300 via-emerald-300 to-cyan-300 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#4ADE80] via-[#84CC16] to-[#22C55E] bg-clip-text text-transparent">
                   {activeSlide.titleHighlight}
                 </span>
                 {activeSlide.titleSuffix}
@@ -271,7 +271,7 @@ export default function HeroBannerCarousel() {
                     </div>
                     <Link
                       href={activeSlide.ctaLink}
-                      className="w-full sm:w-auto justify-center px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-400 hover:to-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-teal-600/30 whitespace-nowrap transition-all flex items-center gap-1.5 hover:gap-2.5"
+                      className="w-full sm:w-auto justify-center px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-[#15803D] to-[#65A30D] hover:from-[#166534] hover:to-[#4D7C0F] text-white text-xs sm:text-sm font-bold shadow-lg shadow-green-700/30 whitespace-nowrap transition-all flex items-center gap-1.5 hover:gap-2.5"
                     >
                       <span>{activeSlide.ctaText}</span>
                       <ArrowRight size={15} />

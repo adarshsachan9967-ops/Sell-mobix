@@ -202,23 +202,12 @@ export default function CustomerHeader() {
         <div className="max-w-screen-2xl mx-auto px-3 sm:px-4 lg:px-8 xl:px-10 w-full">
           <div className="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4 lg:gap-6">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-2 sm:gap-3 flex-shrink-0 group">
+            <Link href="/" className="flex items-center flex-shrink-0 group">
               <img
                 src="/assets/images/app_logo.png"
-                alt="Sell Mobix Logo"
-                className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl object-cover shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform duration-200 flex-shrink-0"
+                alt="SellMobix — Buy Smart. Sell Easy. Repair Better."
+                className="h-10 sm:h-12 w-auto object-contain group-hover:scale-[1.02] transition-transform duration-200"
               />
-              <div className="flex flex-col">
-                <div className="flex items-center tracking-tight leading-none gap-1">
-                  <span className="font-black text-xl sm:text-2xl text-slate-900">SELL</span>
-                  <span className="font-black text-xl sm:text-2xl bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
-                    MOBIX
-                  </span>
-                </div>
-                <span className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-slate-400 mt-0.5 leading-none hidden xs:block">
-                  Smartphones &amp; Tech ReCommerce
-                </span>
-              </div>
             </Link>
 
             {/* Live Search Bar — Desktop */}
@@ -382,10 +371,10 @@ export default function CustomerHeader() {
                 </Link>
               )}
 
-              {/* Instant Sell CTA - hidden on small mobile to keep header clean and prevent right-shift */}
+              {/* Instant Sell CTA */}
               <Link
                 href="/sell-device-get-quote"
-                className="hidden sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-purple-600/20 hover:shadow-purple-600/30 transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap flex-shrink-0"
+                className="hidden sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#15803D] to-[#65A30D] hover:from-[#166534] hover:to-[#4D7C0F] text-white text-xs sm:text-sm font-bold shadow-md shadow-green-700/20 hover:shadow-green-700/30 transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap flex-shrink-0"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Sell Device</span>
@@ -749,9 +738,8 @@ export default function CustomerHeader() {
           <div className="fixed top-0 bottom-0 right-0 w-[85vw] sm:w-80 max-w-[340px] bg-white shadow-2xl p-5 sm:p-6 flex flex-col justify-between overflow-y-auto z-10 animate-in slide-in-from-right duration-200">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
-                <div className="flex items-center gap-2">
-                  <img src="/assets/images/app_logo.png" alt="Sell Mobix" className="w-8 h-8 rounded-xl object-cover" />
-                  <span className="font-extrabold text-lg text-slate-900">SELL MOBIX</span>
+                <div className="flex items-center">
+                  <img src="/assets/images/app_logo.png" alt="SellMobix" className="h-9 w-auto object-contain" />
                 </div>
                 <button
                   onClick={() => setMobileOpen(false)}

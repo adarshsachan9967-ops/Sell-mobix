@@ -4,15 +4,15 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0f172a;
+  --foreground: #0b2545;
   --primary: #16a34a;
   --primary-foreground: #ffffff;
   --primary-light: #22c55e;
   --primary-50: #f0fdf4;
   --primary-100: #dcfce7;
-  --secondary: #0f172a;
+  --secondary: #0b2545;
   --secondary-foreground: #ffffff;
-  --accent: #22c55e;
+  --accent: #65a30d;
   --accent-foreground: #ffffff;
   --muted: #f1f5f9;
   --muted-foreground: #64748b;
@@ -26,7 +26,7 @@
   --surface: #f8fafc;
   --surface-elevated: #ffffff;
   --green-gradient-start: #15803d;
-  --green-gradient-end: #22c55e;
+  --green-gradient-end: #65a30d;
   --warning: #f59e0b;
   --warning-foreground: #ffffff;
   --danger: #ef4444;

@@ -128,18 +128,12 @@ export default function CustomerFooter() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 sm:gap-10">
           {/* Brand Info */}
           <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center gap-3 mb-4">
+            <Link href="/" className="inline-block mb-4">
               <img
                 src="/assets/images/app_logo.png"
-                alt="Sell Mobix Logo"
-                className="w-10 h-10 rounded-2xl object-cover shadow-md"
+                alt="SellMobix — Buy Smart. Sell Easy. Repair Better."
+                className="h-11 sm:h-12 w-auto object-contain"
               />
-              <div>
-                <span className="font-black text-2xl text-slate-900 tracking-tight">SELL MOBIX</span>
-                <span className="block text-[10px] font-semibold text-teal-600 uppercase tracking-widest -mt-1">
-                  Smartphones &amp; Tech ReCommerce
-                </span>
-              </div>
             </Link>
             <p className="text-sm text-slate-600 leading-relaxed mb-6">
               India&apos;s leading tech ReCommerce platform. Buy, sell, or repair smartphones, iPhones, MacBooks, laptops, tablets &amp; cameras with instant bank payout, 45-point testing &amp; certified warranty.
