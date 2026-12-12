@@ -29,7 +29,7 @@ async function main() {
     const relPath = path.relative(path.resolve('public'), filePath); // e.g. "assets/images/refurbished/sony-a7.jpg"
     const fileName = path.basename(filePath);
     const subDir = path.dirname(relPath).replace(/\\/g, '/'); // e.g. "assets/images/refurbished"
-    const folder = `casmik/${subDir.replace('assets/images', '').replace(/^\//, '')}`.replace(/\/$/, '');
+    const folder = `sellmobix/${subDir.replace('assets/images', '').replace(/^\//, '')}`.replace(/\/$/, '');
 
     const fileBuffer = fs.readFileSync(filePath);
     console.log(`[${i + 1}/${allFiles.length}] Uploading ${fileName} to folder "${folder}"...`);

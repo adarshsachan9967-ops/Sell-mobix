@@ -1,5 +1,5 @@
--- Casmik Platform - Complete Database Schema
--- Migration: 20260824183336_casmik_platform_schema.sql
+-- Sell Mobix Platform - Complete Database Schema
+-- Migration: 20260824183336_sellmobix_platform_schema.sql
 
 -- ─── ENUMS ────────────────────────────────────────────────────────────────────
 
@@ -561,11 +561,11 @@ BEGIN
 
   -- Seed delivery agents
   INSERT INTO public.delivery_agents (id, name, phone, email, city, pin_codes, status, rating, today_pickups, today_deliveries, total_deliveries, earnings, vehicle, vehicle_number, avatar, is_approved) VALUES
-    ('delivery-001', 'Ravi Kumar', '9876543210', 'ravi@casmik.com', 'Bangalore', ARRAY['560034','560038','560095'], 'on_trip'::public.agent_status, 4.9, 3, 2, 892, 2850, 'Bike', 'KA01AB1234', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80', true),
-    ('delivery-002', 'Suresh Nair', '9765432109', 'suresh@casmik.com', 'Mumbai', ARRAY['400050','400076','400058'], 'online'::public.agent_status, 4.7, 2, 3, 654, 2200, 'Bike', 'MH02CD5678', 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&q=80', true),
-    ('delivery-003', 'Deepak Verma', '9654321098', 'deepak@casmik.com', 'Noida', ARRAY['201301','201309','122002'], 'online'::public.agent_status, 4.8, 4, 1, 445, 1850, 'Scooter', 'UP16EF9012', 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80', true),
-    ('delivery-004', 'Anand Pillai', '9543210987', 'anand@casmik.com', 'Chennai', ARRAY['600040','600017','600001'], 'offline'::public.agent_status, 4.6, 0, 0, 312, 0, 'Bike', 'TN09GH3456', 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=80&q=80', true),
-    ('delivery-005', 'Mohit Sharma', '9432109876', 'mohit@casmik.com', 'Hyderabad', ARRAY['500033','500034','500001'], 'online'::public.agent_status, 4.5, 1, 2, 228, 1200, 'Bike', 'TS10IJ7890', 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&q=80', true)
+    ('delivery-001', 'Ravi Kumar', '9876543210', 'ravi@sellmobix.com', 'Bangalore', ARRAY['560034','560038','560095'], 'on_trip'::public.agent_status, 4.9, 3, 2, 892, 2850, 'Bike', 'KA01AB1234', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80', true),
+    ('delivery-002', 'Suresh Nair', '9765432109', 'suresh@sellmobix.com', 'Mumbai', ARRAY['400050','400076','400058'], 'online'::public.agent_status, 4.7, 2, 3, 654, 2200, 'Bike', 'MH02CD5678', 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&q=80', true),
+    ('delivery-003', 'Deepak Verma', '9654321098', 'deepak@sellmobix.com', 'Noida', ARRAY['201301','201309','122002'], 'online'::public.agent_status, 4.8, 4, 1, 445, 1850, 'Scooter', 'UP16EF9012', 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80', true),
+    ('delivery-004', 'Anand Pillai', '9543210987', 'anand@sellmobix.com', 'Chennai', ARRAY['600040','600017','600001'], 'offline'::public.agent_status, 4.6, 0, 0, 312, 0, 'Bike', 'TN09GH3456', 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=80&q=80', true),
+    ('delivery-005', 'Mohit Sharma', '9432109876', 'mohit@sellmobix.com', 'Hyderabad', ARRAY['500033','500034','500001'], 'online'::public.agent_status, 4.5, 1, 2, 228, 1200, 'Bike', 'TS10IJ7890', 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&q=80', true)
   ON CONFLICT (id) DO NOTHING;
 
   -- Seed orders
@@ -586,7 +586,7 @@ BEGIN
 
   -- Seed coupons
   INSERT INTO public.coupons (code, title, description, discount_type, discount_value, min_order_value, max_uses, used_count, is_active, applicable_on) VALUES
-    ('CASMIK100', 'Flat ₹100 Off', 'Get ₹100 off on your first sell order', 'fixed', 100, 1000, 500, 127, true, 'sell'),
+    ('sellmobix100', 'Flat ₹100 Off', 'Get ₹100 off on your first sell order', 'fixed', 100, 1000, 500, 127, true, 'sell'),
     ('SELL10', '10% Extra on Sell', 'Get 10% extra value when you sell your device', 'percentage', 10, 5000, 200, 43, true, 'sell'),
     ('REPAIR200', '₹200 Off Repair', 'Save ₹200 on any repair service', 'fixed', 200, 500, 300, 89, true, 'repair'),
     ('WELCOME50', '₹50 Welcome Bonus', 'Welcome offer for new users', 'fixed', 50, 0, 1000, 312, true, 'all'),

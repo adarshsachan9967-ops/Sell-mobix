@@ -146,7 +146,7 @@ const screens = [
           <div style="font-size: 18px; font-weight: 700; color: #0F172A; margin-bottom: 8px;">Sony Alpha A7 III (Body Only)</div>
           <div style="font-size: 14px; color: #64748B; line-height: 1.6; margin-bottom: 16px;">
             <div>Customer: <strong>Rajesh Sharma</strong> (+91 98765 43210)</div>
-            <div>Partner Store: <strong>Camsik Hub Mumbai Central</strong></div>
+            <div>Partner Store: <strong>Sell Mobix Hub Mumbai Central</strong></div>
             <div>Assigned Fleet: <strong>Vikram Singh</strong> (MH-01-AB-1234)</div>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #F1F5F9; padding-top: 14px;">
@@ -169,7 +169,7 @@ const screens = [
           <div style="font-size: 18px; font-weight: 700; color: #0F172A; margin-bottom: 8px;">Canon EOS R6 Mirrorless 24-105mm</div>
           <div style="font-size: 14px; color: #64748B; line-height: 1.6; margin-bottom: 16px;">
             <div>Customer: <strong>Amit Patel</strong> (+91 98234 56789)</div>
-            <div>Partner Store: <strong>Camsik Pune FC Hub</strong></div>
+            <div>Partner Store: <strong>Sell Mobix Pune FC Hub</strong></div>
             <div>Assigned Fleet: <strong>Rohit Verma</strong> (MH-12-CD-5678)</div>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #F1F5F9; padding-top: 14px;">
@@ -363,7 +363,7 @@ const screens = [
         </div>
         <div>
           <div style="font-size: 20px; font-weight: 800; color: #0F172A;">Super Administrator</div>
-          <div style="font-size: 14px; color: #64748B; margin-top: 2px;">admin@camsik.com</div>
+          <div style="font-size: 14px; color: #64748B; margin-top: 2px;">admin@sellmobix.com</div>
           <div style="display: inline-block; background: #EDE9FE; color: #7C3AED; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 12px; margin-top: 8px;">MASTER ACCESS</div>
         </div>
       </div>
@@ -429,7 +429,7 @@ const screens = [
         <div style="width: 90px; height: 90px; border-radius: 50%; background: rgba(124,58,237,0.2); border: 2px solid rgba(124,58,237,0.4); display: flex; align-items: center; justify-content: center; margin-bottom: 24px;">
           <svg width="48" height="48" fill="#C4B5FD" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
         </div>
-        <div style="font-size: 34px; font-weight: 900; letter-spacing: 2px; color: white; margin-bottom: 8px;">CAMSIK ADMIN</div>
+        <div style="font-size: 34px; font-weight: 900; letter-spacing: 2px; color: white; margin-bottom: 8px;">SELL MOBIX ADMIN</div>
         <div style="font-size: 16px; color: #94A3B8; margin-bottom: 40px;">Central Command & Control Center</div>
 
         <div style="width: 100%; max-width: 480px; background: white; border-radius: 28px; padding: 36px; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
@@ -439,7 +439,7 @@ const screens = [
           <div style="margin-bottom: 20px;">
             <div style="font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 8px;">ADMINISTRATOR EMAIL</div>
             <div style="background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 14px; padding: 14px 18px; font-size: 16px; color: #0F172A; font-weight: 500;">
-              admin@camsik.com
+              admin@sellmobix.com
             </div>
           </div>
 
@@ -457,7 +457,7 @@ const screens = [
         </div>
 
         <div style="margin-top: 36px; text-align: center; font-size: 13px; color: #64748B; max-width: 360px; line-height: 1.6;">
-          🔒 Strictly authorized for Camsik Operations Team. All access attempts are cryptographically verified and logged.
+          🔒 Strictly authorized for Sell Mobix Operations Team. All access attempts are cryptographically verified and logged.
         </div>
       </div>
     `

@@ -64,7 +64,7 @@ def add_callout(doc, title, text, bg_hex="F8FAFC", border_hex="3B82F6"):
 # 1. DOCUMENT HEADER & META
 # ─────────────────────────────────────────────────────────────────────────────
 p_tag = doc.add_paragraph()
-r_tag = p_tag.add_run("CAMSIK RECOMMERCE & CAMERA ECOSYSTEM — CLIENT STATUS REPORT")
+r_tag = p_tag.add_run("SELL MOBIX RECOMMERCE & CAMERA ECOSYSTEM — CLIENT STATUS REPORT")
 r_tag.font.name = "Calibri"
 r_tag.font.size = Pt(9.5)
 r_tag.font.bold = True
@@ -80,7 +80,7 @@ r_title.font.color.rgb = COLOR_NAVY
 p_title.paragraph_format.space_after = Pt(4)
 
 p_meta = doc.add_paragraph()
-r_meta = p_meta.add_run(f"Report Date: {datetime.now().strftime('%d %B %Y')}  |  Reference Codebase: 'casmik'  |  Environment: Port 4028 (Local Live) + Atlas Mongo")
+r_meta = p_meta.add_run(f"Report Date: {datetime.now().strftime('%d %B %Y')}  |  Reference Codebase: 'sellmobix'  |  Environment: Port 4028 (Local Live) + Atlas Mongo")
 r_meta.font.name = "Calibri"
 r_meta.font.size = Pt(9.5)
 r_meta.font.italic = True
@@ -102,7 +102,7 @@ p_intro = doc.add_paragraph()
 p_intro.paragraph_format.line_spacing = 1.15
 p_intro.paragraph_format.space_after = Pt(8)
 r_intro = p_intro.add_run(
-    "This report provides a comprehensive, panel-by-panel status of the Camsik platform based on the active 'casmik' "
+    "This report provides a comprehensive, panel-by-panel status of the Sell Mobix platform based on the active 'sellmobix' "
     "production codebase and associated Flutter mobile repositories. A total of 38 feature deliverables across 6 functional panels "
     "have been evaluated. All mock/static datasets have been permanently eliminated from the Admin and Partner portals, "
     "ensuring that every KPI, order list, partner detail, and financial metric connects directly to the live MongoDB Atlas cluster."
@@ -194,7 +194,7 @@ def build_panel_table(doc, panel_title, panel_badge, items):
     table.autofit = False
 
     col_widths = [Inches(1.8), Inches(2.7), Inches(0.95), Inches(0.65), Inches(0.9)]
-    col_names = ["Feature / Deliverable", "Scope & Functionality in Casmik", "Status", "Progress", "Priority"]
+    col_names = ["Feature / Deliverable", "Scope & Functionality in Sell Mobix", "Status", "Progress", "Priority"]
 
     # Header Row
     for i, name in enumerate(col_names):
@@ -299,7 +299,7 @@ p1_items = [
     ("13. Coupon & Promo Engine", "Fixed/percentage discount coupon creator, validity dates, minimum order limits, usage cap counters.", "Completed", "100%", "Low"),
     ("14. Support Ticketing System", "Multi-role ticketing (User, Partner, Rider), category routing, priority flags, resolution threads.", "Completed", "100%", "Medium"),
 ]
-build_panel_table(doc, "Panel 1: Super Admin Portal (Web)", "casmik/src/app/admin", p1_items)
+build_panel_table(doc, "Panel 1: Super Admin Portal (Web)", "sellmobix/src/app/admin", p1_items)
 
 # ─────────────────────────────────────────────────────────────────────────────
 # PANEL 2: PARTNER STORE PORTAL (WEB)
@@ -313,7 +313,7 @@ p2_items = [
     ("20. Partner Payouts & Ledger", "Available balance, withdrawal request workflow, transaction ledger, and payment gateway fund addition.", "In Progress", "85%", "High"),
     ("21. Store Customer Directory", "Directory of customers who transacted with the partner store, order frequency, and lifetime value.", "Completed", "100%", "Medium"),
 ]
-build_panel_table(doc, "Panel 2: Partner Store Portal (Web)", "casmik/src/app/partner", p2_items)
+build_panel_table(doc, "Panel 2: Partner Store Portal (Web)", "sellmobix/src/app/partner", p2_items)
 
 # ─────────────────────────────────────────────────────────────────────────────
 # PANEL 3: CUSTOMER WEB PORTAL & E-COMMERCE
@@ -327,7 +327,7 @@ p3_items = [
     ("27. Customer Account & Orders", "User profile, past sell/rental/repair order history, invoice download, payment status (/my-orders, /user).", "Completed", "90%", "Medium"),
     ("28. Device Verification & IMEI", "Instant IMEI & serial number blacklist / verification check before sale confirmation (/verify-device).", "Completed", "90%", "High"),
 ]
-build_panel_table(doc, "Panel 3: Customer Web Portal & Storefront", "casmik/src/app", p3_items)
+build_panel_table(doc, "Panel 3: Customer Web Portal & Storefront", "sellmobix/src/app", p3_items)
 
 # ─────────────────────────────────────────────────────────────────────────────
 # PANEL 4: DELIVERY AGENT / RIDER PORTAL
@@ -337,7 +337,7 @@ p4_items = [
     ("30. Doorstep Pickup Verification", "Rider device checklist on arrival, customer identity verification, photo upload of device condition.", "In Progress", "85%", "High"),
     ("31. Rider Daily Earnings Ledger", "Per-pickup commission tracking, completed trips summary, daily settlement status.", "In Progress", "80%", "Medium"),
 ]
-build_panel_table(doc, "Panel 4: Delivery Agent / Rider Operations", "casmik/src/app/delivery", p4_items)
+build_panel_table(doc, "Panel 4: Delivery Agent / Rider Operations", "sellmobix/src/app/delivery", p4_items)
 
 # ─────────────────────────────────────────────────────────────────────────────
 # PANEL 5: BACKEND APIS & DATABASE
@@ -349,16 +349,16 @@ p5_items = [
     ("35. Automated Payout Gateway", "RazorpayX / Cashfree integration for automated instant UPI/NEFT payouts upon completed inspection.", "In Progress", "70%", "High"),
     ("36. SMS & WhatsApp OTP Gateway", "Twilio / MSG91 integration for customer login OTP, booking notifications, and pickup OTP verification.", "In Progress", "60%", "High"),
 ]
-build_panel_table(doc, "Panel 5: Backend APIs, Database & Integrations", "casmik/src/app/api", p5_items)
+build_panel_table(doc, "Panel 5: Backend APIs, Database & Integrations", "sellmobix/src/app/api", p5_items)
 
 # ─────────────────────────────────────────────────────────────────────────────
 # PANEL 6: FLUTTER MOBILE APPLICATIONS
 # ─────────────────────────────────────────────────────────────────────────────
 p6_items = [
-    ("37. Flutter Apps Suite (4 Apps)", "Partner App (camsik-partner - 80%), Rider App (camsik-delivery - 75%), Customer App (camsik-user - 70%), Admin App (camsik-admin - 65%).", "In Progress", "75%", "High"),
+    ("37. Flutter Apps Suite (4 Apps)", "Partner App (sell-mobix-partner - 80%), Rider App (sell-mobix-delivery - 75%), Customer App (sell-mobix-user - 70%), Admin App (sell-mobix-admin - 65%).", "In Progress", "75%", "High"),
     ("38. Play Store & App Store Release", "Production AAB / IPA build generation, store listing assets, Google Play Console & Apple Developer submission.", "Pending", "20%", "High"),
 ]
-build_panel_table(doc, "Panel 6: Flutter Mobile Applications & Store Release", "camsik-partner, delivery, user, admin", p6_items)
+build_panel_table(doc, "Panel 6: Flutter Mobile Applications & Store Release", "sell-mobix-partner, delivery, user, admin", p6_items)
 
 # ─────────────────────────────────────────────────────────────────────────────
 # CLIENT ACTION ITEMS / DEPENDENCY SECTION
@@ -376,7 +376,7 @@ dependencies = [
     ("Payment Gateway Production Credentials:", "Provide live RazorpayX / Cashfree API Key, Secret, and Merchant ID to enable direct automated customer bank payouts."),
     ("SMS / WhatsApp DLT Approval:", "Share MSG91 or Twilio credentials along with approved DLT Entity ID and Sender Headers for live OTP delivery."),
     ("Google Play Console & Apple Developer Access:", "Provide developer access or account credentials to initiate internal test track releases for the 4 Flutter mobile apps."),
-    ("Domain & Server Finalization:", "Confirm target domain (e.g., camsik.in) and hosting server (AWS / DigitalOcean / Hostinger VPS) for live DNS mapping and SSL provisioning.")
+    ("Domain & Server Finalization:", "Confirm target domain (e.g., sellmobix.in) and hosting server (AWS / DigitalOcean / Hostinger VPS) for live DNS mapping and SSL provisioning.")
 ]
 
 for title, desc in dependencies:
@@ -394,6 +394,6 @@ for title, desc in dependencies:
     r2.font.color.rgb = COLOR_SLATE
 
 # Save document
-output_path = "/Users/amankumar/Downloads/avadar_projects/cashify/camsik/Camsik_Project_Status_Report.docx"
+output_path = "/Users/amankumar/Downloads/avadar_projects/cashify/sellmobix/SellMobix_Project_Status_Report.docx"
 doc.save(output_path)
 print(f"Successfully generated: {output_path}")
