@@ -78,6 +78,22 @@
   .gradient-hero {
     background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 40%, #ffffff 100%);
   }
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  }
+  .card-3d:hover {
+    transform: perspective(1000px) rotateX(3deg) rotateY(-3deg) translateY(-6px);
+  }
+  .float-3d {
+    animation: float3d 5s ease-in-out infinite;
+  }
+  .float-3d-slow {
+    animation: float3d 7s ease-in-out infinite;
+  }
   .shadow-green {
     box-shadow: var(--shadow-green);
   }
@@ -137,6 +153,15 @@
   }
   .btn-press:active {
     transform: scale(0.97);
+  }
+}
+
+@keyframes float3d {
+  0%, 100% {
+    transform: translateY(0px) rotate3d(1, 1, 0, 0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate3d(1, 1, 0, 3deg);
   }
 }
 

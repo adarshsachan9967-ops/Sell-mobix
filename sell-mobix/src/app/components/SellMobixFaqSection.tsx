@@ -1,289 +1,209 @@
 'use client';
-import React, { useState, useMemo } from 'react';
-import { 
-  ChevronDown, 
-  HelpCircle, 
-  Sparkles, 
-  PhoneCall, 
-  Search, 
-  X, 
-  MessageCircle, 
-  Smartphone, 
-  ArrowRight,
-  ShieldCheck,
-  CheckCircle2,
-  Laptop,
-  Camera,
-  RefreshCw,
-  ShoppingBag
-} from 'lucide-react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { ChevronDown, HelpCircle, PhoneCall, Search, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
 
 interface FAQ {
   id: string;
-  category: 'Selling & Valuation' | 'Buying Refurbished' | 'Exchange & Upgrade' | 'Doorstep & Privacy';
+  category: 'Selling & Valuation' | 'Buying Refurbished' | 'Doorstep Repair' | 'Privacy & Payouts';
   question: string;
   answer: string;
-  badge: string;
 }
 
 const faqs: FAQ[] = [
   {
     id: 'faq-1',
     category: 'Selling & Valuation',
-    badge: 'AI Valuation Engine',
-    question: 'How is the resale price of my phone, laptop, or camera calculated on Sell Mobix?',
-    answer: 'Our proprietary pricing algorithm analyzes live secondary market demand across India, processor/sensor generation, physical cosmetics, battery cycle health, display condition (OLED burn-in, scratches), camera sensor health, and included original accessories to calculate the highest guaranteed payout.',
+    question: 'How is the resale price of my smartphone or laptop calculated on SellMobix?',
+    answer:
+      'Our AI pricing engine evaluates live market demand, storage variant, physical condition, battery health, and display quality to offer the highest guaranteed instant quote.',
   },
   {
     id: 'faq-2',
     category: 'Selling & Valuation',
-    badge: 'KYC & Paperwork',
-    question: 'Do I need the original box and bill to sell my device on Sell Mobix?',
-    answer: 'No! An original bill and retail packaging are not mandatory. Having them adds a small value bonus, but you can sell your smartphone, MacBook, tablet, or camera with just a valid government photo ID (Aadhaar Card, Driving License, or Passport) for legal KYC compliance.',
+    question: 'Do I need the original box and bill to sell my device?',
+    answer:
+      'No! Original box and bill are optional. You can sell your smartphone, laptop, or tablet with just a valid government photo ID for standard KYC compliance.',
   },
   {
     id: 'faq-3',
     category: 'Buying Refurbished',
-    badge: '45-Point Inspection',
     question: 'What quality checks do certified refurbished devices go through?',
-    answer: 'Every device undergoes a 45-point hardware inspection conducted by certified diagnostic technicians. We test touchscreen responsiveness, battery health (guaranteed 85%+), motherboard thermals, camera optics, biometric sensors (Face ID/Touch ID/Shutter), and speaker audio clarity. Defective units are rejected.',
+    answer:
+      'Every refurbished device passes a 45-point hardware and software diagnostic covering display, battery health (85%+), biometrics, speakers, and charging ports.',
   },
   {
     id: 'faq-4',
     category: 'Buying Refurbished',
-    badge: 'Warranty & Returns',
-    question: 'What warranty and return policy do I get when buying refurbished tech?',
-    answer: 'All certified refurbished devices purchased from Sell Mobix come with a 6 to 12 months comprehensive warranty covering manufacturing and hardware defects, along with a 7-day hassle-free replacement guarantee if the device fails to meet expectations.',
+    question: 'What warranty and return policy is included on refurbished purchases?',
+    answer:
+      'All certified refurbished smartphones and laptops include 6 to 12 months of SellMobix warranty plus a 7-day hassle-free replacement guarantee.',
   },
   {
     id: 'faq-5',
-    category: 'Exchange & Upgrade',
-    badge: '1-Step Doorstep Swap',
-    question: 'How does the 1-step device exchange process work?',
-    answer: 'Select the upgraded device you want and enter the details of your old phone, laptop, or camera. We add an exclusive exchange bonus (up to ₹5,000) directly to your trade-in credit. Our specialist arrives at your doorstep with your upgraded device, inspects your old gadget, and you pay only the remaining balance on the spot.',
+    category: 'Doorstep Repair',
+    question: 'How does SellMobix doorstep device repair work?',
+    answer:
+      'Select your brand, model, and issue on our Repair page to see upfront pricing. A certified technician visits your home or office and completes most repairs in 30–60 minutes.',
   },
   {
     id: 'faq-6',
-    category: 'Exchange & Upgrade',
-    badge: 'Cashback Balance',
-    question: 'What happens if my old gadget is worth more than the device I want to buy?',
-    answer: 'If your trade-in valuation exceeds the cost of your selected upgrade, Sell Mobix pays YOU the remaining balance! The technician immediately transfers the surplus cash to your UPI or bank account right at your doorstep.',
+    category: 'Doorstep Repair',
+    question: 'Do repaired parts come with a warranty?',
+    answer:
+      'Yes! Screen, battery, charging port, and speaker replacements include up to 6 months warranty and you pay only after testing your repaired device.',
   },
   {
     id: 'faq-7',
-    category: 'Doorstep & Privacy',
-    badge: 'DoD 5220.22-M Wipe',
-    question: 'How is my private data and photos protected before device resale?',
-    answer: 'Data security is our highest priority. Before any device leaves your hands, our technician performs a certified DoD 5220.22-M military-grade data sanitization wiping all internal SSDs, storage buffers, and user accounts. You receive a digitally signed legal bill of sale and liability indemnity certificate.',
+    category: 'Privacy & Payouts',
+    question: 'How is my personal data protected before device pickup?',
+    answer:
+      'Our technician performs a certified DoD 5220.22-M data wipe right in front of you and issues a digital invoice and liability indemnity certificate.',
   },
   {
     id: 'faq-8',
-    category: 'Doorstep & Privacy',
-    badge: '100% Free Doorstep',
-    question: 'Are there any pickup or cancellation fees if I decline the doorstep quote?',
-    answer: 'Zero hidden fees and zero travel charges! Doorstep evaluation is 100% free across 200+ cities in India. If the final on-site quote does not meet your expectations for any reason, you can decline with zero penalty.',
-  },
-  {
-    id: 'faq-9',
-    category: 'Selling & Valuation',
-    badge: '7-Day Price Lock',
-    question: 'How long is my online price quote valid?',
-    answer: 'Once you generate a quote on Sell Mobix, your price is locked for 7 days. You have complete flexibility to schedule your free doorstep pickup at any convenient slot within that period without worrying about market price fluctuations.',
-  },
-  {
-    id: 'faq-10',
-    category: 'Doorstep & Privacy',
-    badge: 'Instant Spot Transfer',
-    question: 'When and how will I receive payment for my device?',
-    answer: 'Payment is initiated immediately before the technician packs the equipment. You can choose Instant UPI (Google Pay, PhonePe, Paytm) or direct IMPS bank transfer. The technician waits until you receive the bank confirmation SMS.',
+    category: 'Privacy & Payouts',
+    question: 'When and how do I receive payment when selling my device?',
+    answer:
+      'Payment is transferred via Instant UPI or IMPS bank transfer immediately on the spot before you hand over your device.',
   },
 ];
 
-const categories = [
-  'All Questions',
-  'Selling & Valuation',
-  'Buying Refurbished',
-  'Exchange & Upgrade',
-  'Doorstep & Privacy',
-] as const;
-
-type CategoryTab = typeof categories[number];
+const CATEGORIES = ['All', 'Selling & Valuation', 'Buying Refurbished', 'Doorstep Repair', 'Privacy & Payouts'] as const;
 
 export default function SellMobixFaqSection() {
-  const [openIds, setOpenIds] = useState<Set<string>>(new Set(['faq-1', 'faq-3', 'faq-5']));
-  const [activeCategory, setActiveCategory] = useState<CategoryTab>('All Questions');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [activeCategory, setActiveCategory] = useState<(typeof CATEGORIES)[number]>('All');
+  const [search, setSearch] = useState('');
+  const [openId, setOpenId] = useState<string>('faq-1');
 
-  const toggleAccordion = (id: string) => {
-    setOpenIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-      return next;
+  const filtered = useMemo(() => {
+    return faqs.filter((f) => {
+      const catMatch = activeCategory === 'All' || f.category === activeCategory;
+      const qMatch =
+        !search.trim() ||
+        f.question.toLowerCase().includes(search.toLowerCase()) ||
+        f.answer.toLowerCase().includes(search.toLowerCase());
+      return catMatch && qMatch;
     });
-  };
-
-  const filteredFaqs = useMemo(() => {
-    return faqs.filter((faq) => {
-      const matchesCategory =
-        activeCategory === 'All Questions' || faq.category === activeCategory;
-      const matchesSearch =
-        searchQuery.trim() === '' ||
-        faq.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        faq.answer.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        faq.category.toLowerCase().includes(searchQuery.toLowerCase());
-      return matchesCategory && matchesSearch;
-    });
-  }, [activeCategory, searchQuery]);
+  }, [activeCategory, search]);
 
   return (
-    <section id="faq" className="py-10 lg:py-16 bg-slate-50 border-t border-slate-200/80 w-full overflow-hidden">
-      <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-4xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-200/80 text-slate-800 text-xs font-bold uppercase tracking-wider mb-2.5">
-            <Sparkles size={13} className="text-purple-600" />
-            Got Questions? We&apos;ve Got Answers
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
-            Frequently Asked Questions
-          </h2>
-          <p className="text-slate-600 mt-2 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto">
-            Everything you need to know about selling, buying refurbished tech, or exchanging devices safely on Sell Mobix.
-          </p>
-        </div>
+    <section className="py-12 lg:py-16 bg-slate-50 border-t border-slate-200/80">
+      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left Sticky Info & Filter Column */}
+          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+            <div className="rounded-3xl bg-gradient-to-br from-[#0B2545] via-[#0F3460] to-[#14532D] text-white p-7 sm:p-8 shadow-xl relative overflow-hidden">
+              <div className="absolute -top-12 -right-12 w-40 h-40 bg-green-400/15 rounded-full blur-2xl pointer-events-none" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-green-300 mb-4">
+                <HelpCircle size={13} />
+                <span>FREQUENTLY ASKED QUESTIONS</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black leading-tight mb-3">
+                Got Questions? We&apos;ve Got Clear Answers.
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+                Everything you need to know about selling devices for instant cash, buying 45-point certified refurbished tech, and booking 60-minute doorstep repairs.
+              </p>
 
-        {/* Filter Tabs & Search Bar */}
-        <div className="w-full flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-          {/* Category Filter Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar w-full md:w-auto">
-            {categories.map((cat) => {
-              const isActive = activeCategory === cat;
-              return (
+              {/* Search inside FAQ */}
+              <div className="relative mb-5">
+                <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search a question..."
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder:text-slate-300 focus:outline-none focus:border-[#4ADE80]"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/15">
+                <Link
+                  href="/contact-us"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#15803D] to-[#65A30D] text-white text-xs font-extrabold shadow-md hover:opacity-95 transition-opacity"
+                >
+                  <PhoneCall size={14} /> Contact Support
+                </Link>
+                <span className="inline-flex items-center gap-1.5 text-xs text-green-300 font-semibold">
+                  <ShieldCheck size={14} /> 9 AM – 9 PM Daily
+                </span>
+              </div>
+            </div>
+
+            {/* Category Filter Pills */}
+            <div className="flex flex-wrap gap-2">
+              {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
+                  type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all duration-200 ${
-                    isActive
-                      ? 'bg-slate-900 text-white shadow-md'
-                      : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 shadow-sm'
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+                    activeCategory === cat
+                      ? 'bg-[#0B2545] text-white shadow-md'
+                      : 'bg-white border border-slate-200 text-slate-700 hover:border-[#16A34A]'
                   }`}
                 >
                   {cat}
                 </button>
-              );
-            })}
+              ))}
+            </div>
           </div>
 
-          {/* Search Box */}
-          <div className="relative w-full md:w-80 lg:w-96 shrink-0">
-            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              placeholder="Search e.g. warranty, data wipe, exchange..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-9 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-purple-600/20 focus:border-purple-600 shadow-sm transition-all text-slate-900"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-                aria-label="Clear search"
-              >
-                <X size={15} />
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* FAQ Accordion List */}
-        <div className="w-full space-y-3">
-          {filteredFaqs.length > 0 ? (
-            filteredFaqs.map((faq) => {
-              const isOpen = openIds.has(faq.id);
+          {/* Right Accordion List */}
+          <div className="lg:col-span-7 space-y-3">
+            {filtered.map((faq) => {
+              const isOpen = openId === faq.id;
               return (
                 <div
                   key={faq.id}
-                  className={`w-full rounded-2xl border transition-all duration-200 overflow-hidden ${
+                  className={`rounded-2xl border transition-all duration-200 bg-white ${
                     isOpen
-                      ? 'bg-white border-purple-200 shadow-md'
-                      : 'bg-white/80 hover:bg-white border-slate-200/80 shadow-sm'
+                      ? 'border-[#16A34A] shadow-lg shadow-green-900/5'
+                      : 'border-slate-200 hover:border-slate-300'
                   }`}
                 >
                   <button
-                    onClick={() => toggleAccordion(faq.id)}
-                    className="w-full p-4 sm:p-5 flex items-center justify-between text-left gap-4 transition-colors"
+                    type="button"
+                    onClick={() => setOpenId(isOpen ? '' : faq.id)}
+                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4"
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-                        <HelpCircle size={18} />
-                      </div>
-                      <div>
-                        <span className="text-[10px] font-black uppercase tracking-wider text-purple-600 block mb-0.5">
-                          {faq.badge} · {faq.category}
-                        </span>
-                        <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
-                          {faq.question}
-                        </h3>
-                      </div>
+                    <div>
+                      <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-[#15803D] mb-1">
+                        <Sparkles size={10} /> {faq.category}
+                      </span>
+                      <h3 className="font-extrabold text-sm sm:text-base text-[#0B2545]">
+                        {faq.question}
+                      </h3>
                     </div>
-                    <div className={`w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-purple-600' : ''}`}>
-                      <ChevronDown size={18} />
-                    </div>
+                    <span
+                      className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                        isOpen
+                          ? 'bg-[#16A34A] text-white rotate-180'
+                          : 'bg-slate-100 text-slate-600'
+                      }`}
+                    >
+                      <ChevronDown size={16} />
+                    </span>
                   </button>
-
                   {isOpen && (
-                    <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 mt-1">
+                    <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-0 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 mt-1 pt-4">
                       {faq.answer}
                     </div>
                   )}
                 </div>
               );
-            })
-          ) : (
-            <div className="p-8 bg-white rounded-2xl border border-slate-200 text-center text-slate-500">
-              No matching questions found for &ldquo;{searchQuery}&rdquo;.
-            </div>
-          )}
-        </div>
+            })}
 
-        {/* Still Have Questions Bar */}
-        <div className="mt-8 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-200">
-              <PhoneCall size={22} />
+            <div className="pt-3 text-right">
+              <Link
+                href="/faq"
+                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#15803D] hover:text-[#0B2545]"
+              >
+                <span>View All FAQs</span>
+                <ArrowRight size={14} />
+              </Link>
             </div>
-            <div>
-              <h4 className="font-extrabold text-sm sm:text-base text-slate-900">
-                Have a specific gadget or questions about bulk liquidation?
-              </h4>
-              <p className="text-xs text-slate-500">
-                Our gadget specialists are available Mon–Sun 9 AM – 9 PM to assist you.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3 shrink-0">
-            <Link
-              href="/contact-us"
-              className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-sm transition-all"
-            >
-              Contact Support
-            </Link>
-            <a
-              href="https://wa.me/918976000010"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 transition-all"
-            >
-              <MessageCircle size={15} />
-              <span>WhatsApp Us</span>
-            </a>
           </div>
         </div>
       </div>

@@ -66,9 +66,9 @@ const slides: HeroSlide[] = [
     ctaText: 'Sell Old Laptop',
     ctaLink: '/sell-device-get-quote?cat=cat-laptop',
     categoryFilter: 'cat-laptop',
-    bgGradient: 'from-violet-950 via-slate-900 to-purple-950',
-    accentColor: '#8b5cf6',
-    image: '/assets/images/categories/laptop.png',
+    bgGradient: 'from-[#0B2545] via-[#0F3460] to-[#14532D]',
+    accentColor: '#16A34A',
+    image: '/assets/images/refurbished/macbook-pro-14.png',
     imageAlt: 'Sell Laptops and MacBooks on Sell Mobix',
     stats: [
       { label: 'Laptops Liquidated', value: '95,000+' },
@@ -87,9 +87,9 @@ const slides: HeroSlide[] = [
     ctaText: 'Sell iPad / Tablet',
     ctaLink: '/sell-device-get-quote?cat=cat-tablet',
     categoryFilter: 'cat-tablet',
-    bgGradient: 'from-cyan-950 via-slate-900 to-teal-950',
-    accentColor: '#06b6d4',
-    image: '/assets/images/categories/tablet.png',
+    bgGradient: 'from-[#0B2545] via-[#134E4A] to-[#15803D]',
+    accentColor: '#22C55E',
+    image: '/assets/images/refurbished/ipad-pro-m2.jpg',
     imageAlt: 'Sell Apple iPad and Android Tablets on Sell Mobix',
     stats: [
       { label: 'Tablets Purchased', value: '62,000+' },
@@ -98,87 +98,24 @@ const slides: HeroSlide[] = [
     ],
   },
   {
-    id: 'slide-dslr',
-    badge: '★ #1 CAMERA BUYBACK PLATFORM IN INDIA',
-    titlePrefix: 'Sell Used ',
-    titleHighlight: 'DSLR & Mirrorless',
-    titleSuffix: ' Cameras for Instant Cash',
+    id: 'slide-repair',
+    badge: '🛠️ DOORSTEP SMARTPHONE & LAPTOP REPAIR',
+    titlePrefix: 'Fast Doorstep ',
+    titleHighlight: 'Device Repair',
+    titleSuffix: ' in 60 Mins',
     description:
-      'Get guaranteed top market value for Canon, Nikon, Sony, LUMIX and Fujifilm cameras. AI-calculated valuation, free doorstep pickup & instant payment within minutes.',
-    ctaText: 'Check Camera Price',
-    ctaLink: '/sell-device-get-quote?cat=cat-dslr',
-    categoryFilter: 'cat-dslr',
-    bgGradient: 'from-purple-950 via-slate-900 to-indigo-950',
-    accentColor: '#9333ea',
-    image: 'https://camsik.com/img/Category/a44c5d48-0f22-4db2-bef9-f0edb0fb54f7.png',
-    imageAlt: 'Sell Used DSLR & Mirrorless Camera on Sell Mobix',
-    stats: [
-      { label: 'Happy Sellers', value: '1,85,000+' },
-      { label: 'Google Rating', value: '4.8 / 5.0' },
-      { label: 'Doorstep Pickup', value: '100% Free' },
-    ],
-  },
-  {
-    id: 'slide-lens',
-    badge: '🔍 TOP VALUATION FOR ALL MOUNTS',
-    titlePrefix: 'Turn Old ',
-    titleHighlight: 'Camera Lenses',
-    titleSuffix: ' Into Instant Money',
-    description:
-      'Selling Sony G Master, Canon RF/EF, Nikon Z, Sigma Art, or Tamron lenses? Get objective valuation without last-minute deductions.',
-    ctaText: 'Sell Camera Lens',
-    ctaLink: '/sell-device-get-quote?cat=cat-lens',
-    categoryFilter: 'cat-lens',
-    bgGradient: 'from-[#0B2545] via-[#0F3460] to-[#134E4A]',
+      'Cracked screen, fast-draining battery, or charging port fault? Certified SellMobix technicians repair your device at your doorstep with genuine OEM parts & 6-month warranty.',
+    ctaText: 'Book Doorstep Repair',
+    ctaLink: '/repair-device',
+    categoryFilter: 'cat-smartphone',
+    bgGradient: 'from-[#0B2545] via-[#0E3B2E] to-[#15803D]',
     accentColor: '#16A34A',
-    image: 'https://camsik.com/img/Category/808ecde1-f8e7-45b3-ab62-8ec69183b2b7.png',
-    imageAlt: 'Sell Camera Lenses on Sell Mobix',
+    image: '/assets/images/refurbished/galaxy-s24-ultra.png',
+    imageAlt: 'Doorstep Smartphone and Laptop Repair on SellMobix',
     stats: [
-      { label: 'Lenses Purchased', value: '45,000+' },
-      { label: 'Payment Speed', value: 'Spot UPI / Bank' },
-      { label: 'Hidden Charges', value: '₹0 Zero' },
-    ],
-  },
-  {
-    id: 'slide-action-video',
-    badge: '🎥 ACTION & 4K CAMCORDERS',
-    titlePrefix: 'Sell 4K Video Cameras, ',
-    titleHighlight: 'GoPro & Gimbals',
-    titleSuffix: '',
-    description:
-      'Trade in your GoPro Hero, DJI Osmo Pocket, Insta360 X3, Canon XA Camcorders & 3-Axis Gimbals. Fast inspection and certified factory data wipe.',
-    ctaText: 'Sell Video / Action Gear',
-    ctaLink: '/sell-device-get-quote?cat=cat-action-camera',
-    categoryFilter: 'cat-action-camera',
-    bgGradient: 'from-emerald-950 via-slate-900 to-teal-950',
-    accentColor: '#10b981',
-    image: 'https://camsik.com/img/Category/209c7dc4-2916-40fe-b812-723f5c0b6a0b.png',
-    imageAlt: 'Sell Video Cameras and Action Cameras on Sell Mobix',
-    stats: [
-      { label: 'Action Gear Resold', value: '28,000+' },
-      { label: 'Inspection Time', value: '15 Minutes' },
-      { label: 'Data Privacy', value: '100% Guaranteed' },
-    ],
-  },
-  {
-    id: 'slide-safety',
-    badge: '🛡️ 100% SAFE, RELIABLE & VERIFIED',
-    titlePrefix: 'Selling Camera Gear is ',
-    titleHighlight: 'Safe, Fast & Easy',
-    titleSuffix: '',
-    description:
-      'Every pickup is handled by verified Sell Mobix camera specialists. Valid purchase invoice issued on the spot with direct bank or UPI transfer.',
-    ctaText: 'Start Safe Selling',
-    ctaLink: '/sell-device-get-quote',
-    categoryFilter: 'cat-dslr',
-    bgGradient: 'from-slate-950 via-purple-950 to-slate-900',
-    accentColor: '#a855f7',
-    image: 'https://camsik.com/img/illustrations/shield_3d_check.jpg',
-    imageAlt: 'Safe & Reliable Camera Buyback Guarantee',
-    stats: [
-      { label: 'Disbursed to Date', value: '₹13,898+ Cr.' },
-      { label: 'Operating Cities', value: '200+ Cities' },
-      { label: 'Customer Trust', value: 'Since 2015' },
+      { label: 'Repair Time', value: '30–60 Mins' },
+      { label: 'Parts Warranty', value: '6 Months' },
+      { label: 'Doorstep Visit', value: '100% Free' },
     ],
   },
 ];
@@ -346,13 +283,13 @@ export default function HeroBannerCarousel() {
                 } aspect-[4/3] sm:aspect-square flex items-center justify-center mx-auto`}
               >
                 {/* Glowing Orbit Rings */}
-                <div className="absolute inset-0 rounded-full border border-purple-500/20 animate-spin [animation-duration:30s] pointer-events-none" />
-                <div className="absolute inset-6 rounded-full border border-dashed border-indigo-500/30 animate-spin [animation-duration:20s] [animation-direction:reverse] pointer-events-none" />
-                <div className="absolute inset-16 rounded-full bg-gradient-to-tr from-purple-600/20 to-indigo-600/10 blur-2xl pointer-events-none" />
+                <div className="absolute inset-0 rounded-full border border-green-500/20 animate-spin [animation-duration:30s] pointer-events-none" />
+                <div className="absolute inset-6 rounded-full border border-dashed border-lime-400/30 animate-spin [animation-duration:20s] [animation-direction:reverse] pointer-events-none" />
+                <div className="absolute inset-16 rounded-full bg-gradient-to-tr from-green-600/20 to-emerald-500/10 blur-2xl pointer-events-none" />
 
-                {/* Main Hero Product Image */}
+                {/* Main Hero Product Image with 3D Float */}
                 <div
-                  className={`relative z-10 ${
+                  className={`relative z-10 float-3d ${
                     activeSlide.id === 'slide-smartphone' ? 'w-full h-full' : 'w-4/5 h-4/5'
                   } flex items-center justify-center p-2 sm:p-4`}
                 >
@@ -377,7 +314,7 @@ export default function HeroBannerCarousel() {
                     </div>
 
                     <div className="hidden sm:flex absolute bottom-4 right-0 bg-slate-900/90 backdrop-blur-md border border-white/15 rounded-2xl p-3 shadow-2xl items-center gap-3 animate-bounce [animation-duration:4s]">
-                      <div className="w-9 h-9 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                      <div className="w-9 h-9 rounded-xl bg-green-500/20 border border-green-500/30 flex items-center justify-center text-green-400">
                         <Truck size={18} />
                       </div>
                       <div>
@@ -415,7 +352,7 @@ export default function HeroBannerCarousel() {
               key={s.id}
               onClick={() => setCurrent(index)}
               className={`h-2 rounded-full transition-all duration-300 ${
-                index === current ? 'w-8 bg-purple-500' : 'w-2.5 bg-white/30 hover:bg-white/50'
+                index === current ? 'w-8 bg-[#16A34A]' : 'w-2.5 bg-white/30 hover:bg-white/50'
               }`}
               aria-label={`Go to slide ${index + 1}`}
             />

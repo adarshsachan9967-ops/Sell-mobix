@@ -1,342 +1,161 @@
 'use client';
 import React from 'react';
-import { Check, X, Sparkles, Shield, Camera } from 'lucide-react';
 import Link from 'next/link';
+import { Check, X, Sparkles, ShieldCheck, ArrowRight, Store, Users } from 'lucide-react';
 
-interface FeatureComparison {
-  feature: string;
-  sellmobix: string;
-  sellMobixPositive: boolean;
-  localShops: string;
-  localPositive: boolean;
-  classifieds: string;
-  classifiedsPositive: boolean;
-}
-
-const comparisonData: FeatureComparison[] = [
+const sellMobixPoints = [
   {
-    feature: 'Valuation Method',
-    sellmobix: 'Objective AI algorithm based on live market liquidity, battery cycles & hardware diagnostics',
-    sellMobixPositive: true,
-    localShops: 'Arbitrary verbal quote, heavy dealer margin deducted',
-    localPositive: false,
-    classifieds: 'Tire-kickers, lowballers, and unpredictable bargaining',
-    classifiedsPositive: false,
+    title: 'Objective AI Valuation',
+    desc: 'Live market pricing based on hardware diagnostics & battery health — zero haggling.',
   },
   {
-    feature: 'Payment Speed & Mode',
-    sellmobix: 'Instant UPI / IMPS directly to bank within 2 mins before device handover',
-    sellMobixPositive: true,
-    localShops: 'Deferred payment or cheque after selling to their customer',
-    localPositive: false,
-    classifieds: 'High risk of fraudulent payment screenshots or counterfeit cash',
-    classifiedsPositive: false,
+    title: 'Instant UPI / IMPS in 2 Mins',
+    desc: 'Receive full payment directly in your bank account before handing over your device.',
   },
   {
-    feature: 'Doorstep Convenience',
-    sellmobix: 'Free doorstep inspection, delivery & trade-in swap across 200+ Indian cities',
-    sellMobixPositive: true,
-    localShops: 'Must travel in traffic with fragile, expensive phones, laptops & cameras',
-    localPositive: false,
-    classifieds: 'Meet strangers in parking lots or invite unknown people home',
-    classifiedsPositive: false,
+    title: 'Free Doorstep Pickup & Repair',
+    desc: 'Certified technicians visit your home or office across 200+ Indian cities at ₹0 travel fee.',
   },
   {
-    feature: 'Hardware & Screen Diagnostics',
-    sellmobix: 'Automated 45-point digital diagnostics (OLED, battery health, sensor & optics)',
-    sellMobixPositive: true,
-    localShops: 'Subjective visual inspection used to artificially drop price',
-    localPositive: false,
-    classifieds: 'Buyers demanding free testing days without deposit',
-    classifiedsPositive: false,
+    title: 'DoD 5220.22-M Data Wipe',
+    desc: 'Military-grade factory data sanitization plus digital GST invoice & indemnity certificate.',
   },
   {
-    feature: 'Data Privacy & Wipe',
-    sellmobix: 'Certified DoD 5220.22-M military-grade purge on SSDs, phones & camera buffers',
-    sellMobixPositive: true,
-    localShops: 'Rarely performed, risk of personal photos & accounts lingering',
-    localPositive: false,
-    classifieds: 'Completely on seller, no technical assistance provided',
-    classifiedsPositive: false,
-  },
-  {
-    feature: '1-Step Device Exchange',
-    sellmobix: 'Doorstep 1-step swap with extra ₹5,000 bonus; pay only remaining balance',
-    sellMobixPositive: true,
-    localShops: 'Must sell first, bear downtime, then buy at full retail price',
-    localPositive: false,
-    classifieds: 'Virtually impossible to coordinate safely',
-    classifiedsPositive: false,
-  },
-  {
-    feature: 'Legal Indemnity & Bill of Sale',
-    sellmobix: 'Official digital GST invoice & liability waiver certificate provided',
-    sellMobixPositive: true,
-    localShops: 'Kachha receipt or no formal legal transfer paperwork',
-    localPositive: false,
-    classifieds: 'Zero documentation, leaves you legally liable if misused',
-    classifiedsPositive: false,
+    title: '6–12 Months Warranty',
+    desc: 'Every refurbished device & doorstep repair is backed by comprehensive replacement coverage.',
   },
 ];
 
-export default function CompetitiveComparisonTable() {
-  const [mobileTab, setMobileTab] = React.useState<'all' | 'offline' | 'classifieds'>('all');
+const offlineShopPoints = [
+  'Arbitrary verbal quotes with heavy dealer margins deducted',
+  'Delayed cash/cheque payments or forced store credit',
+  'Must travel in traffic with expensive phones & laptops',
+  'Subjective visual checks used to drop price at the counter',
+  'Rarely performs certified data wipe; no formal legal receipt',
+];
 
+const classifiedPoints = [
+  'Endless lowballers, spam calls, and unpredictable bargaining',
+  'High risk of fake payment screenshots or counterfeit cash',
+  'Unsafe meetups with strangers in parking lots or at home',
+  'Buyers demanding free testing days without security deposit',
+  'Zero data-wipe support or legal transfer protection',
+];
+
+export default function CompetitiveComparisonTable() {
   return (
-    <section className="py-8 lg:py-12 bg-white relative overflow-hidden w-full max-w-full">
+    <section className="py-12 lg:py-16 bg-white relative overflow-hidden w-full">
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-        <div className="text-center max-w-3xl mx-auto mb-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 text-xs font-bold uppercase tracking-wider mb-2 border border-slate-200">
-            <Sparkles size={13} className="text-purple-600" />
+        {/* Header */}
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-green-50 border border-green-200 text-[#15803D] text-xs font-black uppercase tracking-wider mb-3">
+            <Sparkles size={13} className="text-[#16A34A]" />
             Honest Market Comparison
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
-            Why Smart Customers Choose <span className="bg-gradient-to-r from-emerald-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">Sell Mobix</span>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0B2545] tracking-tight">
+            Why Smart Customers Choose{' '}
+            <span className="bg-gradient-to-r from-[#15803D] to-[#65A30D] bg-clip-text text-transparent">
+              SellMobix
+            </span>
           </h2>
-          <p className="text-slate-500 mt-2 text-xs sm:text-sm lg:text-base max-w-xl mx-auto">
-            See how buying, selling, or exchanging tech on Sell Mobix compares against traditional offline shops and risky classifieds.
+          <p className="text-slate-600 mt-2 text-xs sm:text-sm lg:text-base max-w-xl mx-auto">
+            See how buying, selling, and repairing tech on SellMobix compares against local offline shops and online classifieds.
           </p>
         </div>
 
-        {/* Mobile View Toggle Buttons (< md) */}
-        <div className="md:hidden flex items-center justify-center p-1 bg-slate-100 rounded-2xl mb-4 text-xs font-bold gap-1">
-          <button
-            type="button"
-            onClick={() => setMobileTab('all')}
-            className={`flex-1 py-2 px-2 rounded-xl transition-all text-center ${
-              mobileTab === 'all'
-                ? 'bg-white text-purple-700 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            All Features
-          </button>
-          <button
-            type="button"
-            onClick={() => setMobileTab('offline')}
-            className={`flex-1 py-2 px-2 rounded-xl transition-all text-center ${
-              mobileTab === 'offline'
-                ? 'bg-white text-purple-700 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            vs Offline Shops
-          </button>
-          <button
-            type="button"
-            onClick={() => setMobileTab('classifieds')}
-            className={`flex-1 py-2 px-2 rounded-xl transition-all text-center ${
-              mobileTab === 'classifieds'
-                ? 'bg-white text-purple-700 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            vs Classifieds
-          </button>
-        </div>
-
-        {/* Mobile View: All Features Cards (< md) */}
-        {mobileTab === 'all' && (
-          <div className="md:hidden space-y-3.5">
-            {comparisonData.map((row, idx) => (
-              <div
-                key={idx}
-                className="rounded-2xl border border-slate-200/80 bg-white p-3.5 sm:p-4 shadow-sm"
-              >
-                {/* Feature Header */}
-                <div className="flex items-center justify-between mb-2">
-                  <h3 className="text-xs sm:text-sm font-extrabold text-slate-900">
-                    {row.feature}
-                  </h3>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-100">
-                    0{idx + 1}
-                  </span>
-                </div>
-
-                {/* Sell Mobix (Recommended) Card */}
-                <div className="rounded-xl bg-gradient-to-r from-purple-50/90 to-indigo-50/70 border border-purple-200/90 p-3 mb-2.5">
-                  <div className="flex items-center gap-1.5 text-xs font-black text-purple-800 mb-1">
-                    <span className="w-2 h-2 rounded-full bg-purple-600 animate-pulse" />
-                    <span>Sell Mobix (Recommended)</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <div className="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
-                      <Check size={12} strokeWidth={3} />
-                    </div>
-                    <p className="text-xs font-semibold text-slate-800 leading-snug">
-                      {row.sellmobix}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Competitors List */}
-                <div className="space-y-1.5">
-                  <div className="rounded-xl bg-slate-50 border border-slate-200/60 p-2.5">
-                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-0.5">
-                      Offline Camera Shops
-                    </p>
-                    <div className="flex items-start gap-1.5">
-                      <div className="w-4 h-4 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
-                        <X size={10} strokeWidth={3} />
-                      </div>
-                      <p className="text-xs text-slate-600 leading-snug">
-                        {row.localShops}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl bg-slate-50 border border-slate-200/60 p-2.5">
-                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-0.5">
-                      Online Classifieds (OLX/Etc.)
-                    </p>
-                    <div className="flex items-start gap-1.5">
-                      <div className="w-4 h-4 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
-                        <X size={10} strokeWidth={3} />
-                      </div>
-                      <p className="text-xs text-slate-600 leading-snug">
-                        {row.classifieds}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Mobile View: Head-to-Head 2-Column Comparison (< md) */}
-        {mobileTab !== 'all' && (
-          <div className="md:hidden rounded-2xl border border-slate-200 overflow-hidden shadow-sm bg-white">
-            <div className="grid grid-cols-2 bg-slate-50 border-b border-slate-200 text-xs font-bold text-center">
-              <div className="py-3 px-2 bg-purple-50/80 text-purple-800 border-r border-slate-200 flex items-center justify-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-purple-600 animate-pulse" />
-                Sell Mobix
-              </div>
-              <div className="py-3 px-2 text-slate-600 flex items-center justify-center">
-                {mobileTab === 'offline' ? 'Offline Shops' : 'Classifieds'}
-              </div>
-            </div>
-            <div className="divide-y divide-slate-100">
-              {comparisonData.map((row, idx) => (
-                <div key={idx} className="p-3">
-                  <p className="text-[10px] font-black uppercase tracking-wide text-slate-400 mb-1.5">
-                    {row.feature}
-                  </p>
-                  <div className="grid grid-cols-2 gap-2 text-xs">
-                    <div className="flex items-start gap-1.5 p-2 rounded-xl bg-purple-50/50 border border-purple-100">
-                      <div className="w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5">
-                        <Check size={10} strokeWidth={3} />
-                      </div>
-                      <p className="text-[11px] font-semibold text-slate-800 leading-snug">
-                        {row.sellmobix}
-                      </p>
-                    </div>
-                    <div className="flex items-start gap-1.5 p-2 rounded-xl bg-slate-50 border border-slate-100">
-                      <div className="w-4 h-4 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
-                        <X size={10} strokeWidth={3} />
-                      </div>
-                      <p className="text-[11px] text-slate-600 leading-snug">
-                        {mobileTab === 'offline' ? row.localShops : row.classifieds}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Desktop Comparison Table (>= md) */}
-        <div className="hidden md:block overflow-x-auto rounded-3xl border border-slate-200 shadow-lg bg-white">
-          <table className="w-full text-left border-collapse min-w-[700px]">
-            <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/70">
-                <th className="py-5 px-6 font-extrabold text-sm text-slate-900 w-1/4">
-                  Feature / Capability
-                </th>
-                <th className="py-5 px-6 font-black text-sm text-purple-700 bg-purple-50/50 w-1/3 border-x border-purple-200/60">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-purple-600 animate-pulse" />
-                    Sell Mobix (Recommended)
-                  </div>
-                </th>
-                <th className="py-5 px-6 font-bold text-sm text-slate-500 w-1/4">
-                  Offline Camera Shops
-                </th>
-                <th className="py-5 px-6 font-bold text-sm text-slate-500 w-1/4">
-                  Online Classifieds (OLX/Etc.)
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {comparisonData.map((row, idx) => (
-                <tr key={idx} className="hover:bg-slate-50/40 transition-colors">
-                  <td className="py-5 px-6 font-bold text-sm text-slate-900 align-top">
-                    {row.feature}
-                  </td>
-
-                  {/* Sell Mobix Column */}
-                  <td className="py-5 px-6 bg-purple-50/[0.15] border-x border-purple-200/60 align-top">
-                    <div className="flex items-start gap-2.5">
-                      <div className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-                        <Check size={13} strokeWidth={3} />
-                      </div>
-                      <span className="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
-                        {row.sellmobix}
-                      </span>
-                    </div>
-                  </td>
-
-                  {/* Offline Shops Column */}
-                  <td className="py-5 px-6 align-top text-slate-600">
-                    <div className="flex items-start gap-2.5">
-                      <div className="w-5 h-5 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
-                        <X size={13} strokeWidth={3} />
-                      </div>
-                      <span className="text-xs sm:text-sm text-slate-600 leading-snug">
-                        {row.localShops}
-                      </span>
-                    </div>
-                  </td>
-
-                  {/* Classifieds Column */}
-                  <td className="py-5 px-6 align-top text-slate-600">
-                    <div className="flex items-start gap-2.5">
-                      <div className="w-5 h-5 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
-                        <X size={13} strokeWidth={3} />
-                      </div>
-                      <span className="text-xs sm:text-sm text-slate-600 leading-snug">
-                        {row.classifieds}
-                      </span>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Bottom CTA Banner */}
-        <div className="mt-8 sm:mt-10 p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 text-white flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6 shadow-xl">
-          <div className="flex items-center gap-3 sm:gap-4 text-center md:text-left flex-col sm:flex-row">
-            <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-purple-300 shrink-0">
-              <Camera size={26} />
-            </div>
+        {/* 3-Column Modern Comparison Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch perspective-1000">
+          {/* Card 1: SellMobix (Featured Navy & Green 3D Card) */}
+          <div className="card-3d rounded-3xl bg-gradient-to-br from-[#0B2545] via-[#0F3460] to-[#134E4A] text-white p-7 sm:p-8 shadow-2xl shadow-slate-900/20 border-2 border-[#16A34A] flex flex-col justify-between relative overflow-hidden">
+            <div className="absolute -top-16 -right-16 w-48 h-48 bg-green-400/15 rounded-full blur-3xl pointer-events-none" />
             <div>
-              <h4 className="text-base sm:text-lg font-black text-white">
-                Ready to experience the smarter way to sell cameras?
-              </h4>
-              <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
-                It takes only 60 seconds to see your exact guaranteed payout.
+              <div className="flex items-center justify-between gap-2 mb-5">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#16A34A] text-white text-[11px] font-black uppercase tracking-wider">
+                  <ShieldCheck size={13} /> Recommended
+                </span>
+                <span className="text-xs font-bold text-green-300">100% Verified</span>
+              </div>
+
+              <h3 className="text-2xl font-black text-white mb-1">SellMobix Platform</h3>
+              <p className="text-xs text-slate-300 mb-6">
+                AI-powered buyback, certified refurbished store &amp; 60-min doorstep repair.
               </p>
+
+              <ul className="space-y-4">
+                {sellMobixPoints.map((pt) => (
+                  <li key={pt.title} className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-full bg-[#16A34A]/25 border border-[#4ADE80]/40 text-[#4ADE80] flex items-center justify-center shrink-0 mt-0.5">
+                      <Check size={14} strokeWidth={3} />
+                    </span>
+                    <div>
+                      <p className="text-sm font-extrabold text-white">{pt.title}</p>
+                      <p className="text-xs text-slate-300 leading-relaxed mt-0.5">{pt.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <Link
+              href="/sell-device-get-quote"
+              className="mt-8 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#15803D] to-[#65A30D] hover:from-[#166534] hover:to-[#4D7C0F] text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition-all"
+            >
+              <span>Get Instant Quote</span>
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+
+          {/* Card 2: Offline Local Shops */}
+          <div className="card-3d rounded-3xl bg-slate-50 border border-slate-200 p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-5">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-[11px] font-bold uppercase tracking-wider">
+                  <Store size={13} /> Traditional
+                </span>
+              </div>
+              <h3 className="text-xl font-black text-[#0B2545] mb-1">Offline Local Shops</h3>
+              <p className="text-xs text-slate-500 mb-6">
+                Walk-in mobile markets and unverified local repair counters.
+              </p>
+
+              <ul className="space-y-4">
+                {offlineShopPoints.map((text) => (
+                  <li key={text} className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+                      <X size={14} strokeWidth={2.5} />
+                    </span>
+                    <span className="text-xs sm:text-sm text-slate-600 leading-relaxed">{text}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-          <Link
-            href="/sell-device-get-quote"
-            className="w-full sm:w-auto text-center shrink-0 px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-black text-sm shadow-lg shadow-emerald-600/30 transition-all"
-          >
-            Calculate Exact Price Now &rarr;
-          </Link>
+
+          {/* Card 3: Online Classifieds */}
+          <div className="card-3d rounded-3xl bg-slate-50 border border-slate-200 p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-5">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-[11px] font-bold uppercase tracking-wider">
+                  <Users size={13} /> Peer-to-Peer
+                </span>
+              </div>
+              <h3 className="text-xl font-black text-[#0B2545] mb-1">Online Classifieds</h3>
+              <p className="text-xs text-slate-500 mb-6">
+                Unverified listings, random meetups, and zero buyer/seller protection.
+              </p>
+
+              <ul className="space-y-4">
+                {classifiedPoints.map((text) => (
+                  <li key={text} className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+                      <X size={14} strokeWidth={2.5} />
+                    </span>
+                    <span className="text-xs sm:text-sm text-slate-600 leading-relaxed">{text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>

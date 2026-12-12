@@ -221,7 +221,7 @@ class _RepairWorkflowScreenState extends State<RepairWorkflowScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const tealPrimary = Color(0xFF00B5A3);
+    const tealPrimary = Color(0xFF16A34A);
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
