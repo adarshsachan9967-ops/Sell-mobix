@@ -20,7 +20,8 @@ const serviceTiles = [
 
 export default function QuickActionHub() {
   return (
-    <section className="bg-white py-4 sm:py-6 px-3 sm:px-6 lg:px-8 xl:px-10 max-w-screen-2xl mx-auto">
+    <section className="w-full bg-white py-4 sm:py-6">
+      <div className="max-w-screen-2xl mx-auto px-3 sm:px-6 lg:px-8 xl:px-10">
       <div className="flex items-center justify-between mb-3 sm:mb-4">
         <h2 className="text-base sm:text-xl font-black text-[#0B2545] tracking-tight">
           Our Services
@@ -53,6 +54,7 @@ export default function QuickActionHub() {
             </span>
           </Link>
         ))}
+      </div>
       </div>
     </section>
   );
