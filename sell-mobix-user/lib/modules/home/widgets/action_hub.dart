@@ -4,15 +4,13 @@ import '../../../core/constants/app_constants.dart';
 class CompactHorizontalActionHub extends StatelessWidget {
   final VoidCallback onTapSell;
   final VoidCallback onTapBuy;
-  final VoidCallback onTapExchange;
-  final VoidCallback onTapRent;
+  final VoidCallback onTapRepair;
 
   const CompactHorizontalActionHub({
     super.key,
     required this.onTapSell,
     required this.onTapBuy,
-    required this.onTapExchange,
-    required this.onTapRent,
+    required this.onTapRepair,
   });
 
   @override
@@ -67,52 +65,32 @@ class CompactHorizontalActionHub extends StatelessWidget {
           onTap: onTapBuy,
         );
 
-        final exchangeCard = _buildActionCard(
-          title: 'Exchange',
-          subtitle: 'Upgrade Gear',
-          cardBgColor: const Color(0xFFFAF5FF),
-          borderColor: const Color(0xFFF3E8FF),
-          iconBgColor: const Color(0xFF9333EA),
-          subtitleColor: const Color(0xFFA855F7),
-          chevronColor: const Color(0xFFA855F7),
+        final repairCard = _buildActionCard(
+          title: 'Repair',
+          subtitle: 'Doorstep Fix',
+          cardBgColor: const Color(0xFFF0FDFA),
+          borderColor: const Color(0xFFCCFBF1),
+          iconBgColor: const Color(0xFF00B5A3),
+          subtitleColor: const Color(0xFF0F766E),
+          chevronColor: const Color(0xFF00B5A3),
           totalWidth: totalWidth,
           isWide: isWide,
           isVeryNarrow: isVeryNarrow,
           icon: const Icon(
-            Icons.swap_horiz_rounded,
-            color: Colors.white,
-            size: 20,
-          ),
-          onTap: onTapExchange,
-        );
-
-        final rentCard = _buildActionCard(
-          title: 'Rent',
-          subtitle: 'Pro Cameras',
-          cardBgColor: const Color(0xFFFEF2F2),
-          borderColor: const Color(0xFFFEE2E2),
-          iconBgColor: const Color(0xFFEF4444),
-          subtitleColor: const Color(0xFFEF4444),
-          chevronColor: const Color(0xFFEF4444),
-          totalWidth: totalWidth,
-          isWide: isWide,
-          isVeryNarrow: isVeryNarrow,
-          icon: const Icon(
-            Icons.videocam_outlined,
+            Icons.build_rounded,
             color: Colors.white,
             size: 19,
           ),
-          onTap: onTapRent,
+          onTap: onTapRepair,
         );
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Title: What would you like to do?
             Padding(
               padding: EdgeInsets.symmetric(horizontal: isVeryNarrow ? 12 : 16),
               child: Text(
-                'What would you like to do?',
+                'Our Services',
                 style: TextStyle(
                   fontSize: isVeryNarrow ? 16 : 18,
                   fontWeight: FontWeight.w900,
@@ -122,41 +100,17 @@ class CompactHorizontalActionHub extends StatelessWidget {
               ),
             ),
             SizedBox(height: isVeryNarrow ? 8 : 12),
-
-            // Adaptive layout depending on screen width
             Padding(
               padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
-              child: isWide
-                  ? Row(
-                      children: [
-                        Expanded(child: sellCard),
-                        SizedBox(width: itemSpacing),
-                        Expanded(child: buyCard),
-                        SizedBox(width: itemSpacing),
-                        Expanded(child: exchangeCard),
-                        SizedBox(width: itemSpacing),
-                        Expanded(child: rentCard),
-                      ],
-                    )
-                  : Column(
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(child: sellCard),
-                            SizedBox(width: itemSpacing),
-                            Expanded(child: buyCard),
-                          ],
-                        ),
-                        SizedBox(height: itemSpacing),
-                        Row(
-                          children: [
-                            Expanded(child: exchangeCard),
-                            SizedBox(width: itemSpacing),
-                            Expanded(child: rentCard),
-                          ],
-                        ),
-                      ],
-                    ),
+              child: Row(
+                children: [
+                  Expanded(child: sellCard),
+                  SizedBox(width: itemSpacing),
+                  Expanded(child: buyCard),
+                  SizedBox(width: itemSpacing),
+                  Expanded(child: repairCard),
+                ],
+              ),
             ),
           ],
         );

@@ -14,11 +14,56 @@ import {
   Percent,
   Truck,
   Wrench,
+  Package,
 } from 'lucide-react';
+
+const serviceTiles = [
+  { label: 'Sell Phone', href: '/sell-device-get-quote?cat=cat-smartphone', img: '/assets/images/categories/smartphone.png', badge: 'Top Cash' },
+  { label: 'Buy Phone', href: '/buy-refurbished?category=Smartphones', img: '/assets/images/refurbished/iphone-15-pro.png', badge: '45% Off' },
+  { label: 'Repair Device', href: '/repair-device', img: '/assets/images/categories/smartphone-banner.png', badge: '60 Mins' },
+  { label: 'Sell Laptop', href: '/sell-device-get-quote?cat=cat-laptop', img: '/assets/images/categories/laptop.png' },
+  { label: 'Buy Laptop', href: '/buy-refurbished?category=Laptops', img: '/assets/images/refurbished/macbook-air-m2.png' },
+  { label: 'Sell Tablet', href: '/sell-device-get-quote?cat=cat-tablet', img: '/assets/images/categories/tablet.png' },
+  { label: 'Sell Camera', href: '/sell-device-get-quote?cat=cat-dslr', img: '/assets/images/categories/dslr.png' },
+  { label: 'Track Order', href: '/track-order', img: '/assets/images/app_logo.png' },
+];
 
 export default function QuickActionHub() {
   return (
-    <section className="relative z-20 -mt-6 sm:-mt-8 lg:-mt-10 mb-8 sm:mb-12 px-4 sm:px-6 lg:px-8 xl:px-10 max-w-screen-2xl mx-auto">
+    <section className="relative z-20 mt-2 sm:mt-4 mb-8 sm:mb-12 px-4 sm:px-6 lg:px-8 xl:px-10 max-w-screen-2xl mx-auto space-y-8">
+      {/* Cashify-style "Our Services" Responsive Tile Strip */}
+      <div>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
+            Our Services
+          </h2>
+          <Link href="/sell-device-get-quote" className="text-xs font-bold text-teal-600 hover:text-teal-700 flex items-center gap-1">
+            Explore All <ArrowRight size={13} />
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4">
+          {serviceTiles.map((tile) => (
+            <Link
+              key={tile.label}
+              href={tile.href}
+              className="group relative flex flex-col items-center p-3 sm:p-4 rounded-2xl bg-slate-50 hover:bg-teal-50/70 border border-slate-200/80 hover:border-teal-400 transition-all duration-200 hover:-translate-y-1 hover:shadow-md text-center"
+            >
+              {tile.badge && (
+                <span className="absolute -top-2 right-2 px-2 py-0.5 rounded-full bg-teal-600 text-white text-[9px] font-black uppercase shadow-sm">
+                  {tile.badge}
+                </span>
+              )}
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white border border-slate-100 flex items-center justify-center p-1.5 mb-2 shadow-xs">
+                <img src={tile.img} alt={tile.label} className="max-w-full max-h-full object-contain group-hover:scale-110 transition-transform" />
+              </div>
+              <span className="text-xs font-bold text-slate-800 group-hover:text-teal-700 leading-tight">
+                {tile.label}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+
       {/* 3 Main Action Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
         {/* ── CARD 1: SELL TECH ── */}

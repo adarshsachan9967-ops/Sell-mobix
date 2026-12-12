@@ -75,48 +75,48 @@ const popularCities = [
 
 export default function CustomerFooter() {
   return (
-    <footer className="bg-slate-950 text-slate-300 border-t border-slate-800">
+    <footer className="bg-slate-50 text-slate-700 border-t border-slate-200">
       {/* Feature Strip */}
-      <div className="border-b border-slate-800/80 bg-slate-900/40 py-5 sm:py-6">
-        <div className="max-w-screen-2xl mx-auto px-6 lg:px-8 xl:px-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
-            <div className="flex items-center gap-3.5 justify-center md:justify-start">
-              <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+      <div className="border-b border-slate-200 bg-white py-5 sm:py-6">
+        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center md:text-left">
+            <div className="flex items-center gap-3 justify-center md:justify-start">
+              <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-600 shrink-0">
                 <Zap size={20} />
               </div>
               <div>
-                <p className="text-sm font-bold text-white">Instant Spot Payment</p>
-                <p className="text-xs text-slate-400">UPI or Bank Transfer on the spot</p>
+                <p className="text-xs sm:text-sm font-bold text-slate-900">Instant Spot Payment</p>
+                <p className="text-[11px] sm:text-xs text-slate-500">UPI or Bank Transfer on the spot</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3.5 justify-center md:justify-start">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+            <div className="flex items-center gap-3 justify-center md:justify-start">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
                 <Truck size={20} />
               </div>
               <div>
-                <p className="text-sm font-bold text-white">Free Doorstep Pickup</p>
-                <p className="text-xs text-slate-400">Across 200+ cities in India</p>
+                <p className="text-xs sm:text-sm font-bold text-slate-900">Free Doorstep Pickup</p>
+                <p className="text-[11px] sm:text-xs text-slate-500">Across 200+ cities in India</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3.5 justify-center md:justify-start">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+            <div className="flex items-center gap-3 justify-center md:justify-start">
+              <div className="w-10 h-10 rounded-xl bg-cyan-50 border border-cyan-200 flex items-center justify-center text-cyan-600 shrink-0">
                 <ShieldCheck size={20} />
               </div>
               <div>
-                <p className="text-sm font-bold text-white">Factory Grade Data Wipe</p>
-                <p className="text-xs text-slate-400">100% Data privacy guaranteed</p>
+                <p className="text-xs sm:text-sm font-bold text-slate-900">Factory Grade Data Wipe</p>
+                <p className="text-[11px] sm:text-xs text-slate-500">100% Data privacy guaranteed</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3.5 justify-center md:justify-start">
-              <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+            <div className="flex items-center gap-3 justify-center md:justify-start">
+              <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-600 shrink-0">
                 <RefreshCw size={20} />
               </div>
               <div>
-                <p className="text-sm font-bold text-white">Best Market Valuation</p>
-                <p className="text-xs text-slate-400">Objective AI tech & gadget pricing</p>
+                <p className="text-xs sm:text-sm font-bold text-slate-900">Best Market Valuation</p>
+                <p className="text-[11px] sm:text-xs text-slate-500">Objective AI tech &amp; gadget pricing</p>
               </div>
             </div>
           </div>
@@ -124,39 +124,41 @@ export default function CustomerFooter() {
       </div>
 
       {/* Main Footer Links */}
-      <div className="max-w-screen-2xl mx-auto px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10">
+      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 sm:gap-10">
           {/* Brand Info */}
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-purple-600 via-indigo-600 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-purple-600/25">
-                <Camera size={22} />
-              </div>
+              <img
+                src="/assets/images/app_logo.png"
+                alt="Sell Mobix Logo"
+                className="w-10 h-10 rounded-2xl object-cover shadow-md"
+              />
               <div>
-                <span className="font-black text-2xl text-white tracking-tight">SELL MOBIX</span>
-                <span className="block text-[10px] font-semibold text-purple-400 uppercase tracking-widest -mt-1">
-                  Tech &amp; Cameras ReCommerce
+                <span className="font-black text-2xl text-slate-900 tracking-tight">SELL MOBIX</span>
+                <span className="block text-[10px] font-semibold text-teal-600 uppercase tracking-widest -mt-1">
+                  Smartphones &amp; Tech ReCommerce
                 </span>
               </div>
             </Link>
-            <p className="text-sm text-slate-400 leading-relaxed mb-6">
-              India&apos;s leading tech ReCommerce platform. Buy, sell, or exchange smartphones, iPhones, MacBooks, laptops, tablets, DSLRs, mirrorless cameras &amp; creator gear with instant bank payout, 45-point testing &amp; certified warranty.
+            <p className="text-sm text-slate-600 leading-relaxed mb-6">
+              India&apos;s leading tech ReCommerce platform. Buy, sell, or repair smartphones, iPhones, MacBooks, laptops, tablets &amp; cameras with instant bank payout, 45-point testing &amp; certified warranty.
             </p>
 
-            <div className="space-y-2.5 text-xs text-slate-400 mb-6">
+            <div className="space-y-2.5 text-xs text-slate-600 mb-6">
               <div className="flex items-start gap-2.5">
-                <MapPin size={15} className="text-purple-400 flex-shrink-0 mt-0.5" />
+                <MapPin size={15} className="text-teal-600 flex-shrink-0 mt-0.5" />
                 <span>A-315, Shanti Shopping Center, Near Mira Road Station, Mumbai, Maharashtra - 401107</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone size={15} className="text-purple-400 flex-shrink-0" />
-                <a href="tel:+918976000010" className="hover:text-white transition-colors">
+                <Phone size={15} className="text-teal-600 flex-shrink-0" />
+                <a href="tel:+918976000010" className="hover:text-slate-900 transition-colors">
                   +91 8976000010 (Mon–Sun 9 AM – 9 PM)
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail size={15} className="text-purple-400 flex-shrink-0" />
-                <a href="mailto:sellatsellmobix@gmail.com" className="hover:text-white transition-colors">
+                <Mail size={15} className="text-teal-600 flex-shrink-0" />
+                <a href="mailto:sellatsellmobix@gmail.com" className="hover:text-slate-900 transition-colors">
                   sellatsellmobix@gmail.com
                 </a>
               </div>

@@ -212,18 +212,19 @@ export default function HeroBannerCarousel() {
 
   return (
     <section
-      className="relative overflow-hidden pt-2 sm:pt-4 select-none w-full max-w-full"
+      className="bg-white py-3 sm:py-5 select-none w-full max-w-full"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Slide Canvas */}
-      <div className={`relative min-h-[520px] sm:min-h-[520px] lg:min-h-[580px] bg-gradient-to-br ${activeSlide.bgGradient} transition-all duration-700 flex items-center overflow-hidden`}>
+      <div className="max-w-screen-2xl mx-auto px-3 sm:px-6 lg:px-8 xl:px-10">
+      {/* Rounded Cashify-style Promo Banner Canvas */}
+      <div className={`relative rounded-2xl sm:rounded-3xl min-h-[420px] sm:min-h-[460px] lg:min-h-[500px] bg-gradient-to-br ${activeSlide.bgGradient} transition-all duration-700 flex items-center overflow-hidden shadow-xl`}>
         {/* Subtle Decorative Glows */}
-        <div className="absolute -top-24 -left-24 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -left-24 w-96 h-96 bg-teal-500/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-12 lg:py-16 w-full relative z-10">
+        <div className="px-5 sm:px-8 lg:px-12 py-8 sm:py-10 w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Content Column */}
             <div className="lg:col-span-7 xl:col-span-7 space-y-6 animate-in fade-in slide-in-from-left-4 duration-500 key={activeSlide.id}">
@@ -236,7 +237,7 @@ export default function HeroBannerCarousel() {
               {/* Title */}
               <h1 className="text-2xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-white leading-tight tracking-tight text-balance">
                 {activeSlide.titlePrefix}
-                <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-300 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-teal-300 via-emerald-300 to-cyan-300 bg-clip-text text-transparent">
                   {activeSlide.titleHighlight}
                 </span>
                 {activeSlide.titleSuffix}
@@ -270,7 +271,7 @@ export default function HeroBannerCarousel() {
                     </div>
                     <Link
                       href={activeSlide.ctaLink}
-                      className="w-full sm:w-auto justify-center px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-purple-600/30 whitespace-nowrap transition-all flex items-center gap-1.5 hover:gap-2.5"
+                      className="w-full sm:w-auto justify-center px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-400 hover:to-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-teal-600/30 whitespace-nowrap transition-all flex items-center gap-1.5 hover:gap-2.5"
                     >
                       <span>{activeSlide.ctaText}</span>
                       <ArrowRight size={15} />
@@ -420,6 +421,7 @@ export default function HeroBannerCarousel() {
             />
           ))}
         </div>
+      </div>
       </div>
     </section>
   );
