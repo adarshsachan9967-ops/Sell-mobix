@@ -4,14 +4,14 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 const serviceTiles = [
-  { label: 'Sell Phone', href: '/sell-device-get-quote?cat=cat-smartphone', img: '/assets/images/categories/smartphone.png' },
-  { label: 'Buy Gadgets', href: '/buy-refurbished', img: '/assets/images/categories/smartphone-banner.png' },
-  { label: 'Buy Phone', href: '/buy-refurbished?category=Smartphones', img: '/assets/images/categories/smartphone-banner.png' },
-  { label: 'Buy Laptops', href: '/buy-refurbished?category=Laptops', img: '/assets/images/categories/laptop.png' },
+  { label: 'Sell Phone', href: '/sell-device-get-quote?cat=cat-smartphone', img: '/assets/images/services/sell-phone.png' },
+  { label: 'Buy Gadgets', href: '/buy-refurbished', img: '/assets/images/services/buy-gadgets.png' },
+  { label: 'Buy Phone', href: '/buy-refurbished?category=Smartphones', img: '/assets/images/services/buy-phone.png' },
+  { label: 'Buy Laptops', href: '/buy-refurbished?category=Laptops', img: '/assets/images/services/buy-laptops.png' },
   { label: 'Repair Phone', href: '/repair-device', img: '/assets/images/services/repair-phone.png' },
   { label: 'Repair Laptop', href: '/repair-device', img: '/assets/images/services/repair-laptop.png' },
-  { label: 'Buy Tablets', href: '/buy-refurbished?category=Tablets', img: '/assets/images/categories/tablet.png' },
-  { label: 'Sell Laptop', href: '/sell-device-get-quote?cat=cat-laptop', img: '/assets/images/categories/laptop.png' },
+  { label: 'Buy Tablets', href: '/buy-refurbished?category=Tablets', img: '/assets/images/services/buy-tablets.png' },
+  { label: 'Sell Laptop', href: '/sell-device-get-quote?cat=cat-laptop', img: '/assets/images/services/sell-laptop.png' },
   { label: 'Sell Tablet', href: '/sell-device-get-quote?cat=cat-tablet', img: '/assets/images/categories/tablet.png' },
   { label: 'Sell Camera', href: '/sell-device-get-quote?cat=cat-dslr', img: '/assets/images/categories/dslr.png' },
   { label: 'Nearby Stores', href: '#exclusive-stores', img: '/assets/images/services/nearby-store.png' },
