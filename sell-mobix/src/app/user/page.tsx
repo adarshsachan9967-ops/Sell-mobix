@@ -9,6 +9,7 @@ import QuickActionHub from '@/app/components/QuickActionHub';
 import CameraCategoryBar from '@/app/components/CameraCategoryBar';
 import TopDealsShowcase from '@/app/components/TopDealsShowcase';
 import DeviceEcosystemShowcase from '@/app/components/DeviceEcosystemShowcase';
+import ExclusiveStoresSection from '@/app/components/ExclusiveStoresSection';
 import SellMobixTrustScore from '@/app/components/SellMobixTrustScore';
 import WhySellMobix from '@/app/components/WhySellMobix';
 import HowItWorks from '@/app/components/HowItWorks';
@@ -67,6 +68,9 @@ export default function UserWebHomePage() {
 
       {/* 4. Top Deals Showcase: Top Selling & Top Buying */}
       <TopDealsShowcase />
+
+      {/* 4.5. Our Exclusive Stores */}
+      <ExclusiveStoresSection />
 
       {/* 5. Complete Device Ecosystem */}
       <DeviceEcosystemShowcase />

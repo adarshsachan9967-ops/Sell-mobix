@@ -1,269 +1,58 @@
 'use client';
 import React from 'react';
 import Link from 'next/link';
-import {
-  Zap,
-  ShieldCheck,
-  ArrowRight,
-  CheckCircle2,
-  Sparkles,
-  Smartphone,
-  Laptop,
-  Camera,
-  Tablet,
-  Percent,
-  Truck,
-  Wrench,
-  Package,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const serviceTiles = [
-  { label: 'Sell Phone', href: '/sell-device-get-quote?cat=cat-smartphone', img: '/assets/images/categories/smartphone.png', badge: 'Top Cash' },
-  { label: 'Buy Phone', href: '/buy-refurbished?category=Smartphones', img: '/assets/images/refurbished/iphone-15-pro.png', badge: '45% Off' },
-  { label: 'Repair Device', href: '/repair-device', img: '/assets/images/categories/smartphone-banner.png', badge: '60 Mins' },
+  { label: 'Sell Phone', href: '/sell-device-get-quote?cat=cat-smartphone', img: '/assets/images/refurbished/iphone-15-pro.png' },
+  { label: 'Buy Gadgets', href: '/buy-refurbished', img: '/assets/images/refurbished/macbook-air-m2.png' },
+  { label: 'Buy Phone', href: '/buy-refurbished?category=Smartphones', img: '/assets/images/refurbished/galaxy-s24-ultra.png' },
+  { label: 'Buy Laptops', href: '/buy-refurbished?category=Laptops', img: '/assets/images/refurbished/macbook-pro-14.png' },
+  { label: 'Repair Phone', href: '/repair-device', img: '/assets/images/refurbished/iphone-14-pro-max.png' },
+  { label: 'Repair Laptop', href: '/repair-device', img: '/assets/images/refurbished/dell-xps-15.png' },
+  { label: 'Buy Tablets', href: '/buy-refurbished?category=Tablets', img: '/assets/images/refurbished/ipad-pro-m2.jpg' },
   { label: 'Sell Laptop', href: '/sell-device-get-quote?cat=cat-laptop', img: '/assets/images/categories/laptop.png' },
-  { label: 'Buy Laptop', href: '/buy-refurbished?category=Laptops', img: '/assets/images/refurbished/macbook-air-m2.png' },
-  { label: 'Sell Tablet', href: '/sell-device-get-quote?cat=cat-tablet', img: '/assets/images/categories/tablet.png' },
-  { label: 'Sell Camera', href: '/sell-device-get-quote?cat=cat-dslr', img: '/assets/images/categories/dslr.png' },
-  { label: 'Track Order', href: '/track-order', img: '/assets/images/app_logo.png' },
+  { label: 'Sell Tablet', href: '/sell-device-get-quote?cat=cat-tablet', img: '/assets/images/refurbished/galaxy-tab-s9.jpg' },
+  { label: 'Find Phone', href: '/buy-refurbished?category=Smartphones', img: '/assets/images/refurbished/pixel-8-pro.png' },
+  { label: 'Nearby Stores', href: '#exclusive-stores', img: '/assets/images/app_logo.png' },
+  { label: 'Track Order', href: '/track-order', img: '/assets/images/refurbished/oneplus-12.png' },
 ];
 
 export default function QuickActionHub() {
   return (
-    <section className="relative z-20 mt-2 sm:mt-4 mb-8 sm:mb-12 px-4 sm:px-6 lg:px-8 xl:px-10 max-w-screen-2xl mx-auto space-y-8">
-      {/* Cashify-style "Our Services" Responsive Tile Strip */}
-      <div>
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
-            Our Services
-          </h2>
-          <Link href="/sell-device-get-quote" className="text-xs font-bold text-[#15803D] hover:text-[#0B2545] flex items-center gap-1">
-            Explore All <ArrowRight size={13} />
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4">
-          {serviceTiles.map((tile) => (
-            <Link
-              key={tile.label}
-              href={tile.href}
-              className="group relative flex flex-col items-center p-3 sm:p-4 rounded-2xl bg-slate-50 hover:bg-green-50/70 border border-slate-200/80 hover:border-green-500 transition-all duration-200 hover:-translate-y-1 hover:shadow-md text-center"
-            >
-              {tile.badge && (
-                <span className="absolute -top-2 right-2 px-2 py-0.5 rounded-full bg-[#15803D] text-white text-[9px] font-black uppercase shadow-sm">
-                  {tile.badge}
-                </span>
-              )}
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white border border-slate-100 flex items-center justify-center p-1.5 mb-2 shadow-xs">
-                <img src={tile.img} alt={tile.label} className="max-w-full max-h-full object-contain group-hover:scale-110 transition-transform" />
-              </div>
-              <span className="text-xs font-bold text-slate-800 group-hover:text-teal-700 leading-tight">
-                {tile.label}
-              </span>
-            </Link>
-          ))}
-        </div>
+    <section className="bg-white py-4 sm:py-6 px-3 sm:px-6 lg:px-8 xl:px-10 max-w-screen-2xl mx-auto">
+      <div className="flex items-center justify-between mb-3 sm:mb-4">
+        <h2 className="text-base sm:text-xl font-black text-[#0B2545] tracking-tight">
+          Our Services
+        </h2>
+        <Link
+          href="/sell-device-get-quote"
+          className="text-xs font-bold text-[#15803D] hover:text-[#0B2545] flex items-center gap-1"
+        >
+          View All <ArrowRight size={13} />
+        </Link>
       </div>
 
-      {/* 3 Main Action Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
-        {/* ── CARD 1: SELL TECH ── */}
-        <div className="group relative rounded-3xl bg-white border border-slate-200/90 hover:border-emerald-500/70 p-6 sm:p-7 shadow-lg hover:shadow-2xl hover:shadow-emerald-500/10 transition-all duration-300 flex flex-col justify-between overflow-hidden hover:-translate-y-1.5">
-          {/* Subtle Ambient Glow */}
-          <div className="absolute -top-16 -right-16 w-44 h-44 bg-gradient-to-br from-emerald-400/15 via-teal-400/10 to-transparent rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
-
-          <div>
-            {/* Top Badge & Micro Category Icons */}
-            <div className="flex items-center justify-between gap-2 mb-4">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-black uppercase tracking-wider text-emerald-700">
-                <Zap size={12} className="text-emerald-600 fill-emerald-500" />
-                Instant Cash Payout
-              </span>
-              <div className="flex items-center gap-1.5 text-slate-400">
-                <Smartphone size={15} />
-                <Laptop size={15} />
-                <Camera size={15} />
-                <Tablet size={15} />
-              </div>
-            </div>
-
-            {/* Title & Tagline */}
-            <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-2 group-hover:text-emerald-700 transition-colors">
-              Sell Old Tech &amp; Gear
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
-              Turn your smartphone, laptop, tablet, DSLR, or lenses into instant cash with a 60-second AI quote and free doorstep pickup.
-            </p>
-
-            {/* Feature Bullets */}
-            <div className="space-y-2.5 mb-6 pt-3 border-t border-slate-100 text-xs font-semibold text-slate-700">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
-                <span>Instant IMPS / UPI transfer before handing device</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
-                <span>Free doorstep evaluation in 200+ Indian cities</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
-                <span>Certified DoD 5220.22-M military-grade data wipe</span>
-              </div>
-            </div>
-
-            {/* Supported Pills */}
-            <div className="flex flex-wrap gap-1.5 mb-6">
-              {['Smartphones', 'Laptops & MacBooks', 'DSLR & Mirrorless', 'iPads'].map((item) => (
-                <span
-                  key={item}
-                  className="px-2.5 py-1 rounded-lg bg-slate-100 text-[10px] font-bold text-slate-700 group-hover:bg-emerald-50 group-hover:text-emerald-800 transition-colors"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* CTA Button */}
+      {/* Exact Cashify-style 4-col mobile / 6-8-col desktop square-tile grid */}
+      <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-2.5 sm:gap-4">
+        {serviceTiles.map((tile) => (
           <Link
-            href="/sell-device-get-quote"
-            className="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-emerald-600/20 hover:shadow-lg hover:shadow-emerald-600/30 flex items-center justify-center gap-2 transition-all duration-200 group-hover:scale-[1.02]"
+            key={tile.label}
+            href={tile.href}
+            className="group flex flex-col items-center text-center"
           >
-            <span>Sell Devices for Instant Cash</span>
-            <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+            <div className="w-full aspect-[4/3] rounded-xl sm:rounded-2xl bg-[#F0FDF4] group-hover:bg-[#DCFCE7] border border-[#DCFCE7] group-hover:border-[#16A34A] flex items-center justify-center p-2 sm:p-3 transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-md">
+              <img
+                src={tile.img}
+                alt={tile.label}
+                className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform"
+              />
+            </div>
+            <span className="mt-1.5 text-[11px] sm:text-xs font-semibold text-[#0B2545] group-hover:text-[#15803D] leading-tight line-clamp-2">
+              {tile.label}
+            </span>
           </Link>
-        </div>
-
-        {/* ── CARD 2: BUY REFURBISHED ── */}
-        <div className="group relative rounded-3xl bg-white border border-slate-200/90 hover:border-indigo-500/70 p-6 sm:p-7 shadow-lg hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-300 flex flex-col justify-between overflow-hidden hover:-translate-y-1.5">
-          {/* Subtle Ambient Glow */}
-          <div className="absolute -top-16 -right-16 w-44 h-44 bg-gradient-to-br from-indigo-400/15 via-blue-400/10 to-transparent rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
-
-          <div>
-            {/* Top Badge & Micro Category Icons */}
-            <div className="flex items-center justify-between gap-2 mb-4">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200/80 text-[11px] font-black uppercase tracking-wider text-indigo-700">
-                <Sparkles size={12} className="text-indigo-600 fill-indigo-500" />
-                Up to 70% Off Retail
-              </span>
-              <div className="flex items-center gap-1.5 text-slate-400">
-                <Percent size={15} />
-                <ShieldCheck size={15} />
-                <Truck size={15} />
-              </div>
-            </div>
-
-            {/* Title & Tagline */}
-            <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-2 group-hover:text-indigo-700 transition-colors">
-              Buy Certified Refurbished
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
-              Explore 45-point certified pre-owned iPhones, MacBooks, iPads, and professional camera bodies with 6–12 months warranty.
-            </p>
-
-            {/* Feature Bullets */}
-            <div className="space-y-2.5 mb-6 pt-3 border-t border-slate-100 text-xs font-semibold text-slate-700">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-indigo-600 shrink-0" />
-                <span>6 to 12 months comprehensive warranty coverage</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-indigo-600 shrink-0" />
-                <span>45-point hardware, optical &amp; battery diagnostic check</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-indigo-600 shrink-0" />
-                <span>7-day replacement guarantee &amp; zero-cost EMI</span>
-              </div>
-            </div>
-
-            {/* Supported Pills */}
-            <div className="flex flex-wrap gap-1.5 mb-6">
-              {['Like-New Flagships', '100% Genuine Parts', 'Battery 90%+', 'Full Box & Cable'].map((item) => (
-                <span
-                  key={item}
-                  className="px-2.5 py-1 rounded-lg bg-slate-100 text-[10px] font-bold text-slate-700 group-hover:bg-indigo-50 group-hover:text-indigo-800 transition-colors"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* CTA Button */}
-          <Link
-            href="/buy-refurbished"
-            className="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#0B2545] to-[#1E3A5F] hover:from-[#081B33] hover:to-[#0B2545] text-white font-extrabold text-xs sm:text-sm shadow-md shadow-slate-900/20 hover:shadow-lg flex items-center justify-center gap-2 transition-all duration-200 group-hover:scale-[1.02]"
-          >
-            <span>Shop Refurbished Store</span>
-            <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
-
-        {/* ── CARD 3: DOORSTEP DEVICE REPAIR ── */}
-        <div className="group relative rounded-3xl bg-white border border-slate-200/90 hover:border-purple-500/70 p-6 sm:p-7 shadow-lg hover:shadow-2xl hover:shadow-purple-500/10 transition-all duration-300 flex flex-col justify-between overflow-hidden hover:-translate-y-1.5">
-          {/* Subtle Ambient Glow */}
-          <div className="absolute -top-16 -right-16 w-44 h-44 bg-gradient-to-br from-purple-400/15 via-fuchsia-400/10 to-transparent rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
-
-          <div>
-            {/* Top Badge & Micro Category Icons */}
-            <div className="flex items-center justify-between gap-2 mb-4">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 border border-purple-200/80 text-[11px] font-black uppercase tracking-wider text-purple-700">
-                <Wrench size={12} className="text-purple-600" />
-                Doorstep Repair Service
-              </span>
-              <div className="flex items-center gap-1.5 text-slate-400">
-                <Smartphone size={15} />
-                <Laptop size={15} />
-                <ShieldCheck size={15} />
-              </div>
-            </div>
-
-            {/* Title & Tagline */}
-            <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-2 group-hover:text-purple-700 transition-colors">
-              Expert Device Repair
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
-              Fast doorstep screen, battery, charging port &amp; camera repairs for smartphones, laptops, and tablets with genuine parts.
-            </p>
-
-            {/* Feature Bullets */}
-            <div className="space-y-2.5 mb-6 pt-3 border-t border-slate-100 text-xs font-semibold text-slate-700">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-purple-600 shrink-0" />
-                <span>6-month warranty on all replaced screens &amp; batteries</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-purple-600 shrink-0" />
-                <span>Certified technicians at your home or office in 60 mins</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-purple-600 shrink-0" />
-                <span>Transparent upfront pricing with zero hidden charges</span>
-              </div>
-            </div>
-
-            {/* Supported Pills */}
-            <div className="flex flex-wrap gap-1.5 mb-6">
-              {['Screen Replacement', 'Battery Swap', 'Charging Port', 'MacBook & iPad'].map((item) => (
-                <span
-                  key={item}
-                  className="px-2.5 py-1 rounded-lg bg-slate-100 text-[10px] font-bold text-slate-700 group-hover:bg-purple-50 group-hover:text-purple-800 transition-colors"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* CTA Button */}
-          <Link
-            href="/repair-device"
-            className="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#15803D] to-[#65A30D] hover:from-[#166534] hover:to-[#4D7C0F] text-white font-extrabold text-xs sm:text-sm shadow-md shadow-green-700/20 hover:shadow-lg flex items-center justify-center gap-2 transition-all duration-200 group-hover:scale-[1.02]"
-          >
-            <span>Book Doorstep Repair</span>
-            <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
+        ))}
       </div>
     </section>
   );
