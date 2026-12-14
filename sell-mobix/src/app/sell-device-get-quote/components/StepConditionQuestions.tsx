@@ -224,10 +224,10 @@ export default function StepConditionQuestions({ sellState, onUpdate, onNext, on
               <Sparkles size={18} className="text-amber-300 animate-bounce" />
             </h2>
             <p className="text-xs text-emerald-100/90 font-medium">
-              {answeredCount === 0 
-                ? 'Select answers below to reveal your highest guaranteed cash payout.' 
-                : answeredCount < questionsList.length 
-                  ? `Keep going! Every answer locks in maximum transparency and value.` 
+              {answeredCount === 0
+                ? 'Select answers below to reveal your highest guaranteed cash payout.'
+                : answeredCount < questionsList.length
+                  ? `Keep going! Every answer locks in maximum transparency and value.`
                   : '🎉 Awesome! You have unlocked your highest guaranteed valuation!'}
             </p>
           </div>
@@ -244,7 +244,7 @@ export default function StepConditionQuestions({ sellState, onUpdate, onNext, on
         {/* Dynamic Filling Bar */}
         <div className="mt-4 relative">
           <div className="w-full h-3.5 bg-black/30 rounded-full p-0.5 backdrop-blur-sm overflow-hidden border border-white/20">
-            <div 
+            <div
               className="h-full rounded-full bg-gradient-to-r from-amber-300 via-emerald-300 to-white transition-all duration-500 ease-out shadow-sm"
               style={{ width: `${Math.max(progress, 4)}%` }}
             />
@@ -256,9 +256,8 @@ export default function StepConditionQuestions({ sellState, onUpdate, onNext, on
       <div className={`bg-white rounded-2xl border border-border shadow-sm p-5 flex items-center justify-between ${priceAnimation ? 'price-pulse' : ''}`}>
         <div>
           <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">Current Estimated Value</p>
-          <div className={`text-3xl font-extrabold font-tabular transition-all duration-300 ${
-            priceAnimation === 'up' ? 'text-primary scale-105' : priceAnimation === 'down' ? 'text-danger scale-105' : 'text-foreground'
-          }`}>
+          <div className={`text-3xl font-extrabold font-tabular transition-all duration-300 ${priceAnimation === 'up' ? 'text-primary scale-105' : priceAnimation === 'down' ? 'text-danger scale-105' : 'text-foreground'
+            }`}>
             ₹{sellState.currentPrice.toLocaleString('en-IN')}
           </div>
           {sellState.lenses && sellState.lenses.length > 0 && (
@@ -270,9 +269,8 @@ export default function StepConditionQuestions({ sellState, onUpdate, onNext, on
           )}
         </div>
         {lastDelta !== 0 && priceAnimation && (
-          <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-bold fade-in ${
-            lastDelta > 0 ? 'bg-primary-100 text-primary' : 'bg-red-50 text-danger'
-          }`}>
+          <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-bold fade-in ${lastDelta > 0 ? 'bg-primary-100 text-primary' : 'bg-red-50 text-danger'
+            }`}>
             {lastDelta > 0 ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
             {lastDelta > 0 ? '+' : ''}₹{Math.abs(lastDelta).toLocaleString('en-IN')}
           </div>
@@ -304,9 +302,8 @@ export default function StepConditionQuestions({ sellState, onUpdate, onNext, on
               const answered = !!sellState.answers[q.id];
               return (
                 <button key={`qtab-${q.id}`} onClick={() => setActiveQ(i)}
-                  className={`flex-shrink-0 w-7 h-7 rounded-lg text-xs font-bold transition-all ${
-                    i === activeQ ? 'bg-primary text-white' : answered ? 'bg-primary-100 text-primary' : 'bg-muted text-muted-foreground'
-                  }`}>
+                  className={`flex-shrink-0 w-7 h-7 rounded-lg text-xs font-bold transition-all ${i === activeQ ? 'bg-primary text-white' : answered ? 'bg-primary-100 text-primary' : 'bg-muted text-muted-foreground'
+                    }`}>
                   {answered ? '✓' : i + 1}
                 </button>
               );
@@ -328,11 +325,10 @@ export default function StepConditionQuestions({ sellState, onUpdate, onNext, on
                       key={`opt-${opt.id}`}
                       type="button"
                       onClick={() => handleAnswer(q.id, opt.id, opt.adjustment)}
-                      className={`relative flex flex-col items-center gap-2 p-4 rounded-2xl border-2 text-center transition-all duration-150 btn-press group cursor-pointer ${
-                        selected
+                      className={`relative flex flex-col items-center gap-2 p-4 rounded-2xl border-2 text-center transition-all duration-150 btn-press group cursor-pointer ${selected
                           ? 'border-primary bg-primary-50/80 shadow-green ring-2 ring-primary/20'
                           : 'border-border bg-white hover:border-primary/50 hover:bg-primary-50/20'
-                      }`}
+                        }`}
                     >
                       {/* Check badge */}
                       {selected && (
@@ -345,10 +341,10 @@ export default function StepConditionQuestions({ sellState, onUpdate, onNext, on
                       <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-3xl transition-all ${selected ? 'bg-primary/10' : 'bg-gray-50 group-hover:bg-primary/5'}`}>
                         {opt.illustration}
                       </div>
-                      
+
                       <p className={`text-sm font-bold leading-tight ${selected ? 'text-primary' : 'text-foreground'}`}>{opt.label}</p>
                       <p className="text-xs text-muted-foreground leading-tight">{opt.desc}</p>
-                      
+
                       {/* Detailed bullets shown directly inline */}
                       {opt.bulletPoints && opt.bulletPoints.length > 0 && (
                         <div className="w-full text-left space-y-1 mt-1 pt-2 border-t border-border/60">
@@ -409,4 +405,4 @@ export default function StepConditionQuestions({ sellState, onUpdate, onNext, on
       )}
     </div>
   );
-}
+}

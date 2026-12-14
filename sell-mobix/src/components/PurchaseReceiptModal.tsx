@@ -73,9 +73,7 @@ export default function PurchaseReceiptModal({
   coupon = 0,
   processingFee = 0,
   imeiFee = 0,
-  paymentMode = 'UPI / IMPS',
-  utrNumber = '',
-  deviceImages = [],
+  paymentMode = 'ONLINE',
 }: PurchaseReceiptProps) {
   if (!isOpen) return null;
 
@@ -96,12 +94,10 @@ export default function PurchaseReceiptModal({
 
   return (
     <div className="fixed inset-0 z-[110] bg-slate-900/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 flex justify-center items-start">
-      <div className="w-full max-w-3xl space-y-4 my-4">
+      <div className="w-full max-w-2xl space-y-4 my-4">
         {/* Top Action Bar (hidden when printing) */}
         <div className="flex items-center justify-between bg-white rounded-2xl px-4 py-3 shadow-lg print:hidden">
-          <span className="text-sm font-black text-[#0B2545]">
-            SellMobix Purchase Receipt &amp; Device Transfer Certificate
-          </span>
+          <span className="text-sm font-black text-[#0B2545]">SellMobix Purchase Receipt</span>
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -121,195 +117,113 @@ export default function PurchaseReceiptModal({
           </div>
         </div>
 
-        {/* PAGE 1: PURCHASE RECEIPT */}
-        <div className="bg-white rounded-2xl shadow-2xl p-6 sm:p-10 text-slate-900 relative overflow-hidden border border-slate-200">
-          {/* Center Circular Watermark Stamp */}
-          <div className="pointer-events-none select-none absolute top-10 left-1/2 -translate-x-1/2 w-40 h-40 rounded-full border-4 border-dashed border-[#15803D]/20 flex items-center justify-center rotate-[-12deg]">
-            <div className="text-center">
-              <div className="text-[10px] font-black tracking-widest text-[#15803D]/30 uppercase">
-                DEVICE TRANSFER
-              </div>
-              <div className="text-base font-black tracking-wider text-[#15803D]/35 uppercase">
-                CERTIFICATE
-              </div>
-              <div className="text-[9px] font-bold text-[#15803D]/25 uppercase">
-                SELL MOBIX VERIFIED
-              </div>
-            </div>
+        {/* Classic Cashify-Style Bordered Purchase Receipt under SellMobix */}
+        <div className="bg-white rounded-xl shadow-2xl p-6 sm:p-8 text-slate-900 border border-slate-200">
+          {/* Centered SellMobix Logo */}
+          <div className="flex flex-col items-center justify-center pb-4">
+            <img
+              src="/assets/images/app_logo.png"
+              alt="SellMobix"
+              className="h-12 w-auto object-contain"
+            />
+            <div className="w-40 h-0.5 bg-[#0B2545]/30 mt-2" />
           </div>
 
-          {/* Header Row */}
-          <div className="flex flex-col sm:flex-row justify-between gap-6 pb-6 relative z-10">
-            <div className="space-y-3">
-              <h1 className="text-2xl font-black text-[#0B2545]">Purchase Receipt.</h1>
-              <div className="text-xs space-y-1">
-                <div className="flex gap-4">
-                  <span className="font-bold text-slate-700 w-28">Order created on :</span>
-                  <span className="text-slate-900">{formattedDate}</span>
+          {/* Dashed Green/Teal Inner Frame */}
+          <div className="border-2 border-dashed border-[#15803D] p-5 sm:p-7 space-y-5">
+            <h1 className="text-center text-lg sm:text-xl font-black tracking-wide text-[#0B2545] uppercase">
+              PURCHASE RECEIPT
+            </h1>
+
+            {/* Service No & Date Row */}
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs pb-2.5 border-b-2 border-[#0B2545]">
+              <div>
+                <span className="font-bold text-slate-800">Service No. </span>
+                <span className="font-bold text-[#15803D]">{orderNumber}</span>
+              </div>
+              <div>
+                <span className="font-bold text-slate-800">Date: </span>
+                <span className="font-bold text-[#15803D]">{formattedDate}</span>
+              </div>
+            </div>
+
+            {/* Purchaser & Seller Two-Column Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
+              <div>
+                <div className="bg-slate-100 py-2 font-bold text-sm text-[#0B2545] uppercase tracking-wide mb-2.5">
+                  PURCHASER
                 </div>
-                <div className="flex gap-4">
-                  <span className="font-bold text-slate-700 w-28">Service Number :</span>
-                  <span className="font-mono font-bold text-[#0B2545]">{orderNumber}</span>
+                <div className="text-xs text-slate-800 space-y-1 leading-relaxed">
+                  <p className="font-bold">SellMobix Electronics Pvt. Ltd.</p>
+                  <p>Doorstep Pickup &amp; Experience Centre</p>
+                  <p>A-315, Shanti Shopping Center, Mira Road,</p>
+                  <p>Mumbai, Maharashtra - 401107, India</p>
+                  <p className="font-semibold">GST No. : 27AABCS1429B1Z5</p>
+                </div>
+              </div>
+
+              <div>
+                <div className="bg-slate-100 py-2 font-bold text-sm text-[#0B2545] uppercase tracking-wide mb-2.5">
+                  SELLER
+                </div>
+                <div className="text-xs text-slate-800 space-y-1 leading-relaxed">
+                  <p className="font-bold">{sellerName || 'Verified Customer'}</p>
+                  <p>{sellerAddress || 'India'}</p>
+                  <p>Contact: {maskedPhone || 'Verified'}</p>
+                  <p className="text-[#15803D] font-semibold">
+                    Email: {sellerEmail || 'customer@sellmobix.in'}
+                  </p>
                 </div>
               </div>
             </div>
 
-            <div className="sm:text-right space-y-1">
-              <img
-                src="/assets/images/app_logo.png"
-                alt="SellMobix"
-                className="h-10 w-auto object-contain sm:ml-auto"
-              />
-              <p className="text-[11px] font-bold text-[#15803D]">www.sellmobix.in</p>
-              <p className="text-[11px] font-extrabold text-[#0B2545]">
-                SellMobix Electronics Pvt. Ltd.
-              </p>
-              <p className="text-[10px] text-slate-600">CIN: U52900MH2024PTC401107</p>
-              <p className="text-[10px] text-slate-600">GST: 27AABCS1429B1Z5</p>
-            </div>
-          </div>
+            <div className="border-t border-slate-200" />
 
-          {/* Purchaser & Seller Boxes */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-            <div className="rounded-xl bg-slate-100 p-4 text-xs space-y-1.5 border border-slate-200">
-              <div className="flex gap-2">
-                <span className="font-bold text-slate-700 w-24 shrink-0">Purchaser :</span>
-                <span className="font-extrabold text-[#0B2545]">SELL MOBIX ELECTRONICS PVT. LTD.</span>
-              </div>
-              <div className="flex gap-2">
-                <span className="font-bold text-slate-700 w-24 shrink-0">Address :</span>
-                <span className="text-slate-700">
-                  A-315, Shanti Shopping Center, Near Mira Road Station, Mumbai - 401107
-                </span>
-              </div>
-              <div className="flex gap-2">
-                <span className="font-bold text-slate-700 w-24 shrink-0">GST Number :</span>
-                <span className="font-mono text-slate-800">27AABCS1429B1Z5</span>
-              </div>
-            </div>
-
-            <div className="rounded-xl bg-[#15803D] text-white p-4 text-xs space-y-1.5 shadow-sm">
-              <div className="flex gap-2">
-                <span className="font-bold text-green-100 w-20 shrink-0">Seller :</span>
-                <span className="font-extrabold">{sellerName || 'Verified Customer'}</span>
-              </div>
-              <div className="flex gap-2">
-                <span className="font-bold text-green-100 w-20 shrink-0">Email :</span>
-                <span className="truncate">{sellerEmail || 'customer@sellmobix.in'}</span>
-              </div>
-              <div className="flex gap-2">
-                <span className="font-bold text-green-100 w-20 shrink-0">Phone :</span>
-                <span>{maskedPhone || 'Verified'}</span>
-              </div>
-              <div className="flex gap-2">
-                <span className="font-bold text-green-100 w-20 shrink-0">Address :</span>
-                <span>{sellerAddress || 'India'}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Itemized Table */}
-          <div className="rounded-xl border border-slate-300 overflow-hidden">
-            <div className="p-4 space-y-3 text-xs">
-              <div className="flex justify-between items-start font-bold text-[#0B2545] pb-2 border-b border-slate-200">
-                <span>Product Name &amp; Description</span>
-                <span>Amount</span>
-              </div>
-
-              <div className="flex justify-between items-start">
-                <div>
-                  <p className="font-extrabold text-sm text-[#0B2545]">
+            {/* Item & Price Bordered Table */}
+            <div className="border border-slate-300 grid grid-cols-12 text-center text-xs">
+              <div className="col-span-5 border-r border-slate-300 flex flex-col">
+                <div className="py-2.5 font-bold text-slate-800 border-b border-slate-200">Item</div>
+                <div className="p-4 flex-1 flex flex-col items-center justify-center space-y-1">
+                  <p className="font-bold text-slate-900">
                     {deviceName} {storage ? `(${storage})` : ''}
                   </p>
                   {imei && (
-                    <p className="text-[11px] text-slate-500 font-mono mt-0.5">IMEI No: {imei}</p>
+                    <p className="text-[11px] text-slate-600">(IMEI No / Serial No: {imei})</p>
                   )}
                 </div>
-                <span className="font-bold text-slate-900">₹{amount.toLocaleString('en-IN')}.0</span>
               </div>
 
-              <div className="pt-2 border-t border-slate-100 space-y-1.5">
-                <div className="flex justify-between text-slate-600">
-                  <span>Coupon</span>
-                  <span>{coupon.toFixed(1)}</span>
-                </div>
-                <div className="flex justify-between text-slate-600">
-                  <span>Processing Fee</span>
-                  <span>{processingFee > 0 ? `-${processingFee.toFixed(1)}` : '0.0'}</span>
-                </div>
-                <div className="flex justify-between text-slate-600">
-                  <span>IMEI Validation Fee</span>
-                  <span>{imeiFee > 0 ? `-${imeiFee.toFixed(1)}` : '0.0'}</span>
-                </div>
-                <div className="flex justify-between font-black text-sm text-[#0B2545] pt-2 border-t border-slate-200">
-                  <span>Total Amount</span>
-                  <span>₹{totalAmount.toLocaleString('en-IN')}</span>
+              <div className="col-span-7 flex flex-col">
+                <div className="py-2.5 font-bold text-slate-800 border-b border-slate-200">Price</div>
+                <div className="p-4 flex-1 flex flex-col items-center justify-center space-y-4 font-semibold text-slate-900">
+                  <p>{amount.toFixed(1)} - Amount</p>
+                  <p>-{processingFee.toFixed(1)} - Processing Fee</p>
+                  <p className="font-extrabold text-[#0B2545]">
+                    {totalAmount} - Customer Payable Amount
+                  </p>
                 </div>
               </div>
             </div>
 
-            <div className="bg-slate-100 p-4 border-t border-slate-200 text-xs space-y-1.5">
-              <div className="flex justify-between">
-                <span className="font-bold text-slate-700">Amount Payable (In words)</span>
-                <span className="font-semibold text-[#0B2545]">
+            {/* Amount in Words & Payment Mode */}
+            <div className="space-y-3 text-xs pt-1">
+              <div className="flex flex-wrap justify-between items-center gap-2 pb-2.5 border-b border-slate-200">
+                <span className="font-extrabold text-slate-900">Amount Payable (in words)</span>
+                <span className="font-bold text-[#15803D]">
                   Rs. {numberToIndianWords(totalAmount)} Only
                 </span>
               </div>
-              <div className="flex justify-between">
-                <span className="font-bold text-slate-700">Payment Mode :</span>
-                <span className="font-semibold text-slate-900">{paymentMode}</span>
+
+              <div className="flex flex-wrap justify-between items-center gap-2 pb-2.5 border-b border-slate-200">
+                <span className="font-extrabold text-slate-900">Payment Mode</span>
+                <span className="font-bold text-[#15803D] uppercase">{paymentMode}</span>
               </div>
-              {utrNumber && (
-                <div className="flex justify-between">
-                  <span className="font-bold text-slate-700">UTR No. :</span>
-                  <span className="font-mono text-slate-900">{utrNumber}</span>
-                </div>
-              )}
             </div>
-          </div>
 
-          <div className="text-right text-[10px] text-slate-400 mt-4">Page 1 of 2</div>
-        </div>
-
-        {/* PAGE 2: DEVICE IMAGES & SELF-DECLARATION */}
-        <div className="bg-white rounded-2xl shadow-2xl p-6 sm:p-10 text-slate-900 border border-slate-200 space-y-6">
-          <div>
-            <h3 className="text-xs font-extrabold text-[#0B2545] mb-3">Device Images :</h3>
-            <div className="rounded-xl border border-slate-200 p-4 bg-slate-50 min-h-[110px] flex flex-wrap gap-3 items-center justify-center">
-              {deviceImages.length > 0 ? (
-                deviceImages.map((src, idx) => (
-                  <img
-                    key={idx}
-                    src={src}
-                    alt={`Device ${idx + 1}`}
-                    className="w-24 h-28 object-cover rounded-lg border border-slate-300"
-                  />
-                ))
-              ) : (
-                <p className="text-xs text-slate-500">
-                  Device inspection photos will be attached by the SellMobix doorstep executive upon verification.
-                </p>
-              )}
-            </div>
-          </div>
-
-          <div className="space-y-2 pt-2 border-t border-slate-200">
-            <h4 className="text-xs font-black uppercase tracking-wide text-[#0B2545]">
-              SELF-DECLARATION FOR SALE OF USED MOBILE/DEVICE:
-            </h4>
-            <p className="text-[11px] text-slate-600 leading-relaxed">
-              &ldquo;The seller, hereby solemnly affirms and declares that I am the rightful and legal owner of the
-              used/pre-owned electronic Gadget/Device/Mobile Phone, hereinafter referred to as the &lsquo;Mobile/Device&rsquo;.
-              I assert that I possess full authority and legal entitlement to sell the Mobile/Device, and subsequent to the
-              transfer of ownership, I hereby release any and all liabilities pertaining to the said Mobile/Device. I confirm
-              that the Mobile/Device is devoid of any encumbrances, liens, or legal claims, and I have submitted genuine
-              documents of my identity. I have removed all personal data and information from the Mobile/Device to ensure no
-              access post-transfer of ownership. I indemnify and hold harmless SellMobix Electronics Pvt. Ltd. from any
-              third-party claims arising from the transaction.&rdquo;
+            <p className="text-center text-[11px] text-slate-500 pt-1">
+              *This is a computer generated receipt. Signature not required.
             </p>
           </div>
-
-          <div className="text-right text-[10px] text-slate-400">Page 2 of 2</div>
         </div>
       </div>
     </div>
