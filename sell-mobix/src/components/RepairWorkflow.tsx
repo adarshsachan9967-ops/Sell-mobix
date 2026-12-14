@@ -38,9 +38,21 @@ export interface RepairIssue {
   duration: string;
   warranty: string;
   popular?: boolean;
+  image?: string;
   icon: React.ComponentType<{ className?: string; size?: number }>;
   accent: string;
 }
+
+const REPAIR_SHOWCASE_PARTS = [
+  { label: 'SCREEN', img: '/assets/images/repair/screen.png' },
+  { label: 'BATTERY', img: '/assets/images/repair/battery.png' },
+  { label: 'CAMERA MODULE', img: '/assets/images/repair/camera-module.png' },
+  { label: 'CHARGING JACK', img: '/assets/images/repair/charging-jack.png' },
+  { label: 'SPEAKER', img: '/assets/images/repair/speaker.png' },
+  { label: 'MIC', img: '/assets/images/repair/mic.png' },
+  { label: 'BACK PANEL', img: '/assets/images/repair/back-panel.png' },
+  { label: 'MOTHERBOARD', img: '/assets/images/repair/motherboard.png' },
+];
 
 const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
   smartphone: [
@@ -52,6 +64,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       duration: '45 mins',
       warranty: '6 Months Warranty',
       popular: true,
+      image: '/assets/images/repair/screen.png',
       icon: Monitor,
       accent: 'text-emerald-600 bg-emerald-50 border-emerald-200',
     },
@@ -63,6 +76,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       duration: '30 mins',
       warranty: '6 Months Warranty',
       popular: true,
+      image: '/assets/images/repair/battery.png',
       icon: BatteryCharging,
       accent: 'text-amber-600 bg-amber-50 border-amber-200',
     },
@@ -73,6 +87,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       price: 1199,
       duration: '30 mins',
       warranty: '6 Months Warranty',
+      image: '/assets/images/repair/charging-jack.png',
       icon: PlugZap,
       accent: 'text-blue-600 bg-blue-50 border-blue-200',
     },
@@ -83,6 +98,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       price: 2499,
       duration: '45 mins',
       warranty: '6 Months Warranty',
+      image: '/assets/images/repair/camera-module.png',
       icon: Camera,
       accent: 'text-purple-600 bg-purple-50 border-purple-200',
     },
@@ -93,6 +109,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       price: 999,
       duration: '30 mins',
       warranty: '6 Months Warranty',
+      image: '/assets/images/repair/speaker.png',
       icon: Volume2,
       accent: 'text-indigo-600 bg-indigo-50 border-indigo-200',
     },
@@ -103,6 +120,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       price: 1999,
       duration: '60 mins',
       warranty: '3 Months Warranty',
+      image: '/assets/images/repair/back-panel.png',
       icon: Smartphone,
       accent: 'text-teal-600 bg-teal-50 border-teal-200',
     },
@@ -113,6 +131,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       price: 2299,
       duration: '24 hrs',
       warranty: '3 Months Warranty',
+      image: '/assets/images/repair/motherboard.png',
       icon: Droplets,
       accent: 'text-cyan-600 bg-cyan-50 border-cyan-200',
     },
@@ -123,6 +142,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       price: 3999,
       duration: '24–48 hrs',
       warranty: '3 Months Warranty',
+      image: '/assets/images/repair/motherboard.png',
       icon: Cpu,
       accent: 'text-rose-600 bg-rose-50 border-rose-200',
     },
@@ -166,6 +186,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       duration: '60 mins',
       warranty: '6 Months Warranty',
       popular: true,
+      image: '/assets/images/repair/screen.png',
       icon: Monitor,
       accent: 'text-emerald-600 bg-emerald-50 border-emerald-200',
     },
@@ -177,6 +198,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       duration: '45 mins',
       warranty: '6 Months Warranty',
       popular: true,
+      image: '/assets/images/repair/battery.png',
       icon: BatteryCharging,
       accent: 'text-amber-600 bg-amber-50 border-amber-200',
     },
@@ -207,6 +229,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       price: 2499,
       duration: '60 mins',
       warranty: '6 Months Warranty',
+      image: '/assets/images/repair/charging-jack.png',
       icon: PlugZap,
       accent: 'text-purple-600 bg-purple-50 border-purple-200',
     },
@@ -217,6 +240,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       price: 4999,
       duration: '24–48 hrs',
       warranty: '3 Months Warranty',
+      image: '/assets/images/repair/motherboard.png',
       icon: Cpu,
       accent: 'text-rose-600 bg-rose-50 border-rose-200',
     },
@@ -237,6 +261,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       price: 1699,
       duration: '45 mins',
       warranty: '6 Months Warranty',
+      image: '/assets/images/repair/speaker.png',
       icon: Volume2,
       accent: 'text-cyan-600 bg-cyan-50 border-cyan-200',
     },
@@ -261,6 +286,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       duration: '45 mins',
       warranty: '6 Months Warranty',
       popular: true,
+      image: '/assets/images/repair/battery.png',
       icon: BatteryCharging,
       accent: 'text-amber-600 bg-amber-50 border-amber-200',
     },
@@ -271,6 +297,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       price: 1499,
       duration: '45 mins',
       warranty: '6 Months Warranty',
+      image: '/assets/images/repair/charging-jack.png',
       icon: PlugZap,
       accent: 'text-blue-600 bg-blue-50 border-blue-200',
     },
@@ -281,6 +308,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       price: 3499,
       duration: '24 hrs',
       warranty: '3 Months Warranty',
+      image: '/assets/images/repair/motherboard.png',
       icon: Cpu,
       accent: 'text-rose-600 bg-rose-50 border-rose-200',
     },
@@ -644,6 +672,29 @@ export default function RepairWorkflow() {
               </p>
             </div>
 
+            {/* Phnzo-style Realistic 3D Repair Parts Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+              {REPAIR_SHOWCASE_PARTS.map((part) => (
+                <button
+                  key={part.label}
+                  type="button"
+                  onClick={() => handleSelectCategory('cat-smartphone')}
+                  className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#16A34A] p-4 shadow-xs hover:shadow-lg transition-all flex flex-col items-center justify-center gap-3 hover:-translate-y-1"
+                >
+                  <div className="w-16 h-16 flex items-center justify-center">
+                    <img
+                      src={part.img}
+                      alt={part.label}
+                      className="max-w-full max-h-full object-contain group-hover:scale-110 transition-transform duration-300"
+                    />
+                  </div>
+                  <span className="text-[11px] font-black tracking-wide text-[#0B2545] uppercase text-center">
+                    {part.label}
+                  </span>
+                </button>
+              ))}
+            </div>
+
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
               {repairCategories.map((cat) => (
                 <button
@@ -812,9 +863,19 @@ export default function RepairWorkflow() {
                       )}
 
                       <div className="flex items-start gap-3.5">
-                        <div className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 ${issue.accent}`}>
-                          <Icon size={22} />
-                        </div>
+                        {issue.image ? (
+                          <div className="w-16 h-16 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-center p-1.5 shrink-0">
+                            <img
+                              src={issue.image}
+                              alt={issue.title}
+                              className="max-w-full max-h-full object-contain"
+                            />
+                          </div>
+                        ) : (
+                          <div className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 ${issue.accent}`}>
+                            <Icon size={22} />
+                          </div>
+                        )}
                         <div className="pr-14">
                           <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
                             {issue.title}
