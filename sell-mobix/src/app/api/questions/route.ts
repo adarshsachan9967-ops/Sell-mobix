@@ -265,7 +265,6 @@ export const defaultCategoryQuestions: Record<string, CategoryQuestion[]> = {
       active: true,
       options: [
         { id: 'opt-ppow-1', label: 'Yes, Turns on & Works Normally', sublabel: 'Boots cleanly to home screen', adj: 0 },
-        { id: 'opt-ppow-2', label: 'Restarts Frequently / Boot Loops', sublabel: 'Software or motherboard issue', adj: -8000 },
         { id: 'opt-ppow-3', label: 'Dead / Does Not Power On', sublabel: 'Completely unpowered unit', adj: -18000 },
       ],
     },

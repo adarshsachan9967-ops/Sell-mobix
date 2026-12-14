@@ -135,6 +135,44 @@ export default function StepConditionQuestions({ sellState, onUpdate, onNext, on
   }, [sellState.category]);
 
   const handleAnswer = (qId: string, optId: string, adjustment: number) => {
+    const currentQ = questionsList.find(q => q.id === qId);
+    const chosenOpt = currentQ?.options.find(o => o.id === optId);
+    const isDeadDevice =
+      optId === 'opt-ppow-3' ||
+      optId === 'q-power-no' ||
+      optId === 'opt-pow-3' ||
+      optId === 'opt-lpow-3' ||
+      optId === 'opt-tpow-3' ||
+      optId === 'opt-apow-3' ||
+      (chosenOpt?.label ? /dead\s*\/\s*does not power on|does not turn on/i.test(chosenOpt.label) : false);
+
+    if (isDeadDevice) {
+      const deadPrice = Math.max(500, Math.round((sellState.basePrice * 0.1) / 50) * 50);
+      const newAnswers = { [qId]: optId };
+      const delta = deadPrice - prevPrice.current;
+      setLastDelta(delta);
+      setPriceAnimation('down');
+      setTimeout(() => setPriceAnimation(null), 800);
+      prevPrice.current = deadPrice;
+
+      onUpdate({
+        answers: newAnswers,
+        currentPrice: deadPrice,
+        adjustments: [
+          {
+            label: 'Device Power Status',
+            amount: deadPrice - sellState.basePrice,
+            reason: 'Dead / Does Not Power On (Flat Dead-Device Valuation)',
+          },
+        ],
+      });
+
+      setTimeout(() => {
+        onNext();
+      }, 250);
+      return;
+    }
+
     const newAnswers = { ...sellState.answers, [qId]: optId };
     let newPrice = sellState.basePrice;
     const newAdjustments: SellState['adjustments'] = [];

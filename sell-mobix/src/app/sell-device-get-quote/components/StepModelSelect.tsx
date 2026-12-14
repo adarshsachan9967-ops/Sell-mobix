@@ -101,7 +101,7 @@ export default function StepModelSelect({ brand, brandId, categoryId, selectedMo
     }
     return true;
   });
-  const canContinue = chosenModel && chosenStorage && chosenColor;
+  const canContinue = chosenModel && chosenStorage;
 
   const totalLensBonus = addedLenses.reduce((acc, l) => acc + l.price, 0);
   const totalEstimated = (chosenModel?.basePrice || 0) + totalLensBonus;
@@ -215,20 +215,6 @@ export default function StepModelSelect({ brand, brandId, categoryId, selectedMo
               ))}
             </div>
           </div>
-          {chosenStorage && (
-            <div className="fade-in">
-              <p className="text-sm font-semibold text-foreground mb-2">Select Color</p>
-              <div className="flex flex-wrap gap-2">
-                {chosenModel.colors.map(c => (
-                  <button key={`color-${c}`} onClick={() => setChosenColor(c)}
-                    className={`px-4 py-2 rounded-xl border-2 text-sm font-medium transition-all btn-press ${chosenColor === c ? 'border-primary bg-primary-50 text-primary font-semibold' : 'border-border bg-white text-foreground hover:border-primary/40'}`}>
-                    {c}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
           {/* Camera Lens Selling Section */}
           {isCamera && (
             <div className="fade-in bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-3.5">
@@ -363,7 +349,7 @@ export default function StepModelSelect({ brand, brandId, categoryId, selectedMo
               </p>
             </div>
           )}
-          <button onClick={() => onSelect(chosenModel!.id, chosenModel!.name, chosenStorage!, chosenColor!, chosenModel!.basePrice, addedLenses)}
+          <button onClick={() => onSelect(chosenModel!.id, chosenModel!.name, chosenStorage!, chosenColor || 'Standard', chosenModel!.basePrice, addedLenses)}
             className="w-full py-3.5 gradient-green text-white rounded-xl font-bold text-sm shadow-green btn-press flex items-center justify-center gap-2">
             <span>Continue to Condition Assessment →</span>
           </button>

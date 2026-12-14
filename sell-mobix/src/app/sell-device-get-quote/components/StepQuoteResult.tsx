@@ -1,7 +1,8 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { CheckCircle, Shield, Truck, Zap, Ban, TrendingUp, Clock, MapPin, Calendar, User, Phone, ArrowRight, BellRing, ShieldCheck, ExternalLink } from 'lucide-react';
+import { CheckCircle, Shield, Truck, Zap, Ban, TrendingUp, Clock, MapPin, Calendar, User, Phone, ArrowRight, BellRing, ShieldCheck, ExternalLink, FileText } from 'lucide-react';
+import PurchaseReceiptModal from '@/components/PurchaseReceiptModal';
 import type { SellState } from './SellDeviceWorkflow';
 import { triggerNotification } from '@/lib/notifications';
 import { createClient } from '@/lib/supabase/client';
@@ -44,6 +45,7 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
   const [selectedSlot, setSelectedSlot] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('UPI');
   const [bookedOrderNumber, setBookedOrderNumber] = useState('');
+  const [showReceiptModal, setShowReceiptModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
@@ -280,6 +282,14 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
             </div>
           </div>
           <div className="p-5 bg-white border-t border-border flex flex-col sm:flex-row gap-3">
+            <button
+              type="button"
+              onClick={() => setShowReceiptModal(true)}
+              className="py-3 px-4 bg-[#0B2545] text-white rounded-xl font-bold text-sm text-center shadow-md hover:bg-[#15803D] transition-all flex items-center justify-center gap-2"
+            >
+              <FileText size={16} />
+              <span>Purchase Receipt</span>
+            </button>
             <Link
               href={`/track-order?orderId=${bookedOrderNumber}`}
               className="flex-1 py-3 px-4 bg-primary text-white rounded-xl font-bold text-sm text-center shadow-md hover:bg-primary/90 transition-all flex items-center justify-center gap-2"
@@ -295,6 +305,19 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
             </Link>
           </div>
         </div>
+        <PurchaseReceiptModal
+          isOpen={showReceiptModal}
+          onClose={() => setShowReceiptModal(false)}
+          orderNumber={bookedOrderNumber || 'SMX-2026-LIVE'}
+          deviceName={`${sellState.brandName} ${sellState.modelName}`.trim()}
+          storage={sellState.storage}
+          imei={sellState.deviceVerification?.imei || undefined}
+          sellerName={name}
+          sellerPhone={phone}
+          sellerAddress={`${address}${pinCode ? `, ${pinCode}` : ''}`}
+          amount={price}
+          paymentMode={`${paymentMethod} Instant Transfer`}
+        />
       </div>
     );
   }
