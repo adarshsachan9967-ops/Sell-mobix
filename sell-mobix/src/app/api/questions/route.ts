@@ -319,15 +319,14 @@ export const defaultCategoryQuestions: Record<string, CategoryQuestion[]> = {
       ],
     },
     {
-      id: 'phone-biometrics',
+      id: 'phone-display-changed',
       categoryId: 'cat-smartphone',
-      question: 'FaceID, Fingerprint & TrueTone Active?',
-      subtext: 'Test biometric unlocking and true tone display calibration.',
+      question: 'Has the display been changed?',
+      subtext: 'Let us know if the original screen was ever replaced.',
       active: true,
       options: [
-        { id: 'opt-pbio-1', label: 'FaceID / Fingerprint & TrueTone 100% Working', sublabel: 'Instant biometric recognition', adj: 1000 },
-        { id: 'opt-pbio-2', label: 'TrueTone Inactive (Display Replaced)', sublabel: 'Non-OEM display calibration', adj: -2000 },
-        { id: 'opt-pbio-3', label: 'FaceID / Fingerprint Hardware Failure', sublabel: 'Biometric hardware sensor unavailable', adj: -4500 },
+        { id: 'opt-pdisp-no', label: 'No, Original Display', sublabel: 'Factory original screen', adj: 0 },
+        { id: 'opt-pdisp-yes', label: 'Yes, Display Changed', sublabel: 'Screen replaced previously', adj: -4000 },
       ],
     },
     {
@@ -340,17 +339,6 @@ export const defaultCategoryQuestions: Record<string, CategoryQuestion[]> = {
         { id: 'opt-pcon-1', label: 'All Wireless & Stereo Speakers Loud & Crisp', sublabel: 'Full signal on cellular & Wi-Fi', adj: 0 },
         { id: 'opt-pcon-2', label: 'Muffled Earpiece Speaker / Low Mic', sublabel: 'Minor dust or acoustic grille wear', adj: -1500 },
         { id: 'opt-pcon-3', label: 'No SIM Signal / Wi-Fi Greyed Out', sublabel: 'Baseband or wireless chip fault', adj: -8000 },
-      ],
-    },
-    {
-      id: 'phone-water',
-      categoryId: 'cat-smartphone',
-      question: 'Has the device ever had water exposure?',
-      subtext: 'Check SIM tray liquid contact indicator (LDI) or internal moisture.',
-      active: true,
-      options: [
-        { id: 'opt-pwat-1', label: 'No Water Damage (Never Submerged)', sublabel: 'Completely dry and clean', adj: 0 },
-        { id: 'opt-pwat-2', label: 'Yes, Water Contact / Red LDI Indicator', sublabel: 'Internal corrosion risk', adj: -12000 },
       ],
     },
     {

@@ -58,15 +58,6 @@ const defaultQuestions = [
     ],
   },
   {
-    id: 'q-water',
-    question: 'Has the device had water damage?',
-    subtext: 'Check if the device has ever been submerged or heavily wet.',
-    options: [
-      { id: 'q-water-no', label: 'No Water Damage', desc: 'Device has never been water damaged', adjustment: 0, icon: '✅', illustration: '✅', bulletPoints: ['No water exposure', 'No corrosion', 'All ports clean'] },
-      { id: 'q-water-yes', label: 'Yes, Water Damage', desc: 'Device was exposed to water', adjustment: -15000, icon: '💧', illustration: '💧', bulletPoints: ['Water damage present', 'Possible corrosion', 'May have internal damage'] },
-    ],
-  },
-  {
     id: 'q-charger',
     question: 'Do you have the original charger?',
     subtext: 'Original Apple/Samsung/OEM charger that came with the device.',
