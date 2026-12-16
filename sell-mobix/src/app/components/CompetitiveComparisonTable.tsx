@@ -48,13 +48,13 @@ export default function CompetitiveComparisonTable() {
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-green-50 border border-green-200 text-[#15803D] text-xs font-black uppercase tracking-wider mb-3">
-            <Sparkles size={13} className="text-[#16A34A]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-green-50 border border-green-200 text-[#c2410c] text-xs font-black uppercase tracking-wider mb-3">
+            <Sparkles size={13} className="text-[#ea580c]" />
             Honest Market Comparison
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0B2545] tracking-tight">
             Why Smart Customers Choose{' '}
-            <span className="bg-gradient-to-r from-[#15803D] to-[#65A30D] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#c2410c] to-[#f97316] bg-clip-text text-transparent">
               SellMobix
             </span>
           </h2>
@@ -66,11 +66,11 @@ export default function CompetitiveComparisonTable() {
         {/* 3-Column Modern Comparison Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch perspective-1000">
           {/* Card 1: SellMobix (Featured Navy & Green 3D Card) */}
-          <div className="card-3d rounded-3xl bg-gradient-to-br from-[#0B2545] via-[#0F3460] to-[#134E4A] text-white p-7 sm:p-8 shadow-2xl shadow-slate-900/20 border-2 border-[#16A34A] flex flex-col justify-between relative overflow-hidden">
+          <div className="card-3d rounded-3xl bg-gradient-to-br from-[#0B2545] via-[#0F3460] to-[#134E4A] text-white p-7 sm:p-8 shadow-2xl shadow-slate-900/20 border-2 border-[#ea580c] flex flex-col justify-between relative overflow-hidden">
             <div className="absolute -top-16 -right-16 w-48 h-48 bg-green-400/15 rounded-full blur-3xl pointer-events-none" />
             <div>
               <div className="flex items-center justify-between gap-2 mb-5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#16A34A] text-white text-[11px] font-black uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ea580c] text-white text-[11px] font-black uppercase tracking-wider">
                   <ShieldCheck size={13} /> Recommended
                 </span>
                 <span className="text-xs font-bold text-green-300">100% Verified</span>
@@ -84,7 +84,7 @@ export default function CompetitiveComparisonTable() {
               <ul className="space-y-4">
                 {sellMobixPoints.map((pt) => (
                   <li key={pt.title} className="flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-[#16A34A]/25 border border-[#4ADE80]/40 text-[#4ADE80] flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-6 h-6 rounded-full bg-[#ea580c]/25 border border-[#4ADE80]/40 text-[#4ADE80] flex items-center justify-center shrink-0 mt-0.5">
                       <Check size={14} strokeWidth={3} />
                     </span>
                     <div>
@@ -98,7 +98,7 @@ export default function CompetitiveComparisonTable() {
 
             <Link
               href="/sell-device-get-quote"
-              className="mt-8 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#15803D] to-[#65A30D] hover:from-[#166534] hover:to-[#4D7C0F] text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition-all"
+              className="mt-8 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#c2410c] to-[#f97316] hover:from-[#166534] hover:to-[#4D7C0F] text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition-all"
             >
               <span>Get Instant Quote</span>
               <ArrowRight size={16} />

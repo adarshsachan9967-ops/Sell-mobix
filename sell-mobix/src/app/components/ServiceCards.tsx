@@ -10,7 +10,7 @@ const services = [
   description: 'Get the highest price for your old smartphones, tablets, laptops & more in just a few minutes.',
   cta: 'Sell Now',
   href: '/sell-device-get-quote',
-  accent: '#16a34a',
+  accent: '#ea580c',
   bgClass: 'bg-primary/10',
   iconBg: 'bg-primary',
   imageSrc: "https://images.unsplash.com/photo-1605574931378-0be0786247c0",

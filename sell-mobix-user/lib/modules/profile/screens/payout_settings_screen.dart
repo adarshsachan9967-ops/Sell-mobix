@@ -77,7 +77,7 @@ class _PayoutSettingsScreenState extends State<PayoutSettingsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Payout details saved successfully!'),
-            backgroundColor: Color(0xFF059669),
+            backgroundColor: Color(0xFFEA580C),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -137,7 +137,7 @@ class _PayoutSettingsScreenState extends State<PayoutSettingsScreen> {
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF059669).withValues(alpha: 0.15),
+                      color: const Color(0xFFEA580C).withValues(alpha: 0.15),
                       blurRadius: 12,
                       offset: const Offset(0, 4),
                     ),
@@ -148,7 +148,7 @@ class _PayoutSettingsScreenState extends State<PayoutSettingsScreen> {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF059669).withValues(alpha: 0.2),
+                        color: const Color(0xFFEA580C).withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: const Icon(Icons.bolt_rounded, color: Color(0xFF34D399), size: 28),
@@ -195,12 +195,12 @@ class _PayoutSettingsScreenState extends State<PayoutSettingsScreen> {
                       decoration: InputDecoration(
                         hintText: 'e.g. 9876543210@upi or name@okhdfcbank',
                         hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontWeight: FontWeight.normal),
-                        prefixIcon: const Icon(Icons.qr_code_rounded, color: Color(0xFF059669), size: 20),
+                        prefixIcon: const Icon(Icons.qr_code_rounded, color: Color(0xFFEA580C), size: 20),
                         suffixIcon: ValueListenableBuilder<TextEditingValue>(
                           valueListenable: _upiController,
                           builder: (context, val, child) {
                             if (val.text.trim().isNotEmpty) {
-                              return const Icon(Icons.check_circle_rounded, color: Color(0xFF059669), size: 20);
+                              return const Icon(Icons.check_circle_rounded, color: Color(0xFFEA580C), size: 20);
                             }
                             return const SizedBox.shrink();
                           },
@@ -210,7 +210,7 @@ class _PayoutSettingsScreenState extends State<PayoutSettingsScreen> {
                         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
                         enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
-                        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF059669), width: 1.8)),
+                        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFEA580C), width: 1.8)),
                       ),
                     ),
                     const SizedBox(height: 10),
@@ -281,7 +281,7 @@ class _PayoutSettingsScreenState extends State<PayoutSettingsScreen> {
                         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
                         enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
-                        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF059669), width: 1.8)),
+                        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFEA580C), width: 1.8)),
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -298,7 +298,7 @@ class _PayoutSettingsScreenState extends State<PayoutSettingsScreen> {
                         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
                         enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
-                        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF059669), width: 1.8)),
+                        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFEA580C), width: 1.8)),
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -314,7 +314,7 @@ class _PayoutSettingsScreenState extends State<PayoutSettingsScreen> {
                         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
                         enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
-                        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF059669), width: 1.8)),
+                        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFEA580C), width: 1.8)),
                       ),
                     ),
                   ],
@@ -330,7 +330,7 @@ class _PayoutSettingsScreenState extends State<PayoutSettingsScreen> {
                 child: ElevatedButton(
                   onPressed: _isSaving ? null : _handleSave,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF059669),
+                    backgroundColor: const Color(0xFFEA580C),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     elevation: 0,
@@ -365,7 +365,7 @@ class _PayoutSettingsScreenState extends State<PayoutSettingsScreen> {
   Widget _buildSectionTitle(IconData icon, String title) {
     return Row(
       children: [
-        Icon(icon, size: 16, color: const Color(0xFF059669)),
+        Icon(icon, size: 16, color: const Color(0xFFEA580C)),
         const SizedBox(width: 8),
         Text(
           title,

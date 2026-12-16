@@ -183,7 +183,7 @@ class _SellMobixAuthScreenState extends State<SellMobixAuthScreen> {
                             child: Container(
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               decoration: BoxDecoration(
-                                color: !state.isRegister ? const Color(0xFF059669) : Colors.transparent,
+                                color: !state.isRegister ? const Color(0xFFEA580C) : Colors.transparent,
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Center(
@@ -210,7 +210,7 @@ class _SellMobixAuthScreenState extends State<SellMobixAuthScreen> {
                             child: Container(
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               decoration: BoxDecoration(
-                                color: state.isRegister ? const Color(0xFF059669) : Colors.transparent,
+                                color: state.isRegister ? const Color(0xFFEA580C) : Colors.transparent,
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Center(
@@ -323,7 +323,7 @@ class _SellMobixAuthScreenState extends State<SellMobixAuthScreen> {
                     height: 52,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF059669),
+                        backgroundColor: const Color(0xFFEA580C),
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                         elevation: 4,

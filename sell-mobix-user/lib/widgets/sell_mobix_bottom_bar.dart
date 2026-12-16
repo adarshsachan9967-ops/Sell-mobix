@@ -13,8 +13,8 @@ class SellMobixBottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      _BarItem(icon: Icons.home_rounded, outlineIcon: Icons.home_outlined, label: 'Home', activeColor: const Color(0xFF059669)),
-      _BarItem(icon: Icons.currency_rupee_rounded, outlineIcon: Icons.currency_rupee, label: 'Sell', activeColor: const Color(0xFF059669)),
+      _BarItem(icon: Icons.home_rounded, outlineIcon: Icons.home_outlined, label: 'Home', activeColor: const Color(0xFFEA580C)),
+      _BarItem(icon: Icons.currency_rupee_rounded, outlineIcon: Icons.currency_rupee, label: 'Sell', activeColor: const Color(0xFFEA580C)),
       _BarItem(icon: Icons.shopping_bag_rounded, outlineIcon: Icons.shopping_bag_outlined, label: 'Buy', activeColor: const Color(0xFF4F46E5)),
       _BarItem(icon: Icons.swap_horiz_rounded, outlineIcon: Icons.swap_horiz_outlined, label: 'Exchange', activeColor: const Color(0xFF7C3AED)),
       _BarItem(icon: Icons.person_rounded, outlineIcon: Icons.person_outline_rounded, label: 'Profile', activeColor: const Color(0xFF0F172A)),

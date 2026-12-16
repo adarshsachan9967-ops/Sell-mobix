@@ -28,7 +28,7 @@ export default function QuickActionHub() {
         </h2>
         <Link
           href="/sell-device-get-quote"
-          className="text-xs font-bold text-[#15803D] hover:text-[#0B2545] flex items-center gap-1"
+          className="text-xs font-bold text-[#c2410c] hover:text-[#0B2545] flex items-center gap-1"
         >
           View All <ArrowRight size={13} />
         </Link>
@@ -42,14 +42,14 @@ export default function QuickActionHub() {
             href={tile.href}
             className="group flex flex-col items-center text-center"
           >
-            <div className="w-full h-20 sm:h-24 rounded-xl sm:rounded-2xl bg-[#F0FDF4] group-hover:bg-[#DCFCE7] border border-[#DCFCE7] group-hover:border-[#16A34A] flex items-center justify-center p-2.5 overflow-hidden transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-md">
+            <div className="w-full h-20 sm:h-24 rounded-xl sm:rounded-2xl bg-[#fff7ed] group-hover:bg-[#ffedd5] border border-[#ffedd5] group-hover:border-[#ea580c] flex items-center justify-center p-2.5 overflow-hidden transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-md">
               <img
                 src={tile.img}
                 alt={tile.label}
                 className="max-h-full max-w-full w-auto h-auto object-contain group-hover:scale-110 transition-transform duration-300"
               />
             </div>
-            <span className="mt-1.5 text-[11px] sm:text-xs font-semibold text-[#0B2545] group-hover:text-[#15803D] leading-tight line-clamp-2">
+            <span className="mt-1.5 text-[11px] sm:text-xs font-semibold text-[#0B2545] group-hover:text-[#c2410c] leading-tight line-clamp-2">
               {tile.label}
             </span>
           </Link>

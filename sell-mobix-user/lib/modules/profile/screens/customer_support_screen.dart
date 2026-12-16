@@ -64,7 +64,7 @@ class CustomerSupportScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF059669).withValues(alpha: 0.15),
+                    color: const Color(0xFFEA580C).withValues(alpha: 0.15),
                     blurRadius: 12,
                     offset: const Offset(0, 4),
                   ),
@@ -76,7 +76,7 @@ class CustomerSupportScreen extends StatelessWidget {
                     width: 52,
                     height: 52,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF059669).withValues(alpha: 0.22),
+                      color: const Color(0xFFEA580C).withValues(alpha: 0.22),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.support_agent_rounded, color: Color(0xFF34D399), size: 30),
@@ -191,7 +191,7 @@ class CustomerSupportScreen extends StatelessWidget {
                     color: const Color(0xFFECFDF5),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Icon(Icons.quiz_rounded, color: Color(0xFF059669), size: 20),
+                  child: const Icon(Icons.quiz_rounded, color: Color(0xFFEA580C), size: 20),
                 ),
                 title: const Text(
                   'Browse Frequently Asked Questions',
@@ -222,7 +222,7 @@ class CustomerSupportScreen extends StatelessWidget {
               ),
               child: const Row(
                 children: [
-                  Icon(Icons.schedule_rounded, color: Color(0xFF059669), size: 22),
+                  Icon(Icons.schedule_rounded, color: Color(0xFFEA580C), size: 22),
                   SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -303,7 +303,7 @@ class CustomerSupportScreen extends StatelessWidget {
           ElevatedButton(
             onPressed: onTap,
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF059669),
+              backgroundColor: const Color(0xFFEA580C),
               foregroundColor: Colors.white,
               elevation: 0,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

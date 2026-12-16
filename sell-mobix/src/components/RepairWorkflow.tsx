@@ -66,7 +66,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       popular: true,
       image: '/assets/images/repair/screen.png',
       icon: Monitor,
-      accent: 'text-emerald-600 bg-emerald-50 border-emerald-200',
+      accent: 'text-orange-600 bg-orange-50 border-orange-200',
     },
     {
       id: 'battery',
@@ -174,7 +174,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       duration: '45 mins',
       warranty: '30 Days Warranty',
       icon: Sparkles,
-      accent: 'text-emerald-700 bg-emerald-50 border-emerald-200',
+      accent: 'text-orange-700 bg-orange-50 border-orange-200',
     },
   ],
   laptop: [
@@ -188,7 +188,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       popular: true,
       image: '/assets/images/repair/screen.png',
       icon: Monitor,
-      accent: 'text-emerald-600 bg-emerald-50 border-emerald-200',
+      accent: 'text-orange-600 bg-orange-50 border-orange-200',
     },
     {
       id: 'laptop-battery',
@@ -276,7 +276,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       warranty: '6 Months Warranty',
       popular: true,
       icon: Tablet,
-      accent: 'text-emerald-600 bg-emerald-50 border-emerald-200',
+      accent: 'text-orange-600 bg-orange-50 border-orange-200',
     },
     {
       id: 'tablet-battery',
@@ -323,7 +323,7 @@ const REPAIR_ISSUES_BY_GROUP: Record<string, RepairIssue[]> = {
       warranty: '3 Months Warranty',
       popular: true,
       icon: Camera,
-      accent: 'text-emerald-600 bg-emerald-50 border-emerald-200',
+      accent: 'text-orange-600 bg-orange-50 border-orange-200',
     },
     {
       id: 'shutter-unit',
@@ -528,13 +528,13 @@ export default function RepairWorkflow() {
   if (bookingId) {
     return (
       <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto w-full">
-        <div className="bg-white rounded-3xl border border-emerald-200 shadow-xl p-8 sm:p-10 text-center space-y-6">
-          <div className="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+        <div className="bg-white rounded-3xl border border-orange-200 shadow-xl p-8 sm:p-10 text-center space-y-6">
+          <div className="w-20 h-20 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center mx-auto">
             <CheckCircle2 size={42} />
           </div>
 
           <div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold uppercase tracking-wider mb-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-extrabold uppercase tracking-wider mb-3">
               <Sparkles size={13} /> Repair Booking Confirmed
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
@@ -567,7 +567,7 @@ export default function RepairWorkflow() {
             </div>
             <div className="pt-3 border-t border-slate-200 flex justify-between items-center">
               <span className="font-bold text-slate-700">Estimated Total</span>
-              <span className="text-xl font-black text-emerald-600">
+              <span className="text-xl font-black text-orange-600">
                 ₹{totalEstimate.toLocaleString('en-IN')}
               </span>
             </div>
@@ -576,7 +576,7 @@ export default function RepairWorkflow() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
             <Link
               href="/my-orders"
-              className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all"
+              className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all"
             >
               View My Orders
             </Link>
@@ -600,11 +600,11 @@ export default function RepairWorkflow() {
   return (
     <div className="w-full">
       {/* Hero Banner */}
-      <section className="bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-white py-10 sm:py-12 border-b border-slate-800">
+      <section className="bg-gradient-to-br from-slate-950 via-slate-900 to-orange-950 text-white py-10 sm:py-12 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="max-w-2xl space-y-2.5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs font-bold border border-orange-500/30">
                 <Wrench size={13} /> SELL MOBIX DOORSTEP REPAIR
               </div>
               <h1 className="text-3xl sm:text-4xl font-black tracking-tight">
@@ -616,10 +616,10 @@ export default function RepairWorkflow() {
             </div>
             <div className="flex flex-wrap gap-3 text-xs font-bold">
               <div className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/10 flex items-center gap-2">
-                <Clock size={15} className="text-emerald-400" /> 30–60 Min Repair
+                <Clock size={15} className="text-orange-400" /> 30–60 Min Repair
               </div>
               <div className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/10 flex items-center gap-2">
-                <ShieldCheck size={15} className="text-emerald-400" /> 6-Month Warranty
+                <ShieldCheck size={15} className="text-orange-400" /> 6-Month Warranty
               </div>
             </div>
           </div>
@@ -639,9 +639,9 @@ export default function RepairWorkflow() {
                     disabled={!isDone && !isActive}
                     className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                       isActive
-                        ? 'bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/25'
+                        ? 'bg-orange-500 text-slate-950 shadow-lg shadow-orange-500/25'
                         : isDone
-                        ? 'bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 cursor-pointer'
+                        ? 'bg-orange-500/20 text-orange-300 hover:bg-orange-500/30 cursor-pointer'
                         : 'bg-white/5 text-slate-400 cursor-not-allowed'
                     }`}
                   >
@@ -651,7 +651,7 @@ export default function RepairWorkflow() {
                     <span>{s.label}</span>
                   </button>
                   {idx < STEPS.length - 1 && (
-                    <div className={`h-0.5 w-6 sm:w-10 shrink-0 ${isDone ? 'bg-emerald-500' : 'bg-white/15'}`} />
+                    <div className={`h-0.5 w-6 sm:w-10 shrink-0 ${isDone ? 'bg-orange-500' : 'bg-white/15'}`} />
                   )}
                 </React.Fragment>
               );
@@ -679,7 +679,7 @@ export default function RepairWorkflow() {
                   key={part.label}
                   type="button"
                   onClick={() => handleSelectCategory('cat-smartphone')}
-                  className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#16A34A] p-4 shadow-xs hover:shadow-lg transition-all flex flex-col items-center justify-center gap-3 hover:-translate-y-1"
+                  className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#ea580c] p-4 shadow-xs hover:shadow-lg transition-all flex flex-col items-center justify-center gap-3 hover:-translate-y-1"
                 >
                   <div className="w-16 h-16 flex items-center justify-center">
                     <img
@@ -703,18 +703,18 @@ export default function RepairWorkflow() {
                   onClick={() => handleSelectCategory(cat.id)}
                   className={`group p-5 rounded-2xl border text-left transition-all hover:-translate-y-1 hover:shadow-lg ${
                     selectedCategoryId === cat.id
-                      ? 'bg-emerald-50/70 border-emerald-500 shadow-md'
-                      : 'bg-white border-slate-200 hover:border-emerald-400'
+                      ? 'bg-orange-50/70 border-orange-500 shadow-md'
+                      : 'bg-white border-slate-200 hover:border-orange-400'
                   }`}
                 >
                   <div className="w-14 h-14 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center mb-4 p-2">
                     <img src={cat.image} alt={cat.name} className="w-full h-full object-contain" />
                   </div>
-                  <h3 className="font-extrabold text-sm sm:text-base text-slate-900 group-hover:text-emerald-700">
+                  <h3 className="font-extrabold text-sm sm:text-base text-slate-900 group-hover:text-orange-700">
                     {cat.name.replace(/^Sell\s+/i, 'Repair ')}
                   </h3>
                   <p className="text-xs text-slate-500 mt-1 line-clamp-2">{cat.description}</p>
-                  <div className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
+                  <div className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-orange-700">
                     <span>Select</span>
                     <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -751,14 +751,14 @@ export default function RepairWorkflow() {
                   onClick={() => handleSelectBrand(b.id)}
                   className={`group p-5 rounded-2xl border bg-white flex flex-col items-center justify-center gap-3 transition-all hover:-translate-y-1 hover:shadow-lg ${
                     selectedBrandId === b.id
-                      ? 'border-emerald-500 bg-emerald-50/40 shadow-md'
-                      : 'border-slate-200 hover:border-emerald-400'
+                      ? 'border-orange-500 bg-orange-50/40 shadow-md'
+                      : 'border-slate-200 hover:border-orange-400'
                   }`}
                 >
                   <div className="w-16 h-16 flex items-center justify-center p-2">
                     <img src={b.logo} alt={b.name} className="max-w-full max-h-full object-contain" />
                   </div>
-                  <span className="font-extrabold text-sm text-slate-900 group-hover:text-emerald-700">
+                  <span className="font-extrabold text-sm text-slate-900 group-hover:text-orange-700">
                     {b.name}
                   </span>
                 </button>
@@ -793,7 +793,7 @@ export default function RepairWorkflow() {
                 value={modelSearch}
                 onChange={(e) => setModelSearch(e.target.value)}
                 placeholder={`Search ${selectedBrand?.name || ''} model...`}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-emerald-500"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-orange-500"
               />
             </div>
 
@@ -805,14 +805,14 @@ export default function RepairWorkflow() {
                   onClick={() => handleSelectModel(m.id)}
                   className={`group p-4 rounded-2xl border bg-white text-center transition-all hover:-translate-y-1 hover:shadow-lg flex flex-col items-center ${
                     selectedModelId === m.id
-                      ? 'border-emerald-500 bg-emerald-50/40 shadow-md'
-                      : 'border-slate-200 hover:border-emerald-400'
+                      ? 'border-orange-500 bg-orange-50/40 shadow-md'
+                      : 'border-slate-200 hover:border-orange-400'
                   }`}
                 >
                   <div className="w-24 h-24 flex items-center justify-center mb-3">
                     <img src={m.image} alt={m.name} className="max-w-full max-h-full object-contain" />
                   </div>
-                  <h3 className="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-emerald-700 line-clamp-2">
+                  <h3 className="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-orange-700 line-clamp-2">
                     {m.name}
                   </h3>
                 </button>
@@ -852,8 +852,8 @@ export default function RepairWorkflow() {
                       onClick={() => toggleIssue(issue.id)}
                       className={`relative p-5 rounded-2xl border-2 text-left transition-all flex flex-col justify-between gap-4 ${
                         isSelected
-                          ? 'border-emerald-600 bg-emerald-50/50 shadow-md'
-                          : 'border-slate-200 bg-white hover:border-emerald-300 hover:shadow-sm'
+                          ? 'border-orange-600 bg-orange-50/50 shadow-md'
+                          : 'border-slate-200 bg-white hover:border-orange-300 hover:shadow-sm'
                       }`}
                     >
                       {issue.popular && (
@@ -896,14 +896,14 @@ export default function RepairWorkflow() {
                               <Clock size={11} /> {issue.duration}
                             </span>
                             <span>•</span>
-                            <span className="text-emerald-700">{issue.warranty}</span>
+                            <span className="text-orange-700">{issue.warranty}</span>
                           </div>
                         </div>
 
                         <div
                           className={`w-7 h-7 rounded-full flex items-center justify-center border transition-colors ${
                             isSelected
-                              ? 'bg-emerald-600 border-emerald-600 text-white'
+                              ? 'bg-orange-600 border-orange-600 text-white'
                               : 'bg-slate-50 border-slate-300 text-transparent'
                           }`}
                         >
@@ -927,7 +927,7 @@ export default function RepairWorkflow() {
                   />
                 )}
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-600">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-orange-600">
                     Repair Summary
                   </div>
                   <h3 className="font-black text-base text-slate-900">
@@ -949,14 +949,14 @@ export default function RepairWorkflow() {
                     </div>
                   ))}
                   {comboDiscount > 0 && (
-                    <div className="flex items-center justify-between text-xs text-emerald-700 font-bold pt-2 border-t border-slate-100">
+                    <div className="flex items-center justify-between text-xs text-orange-700 font-bold pt-2 border-t border-slate-100">
                       <span>Multi-Issue Combo Discount (10%)</span>
                       <span>-₹{comboDiscount.toLocaleString('en-IN')}</span>
                     </div>
                   )}
                   <div className="flex items-center justify-between pt-3 border-t border-slate-200">
                     <span className="font-bold text-sm text-slate-900">Total Estimate</span>
-                    <span className="text-2xl font-black text-emerald-600">
+                    <span className="text-2xl font-black text-orange-600">
                       ₹{totalEstimate.toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -967,7 +967,7 @@ export default function RepairWorkflow() {
                 type="button"
                 disabled={selectedIssues.length === 0}
                 onClick={() => setStep(5)}
-                className="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-sm shadow-md flex items-center justify-center gap-2 transition-all"
+                className="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-sm shadow-md flex items-center justify-center gap-2 transition-all"
               >
                 <span>Continue to Doorstep Booking</span>
                 <ArrowRight size={16} />
@@ -1010,7 +1010,7 @@ export default function RepairWorkflow() {
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder="Enter your name"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-orange-500"
                     />
                   </div>
                 </div>
@@ -1024,7 +1024,7 @@ export default function RepairWorkflow() {
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
                       placeholder="10-digit mobile number"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-orange-500"
                     />
                   </div>
                 </div>
@@ -1041,7 +1041,7 @@ export default function RepairWorkflow() {
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
                       placeholder="House/Flat No, Building, Street, Area"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-orange-500"
                     />
                   </div>
                 </div>
@@ -1052,7 +1052,7 @@ export default function RepairWorkflow() {
                     value={pincode}
                     onChange={(e) => setPincode(e.target.value)}
                     placeholder="e.g. 560034"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-orange-500"
                   />
                 </div>
               </div>
@@ -1066,7 +1066,7 @@ export default function RepairWorkflow() {
                       type="date"
                       value={preferredDate}
                       onChange={(e) => setPreferredDate(e.target.value)}
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-orange-500"
                     />
                   </div>
                 </div>
@@ -1075,7 +1075,7 @@ export default function RepairWorkflow() {
                   <select
                     value={timeSlot}
                     onChange={(e) => setTimeSlot(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-emerald-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-orange-500"
                   >
                     <option value="10:00 AM - 01:00 PM">10:00 AM - 01:00 PM</option>
                     <option value="01:00 PM - 04:00 PM">01:00 PM - 04:00 PM</option>
@@ -1091,14 +1091,14 @@ export default function RepairWorkflow() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Any color preference, passcode info, or landmark..."
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500"
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-orange-500"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition-all"
+                className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition-all"
               >
                 <Wrench size={16} />
                 <span>{submitting ? 'Confirming Booking...' : `Confirm Repair Booking (₹${totalEstimate.toLocaleString('en-IN')})`}</span>
@@ -1122,7 +1122,7 @@ export default function RepairWorkflow() {
                   </div>
                 ))}
                 {comboDiscount > 0 && (
-                  <div className="flex justify-between text-emerald-700 font-bold">
+                  <div className="flex justify-between text-orange-700 font-bold">
                     <span>Combo Discount (10%)</span>
                     <span>-₹{comboDiscount.toLocaleString('en-IN')}</span>
                   </div>
@@ -1130,11 +1130,11 @@ export default function RepairWorkflow() {
               </div>
               <div className="border-t border-slate-200 pt-3 flex justify-between items-center">
                 <span className="font-bold text-sm text-slate-900">Pay After Repair</span>
-                <span className="text-2xl font-black text-emerald-600">
+                <span className="text-2xl font-black text-orange-600">
                   ₹{totalEstimate.toLocaleString('en-IN')}
                 </span>
               </div>
-              <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200/70 text-[11px] font-semibold text-emerald-800 flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-orange-50 border border-orange-200/70 text-[11px] font-semibold text-orange-800 flex items-center gap-2">
                 <ShieldCheck size={15} className="shrink-0" />
                 <span>Includes free doorstep visit &amp; 6-month replacement warranty.</span>
               </div>

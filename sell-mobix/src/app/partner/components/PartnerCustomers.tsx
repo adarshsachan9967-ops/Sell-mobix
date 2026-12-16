@@ -210,11 +210,11 @@ export default function PartnerCustomers({ onNavigate, partner }: { onNavigate?:
         <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Repeat Rate</span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
               <TrendingUp size={16} />
             </div>
           </div>
-          <p className="text-2xl font-black text-emerald-600">
+          <p className="text-2xl font-black text-orange-600">
             {customerList.length > 0 ? Math.round((repeatCount / customerList.length) * 100) : 0}%
           </p>
           <p className="text-xs text-gray-400 mt-0.5">{repeatCount} returning customers</p>
@@ -321,7 +321,7 @@ export default function PartnerCustomers({ onNavigate, partner }: { onNavigate?:
                   >
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-emerald-400 text-white font-black text-sm flex items-center justify-center flex-shrink-0 shadow-sm">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-orange-400 text-white font-black text-sm flex items-center justify-center flex-shrink-0 shadow-sm">
                           {cust.name.slice(0, 1).toUpperCase()}
                         </div>
                         <div>
@@ -355,7 +355,7 @@ export default function PartnerCustomers({ onNavigate, partner }: { onNavigate?:
                     <td className="px-4 py-4 max-w-[180px]">
                       <p className="text-xs font-bold text-gray-900 truncate">{cust.latestDevice}</p>
                       <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-md mt-0.5 capitalize ${
-                        cust.latestOrderType === 'sell' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' :
+                        cust.latestOrderType === 'sell' ? 'bg-orange-50 text-orange-700 border border-orange-200' :
                         cust.latestOrderType === 'buy' ? 'bg-blue-50 text-blue-700 border border-blue-200' :
                         'bg-purple-50 text-purple-700 border border-purple-200'
                       }`}>
@@ -376,11 +376,11 @@ export default function PartnerCustomers({ onNavigate, partner }: { onNavigate?:
                     <td className="px-4 py-4">
                       <span className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full ${
                         cust.status === 'vip' ? 'bg-purple-100 text-purple-800 border border-purple-200' :
-                        cust.status === 'active' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' :
+                        cust.status === 'active' ? 'bg-orange-100 text-orange-800 border border-orange-200' :
                         'bg-gray-100 text-gray-700'
                       }`}>
                         {cust.status === 'vip' && <Sparkles size={11} className="text-purple-600" />}
-                        {cust.status === 'active' && <CheckCircle2 size={11} className="text-emerald-600" />}
+                        {cust.status === 'active' && <CheckCircle2 size={11} className="text-orange-600" />}
                         {cust.status.toUpperCase()}
                       </span>
                     </td>
@@ -391,7 +391,7 @@ export default function PartnerCustomers({ onNavigate, partner }: { onNavigate?:
                           href={`https://wa.me/${cust.phone.replace(/[^0-9]/g, '')}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition-all shadow-sm"
+                          className="w-8 h-8 rounded-lg bg-orange-50 text-orange-600 hover:bg-orange-600 hover:text-white flex items-center justify-center transition-all shadow-sm"
                           title="WhatsApp Customer"
                         >
                           <MessageSquare size={14} />
@@ -481,9 +481,9 @@ export default function PartnerCustomers({ onNavigate, partner }: { onNavigate?:
                   <p className="text-xs text-gray-500 font-semibold">Total Orders Fulfilled</p>
                   <p className="text-2xl font-black text-primary mt-1">{selectedCustomer.orderCount}</p>
                 </div>
-                <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+                <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200 text-center">
                   <p className="text-xs text-gray-500 font-semibold">Cumulative Payout / Spend</p>
-                  <p className="text-2xl font-black text-emerald-700 mt-1">₹{selectedCustomer.totalSpent.toLocaleString('en-IN')}</p>
+                  <p className="text-2xl font-black text-orange-700 mt-1">₹{selectedCustomer.totalSpent.toLocaleString('en-IN')}</p>
                 </div>
               </div>
 
@@ -506,7 +506,7 @@ export default function PartnerCustomers({ onNavigate, partner }: { onNavigate?:
                       <div className="text-right">
                         <p className="text-xs font-black text-gray-900">₹{(ord.finalPrice || ord.quotedPrice).toLocaleString('en-IN')}</p>
                         <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-md mt-0.5 capitalize ${
-                          ord.status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-50 text-blue-700'
+                          ord.status === 'completed' ? 'bg-orange-100 text-orange-800' : 'bg-blue-50 text-blue-700'
                         }`}>
                           {ord.status.replace(/_/g, ' ')}
                         </span>
@@ -522,7 +522,7 @@ export default function PartnerCustomers({ onNavigate, partner }: { onNavigate?:
                   href={`https://wa.me/${selectedCustomer.phone.replace(/[^0-9]/g, '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-all"
+                  className="flex-1 py-3 bg-orange-600 hover:bg-orange-700 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-all"
                 >
                   <MessageSquare size={15} /> Message on WhatsApp
                 </a>

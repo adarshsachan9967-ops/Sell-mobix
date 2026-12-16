@@ -253,7 +253,7 @@ export default function LiveOrderTracker({
             <h2 className="text-xl font-black text-gray-900 flex items-center gap-2">
               {title}
               <span className={`inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full ${
-                isConnected ? 'bg-green-100 text-green-700' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                isConnected ? 'bg-green-100 text-green-700' : 'bg-orange-50 text-orange-700 border border-orange-200'
               }`}>
                 {isConnected ? <Wifi size={10} /> : <CheckCircle2 size={11} />}
                 {isConnected ? 'Live Supabase' : `Active (${orders.length} Tracked)`}

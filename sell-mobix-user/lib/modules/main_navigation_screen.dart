@@ -202,7 +202,7 @@ class _UserMainNavigationScreenState extends State<UserMainNavigationScreen> {
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
                         colors: [
-                          Color(0xFF059669),
+                          Color(0xFFEA580C),
                           Color(0xFF10B981),
                         ],
                         begin: Alignment.bottomLeft,
@@ -212,7 +212,7 @@ class _UserMainNavigationScreenState extends State<UserMainNavigationScreen> {
                       boxShadow: [
                         BoxShadow(
                           color:
-                              const Color(0xFF059669).withValues(alpha: 0.35),
+                              const Color(0xFFEA580C).withValues(alpha: 0.35),
                           blurRadius: 10,
                           offset: const Offset(0, 3),
                         ),

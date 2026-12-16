@@ -91,7 +91,7 @@ export default function CustomerFooter() {
             </div>
 
             <div className="flex items-center gap-3 justify-center md:justify-start">
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-600 shrink-0">
                 <Truck size={20} />
               </div>
               <div>
@@ -160,16 +160,16 @@ export default function CustomerFooter() {
 
             {/* Social Icons */}
             <div className="flex items-center gap-2.5">
-              <a href="https://facebook.com/sellmobix" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-[#0B2545] hover:bg-[#15803D] flex items-center justify-center text-white transition-all hover:-translate-y-0.5" aria-label="Facebook">
+              <a href="https://facebook.com/sellmobix" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-[#0B2545] hover:bg-[#c2410c] flex items-center justify-center text-white transition-all hover:-translate-y-0.5" aria-label="Facebook">
                 <FacebookIcon size={14} />
               </a>
-              <a href="https://twitter.com/sellmobix" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-[#0B2545] hover:bg-[#15803D] flex items-center justify-center text-white transition-all hover:-translate-y-0.5" aria-label="Twitter">
+              <a href="https://twitter.com/sellmobix" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-[#0B2545] hover:bg-[#c2410c] flex items-center justify-center text-white transition-all hover:-translate-y-0.5" aria-label="Twitter">
                 <TwitterIcon size={14} />
               </a>
-              <a href="https://instagram.com/sellmobix" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-[#0B2545] hover:bg-[#15803D] flex items-center justify-center text-white transition-all hover:-translate-y-0.5" aria-label="Instagram">
+              <a href="https://instagram.com/sellmobix" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-[#0B2545] hover:bg-[#c2410c] flex items-center justify-center text-white transition-all hover:-translate-y-0.5" aria-label="Instagram">
                 <InstagramIcon size={14} />
               </a>
-              <a href="https://youtube.com/sellmobix" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-[#0B2545] hover:bg-[#15803D] flex items-center justify-center text-white transition-all hover:-translate-y-0.5" aria-label="YouTube">
+              <a href="https://youtube.com/sellmobix" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-[#0B2545] hover:bg-[#c2410c] flex items-center justify-center text-white transition-all hover:-translate-y-0.5" aria-label="YouTube">
                 <YoutubeIcon size={14} />
               </a>
             </div>
@@ -186,7 +186,7 @@ export default function CustomerFooter() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-xs font-medium text-slate-600 hover:text-[#15803D] transition-colors block leading-relaxed"
+                      className="text-xs font-medium text-slate-600 hover:text-[#c2410c] transition-colors block leading-relaxed"
                     >
                       {link.label}
                     </Link>
@@ -206,7 +206,7 @@ export default function CustomerFooter() {
             {popularCities.map((city) => (
               <span
                 key={city}
-                className="px-3 py-1 rounded-lg bg-white border border-slate-200 text-[#0B2545] font-semibold hover:border-[#16A34A] hover:text-[#15803D] hover:bg-green-50/50 transition-all cursor-default"
+                className="px-3 py-1 rounded-lg bg-white border border-slate-200 text-[#0B2545] font-semibold hover:border-[#ea580c] hover:text-[#c2410c] hover:bg-green-50/50 transition-all cursor-default"
               >
                 {city}
               </span>
@@ -218,10 +218,10 @@ export default function CustomerFooter() {
         <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p className="font-medium text-slate-600">© 2026 SellMobix Electronics Pvt. Ltd. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-4 sm:gap-6 font-medium">
-            <Link href="/privacy" className="hover:text-[#15803D] transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-[#15803D] transition-colors">Terms of Service</Link>
-            <Link href="/disclaimer" className="hover:text-[#15803D] transition-colors">Valuation Disclaimer</Link>
-            <Link href="/sitemap" className="hover:text-[#15803D] transition-colors">Sitemap</Link>
+            <Link href="/privacy" className="hover:text-[#c2410c] transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-[#c2410c] transition-colors">Terms of Service</Link>
+            <Link href="/disclaimer" className="hover:text-[#c2410c] transition-colors">Valuation Disclaimer</Link>
+            <Link href="/sitemap" className="hover:text-[#c2410c] transition-colors">Sitemap</Link>
           </div>
         </div>
       </div>

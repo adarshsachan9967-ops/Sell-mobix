@@ -186,7 +186,7 @@ export default function PartnerReports({ partner }: PartnerReportsProps = {}) {
         <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
           <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">Gross Transaction Value</p>
           <p className="text-2xl sm:text-3xl font-black text-gray-900 mt-1">₹{grossTransactionValue.toLocaleString('en-IN')}</p>
-          <div className="flex items-center gap-1 text-xs text-emerald-600 font-bold mt-2">
+          <div className="flex items-center gap-1 text-xs text-orange-600 font-bold mt-2">
             <TrendingUp size={13} />
             <span>{totalOrdersCount} live store orders</span>
           </div>
@@ -194,8 +194,8 @@ export default function PartnerReports({ partner }: PartnerReportsProps = {}) {
 
         <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
           <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">Net Partner Commission</p>
-          <p className="text-2xl sm:text-3xl font-black text-emerald-600 mt-1">₹{netCommission.toLocaleString('en-IN')}</p>
-          <div className="flex items-center gap-1 text-xs text-emerald-600 font-bold mt-2">
+          <p className="text-2xl sm:text-3xl font-black text-orange-600 mt-1">₹{netCommission.toLocaleString('en-IN')}</p>
+          <div className="flex items-center gap-1 text-xs text-orange-600 font-bold mt-2">
             <TrendingUp size={13} />
             <span>{commissionRate}% approved commission</span>
           </div>
@@ -229,7 +229,7 @@ export default function PartnerReports({ partner }: PartnerReportsProps = {}) {
               <h3 className="font-bold text-gray-900">Weekly Payout Flow</h3>
               <p className="text-xs text-gray-400">Daily store transaction volume (INR)</p>
             </div>
-            <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-100">
+            <span className="text-xs font-bold text-orange-700 bg-orange-50 px-2.5 py-1 rounded-lg border border-orange-100">
               Avg ₹{(avgDailyRevenue / 1000).toFixed(1)}k/day
             </span>
           </div>
@@ -237,15 +237,15 @@ export default function PartnerReports({ partner }: PartnerReportsProps = {}) {
             <AreaChart data={weeklyRevenue}>
               <defs>
                 <linearGradient id="partnerRevGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#16a34a" stopOpacity={0.25} />
-                  <stop offset="95%" stopColor="#16a34a" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#ea580c" stopOpacity={0.25} />
+                  <stop offset="95%" stopColor="#ea580c" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
               <XAxis dataKey="day" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={(v) => `₹${v / 1000}k`} />
               <Tooltip formatter={(v: number) => [`₹${v.toLocaleString('en-IN')}`, 'Daily Volume']} />
-              <Area type="monotone" dataKey="revenue" stroke="#16a34a" strokeWidth={3} fill="url(#partnerRevGrad)" dot={{ fill: '#16a34a', r: 4 }} />
+              <Area type="monotone" dataKey="revenue" stroke="#ea580c" strokeWidth={3} fill="url(#partnerRevGrad)" dot={{ fill: '#ea580c', r: 4 }} />
             </AreaChart>
           </ResponsiveContainer>
         </div>

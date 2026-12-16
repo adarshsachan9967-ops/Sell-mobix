@@ -97,7 +97,7 @@ export default function OrderCallModal({
 
         {/* Ambient Ringing Glow */}
         {callState === 'calling' && (
-          <div className="absolute inset-0 bg-emerald-500/10 pointer-events-none animate-pulse" />
+          <div className="absolute inset-0 bg-orange-500/10 pointer-events-none animate-pulse" />
         )}
 
         {/* Contact Avatar */}
@@ -105,16 +105,16 @@ export default function OrderCallModal({
           <div
             className={`w-20 h-20 rounded-3xl flex items-center justify-center text-2xl font-black shadow-lg transition-all duration-300 ${
               callState === 'connected'
-                ? 'bg-gradient-to-tr from-emerald-500 to-teal-600 text-white ring-4 ring-emerald-500/30'
+                ? 'bg-gradient-to-tr from-orange-500 to-amber-600 text-white ring-4 ring-orange-500/30'
                 : callState === 'calling'
-                ? 'bg-emerald-600 text-white animate-bounce'
-                : 'bg-slate-800 border border-slate-700 text-emerald-400'
+                ? 'bg-orange-600 text-white animate-bounce'
+                : 'bg-slate-800 border border-slate-700 text-orange-400'
             }`}
           >
             {contactName ? contactName.charAt(0).toUpperCase() : 'C'}
           </div>
           {callState === 'connected' && (
-            <span className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-slate-900 flex items-center justify-center text-[10px]">
+            <span className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-orange-500 border-2 border-slate-900 flex items-center justify-center text-[10px]">
               ✓
             </span>
           )}
@@ -123,7 +123,7 @@ export default function OrderCallModal({
         {/* Contact Info */}
         <h3 className="text-lg font-black text-white tracking-tight">{contactName}</h3>
         <div className="flex items-center justify-center gap-1.5 mt-1 mb-2">
-          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-emerald-400 border border-slate-700">
+          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-orange-400 border border-slate-700">
             {contactRole}
           </span>
           {orderNumber && (
@@ -133,7 +133,7 @@ export default function OrderCallModal({
 
         {/* Phone number & quick copy */}
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/60 border border-slate-700/60 text-xs font-mono text-slate-200 mb-6">
-          <Phone size={13} className="text-emerald-400" />
+          <Phone size={13} className="text-orange-400" />
           <span>{contactPhone}</span>
           <button
             type="button"
@@ -141,7 +141,7 @@ export default function OrderCallModal({
             className="p-1 rounded-md hover:bg-slate-700 text-slate-400 hover:text-white transition-colors cursor-pointer"
             title="Copy Number"
           >
-            {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+            {copied ? <Check size={12} className="text-orange-400" /> : <Copy size={12} />}
           </button>
         </div>
 
@@ -149,12 +149,12 @@ export default function OrderCallModal({
         <div className="mb-6">
           {callState === 'calling' ? (
             <div className="space-y-1">
-              <p className="text-sm font-bold text-emerald-400 animate-pulse">Ringing handset...</p>
+              <p className="text-sm font-bold text-orange-400 animate-pulse">Ringing handset...</p>
               <p className="text-xs text-slate-400">Waiting for receiver to connect</p>
             </div>
           ) : callState === 'connected' ? (
             <div className="space-y-1">
-              <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-400">Call Connected</p>
+              <p className="text-xs font-extrabold uppercase tracking-widest text-orange-400">Call Connected</p>
               <p className="text-2xl font-black font-mono text-white">{formatTimer(callDuration)}</p>
             </div>
           ) : callState === 'ended' ? (
@@ -173,7 +173,7 @@ export default function OrderCallModal({
               {/* Direct Phone App Call */}
               <a
                 href={`tel:${cleanPhone}`}
-                className="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-600/30 cursor-pointer"
+                className="w-full py-3 px-4 rounded-2xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-black flex items-center justify-center gap-2 transition-all shadow-lg shadow-orange-600/30 cursor-pointer"
               >
                 <PhoneCall size={16} />
                 <span>Dial Now (+91 {cleanPhone.slice(-10)})</span>
@@ -185,7 +185,7 @@ export default function OrderCallModal({
                 onClick={handleStartInAppCall}
                 className="w-full py-2.5 px-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer border border-slate-700"
               >
-                <Volume2 size={15} className="text-emerald-400" />
+                <Volume2 size={15} className="text-orange-400" />
                 <span>Connect In-App Audio Call</span>
               </button>
             </>

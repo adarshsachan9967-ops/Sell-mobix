@@ -414,7 +414,7 @@ class _ExchangeSelectOldStepState extends State<ExchangeSelectOldStep> {
                           Text(
                             formatCurrency(base),
                             style: const TextStyle(
-                              color: Color(0xFF059669),
+                              color: Color(0xFFEA580C),
                               fontSize: 12.5,
                               fontWeight: FontWeight.w800,
                             ),

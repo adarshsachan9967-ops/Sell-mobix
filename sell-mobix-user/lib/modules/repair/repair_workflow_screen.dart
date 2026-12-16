@@ -31,7 +31,7 @@ const List<RepairIssueItem> _kRepairIssues = [
     price: 3499,
     duration: '45 mins',
     icon: Icons.phone_android_rounded,
-    color: Color(0xFF00B5A3),
+    color: Color(0xFFEA580C),
   ),
   RepairIssueItem(
     id: 'battery',
@@ -67,7 +67,7 @@ const List<RepairIssueItem> _kRepairIssues = [
     price: 999,
     duration: '30 mins',
     icon: Icons.volume_up_rounded,
-    color: Color(0xFF059669),
+    color: Color(0xFFEA580C),
   ),
   RepairIssueItem(
     id: 'board',
@@ -95,7 +95,7 @@ class RepairWorkflowScreen extends StatefulWidget {
 }
 
 class _RepairWorkflowScreenState extends State<RepairWorkflowScreen> {
-  int _step = 0; // 0: Brand & Model, 1: Issues, 2: Booking
+  int _step = 0; // 0: Category, 1: Brand, 2: Model, 3: Issues, 4: Booking
   String _selectedCategory = 'Smartphones';
   String _selectedBrand = 'Apple';
   final TextEditingController _modelCtrl = TextEditingController();
@@ -221,7 +221,7 @@ class _RepairWorkflowScreenState extends State<RepairWorkflowScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const tealPrimary = Color(0xFF16A34A);
+    const tealPrimary = Color(0xFFEA580C);
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
@@ -242,14 +242,14 @@ class _RepairWorkflowScreenState extends State<RepairWorkflowScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: const Color(0xFFD1FAE5)),
+                    border: Border.all(color: const Color(0xFFFFEDD5)),
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const CircleAvatar(
                         radius: 34,
-                        backgroundColor: Color(0xFFD1FAE5),
+                        backgroundColor: Color(0xFFFFEDD5),
                         child: Icon(Icons.check_circle_rounded, color: tealPrimary, size: 42),
                       ),
                       const SizedBox(height: 16),
@@ -286,14 +286,18 @@ class _RepairWorkflowScreenState extends State<RepairWorkflowScreen> {
               children: [
                 Container(
                   color: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   child: Row(
                     children: [
-                      _stepPill(0, '1. Device'),
-                      const SizedBox(width: 8),
-                      _stepPill(1, '2. Issues'),
-                      const SizedBox(width: 8),
-                      _stepPill(2, '3. Book'),
+                      _stepPill(0, '1. Cat'),
+                      const SizedBox(width: 4),
+                      _stepPill(1, '2. Brand'),
+                      const SizedBox(width: 4),
+                      _stepPill(2, '3. Model'),
+                      const SizedBox(width: 4),
+                      _stepPill(3, '4. Issue'),
+                      const SizedBox(width: 4),
+                      _stepPill(4, '5. Book'),
                     ],
                   ),
                 ),
@@ -301,10 +305,14 @@ class _RepairWorkflowScreenState extends State<RepairWorkflowScreen> {
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(16),
                     child: _step == 0
-                        ? _buildDeviceStep(tealPrimary)
+                        ? _buildCategoryStep(tealPrimary)
                         : _step == 1
-                            ? _buildIssuesStep(tealPrimary)
-                            : _buildBookingStep(tealPrimary),
+                            ? _buildBrandStep(tealPrimary)
+                            : _step == 2
+                                ? _buildModelStep(tealPrimary)
+                                : _step == 3
+                                    ? _buildIssuesStep(tealPrimary)
+                                    : _buildBookingStep(tealPrimary),
                   ),
                 ),
               ],
@@ -322,9 +330,9 @@ class _RepairWorkflowScreenState extends State<RepairWorkflowScreen> {
           padding: const EdgeInsets.symmetric(vertical: 8),
           decoration: BoxDecoration(
             color: active
-                ? const Color(0xFF00B5A3)
+                ? const Color(0xFFEA580C)
                 : done
-                    ? const Color(0xFFE6FFFA)
+                    ? const Color(0xFFFFF7ED)
                     : const Color(0xFFF1F5F9),
             borderRadius: BorderRadius.circular(10),
           ),
@@ -332,12 +340,12 @@ class _RepairWorkflowScreenState extends State<RepairWorkflowScreen> {
           child: Text(
             label,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 11,
               fontWeight: FontWeight.w800,
               color: active
                   ? Colors.white
                   : done
-                      ? const Color(0xFF0F766E)
+                      ? const Color(0xFFC2410C)
                       : const Color(0xFF64748B),
             ),
           ),
@@ -346,61 +354,136 @@ class _RepairWorkflowScreenState extends State<RepairWorkflowScreen> {
     );
   }
 
-  Widget _buildDeviceStep(Color teal) {
-    final brands = _brandsByCategory[_selectedCategory] ?? [];
-    final models = _popularModels[_selectedBrand] ?? [];
+  Widget _buildCategoryStep(Color accent) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Category', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
+        const Text('1. Select Device Category', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 17)),
+        const SizedBox(height: 4),
+        const Text('Choose the type of device you want repaired.', style: TextStyle(color: Color(0xFF64748B), fontSize: 13)),
+        const SizedBox(height: 16),
+        GridView.count(
+          crossAxisCount: 2,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 12,
+          crossAxisSpacing: 12,
+          childAspectRatio: 1.35,
           children: _brandsByCategory.keys.map((cat) {
             final selected = _selectedCategory == cat;
-            return ChoiceChip(
-              label: Text(cat),
-              selected: selected,
-              selectedColor: teal.withValues(alpha: 0.18),
-              onSelected: (_) {
+            final icon = cat == 'Laptops'
+                ? Icons.laptop_mac_rounded
+                : cat == 'Tablets'
+                    ? Icons.tablet_mac_rounded
+                    : cat == 'Cameras'
+                        ? Icons.camera_alt_rounded
+                        : Icons.smartphone_rounded;
+            return InkWell(
+              onTap: () {
                 setState(() {
                   _selectedCategory = cat;
                   _selectedBrand = (_brandsByCategory[cat] ?? ['Apple']).first;
+                  _step = 1;
+                });
+              },
+              borderRadius: BorderRadius.circular(16),
+              child: Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: selected ? const Color(0xFFFFF7ED) : Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: selected ? accent : const Color(0xFFE2E8F0),
+                    width: selected ? 2 : 1,
+                  ),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(icon, size: 32, color: selected ? accent : const Color(0xFF0B2545)),
+                    const SizedBox(height: 8),
+                    Text(cat, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
+                  ],
+                ),
+              ),
+            );
+          }).toList(),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildBrandStep(Color accent) {
+    final brands = _brandsByCategory[_selectedCategory] ?? [];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('2. Select $_selectedCategory Brand', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 17)),
+            TextButton(
+              onPressed: () => setState(() => _step = 0),
+              child: const Text('Change Category'),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: brands.map((b) {
+            final selected = _selectedBrand == b;
+            return ChoiceChip(
+              label: Text(b, style: TextStyle(fontWeight: FontWeight.w700, color: selected ? accent : const Color(0xFF0B2545))),
+              selected: selected,
+              selectedColor: accent.withValues(alpha: 0.16),
+              onSelected: (_) {
+                setState(() {
+                  _selectedBrand = b;
+                  final firstModel = (_popularModels[b] ?? []).isNotEmpty ? _popularModels[b]!.first : '';
+                  if (firstModel.isNotEmpty) _modelCtrl.text = firstModel;
+                  _step = 2;
                 });
               },
             );
           }).toList(),
         ),
-        const SizedBox(height: 18),
-        const Text('Select Brand', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: brands.map((b) {
-            final selected = _selectedBrand == b;
-            return ChoiceChip(
-              label: Text(b),
-              selected: selected,
-              selectedColor: teal.withValues(alpha: 0.18),
-              onSelected: (_) => setState(() => _selectedBrand = b),
-            );
-          }).toList(),
+      ],
+    );
+  }
+
+  Widget _buildModelStep(Color accent) {
+    final models = _popularModels[_selectedBrand] ?? [];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('3. Select $_selectedBrand Model', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 17)),
+            TextButton(
+              onPressed: () => setState(() => _step = 1),
+              child: const Text('Change Brand'),
+            ),
+          ],
         ),
-        const SizedBox(height: 18),
-        const Text('Model Name', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
-        const SizedBox(height: 8),
+        const SizedBox(height: 12),
         if (models.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.only(bottom: 14),
             child: Wrap(
               spacing: 8,
-              runSpacing: 6,
+              runSpacing: 8,
               children: models.map((m) {
                 return ActionChip(
-                  label: Text(m, style: const TextStyle(fontSize: 12)),
-                  onPressed: () => setState(() => _modelCtrl.text = m),
+                  label: Text(m, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                  onPressed: () {
+                    setState(() {
+                      _modelCtrl.text = m;
+                      _step = 3;
+                    });
+                  },
                 );
               }).toList(),
             ),
@@ -419,12 +502,12 @@ class _RepairWorkflowScreenState extends State<RepairWorkflowScreen> {
           width: double.infinity,
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: teal,
+              backgroundColor: accent,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(vertical: 15),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
             ),
-            onPressed: () => setState(() => _step = 1),
+            onPressed: () => setState(() => _step = 3),
             child: const Text('Select Issues →', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
           ),
         ),
@@ -499,7 +582,7 @@ class _RepairWorkflowScreenState extends State<RepairWorkflowScreen> {
               padding: const EdgeInsets.symmetric(vertical: 15),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
             ),
-            onPressed: _selectedIssues.isEmpty ? null : () => setState(() => _step = 2),
+            onPressed: _selectedIssues.isEmpty ? null : () => setState(() => _step = 4),
             child: Text(
               'Continue • Estimate ₹$_totalPrice',
               style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),

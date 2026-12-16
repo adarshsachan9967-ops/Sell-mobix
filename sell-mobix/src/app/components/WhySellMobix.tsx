@@ -22,7 +22,7 @@ const reasons = [
     title: 'Objective AI Valuation',
     desc: 'Our dynamic pricing engine factors in current cosmetic grade, battery cycles, hardware health, and market liquidity to give you up to 25% higher value than offline shops.',
     badge: 'Best Market Price',
-    color: 'bg-emerald-50 text-emerald-600 border-emerald-200',
+    color: 'bg-orange-50 text-orange-600 border-orange-200',
   },
   {
     id: 'why-payment',
@@ -95,7 +95,7 @@ export default function WhySellMobix() {
     <section id="why-us" className="py-10 lg:py-16 bg-white relative overflow-hidden">
       {/* Subtle background decoration */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-10 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-10 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 relative">
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">

@@ -30,8 +30,8 @@ export default function UserWebHomePage() {
       {/* Quick Jump Bar to User Web Pages */}
       <nav className="bg-slate-900 text-slate-300 text-xs py-2 px-4 border-b border-slate-800 hidden md:block">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-6 font-medium overflow-x-auto">
-          <Link href="/user/sell-device" className="hover:text-emerald-400 flex items-center gap-1 transition-colors">
-            <Zap size={13} className="text-emerald-400" /> Sell Device (Instant Quote)
+          <Link href="/user/sell-device" className="hover:text-orange-400 flex items-center gap-1 transition-colors">
+            <Zap size={13} className="text-orange-400" /> Sell Device (Instant Quote)
           </Link>
           <Link href="/user/buy-refurbished" className="hover:text-blue-400 flex items-center gap-1 transition-colors">
             <ShoppingBag size={13} className="text-blue-400" /> Buy Refurbished Tech

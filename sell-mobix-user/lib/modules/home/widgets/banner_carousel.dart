@@ -147,7 +147,7 @@ class _SellMobixFullWidthBannerCarouselState extends State<SellMobixFullWidthBan
                 gradient: RadialGradient(
                   colors: [
                     const Color(0xFF10B981).withValues(alpha: 0.35),
-                    const Color(0xFF059669).withValues(alpha: 0.15),
+                    const Color(0xFFEA580C).withValues(alpha: 0.15),
                     Colors.transparent,
                   ],
                 ),
@@ -249,7 +249,7 @@ class _SellMobixFullWidthBannerCarouselState extends State<SellMobixFullWidthBan
                             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7.5),
                             decoration: BoxDecoration(
                               gradient: const LinearGradient(
-                                colors: [Color(0xFF059669), Color(0xFF10B981)],
+                                colors: [Color(0xFFEA580C), Color(0xFF10B981)],
                                 begin: Alignment.topLeft,
                                 end: Alignment.bottomRight,
                               ),

@@ -3446,7 +3446,7 @@ export function getOrderStatusColor(status: OrderStatus): string {
   switch (status) {
     case 'completed':
     case 'paid':
-      return 'text-emerald-600 bg-emerald-50 border-emerald-200';
+      return 'text-orange-600 bg-orange-50 border-orange-200';
     case 'pickup_scheduled':
     case 'assigned':
       return 'text-blue-600 bg-blue-50 border-blue-200';
@@ -3470,7 +3470,7 @@ export function getTypeColor(type: 'sell' | 'buy' | 'exchange' | 'repair' | 'ren
     case 'buy':
       return 'text-blue-600 bg-blue-50 border-blue-200';
     case 'exchange':
-      return 'text-emerald-600 bg-emerald-50 border-emerald-200';
+      return 'text-orange-600 bg-orange-50 border-orange-200';
     case 'repair':
       return 'text-amber-600 bg-amber-50 border-amber-200';
     case 'rent':

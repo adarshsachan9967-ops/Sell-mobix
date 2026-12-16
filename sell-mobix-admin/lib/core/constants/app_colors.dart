@@ -7,16 +7,16 @@ const String kBullet = '•';
 class AppColors {
   AppColors._();
 
-  // Core Brand Colors (Admin Control Suite)
-  static const Color primary = Color(0xFF7C3AED); // Royal Purple
-  static const Color primaryDark = Color(0xFF6D28D9);
-  static const Color primaryLight = Color(0xFFEDE9FE);
+  // Core Brand Colors (Sell Mobix Navy & Orange)
+  static const Color primary = Color(0xFFEA580C); // Vibrant Orange
+  static const Color primaryDark = Color(0xFFC2410C);
+  static const Color primaryLight = Color(0xFFFFEDD5);
 
-  static const Color secondary = Color(0xFF0F172A); // Dark Slate Command Center
-  static const Color secondaryLight = Color(0xFF1E293B);
+  static const Color secondary = Color(0xFF0B2545); // Deep Navy Command Center
+  static const Color secondaryLight = Color(0xFF133660);
 
-  static const Color accent = Color(0xFF2563EB); // Cobalt Blue
-  static const Color accentLight = Color(0xFFDBEAFE);
+  static const Color accent = Color(0xFFF97316); // Warm Orange Accent
+  static const Color accentLight = Color(0xFFFFF7ED);
 
   // Status & Utility Colors
   static const Color success = Color(0xFF10B981);

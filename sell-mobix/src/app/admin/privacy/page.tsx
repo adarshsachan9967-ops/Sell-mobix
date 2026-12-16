@@ -62,7 +62,7 @@ export default function AdminPrivacyPolicyPage() {
                 <span>Last Updated: {lastUpdated}</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-emerald-400" />
+                <CheckCircle2 size={14} className="text-orange-400" />
                 <span>Applicable to in.sellmobix.admin</span>
               </div>
               <div className="flex items-center gap-2">
@@ -88,7 +88,7 @@ export default function AdminPrivacyPolicyPage() {
                   <ul className="space-y-2 text-xs text-slate-300 font-medium">
                     <li><a href="#admin-scope" className="hover:text-purple-400 transition-colors block py-1">1. Scope &amp; Target Audience</a></li>
                     <li><a href="#operator-telemetry" className="hover:text-purple-400 transition-colors block py-1">2. Operator Telemetry &amp; Audit Logs</a></li>
-                    <li><a href="#rbac-governance" className="hover:text-purple-400 transition-colors block py-1 text-emerald-400 font-semibold">3. Role-Based Access Control (RBAC)</a></li>
+                    <li><a href="#rbac-governance" className="hover:text-purple-400 transition-colors block py-1 text-orange-400 font-semibold">3. Role-Based Access Control (RBAC)</a></li>
                     <li><a href="#customer-protection" className="hover:text-purple-400 transition-colors block py-1">4. Handling of Customer &amp; Partner Data</a></li>
                     <li><a href="#security-defense" className="hover:text-purple-400 transition-colors block py-1">5. Enterprise Security &amp; Encryption</a></li>
                     <li><a href="#legal-retention" className="hover:text-purple-400 transition-colors block py-1">6. Statutory Retention &amp; DPDP Act</a></li>
@@ -141,8 +141,8 @@ export default function AdminPrivacyPolicyPage() {
                 </div>
               </section>
 
-              <section id="rbac-governance" className="p-6 rounded-2xl bg-gradient-to-br from-emerald-950/30 via-slate-900 to-slate-900 border border-emerald-500/30 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/40">
+              <section id="rbac-governance" className="p-6 rounded-2xl bg-gradient-to-br from-orange-950/30 via-slate-900 to-slate-900 border border-orange-500/30 space-y-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs font-bold border border-orange-500/40">
                   <Lock size={14} />
                   ZERO TRUST &amp; LEAST PRIVILEGE
                 </div>
@@ -150,7 +150,7 @@ export default function AdminPrivacyPolicyPage() {
                 <p>
                   In compliance with ISO/IEC 27001 and DPDP Act 2023 principles:
                 </p>
-                <div className="p-4 rounded-xl bg-slate-950/60 border border-emerald-500/20 space-y-2 text-xs">
+                <div className="p-4 rounded-xl bg-slate-950/60 border border-orange-500/20 space-y-2 text-xs">
                   <ul className="list-disc list-inside space-y-1.5 text-slate-300">
                     <li><strong>Support Tier:</strong> Read-only access to customer contact coordinates and active shipment tracking details. No access to unmasked bank account numbers.</li>
                     <li><strong>Finance Tier:</strong> Access restricted to payout settlement approvals, GST ledger generation, and banking webhook verification.</li>

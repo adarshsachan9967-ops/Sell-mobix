@@ -19,7 +19,7 @@ export default function UserSellDevicePage() {
             User Home
           </Link>
           <ChevronRight size={12} />
-          <span className="text-emerald-400 font-semibold">Sell Device (Instant Quote)</span>
+          <span className="text-orange-400 font-semibold">Sell Device (Instant Quote)</span>
         </div>
       </div>
 
@@ -27,7 +27,7 @@ export default function UserSellDevicePage() {
         <Suspense
           fallback={
             <div className="min-h-[50vh] flex flex-col items-center justify-center gap-3">
-              <div className="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-10 h-10 border-4 border-orange-500 border-t-transparent rounded-full animate-spin"></div>
               <p className="text-xs font-semibold text-slate-500">Loading device valuation workflow...</p>
             </div>
           }

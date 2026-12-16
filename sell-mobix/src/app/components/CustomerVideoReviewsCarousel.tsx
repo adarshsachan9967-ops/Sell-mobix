@@ -60,13 +60,13 @@ export default function CustomerVideoReviewsCarousel() {
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-green-50 border border-green-200 text-xs font-black uppercase tracking-wider text-[#15803D] mb-3">
-            <Sparkles size={13} className="text-[#16A34A]" />
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-green-50 border border-green-200 text-xs font-black uppercase tracking-wider text-[#c2410c] mb-3">
+            <Sparkles size={13} className="text-[#ea580c]" />
             <span>Customer Testimonials</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0B2545] tracking-tight">
             Loved by{' '}
-            <span className="bg-gradient-to-r from-[#15803D] to-[#65A30D] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#c2410c] to-[#f97316] bg-clip-text text-transparent">
               Happy Customers
             </span>
           </h2>
@@ -80,10 +80,10 @@ export default function CustomerVideoReviewsCarousel() {
           {testimonials.map((item) => (
             <div
               key={item.id}
-              className="card-3d rounded-3xl bg-white border border-slate-200/90 hover:border-[#16A34A] p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-green-900/10 flex flex-col justify-between gap-5"
+              className="card-3d rounded-3xl bg-white border border-slate-200/90 hover:border-[#ea580c] p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-green-900/10 flex flex-col justify-between gap-5"
             >
               <div className="space-y-4">
-                <div className="w-9 h-9 rounded-xl bg-green-50 border border-green-200/80 flex items-center justify-center text-[#15803D]">
+                <div className="w-9 h-9 rounded-xl bg-green-50 border border-green-200/80 flex items-center justify-center text-[#c2410c]">
                   <Quote size={18} />
                 </div>
                 <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed font-medium">
@@ -95,7 +95,7 @@ export default function CustomerVideoReviewsCarousel() {
                 <img
                   src={item.photo}
                   alt={item.name}
-                  className="w-12 h-12 rounded-full object-cover border-2 border-[#16A34A]/30 shrink-0"
+                  className="w-12 h-12 rounded-full object-cover border-2 border-[#ea580c]/30 shrink-0"
                 />
                 <h3 className="font-black text-base text-[#0B2545]">{item.name}</h3>
               </div>

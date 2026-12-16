@@ -163,10 +163,10 @@ class _DeviceImeiVerificationSheetState extends State<DeviceImeiVerificationShee
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF059669).withValues(alpha: 0.1),
+                    color: const Color(0xFFEA580C).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Icon(Icons.verified_outlined, color: Color(0xFF059669), size: 22),
+                  child: const Icon(Icons.verified_outlined, color: Color(0xFFEA580C), size: 22),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -207,7 +207,7 @@ class _DeviceImeiVerificationSheetState extends State<DeviceImeiVerificationShee
                         labelText: 'Device IMEI (15 Digits)',
                         hintText: 'e.g. 356987102938475',
                         labelStyle: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
-                        prefixIcon: const Icon(Icons.phone_android, size: 20, color: Color(0xFF059669)),
+                        prefixIcon: const Icon(Icons.phone_android, size: 20, color: Color(0xFFEA580C)),
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -215,7 +215,7 @@ class _DeviceImeiVerificationSheetState extends State<DeviceImeiVerificationShee
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Color(0xFF059669), width: 1.5),
+                          borderSide: const BorderSide(color: Color(0xFFEA580C), width: 1.5),
                         ),
                       ),
                       validator: (val) {
@@ -254,7 +254,7 @@ class _DeviceImeiVerificationSheetState extends State<DeviceImeiVerificationShee
                       height: 48,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF059669),
+                          backgroundColor: const Color(0xFFEA580C),
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         ),
@@ -276,7 +276,7 @@ class _DeviceImeiVerificationSheetState extends State<DeviceImeiVerificationShee
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF0FDF4),
+                  color: const Color(0xFFFFF7ED),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: const Color(0xFF86EFAC)),
                 ),
@@ -285,7 +285,7 @@ class _DeviceImeiVerificationSheetState extends State<DeviceImeiVerificationShee
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.check_circle, color: Color(0xFF16A34A), size: 24),
+                        const Icon(Icons.check_circle, color: Color(0xFFEA580C), size: 24),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Column(
@@ -297,7 +297,7 @@ class _DeviceImeiVerificationSheetState extends State<DeviceImeiVerificationShee
                               ),
                               Text(
                                 'Diagnostic Report: ${_report!.status}',
-                                style: const TextStyle(fontSize: 11, color: Color(0xFF15803D), fontWeight: FontWeight.w600),
+                                style: const TextStyle(fontSize: 11, color: Color(0xFFC2410C), fontWeight: FontWeight.w600),
                               ),
                             ],
                           ),

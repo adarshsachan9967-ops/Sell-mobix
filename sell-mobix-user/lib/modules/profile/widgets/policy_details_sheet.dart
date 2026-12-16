@@ -25,7 +25,7 @@ class PolicyDetailsSheet extends StatelessWidget {
         title: 'Warranty & Data Protection Policy',
         subtitle: 'DoD 5220.22-M Certified Wipe & Warranty Terms',
         icon: Icons.verified_user_outlined,
-        iconColor: Color(0xFF059669),
+        iconColor: Color(0xFFEA580C),
         sections: [
           {
             'title': 'DoD 5220.22-M Data Sanitization Standard',

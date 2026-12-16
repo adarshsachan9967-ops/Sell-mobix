@@ -163,9 +163,9 @@ class _SellMobixUserAppState extends State<SellMobixUserApp> {
           useMaterial3: true,
           fontFamily: 'Roboto',
           colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFF059669), // Sell Mobix Emerald
-            primary: const Color(0xFF059669),
-            secondary: const Color(0xFF4F46E5), // Electric Indigo
+            seedColor: const Color(0xFFEA580C), // Sell Mobix Orange
+            primary: const Color(0xFFEA580C),
+            secondary: const Color(0xFF0B2545), // Sell Mobix Deep Navy
             surface: const Color(0xFFF8FAFC),
             brightness: Brightness.light,
           ),
@@ -191,14 +191,14 @@ class _SellMobixUserAppState extends State<SellMobixUserApp> {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(color: Color(0xFF059669), width: 1.8),
+              borderSide: const BorderSide(color: Color(0xFFEA580C), width: 1.8),
             ),
             hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
           ),
           elevatedButtonTheme: ElevatedButtonThemeData(
             style: ElevatedButton.styleFrom(
               elevation: 0,
-              backgroundColor: const Color(0xFF059669),
+              backgroundColor: const Color(0xFFEA580C),
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
@@ -206,7 +206,7 @@ class _SellMobixUserAppState extends State<SellMobixUserApp> {
             ),
           ),
           appBarTheme: const AppBarTheme(
-            backgroundColor: Color(0xFF0F172A),
+            backgroundColor: Color(0xFF0B2545),
             foregroundColor: Colors.white,
             elevation: 0,
           ),

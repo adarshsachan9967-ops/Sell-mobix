@@ -147,9 +147,9 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
   return (
     <div className="space-y-6 w-full">
       {/* ─── HERO EXECUTIVE OPERATIONS CARD ─────────────────────────────────── */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-600 via-primary to-teal-700 text-white shadow-xl p-6 sm:p-8">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-orange-600 via-primary to-amber-700 text-white shadow-xl p-6 sm:p-8">
         <div className="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/3 -mb-10 w-48 h-48 bg-emerald-400/20 rounded-full blur-xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/3 -mb-10 w-48 h-48 bg-orange-400/20 rounded-full blur-xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           {/* Agent info */}
@@ -162,11 +162,11 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
                   className="w-18 h-18 sm:w-20 sm:h-20 rounded-3xl object-cover border-4 border-white/20 shadow-lg" 
                 />
               ) : (
-                <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-3xl bg-white text-emerald-700 font-black text-2xl flex items-center justify-center shadow-lg">
+                <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-3xl bg-white text-orange-700 font-black text-2xl flex items-center justify-center shadow-lg">
                   {agent?.name?.[0] || 'D'}
                 </div>
               )}
-              <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-400 border-3 border-white flex items-center justify-center">
+              <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-orange-400 border-3 border-white flex items-center justify-center">
                 <CheckCircle2 size={13} className="text-white" />
               </div>
             </div>
@@ -178,7 +178,7 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
                   {agent?.vehicle || 'Two-Wheeler'} · {agent?.vehicleNumber || 'KA-01-AB-5566'}
                 </span>
               </div>
-              <p className="text-emerald-100 text-xs sm:text-sm mt-0.5">
+              <p className="text-orange-100 text-xs sm:text-sm mt-0.5">
                 Assigned Zone: <strong>Delhi NCR & Gurgaon South</strong> · Active Fleet Executive
               </p>
 
@@ -188,8 +188,8 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
                   <span className="font-bold text-amber-200">{agent?.rating || '4.9'}</span>
                   <span className="text-white/60">({agent?.totalDeliveries || 840} completed)</span>
                 </div>
-                <div className="flex items-center gap-1 bg-black/20 backdrop-blur-xs px-2.5 py-1 rounded-xl text-emerald-200 font-bold">
-                  <ShieldCheck size={13} className="text-emerald-300" />
+                <div className="flex items-center gap-1 bg-black/20 backdrop-blur-xs px-2.5 py-1 rounded-xl text-orange-200 font-bold">
+                  <ShieldCheck size={13} className="text-orange-300" />
                   <span>KYC Verified & Insured</span>
                 </div>
               </div>
@@ -199,17 +199,17 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
           {/* Quick Stats in Hero */}
           <div className="grid grid-cols-3 gap-2 sm:gap-3 bg-black/20 backdrop-blur-md rounded-2xl p-3 sm:p-4 border border-white/10 flex-shrink-0">
             <div className="text-center px-2 sm:px-4">
-              <p className="text-xs text-emerald-200 font-bold uppercase tracking-wider">Pending</p>
+              <p className="text-xs text-orange-200 font-bold uppercase tracking-wider">Pending</p>
               <p className="text-xl sm:text-2xl font-black mt-0.5">{pendingPickups.length}</p>
               <span className="text-[10px] text-white/70">Pickups</span>
             </div>
             <div className="text-center px-2 sm:px-4 border-x border-white/15">
-              <p className="text-xs text-emerald-200 font-bold uppercase tracking-wider">In Transit</p>
+              <p className="text-xs text-orange-200 font-bold uppercase tracking-wider">In Transit</p>
               <p className="text-xl sm:text-2xl font-black mt-0.5">{inTransit.length}</p>
               <span className="text-[10px] text-white/70">Active</span>
             </div>
             <div className="text-center px-2 sm:px-4">
-              <p className="text-xs text-emerald-200 font-bold uppercase tracking-wider">Earned</p>
+              <p className="text-xs text-orange-200 font-bold uppercase tracking-wider">Earned</p>
               <p className="text-xl sm:text-2xl font-black mt-0.5 text-amber-300">₹{liveEarnings.toLocaleString('en-IN')}</p>
               <span className="text-[10px] text-white/70">Today</span>
             </div>
@@ -259,17 +259,17 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
         <div className="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Completed Today</span>
-            <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center font-bold">
               <CheckCircle size={20} />
             </div>
           </div>
           <div className="flex items-baseline gap-2">
             <p className="text-3xl font-black text-slate-900">{completedToday.length}</p>
-            <span className="text-xs text-emerald-600 font-bold">100% verified payouts</span>
+            <span className="text-xs text-orange-600 font-bold">100% verified payouts</span>
           </div>
           <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
             <span>Customer Satisfaction:</span>
-            <span className="font-bold text-emerald-700">100% Positive</span>
+            <span className="font-bold text-orange-700">100% Positive</span>
           </div>
         </div>
 
@@ -283,7 +283,7 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
           </div>
           <div className="flex items-baseline gap-2">
             <p className="text-3xl font-black text-slate-900">₹{liveEarnings.toLocaleString('en-IN')}</p>
-            <span className="text-xs text-emerald-600 font-bold">+23% vs yesterday</span>
+            <span className="text-xs text-orange-600 font-bold">+23% vs yesterday</span>
           </div>
           <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
             <span>Settlement mode:</span>
@@ -301,8 +301,8 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
             <div className="bg-white rounded-3xl border-2 border-primary/30 p-5 sm:p-6 shadow-sm relative overflow-hidden">
               <div className="flex items-center justify-between gap-3 mb-4">
                 <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-emerald-500 animate-ping" />
-                  <span className="text-xs font-black uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">
+                  <span className="w-3 h-3 rounded-full bg-orange-500 animate-ping" />
+                  <span className="text-xs font-black uppercase tracking-wider text-orange-700 bg-orange-100 px-2.5 py-1 rounded-lg">
                     Recommended Next Stop
                   </span>
                 </div>
@@ -327,7 +327,7 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
                 <div className="md:col-span-5 flex flex-col sm:flex-row md:flex-col gap-2">
                   <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200/80 flex items-center justify-between">
                     <span className="text-xs text-slate-500 font-medium">Spot Value:</span>
-                    <span className="text-base font-black text-emerald-600">₹{(nextTask.quotedPrice || 45000).toLocaleString('en-IN')}</span>
+                    <span className="text-base font-black text-orange-600">₹{(nextTask.quotedPrice || 45000).toLocaleString('en-IN')}</span>
                   </div>
                   <div className="flex gap-2">
                     <a
@@ -342,7 +342,7 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
                     {nextTask.customerPhone && (
                       <a
                         href={`tel:${nextTask.customerPhone}`}
-                        className="py-2.5 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-xl text-xs font-bold flex items-center justify-center gap-1 border border-emerald-200 transition-colors"
+                        className="py-2.5 px-3 bg-orange-50 hover:bg-orange-100 text-orange-700 rounded-xl text-xs font-bold flex items-center justify-center gap-1 border border-orange-200 transition-colors"
                       >
                         <Phone size={13} />
                         <span>Call</span>
@@ -370,7 +370,7 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
                   onClick={() => setScheduleTab('today')}
                   className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
                     scheduleTab === 'today'
-                      ? 'bg-white text-emerald-700 shadow-xs'
+                      ? 'bg-white text-orange-700 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -420,8 +420,8 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
                       {/* Sequence Stop Badge */}
                       <div className="flex flex-col items-center">
                         <div className={`w-11 h-11 rounded-2xl flex flex-col items-center justify-center flex-shrink-0 font-black shadow-xs ${
-                          task.status === 'completed' ? 'bg-emerald-100 text-emerald-800' :
-                          scheduleTab === 'today' ? 'bg-emerald-600 text-white' : 'bg-blue-600 text-white'
+                          task.status === 'completed' ? 'bg-orange-100 text-orange-800' :
+                          scheduleTab === 'today' ? 'bg-orange-600 text-white' : 'bg-blue-600 text-white'
                         }`}>
                           <span className="text-[10px] uppercase font-bold leading-none">Stop</span>
                           <span className="text-base font-black leading-none mt-0.5">#{idx + 1}</span>
@@ -443,14 +443,14 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
                           Customer: <strong className="text-slate-800">{task.customerName}</strong> ({task.customerPhone})
                         </p>
                         <p className="text-xs text-slate-500 mt-0.5 truncate flex items-center gap-1">
-                          <MapPin size={11} className="flex-shrink-0 text-emerald-600" />
+                          <MapPin size={11} className="flex-shrink-0 text-orange-600" />
                           <span>{task.customerAddress || 'Customer Address'}, {task.city} (PIN: {task.pinCode})</span>
                         </p>
                       </div>
                     </div>
 
                     <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2.5 flex-shrink-0 border-t sm:border-t-0 pt-2.5 sm:pt-0 border-slate-100">
-                      <p className="text-base font-black text-emerald-600">₹{task.quotedPrice?.toLocaleString('en-IN')}</p>
+                      <p className="text-base font-black text-orange-600">₹{task.quotedPrice?.toLocaleString('en-IN')}</p>
                       <div className="flex items-center gap-2">
                         {task.customerAddress && (
                           <a
@@ -464,7 +464,7 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
                         )}
                         <a
                           href={`tel:${task.customerPhone}`}
-                          className="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-bold flex items-center gap-1 transition-colors"
+                          className="px-2.5 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 rounded-xl text-xs font-bold flex items-center gap-1 transition-colors"
                         >
                           <Phone size={11} /> Call
                         </a>
@@ -472,7 +472,7 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
                           <button
                             type="button"
                             onClick={() => handleMarkComplete(task.id)}
-                            className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black flex items-center gap-1 shadow-sm transition-all cursor-pointer"
+                            className="px-3 py-1.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-black flex items-center gap-1 shadow-sm transition-all cursor-pointer"
                           >
                             <CheckCircle2 size={12} /> Complete
                           </button>
@@ -534,7 +534,7 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
           <div className="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-xs space-y-4">
             <h3 className="font-black text-sm text-slate-900 flex items-center justify-between">
               <span>Performance Ratings</span>
-              <span className="text-xs font-bold text-emerald-600">Top 5% Executive</span>
+              <span className="text-xs font-bold text-orange-600">Top 5% Executive</span>
             </h3>
 
             <div className="space-y-3">
@@ -544,7 +544,7 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
                   <span className="text-slate-900">98%</span>
                 </div>
                 <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                  <div className="h-full bg-emerald-500 rounded-full" style={{ width: '98%' }} />
+                  <div className="h-full bg-orange-500 rounded-full" style={{ width: '98%' }} />
                 </div>
               </div>
 
@@ -583,7 +583,7 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
             <div className="flex gap-2">
               <a
                 href="tel:9876543210"
-                className="flex-1 py-2.5 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 border border-emerald-200 transition-colors"
+                className="flex-1 py-2.5 px-3 bg-orange-50 hover:bg-orange-100 text-orange-700 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 border border-orange-200 transition-colors"
               >
                 <Phone size={12} />
                 <span>Call Hub Manager</span>

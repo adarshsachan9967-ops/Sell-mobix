@@ -195,10 +195,10 @@ class _OrderChatBottomSheetState extends State<OrderChatBottomSheet> {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF059669).withValues(alpha: 0.1),
+                    color: const Color(0xFFEA580C).withValues(alpha: 0.1),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.support_agent, color: Color(0xFF059669), size: 20),
+                  child: const Icon(Icons.support_agent, color: Color(0xFFEA580C), size: 20),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -231,7 +231,7 @@ class _OrderChatBottomSheetState extends State<OrderChatBottomSheet> {
           // Messages View
           Expanded(
             child: _isLoading
-                ? const Center(child: CircularProgressIndicator(color: Color(0xFF059669)))
+                ? const Center(child: CircularProgressIndicator(color: Color(0xFFEA580C)))
                 : _messages.isEmpty
                     ? Center(
                         child: Column(
@@ -268,7 +268,7 @@ class _OrderChatBottomSheetState extends State<OrderChatBottomSheet> {
                               ),
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
-                                color: isUser ? const Color(0xFF059669) : const Color(0xFFF1F5F9),
+                                color: isUser ? const Color(0xFFEA580C) : const Color(0xFFF1F5F9),
                                 borderRadius: BorderRadius.only(
                                   topLeft: const Radius.circular(14),
                                   topRight: const Radius.circular(14),
@@ -368,7 +368,7 @@ class _OrderChatBottomSheetState extends State<OrderChatBottomSheet> {
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(20),
-                        borderSide: const BorderSide(color: Color(0xFF059669), width: 1.5),
+                        borderSide: const BorderSide(color: Color(0xFFEA580C), width: 1.5),
                       ),
                     ),
                   ),
@@ -376,7 +376,7 @@ class _OrderChatBottomSheetState extends State<OrderChatBottomSheet> {
                 const SizedBox(width: 8),
                 IconButton(
                   style: IconButton.styleFrom(
-                    backgroundColor: const Color(0xFF059669),
+                    backgroundColor: const Color(0xFFEA580C),
                     foregroundColor: Colors.white,
                     shape: const CircleBorder(),
                   ),

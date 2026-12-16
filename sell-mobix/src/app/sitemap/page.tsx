@@ -52,7 +52,7 @@ const sitemapData: SitemapCategory[] = [
   },
   {
     title: 'Sell Tech & Camera Gear',
-    icon: <Smartphone className="w-5 h-5 text-emerald-400" />,
+    icon: <Smartphone className="w-5 h-5 text-orange-400" />,
     description: 'Instant algorithmic valuation and free doorstep pickup across India',
     links: [
       { label: 'Sell Smartphones & iPhones', path: '/sell-device-get-quote?cat=cat-smartphone', desc: 'Top market price for Apple iPhones, Samsung Galaxy, OnePlus, and Android flagships', badge: 'Popular' },

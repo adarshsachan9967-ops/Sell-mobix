@@ -139,7 +139,7 @@ class _ExchangeWorkflowWidgetState extends State<ExchangeWorkflowWidget> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Coupon sellmobix500 applied! \u20B9500 extra discount.'),
-          backgroundColor: Color(0xFF059669),
+          backgroundColor: Color(0xFFEA580C),
         ),
       );
     } else if (c == 'UPGRADE1000') {
@@ -151,7 +151,7 @@ class _ExchangeWorkflowWidgetState extends State<ExchangeWorkflowWidget> {
         const SnackBar(
           content:
               Text('Coupon UPGRADE1000 applied! \u20B91,000 extra discount.'),
-          backgroundColor: Color(0xFF059669),
+          backgroundColor: Color(0xFFEA580C),
         ),
       );
     } else if (c == 'FESTIVE1500') {
@@ -163,7 +163,7 @@ class _ExchangeWorkflowWidgetState extends State<ExchangeWorkflowWidget> {
         const SnackBar(
           content:
               Text('Coupon FESTIVE1500 applied! \u20B91,500 extra discount.'),
-          backgroundColor: Color(0xFF059669),
+          backgroundColor: Color(0xFFEA580C),
         ),
       );
     } else {

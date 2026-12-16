@@ -185,7 +185,7 @@ export default function NotificationBell({ role, onNavigateToOrder, onNavigateSe
   const getNotifIcon = (type: SellMobixNotification['type']) => {
     switch (type) {
       case 'new_booking':
-        return { icon: <Package size={15} className="text-emerald-600" />, bg: 'bg-emerald-100' };
+        return { icon: <Package size={15} className="text-orange-600" />, bg: 'bg-orange-100' };
       case 'status_update':
         return { icon: <Truck size={15} className="text-blue-600" />, bg: 'bg-blue-100' };
       case 'inspection':
@@ -234,7 +234,7 @@ export default function NotificationBell({ role, onNavigateToOrder, onNavigateSe
             handleItemClick(toastAlert);
             setToastAlert(null);
           }}
-          className="fixed top-5 right-5 z-[99999] max-w-sm w-full bg-slate-900/95 backdrop-blur-md text-white p-4 rounded-2xl shadow-2xl border-2 border-emerald-500 animate-in fade-in slide-in-from-top-4 cursor-pointer hover:bg-slate-800 transition-all font-sans"
+          className="fixed top-5 right-5 z-[99999] max-w-sm w-full bg-slate-900/95 backdrop-blur-md text-white p-4 rounded-2xl shadow-2xl border-2 border-orange-500 animate-in fade-in slide-in-from-top-4 cursor-pointer hover:bg-slate-800 transition-all font-sans"
         >
           <div className="flex items-start gap-3">
             <div className="w-8 h-8 rounded-xl bg-primary/20 text-primary flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -279,7 +279,7 @@ export default function NotificationBell({ role, onNavigateToOrder, onNavigateSe
                   {unreadCount} unread
                 </span>
               ) : (
-                <span className="px-2 py-0.5 text-[10px] font-bold bg-emerald-100 text-emerald-700 rounded-full">
+                <span className="px-2 py-0.5 text-[10px] font-bold bg-orange-100 text-orange-700 rounded-full">
                   All Read
                 </span>
               )}
@@ -303,7 +303,7 @@ export default function NotificationBell({ role, onNavigateToOrder, onNavigateSe
                 onClick={handleToggleMute}
                 title={muted ? 'Unmute Sound' : 'Mute Sound'}
                 className={`p-1.5 rounded-lg transition-colors ${
-                  muted ? 'text-gray-400 hover:bg-gray-100' : 'text-emerald-600 hover:bg-emerald-50'
+                  muted ? 'text-gray-400 hover:bg-gray-100' : 'text-orange-600 hover:bg-orange-50'
                 }`}
               >
                 {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
@@ -315,7 +315,7 @@ export default function NotificationBell({ role, onNavigateToOrder, onNavigateSe
                   type="button"
                   onClick={handleShiftAllToRead}
                   title="Shift All to Read"
-                  className="px-2 py-1 rounded-lg text-emerald-700 bg-emerald-50 hover:bg-emerald-100 transition-colors text-[10px] font-black flex items-center gap-1"
+                  className="px-2 py-1 rounded-lg text-orange-700 bg-orange-50 hover:bg-orange-100 transition-colors text-[10px] font-black flex items-center gap-1"
                 >
                   <CheckCheck size={13} />
                   <span>Shift All to Read</span>
@@ -372,9 +372,9 @@ export default function NotificationBell({ role, onNavigateToOrder, onNavigateSe
                   onClick={() => handleItemClick(notif)}
                   className={`p-3.5 hover:bg-gray-50 transition-all cursor-pointer group flex items-start gap-3 relative ${
                     !notif.read 
-                      ? 'bg-emerald-50/30 hover:bg-emerald-50/50 border-l-3 border-primary' 
+                      ? 'bg-orange-50/30 hover:bg-orange-50/50 border-l-3 border-primary' 
                       : 'bg-white opacity-85 hover:opacity-100'
-                  } ${isRecentlyShifted ? 'scale-[0.98] transition-transform bg-emerald-100/50' : ''}`}
+                  } ${isRecentlyShifted ? 'scale-[0.98] transition-transform bg-orange-100/50' : ''}`}
                 >
                   {/* Icon Avatar */}
                   <div className={`w-8 h-8 rounded-xl ${bg} flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm`}>
@@ -390,8 +390,8 @@ export default function NotificationBell({ role, onNavigateToOrder, onNavigateSe
 
                       {/* Status Tag */}
                       {!notif.read ? (
-                        <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+                        <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-orange-700 bg-orange-100 px-1.5 py-0.2 rounded">
+                          <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-ping" />
                           Unread
                         </span>
                       ) : (
@@ -412,7 +412,7 @@ export default function NotificationBell({ role, onNavigateToOrder, onNavigateSe
 
                     {notif.price && (
                       <div className="mt-1 flex items-center justify-between">
-                        <span className="text-[11px] font-extrabold text-emerald-700">
+                        <span className="text-[11px] font-extrabold text-orange-700">
                           ₹{notif.price.toLocaleString('en-IN')}
                         </span>
                       </div>
@@ -468,7 +468,7 @@ export default function NotificationBell({ role, onNavigateToOrder, onNavigateSe
             {/* Empty State for Unread Tab */}
             {filtered.length === 0 && filter === 'unread' && (
               <div className="py-10 px-4 text-center">
-                <div className="w-10 h-10 mx-auto mb-2 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                <div className="w-10 h-10 mx-auto mb-2 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center">
                   <CheckCheck size={20} />
                 </div>
                 <p className="text-xs font-black text-gray-800">All caught up!</p>
@@ -524,8 +524,8 @@ export default function NotificationBell({ role, onNavigateToOrder, onNavigateSe
           {/* Footer */}
           <div className="p-2.5 bg-gray-50 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-500 px-4">
             <span className="flex items-center gap-1.5">
-              <Volume2 size={13} className={muted ? 'text-gray-400' : 'text-emerald-600'} />
-              <span>Chime: <strong className={muted ? 'text-gray-500' : 'text-emerald-700'}>{muted ? 'Muted' : 'Active'}</strong></span>
+              <Volume2 size={13} className={muted ? 'text-gray-400' : 'text-orange-600'} />
+              <span>Chime: <strong className={muted ? 'text-gray-500' : 'text-orange-700'}>{muted ? 'Muted' : 'Active'}</strong></span>
             </span>
 
             {unreadCount > 0 ? (

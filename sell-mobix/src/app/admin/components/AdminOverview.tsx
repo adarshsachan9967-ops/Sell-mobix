@@ -269,11 +269,11 @@ export default function AdminOverview({ onNavigate }: AdminOverviewProps) {
       value: completedOrders.toString(),
       sub: `${orderList.length > 0 ? Math.round((completedOrders / orderList.length) * 100) : 0}% completion rate`,
       icon: CheckCircle,
-      color: 'bg-emerald-50 text-emerald-600',
+      color: 'bg-orange-50 text-orange-600',
       trend: 'up',
       actionHint: 'View completed orders →',
       onClick: () => navigateTo('orders', { filterStatus: 'completed' }),
-      borderHover: 'hover:border-emerald-400',
+      borderHover: 'hover:border-orange-400',
     },
     {
       label: 'Pending',
@@ -390,15 +390,15 @@ export default function AdminOverview({ onNavigate }: AdminOverviewProps) {
             <AreaChart data={dynamicRevenueData}>
               <defs>
                 <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#16a34a" stopOpacity={0.2} />
-                  <stop offset="95%" stopColor="#16a34a" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#ea580c" stopOpacity={0.2} />
+                  <stop offset="95%" stopColor="#ea580c" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
               <XAxis dataKey="day" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={v => `₹${v / 1000}K`} />
               <Tooltip formatter={(v: number) => [`₹${v.toLocaleString('en-IN')}`, 'Revenue']} />
-              <Area type="monotone" dataKey="revenue" stroke="#16a34a" strokeWidth={2.5} fill="url(#revGrad)" dot={{ fill: '#16a34a', r: 4 }} />
+              <Area type="monotone" dataKey="revenue" stroke="#ea580c" strokeWidth={2.5} fill="url(#revGrad)" dot={{ fill: '#ea580c', r: 4 }} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -480,7 +480,7 @@ export default function AdminOverview({ onNavigate }: AdminOverviewProps) {
                 <tr
                   key={order.id}
                   onClick={() => navigateTo('orders', { orderId: order.id })}
-                  className="hover:bg-emerald-50/50 transition-colors cursor-pointer group"
+                  className="hover:bg-orange-50/50 transition-colors cursor-pointer group"
                   title="Click to view & edit this order"
                 >
                   <td className="px-5 py-3.5">

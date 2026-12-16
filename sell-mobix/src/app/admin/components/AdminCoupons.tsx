@@ -27,7 +27,7 @@ interface Coupon {
 
 const initialCoupons: Coupon[] = [
   /* Static mock coupons commented out for live data:
-  { id: 'cpn-001', code: 'sellmobix100', title: 'Flat ₹100 Off', description: 'Get flat ₹100 off on your first sell order. Valid for all devices.', discountType: 'fixed', discountValue: 100, minOrderValue: 2000, maxDiscount: 100, applicableTo: 'sell', usageLimit: 500, usedCount: 127, validFrom: '2024-12-01', validUntil: '2025-01-31', status: 'active', userType: 'new', color: 'from-green-500 to-emerald-600' },
+  { id: 'cpn-001', code: 'sellmobix100', title: 'Flat ₹100 Off', description: 'Get flat ₹100 off on your first sell order. Valid for all devices.', discountType: 'fixed', discountValue: 100, minOrderValue: 2000, maxDiscount: 100, applicableTo: 'sell', usageLimit: 500, usedCount: 127, validFrom: '2024-12-01', validUntil: '2025-01-31', status: 'active', userType: 'new', color: 'from-green-500 to-orange-600' },
   { id: 'cpn-002', code: 'SELL10', title: '10% Extra on Sell', description: 'Get 10% extra on your device sell price. Maximum discount ₹500.', discountType: 'percentage', discountValue: 10, minOrderValue: 5000, maxDiscount: 500, applicableTo: 'sell', usageLimit: 1000, usedCount: 342, validFrom: '2024-12-01', validUntil: '2025-02-28', status: 'active', userType: 'all', color: 'from-blue-500 to-indigo-600' },
   { id: 'cpn-003', code: 'REPAIR200', title: '₹200 Off on Repair', description: 'Save ₹200 on any repair service. Valid on screen, battery and camera repairs.', discountType: 'fixed', discountValue: 200, minOrderValue: 1000, maxDiscount: 200, applicableTo: 'repair', usageLimit: 300, usedCount: 89, validFrom: '2024-12-15', validUntil: '2025-01-15', status: 'active', userType: 'all', color: 'from-orange-500 to-red-500' },
   { id: 'cpn-004', code: 'BUYBACK15', title: '15% Off on Buy', description: 'Get 15% off on certified refurbished device purchase. Max discount ₹2000.', discountType: 'percentage', discountValue: 15, minOrderValue: 10000, maxDiscount: 2000, applicableTo: 'buy', usageLimit: 200, usedCount: 56, validFrom: '2024-12-01', validUntil: '2024-12-31', status: 'expired', userType: 'all', color: 'from-purple-500 to-pink-500' },
@@ -43,7 +43,7 @@ export default function AdminCoupons() {
   const [showModal, setShowModal] = useState(false);
   const [editCoupon, setEditCoupon] = useState<Coupon | null>(null);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
-  const [form, setForm] = useState({ code: '', title: '', description: '', discountType: 'fixed' as DiscountType, discountValue: '', minOrderValue: '', maxDiscount: '', applicableTo: 'all' as ApplicableTo, usageLimit: '', validFrom: '', validUntil: '', userType: 'all\' as \'all\' | \'new\' | \'existing', color: 'from-green-500 to-emerald-600' });
+  const [form, setForm] = useState({ code: '', title: '', description: '', discountType: 'fixed' as DiscountType, discountValue: '', minOrderValue: '', maxDiscount: '', applicableTo: 'all' as ApplicableTo, usageLimit: '', validFrom: '', validUntil: '', userType: 'all\' as \'all\' | \'new\' | \'existing', color: 'from-green-500 to-orange-600' });
 
   const copyCode = (code: string) => {
     navigator.clipboard.writeText(code).catch(() => {});
@@ -51,7 +51,7 @@ export default function AdminCoupons() {
     setTimeout(() => setCopiedCode(null), 2000);
   };
 
-  const openAdd = () => { setEditCoupon(null); setForm({ code: '', title: '', description: '', discountType: 'fixed', discountValue: '', minOrderValue: '', maxDiscount: '', applicableTo: 'all', usageLimit: '', validFrom: '', validUntil: '', userType: 'all', color: 'from-green-500 to-emerald-600' }); setShowModal(true); };
+  const openAdd = () => { setEditCoupon(null); setForm({ code: '', title: '', description: '', discountType: 'fixed', discountValue: '', minOrderValue: '', maxDiscount: '', applicableTo: 'all', usageLimit: '', validFrom: '', validUntil: '', userType: 'all', color: 'from-green-500 to-orange-600' }); setShowModal(true); };
   const openEdit = (c: Coupon) => { setEditCoupon(c); setForm({ code: c.code, title: c.title, description: c.description, discountType: c.discountType, discountValue: String(c.discountValue), minOrderValue: String(c.minOrderValue), maxDiscount: String(c.maxDiscount), applicableTo: c.applicableTo, usageLimit: String(c.usageLimit), validFrom: c.validFrom, validUntil: c.validUntil, userType: c.userType, color: c.color }); setShowModal(true); };
 
   const handleSave = () => {

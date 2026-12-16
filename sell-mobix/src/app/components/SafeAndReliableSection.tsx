@@ -35,15 +35,15 @@ export default function SafeAndReliableSection() {
           <div className="lg:col-span-5">
             <div className="relative rounded-3xl p-7 sm:p-9 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white shadow-2xl overflow-hidden border border-slate-800">
               {/* Decorative radial gradients */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute top-0 right-0 w-64 h-64 bg-orange-500/15 rounded-full blur-3xl pointer-events-none" />
               <div className="absolute bottom-0 left-0 w-64 h-64 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
 
               <div className="relative z-10">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/25 mb-6">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center text-white shadow-lg shadow-orange-500/25 mb-6">
                   <ShieldCheck size={32} />
                 </div>
 
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-3 border border-slate-700">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 text-orange-400 text-xs font-bold uppercase tracking-wider mb-3 border border-slate-700">
                   <Award size={13} />
                   Safe &amp; Reliable Guarantee
                 </div>
@@ -58,15 +58,15 @@ export default function SafeAndReliableSection() {
 
                 <div className="space-y-3 pt-4 border-t border-slate-800 text-xs sm:text-sm font-semibold text-slate-200">
                   <div className="flex items-center gap-2.5">
-                    <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
+                    <CheckCircle2 size={16} className="text-orange-400 shrink-0" />
                     <span>Zero store visits — 100% free doorstep convenience</span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
+                    <CheckCircle2 size={16} className="text-orange-400 shrink-0" />
                     <span>Verified, background-checked device specialists</span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
+                    <CheckCircle2 size={16} className="text-orange-400 shrink-0" />
                     <span>Full transit insurance covered by Sell Mobix</span>
                   </div>
                 </div>
@@ -74,7 +74,7 @@ export default function SafeAndReliableSection() {
                 <div className="mt-8">
                   <Link
                     href="/sell-device-get-quote"
-                    className="inline-flex items-center justify-center w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-emerald-600/30 hover:shadow-lg transition-all"
+                    className="inline-flex items-center justify-center w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-orange-600/30 hover:shadow-lg transition-all"
                   >
                     <span>Trade Your Devices with Full Protection</span>
                     <ArrowRight size={15} className="ml-2" />
@@ -87,7 +87,7 @@ export default function SafeAndReliableSection() {
           {/* Right Column: 4 Security & Reliability Pillars */}
           <div className="lg:col-span-7">
             <div className="mb-8">
-              <span className="text-xs font-black uppercase tracking-widest text-emerald-600">
+              <span className="text-xs font-black uppercase tracking-widest text-orange-600">
                 Uncompromising Trust
               </span>
               <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-1">

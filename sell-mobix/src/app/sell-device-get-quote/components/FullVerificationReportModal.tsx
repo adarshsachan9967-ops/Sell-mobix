@@ -59,18 +59,18 @@ export default function FullVerificationReportModal({ report, onClose }: Props) 
       <div className="relative bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto z-10 fade-in border border-border">
         {/* Header */}
         <div className={`p-6 border-b border-border/80 ${
-          isVerified ? 'bg-emerald-50/70' : isMismatch ? 'bg-amber-50/70' : 'bg-red-50/70'
+          isVerified ? 'bg-orange-50/70' : isMismatch ? 'bg-amber-50/70' : 'bg-red-50/70'
         }`}>
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2.5">
               <div className={`w-10 h-10 rounded-2xl flex items-center justify-center ${
-                isVerified ? 'bg-emerald-100 text-emerald-700' : isMismatch ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-700'
+                isVerified ? 'bg-orange-100 text-orange-700' : isMismatch ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-700'
               }`}>
                 {isVerified ? <ShieldCheck size={22} /> : <AlertTriangle size={22} />}
               </div>
               <div>
                 <span className={`text-[11px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                  isVerified ? 'bg-emerald-200/60 text-emerald-800' : isMismatch ? 'bg-amber-200/60 text-amber-800' : 'bg-red-200/60 text-red-800'
+                  isVerified ? 'bg-orange-200/60 text-orange-800' : isMismatch ? 'bg-amber-200/60 text-amber-800' : 'bg-red-200/60 text-red-800'
                 }`}>
                   {isVerified ? 'Verified Certificate' : isMismatch ? 'Verification Mismatch' : 'Verification Flagged'}
                 </span>
@@ -94,7 +94,7 @@ export default function FullVerificationReportModal({ report, onClose }: Props) 
                 className="p-1 hover:bg-black/5 rounded text-muted-foreground hover:text-foreground transition-colors"
                 title="Copy Verification ID"
               >
-                {copied ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
+                {copied ? <Check size={13} className="text-orange-600" /> : <Copy size={13} />}
               </button>
             </div>
             <div className="flex items-center gap-1 text-muted-foreground">
@@ -183,7 +183,7 @@ export default function FullVerificationReportModal({ report, onClose }: Props) 
 
               <div className="flex items-center justify-between border-t border-border/40 pt-2">
                 <span className="text-muted-foreground">Luhn Algorithm Integrity</span>
-                <span className="inline-flex items-center gap-1 font-bold text-emerald-600">
+                <span className="inline-flex items-center gap-1 font-bold text-orange-600">
                   <CheckCircle size={13} /> Valid 15-Digit Checksum
                 </span>
               </div>
@@ -222,7 +222,7 @@ export default function FullVerificationReportModal({ report, onClose }: Props) 
                 <div className="flex items-center justify-between">
                   <span className="text-muted-foreground">Brand Match</span>
                   <span className={`font-bold flex items-center gap-1 ${
-                    report.matching.brandMatched ? 'text-emerald-600' : 'text-danger'
+                    report.matching.brandMatched ? 'text-orange-600' : 'text-danger'
                   }`}>
                     {report.matching.brandMatched ? <CheckCircle size={13} /> : <X size={13} />}
                     {report.matching.brandMatched ? 'Matched' : 'Mismatch'}
@@ -231,7 +231,7 @@ export default function FullVerificationReportModal({ report, onClose }: Props) 
                 <div className="flex items-center justify-between">
                   <span className="text-muted-foreground">Model Match</span>
                   <span className={`font-bold flex items-center gap-1 ${
-                    report.matching.modelMatched ? 'text-emerald-600' : 'text-danger'
+                    report.matching.modelMatched ? 'text-orange-600' : 'text-danger'
                   }`}>
                     {report.matching.modelMatched ? <CheckCircle size={13} /> : <X size={13} />}
                     {report.matching.modelMatched ? 'Matched' : 'Mismatch'}
@@ -239,7 +239,7 @@ export default function FullVerificationReportModal({ report, onClose }: Props) 
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-muted-foreground">Variant Match</span>
-                  <span className="font-bold flex items-center gap-1 text-emerald-600">
+                  <span className="font-bold flex items-center gap-1 text-orange-600">
                     <CheckCircle size={13} /> Matched
                   </span>
                 </div>
@@ -264,7 +264,7 @@ export default function FullVerificationReportModal({ report, onClose }: Props) 
                 <span className="text-muted-foreground">Blacklist / Anti-Theft Status</span>
                 <span className={`font-bold px-2 py-0.5 rounded-full text-xs flex items-center gap-1 ${
                   report.security.blacklistStatus === 'clean'
-                    ? 'bg-emerald-100 text-emerald-700'
+                    ? 'bg-orange-100 text-orange-700'
                     : report.security.blacklistStatus === 'blacklisted'
                     ? 'bg-red-100 text-red-700'
                     : 'bg-amber-100 text-amber-700'

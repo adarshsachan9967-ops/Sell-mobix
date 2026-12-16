@@ -367,8 +367,8 @@ export default function AdminRentalCameras({ initialTab = 'fleet' }: { initialTa
         <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
           <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Available to Rent</p>
           <div className="flex items-baseline justify-between">
-            <h3 className="text-2xl font-black text-emerald-600">{availableStock}</h3>
-            <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
+            <h3 className="text-2xl font-black text-orange-600">{availableStock}</h3>
+            <span className="text-[11px] font-bold text-orange-700 bg-orange-50 px-2 py-0.5 rounded-md">
               Ready
             </span>
           </div>
@@ -568,7 +568,7 @@ export default function AdminRentalCameras({ initialTab = 'fleet' }: { initialTa
                         <span
                           className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${
                             cam.status === 'available'
-                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              ? 'bg-orange-50 text-orange-700 border border-orange-200'
                               : cam.status === 'rented'
                               ? 'bg-rose-50 text-rose-700 border border-rose-200'
                               : 'bg-amber-50 text-amber-700 border border-amber-200'
@@ -577,7 +577,7 @@ export default function AdminRentalCameras({ initialTab = 'fleet' }: { initialTa
                           <span
                             className={`w-1.5 h-1.5 rounded-full ${
                               cam.status === 'available'
-                                ? 'bg-emerald-500 animate-pulse'
+                                ? 'bg-orange-500 animate-pulse'
                                 : cam.status === 'rented'
                                 ? 'bg-rose-500'
                                 : 'bg-amber-500'
@@ -691,7 +691,7 @@ export default function AdminRentalCameras({ initialTab = 'fleet' }: { initialTa
                         <span
                           className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
                             order.paymentStatus === 'paid'
-                              ? 'bg-emerald-50 text-emerald-700'
+                              ? 'bg-orange-50 text-orange-700'
                               : 'bg-amber-50 text-amber-700'
                           }`}
                         >

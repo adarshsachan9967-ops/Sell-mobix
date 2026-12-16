@@ -21,7 +21,7 @@ class HowItWorksSection extends StatelessWidget {
             title: 'Instant 60-Sec AI Valuation',
             desc: 'Select your device model, answer category-specific condition questions and get a guaranteed quote.',
             icon: Icons.speed,
-            color: const Color(0xFF059669),
+            color: const Color(0xFFEA580C),
           ),
           const SizedBox(height: 8),
           _buildStepCard(

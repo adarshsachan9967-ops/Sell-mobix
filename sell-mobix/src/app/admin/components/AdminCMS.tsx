@@ -866,7 +866,7 @@ export default function AdminCMS() {
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-6 right-6 z-50 bg-gray-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-gray-700 animate-bounce">
-          <div className="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-xs">
+          <div className="w-6 h-6 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold text-xs">
             <Check size={14} />
           </div>
           <span className="text-sm font-semibold tracking-wide">{toastMessage}</span>
@@ -1024,7 +1024,7 @@ export default function AdminCMS() {
                         onClick={() => handleToggleBanner(b.id)}
                         className={`text-xs font-bold px-2.5 py-1 rounded-lg transition-colors ${
                           b.active
-                            ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                            ? 'bg-orange-100 text-orange-800 hover:bg-orange-200'
                             : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
                         }`}
                       >
@@ -1074,7 +1074,7 @@ export default function AdminCMS() {
                   </div>
                   <h4 className="font-black text-gray-900 text-lg">{branding.brandName}</h4>
                   <p className="text-xs text-gray-500 max-w-[200px] mt-1">{branding.tagline}</p>
-                  <span className="mt-3 text-[11px] font-bold px-3 py-1 bg-white border border-gray-200 rounded-full text-emerald-600">
+                  <span className="mt-3 text-[11px] font-bold px-3 py-1 bg-white border border-gray-200 rounded-full text-orange-600">
                     Primary Brand Color: {branding.primaryColor}
                   </span>
                 </div>
@@ -1370,7 +1370,7 @@ export default function AdminCMS() {
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-orange-50 text-orange-700 border border-orange-200">
                           {item.badge}
                         </span>
                         <div className="flex items-center gap-1">

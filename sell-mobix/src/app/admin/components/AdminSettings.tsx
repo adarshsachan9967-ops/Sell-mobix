@@ -125,7 +125,7 @@ export default function AdminSettings() {
                     Orders will only be accepted for PIN codes listed here. Any unlisted PIN code will show an unserviceable area popup and be tracked in the Unserviceable Orders section.
                   </p>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black">
+                <span className="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-black">
                   {pincodesList.length} Active PINs
                 </span>
               </div>
@@ -179,7 +179,7 @@ export default function AdminSettings() {
                       <div className="min-w-0 pr-2">
                         <div className="flex items-center gap-1.5">
                           <span className="font-mono font-black text-sm text-slate-900">{item.pincode}</span>
-                          <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                          <span className="w-2 h-2 rounded-full bg-orange-500 shrink-0" />
                         </div>
                         <p className="text-[11px] text-slate-500 truncate mt-0.5">{item.city}</p>
                       </div>

@@ -9,7 +9,7 @@ const stats = [
     value: '₹18,400+ Cr',
     label: 'Total Cash Disbursed',
     subtext: 'Direct instant bank & UPI payouts to sellers',
-    color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+    color: 'text-orange-400 bg-orange-500/10 border-orange-500/20',
   },
   {
     id: 'stat-devices',
@@ -42,12 +42,12 @@ export default function SellMobixTrustScore() {
     <section className="py-10 lg:py-14 bg-slate-900 text-white relative overflow-hidden border-b border-slate-800">
       {/* Background glow accents */}
       <div className="absolute -top-24 -left-24 w-96 h-96 bg-purple-500/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-orange-500/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 relative">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 pb-6 border-b border-slate-800">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-2 border border-slate-700">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 text-orange-400 text-xs font-bold uppercase tracking-wider mb-2 border border-slate-700">
               <ShieldCheck size={14} />
               India&apos;s #1 ReCommerce Platform for Tech &amp; Cameras
             </div>

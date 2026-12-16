@@ -53,14 +53,14 @@ class LocationPickerSheet {
                       dense: true,
                       leading: Icon(
                         Icons.location_city,
-                        color: isSelected ? const Color(0xFF059669) : const Color(0xFF64748B),
+                        color: isSelected ? const Color(0xFFEA580C) : const Color(0xFF64748B),
                         size: 20,
                       ),
                       title: Text(
                         cityName,
                         style: TextStyle(
                           fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-                          color: isSelected ? const Color(0xFF059669) : const Color(0xFF0F172A),
+                          color: isSelected ? const Color(0xFFEA580C) : const Color(0xFF0F172A),
                         ),
                       ),
                       children: areas.map((area) {

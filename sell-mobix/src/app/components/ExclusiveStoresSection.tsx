@@ -80,7 +80,7 @@ export default function ExclusiveStoresSection() {
           </h2>
           <Link
             href="/contact-us"
-            className="text-xs font-bold text-[#15803D] hover:text-[#0B2545]"
+            className="text-xs font-bold text-[#c2410c] hover:text-[#0B2545]"
           >
             View all stores →
           </Link>
@@ -89,7 +89,7 @@ export default function ExclusiveStoresSection() {
         {/* Badges */}
         <div className="flex flex-wrap items-center gap-5 mb-5 text-xs font-bold text-slate-700">
           <span className="inline-flex items-center gap-1.5">
-            <MapPin size={15} className="text-[#16A34A]" /> 200+ Experience Centres
+            <MapPin size={15} className="text-[#ea580c]" /> 200+ Experience Centres
           </span>
           <span className="inline-flex items-center gap-1.5">
             <Star size={15} className="text-amber-500 fill-amber-500" /> 4.8+ Star Ratings
@@ -105,7 +105,7 @@ export default function ExclusiveStoresSection() {
               value={pincodeQuery}
               onChange={(e) => setPincodeQuery(e.target.value)}
               placeholder="Enter Pincode or City"
-              className="w-full pl-4 pr-10 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-[#0B2545] focus:outline-none focus:border-[#16A34A]"
+              className="w-full pl-4 pr-10 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-[#0B2545] focus:outline-none focus:border-[#ea580c]"
             />
             <Search size={15} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#0B2545]" />
           </div>
@@ -115,7 +115,7 @@ export default function ExclusiveStoresSection() {
             {visibleStores.map((store) => (
               <div
                 key={store.id}
-                className="card-3d rounded-2xl bg-white border border-slate-200/90 hover:border-[#16A34A] p-4 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between gap-3"
+                className="card-3d rounded-2xl bg-white border border-slate-200/90 hover:border-[#ea580c] p-4 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between gap-3"
               >
                 <div className="space-y-2">
                   <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#0B2545] text-white text-[10px] font-black tracking-wider">
@@ -133,7 +133,7 @@ export default function ExclusiveStoresSection() {
                   </p>
                   <Link
                     href="/contact-us"
-                    className="inline-flex items-center gap-1 text-xs font-extrabold text-[#15803D] hover:text-[#0B2545]"
+                    className="inline-flex items-center gap-1 text-xs font-extrabold text-[#c2410c] hover:text-[#0B2545]"
                   >
                     <span>View Details</span>
                     <ArrowRight size={12} />

@@ -24,11 +24,11 @@ export default function UserAboutUsPage() {
               User Home
             </Link>
             <ChevronRight size={13} />
-            <span className="text-emerald-400 font-bold">About Us</span>
+            <span className="text-orange-400 font-bold">About Us</span>
           </nav>
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold mb-4 border border-emerald-500/30">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-500/20 text-orange-300 text-xs font-bold mb-4 border border-orange-500/30">
               <Sparkles size={13} />
               THE SELL MOBIX ADVANTAGE
             </div>
@@ -47,7 +47,7 @@ export default function UserAboutUsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200/70 space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+              <div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center font-bold">
                 <Lock size={22} />
               </div>
               <h3 className="text-lg font-bold text-slate-900">DoD 5220.22-M Data Wipe</h3>
@@ -103,7 +103,7 @@ export default function UserAboutUsPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Link
               href="/user/sell-device"
-              className="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 flex items-center gap-2 transition-all"
+              className="px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm shadow-lg shadow-orange-500/25 flex items-center gap-2 transition-all"
             >
               <Zap size={16} /> Sell Device Now
             </Link>

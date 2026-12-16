@@ -175,7 +175,7 @@ class _RentalCatalogViewState extends State<RentalCatalogView> {
                                   ),
                                   Text(
                                     '$stock Ready',
-                                    style: const TextStyle(color: Color(0xFF059669), fontSize: 9, fontWeight: FontWeight.bold),
+                                    style: const TextStyle(color: Color(0xFFEA580C), fontSize: 9, fontWeight: FontWeight.bold),
                                   ),
                                 ],
                               ),

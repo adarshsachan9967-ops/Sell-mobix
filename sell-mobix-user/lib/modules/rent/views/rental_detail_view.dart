@@ -281,7 +281,7 @@ class _RentalDetailViewState extends State<RentalDetailView> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('Total Price Payable', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: Color(0xFF0F172A))),
-                          Text('(Deposit refunded on return)', style: TextStyle(fontSize: 10, color: Color(0xFF059669), fontWeight: FontWeight.bold)),
+                          Text('(Deposit refunded on return)', style: TextStyle(fontSize: 10, color: Color(0xFFEA580C), fontWeight: FontWeight.bold)),
                         ],
                       ),
                       Text(
@@ -320,7 +320,7 @@ class _RentalDetailViewState extends State<RentalDetailView> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(Icons.check_circle, color: Color(0xFF059669), size: 15),
+                        const Icon(Icons.check_circle, color: Color(0xFFEA580C), size: 15),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(item, style: const TextStyle(fontSize: 12, color: Color(0xFF334155))),
@@ -338,7 +338,7 @@ class _RentalDetailViewState extends State<RentalDetailView> {
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: const Color(0xFFF0FDF4),
+                color: const Color(0xFFFFF7ED),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: const Color(0xFFBBF7D0)),
               ),
@@ -347,7 +347,7 @@ class _RentalDetailViewState extends State<RentalDetailView> {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.verified_user_outlined, color: Color(0xFF059669), size: 16),
+                      Icon(Icons.verified_user_outlined, color: Color(0xFFEA580C), size: 16),
                       SizedBox(width: 8),
                       Text('Sell Mobix Rental Assurance', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Color(0xFF065F46))),
                     ],
@@ -413,7 +413,7 @@ class _RentalDetailViewState extends State<RentalDetailView> {
             style: TextStyle(
               fontSize: 12,
               fontWeight: isHighlight ? FontWeight.w900 : FontWeight.bold,
-              color: isDiscount ? const Color(0xFF059669) : isDeposit ? const Color(0xFF4F46E5) : const Color(0xFF0F172A),
+              color: isDiscount ? const Color(0xFFEA580C) : isDeposit ? const Color(0xFF4F46E5) : const Color(0xFF0F172A),
             ),
           ),
         ],

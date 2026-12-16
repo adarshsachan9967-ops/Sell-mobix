@@ -108,7 +108,7 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
       { id: 'categories', icon: Tag, label: 'Categories' },
       { id: 'brands', icon: Globe, label: 'Brands' },
       { id: 'models', icon: Package, label: 'Models' },
-      { id: 'lenses', icon: Aperture, label: 'Camera Lenses', badge: 'Live', badgeColor: 'bg-emerald-600' },
+      { id: 'lenses', icon: Aperture, label: 'Camera Lenses', badge: 'Live', badgeColor: 'bg-orange-600' },
       { id: 'refurbished', icon: RefreshCw, label: 'Refurbished Devices' },
       { id: 'rental_cameras', icon: Camera, label: 'Rental Cameras (Fleet)', badge: 'Pro', badgeColor: 'bg-rose-600' },
       { id: 'repair_issues', icon: Wrench, label: 'Repair Issues' },

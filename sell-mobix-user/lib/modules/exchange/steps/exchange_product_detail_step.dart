@@ -160,7 +160,7 @@ class ExchangeProductDetailStep extends StatelessWidget {
                                           const Text(
                                             'Certified Refurbished',
                                             style: TextStyle(
-                                              color: Color(0xFF059669),
+                                              color: Color(0xFFEA580C),
                                               fontSize: 11.5,
                                               fontWeight: FontWeight.w700,
                                             ),
@@ -214,12 +214,12 @@ class ExchangeProductDetailStep extends StatelessWidget {
                           child: const Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(Icons.verified_rounded, size: 14, color: Color(0xFF059669)),
+                              Icon(Icons.verified_rounded, size: 14, color: Color(0xFFEA580C)),
                               SizedBox(width: 4),
                               Text(
                                 'Quality Verified',
                                 style: TextStyle(
-                                  color: Color(0xFF059669),
+                                  color: Color(0xFFEA580C),
                                   fontSize: 10.5,
                                   fontWeight: FontWeight.w800,
                                 ),
@@ -338,7 +338,7 @@ class ExchangeProductDetailStep extends StatelessWidget {
                       '${units.length} units in stock',
                       style: const TextStyle(
                         fontSize: 11,
-                        color: Color(0xFF059669),
+                        color: Color(0xFFEA580C),
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -441,7 +441,7 @@ class ExchangeProductDetailStep extends StatelessWidget {
                                         child: const Text(
                                           'Ready to Ship',
                                           style: TextStyle(
-                                            color: Color(0xFF059669),
+                                            color: Color(0xFFEA580C),
                                             fontSize: 9.5,
                                             fontWeight: FontWeight.w700,
                                           ),
@@ -468,7 +468,7 @@ class ExchangeProductDetailStep extends StatelessWidget {
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFDCFCE7),
+                                    color: const Color(0xFFFFEDD5),
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   child: Row(
@@ -479,13 +479,13 @@ class ExchangeProductDetailStep extends StatelessWidget {
                                             ? Icons.camera_alt_rounded
                                             : Icons.battery_charging_full_rounded,
                                         size: 11,
-                                        color: const Color(0xFF059669),
+                                        color: const Color(0xFFEA580C),
                                       ),
                                       const SizedBox(width: 3),
                                       Text(
                                         metricLabel,
                                         style: const TextStyle(
-                                          color: Color(0xFF059669),
+                                          color: Color(0xFFEA580C),
                                           fontSize: 10.5,
                                           fontWeight: FontWeight.w800,
                                         ),
@@ -544,7 +544,7 @@ class ExchangeProductDetailStep extends StatelessWidget {
                       const Row(
                         children: [
                           Icon(Icons.shield_outlined,
-                              color: Color(0xFF059669), size: 20),
+                              color: Color(0xFFEA580C), size: 20),
                           SizedBox(width: 8),
                           Text(
                             '45-Point Sell Mobix Certified Inspection',
@@ -623,7 +623,7 @@ class ExchangeProductDetailStep extends StatelessWidget {
                           : formatCurrency(netPayable),
                       style: TextStyle(
                         color: cashback > 0
-                            ? const Color(0xFF059669)
+                            ? const Color(0xFFEA580C)
                             : const Color(0xFF4F46E5),
                         fontWeight: FontWeight.w900,
                         fontSize: 21,
@@ -755,7 +755,7 @@ class _InspectionCheckItem extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.check_circle_rounded, size: 14, color: Color(0xFF059669)),
+        const Icon(Icons.check_circle_rounded, size: 14, color: Color(0xFFEA580C)),
         const SizedBox(width: 4),
         Text(
           label,

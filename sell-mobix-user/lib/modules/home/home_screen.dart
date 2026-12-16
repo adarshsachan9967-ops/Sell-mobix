@@ -48,7 +48,7 @@ class HomeScreen extends StatelessWidget {
     return Container(
       color: const Color(0xFFF8FAFC),
       child: RefreshIndicator(
-        color: const Color(0xFF00B5A3),
+        color: const Color(0xFFEA580C),
         backgroundColor: Colors.white,
         onRefresh: onRefresh ?? () async {},
         child: SingleChildScrollView(

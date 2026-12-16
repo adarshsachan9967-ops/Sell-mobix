@@ -326,7 +326,7 @@ function RentalCamerasContent() {
                 </span>
               </div>
               {priceMath.discountAmount > 0 && (
-                <div className="flex justify-between items-center text-emerald-600 font-bold">
+                <div className="flex justify-between items-center text-orange-600 font-bold">
                   <span>Multi-Day Discount ({priceMath.discountPercent}%)</span>
                   <span>-₹{priceMath.discountAmount.toLocaleString('en-IN')}</span>
                 </div>
@@ -416,7 +416,7 @@ function RentalCamerasContent() {
                   Insured sanitized gear with full kit delivered to your doorstep.
                 </p>
               </div>
-              <div className="flex items-center gap-1 text-emerald-600 text-xs font-bold bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200 w-fit">
+              <div className="flex items-center gap-1 text-orange-600 text-xs font-bold bg-orange-50 px-3 py-1.5 rounded-full border border-orange-200 w-fit">
                 <ShieldCheck size={15} />
                 <span>Sanitized &amp; Sensor Tested</span>
               </div>
@@ -640,7 +640,7 @@ function RentalCamerasContent() {
                   </span>
                 </div>
                 {priceMath.discountAmount > 0 && (
-                  <div className="flex justify-between text-emerald-600 font-bold">
+                  <div className="flex justify-between text-orange-600 font-bold">
                     <span>Multi-Day Discount ({priceMath.discountPercent}%)</span>
                     <span>-₹{priceMath.discountAmount.toLocaleString('en-IN')}</span>
                   </div>
@@ -653,7 +653,7 @@ function RentalCamerasContent() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-600">Doorstep Delivery &amp; Return Collection</span>
-                  <span className="font-bold text-emerald-600">FREE</span>
+                  <span className="font-bold text-orange-600">FREE</span>
                 </div>
                 <div className="flex justify-between pt-2 border-t border-slate-200 text-sm font-black">
                   <span className="text-slate-900">Grand Total Payable</span>
@@ -712,7 +712,7 @@ function RentalCamerasContent() {
                   <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-wider">
                     {selectedCamera.brand} Official Fleet
                   </span>
-                  <span className="absolute top-4 right-4 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
+                  <span className="absolute top-4 right-4 px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 text-[10px] font-bold">
                     45-Point Calibrated
                   </span>
                 </div>
@@ -921,7 +921,7 @@ function RentalCamerasContent() {
                         >
                           <div>{item.label}</div>
                           {item.badge && (
-                            <span className="text-[9px] font-black text-emerald-600 block leading-tight">
+                            <span className="text-[9px] font-black text-orange-600 block leading-tight">
                               {item.badge}
                             </span>
                           )}
@@ -950,7 +950,7 @@ function RentalCamerasContent() {
                     </div>
 
                     {priceMath.discountAmount > 0 && (
-                      <div className="flex justify-between items-center text-emerald-700 font-bold">
+                      <div className="flex justify-between items-center text-orange-700 font-bold">
                         <span>Multi-Day Bonus Discount ({priceMath.discountPercent}%)</span>
                         <span>-₹{priceMath.discountAmount.toLocaleString('en-IN')}</span>
                       </div>
@@ -986,15 +986,15 @@ function RentalCamerasContent() {
               {/* Trust Badges Strip */}
               <div className="rounded-2xl bg-white border border-slate-200/80 p-4 space-y-2 text-xs text-slate-600">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
+                  <CheckCircle2 size={15} className="text-orange-600 shrink-0" />
                   <span>Doorstep delivery &amp; free shoot pickup</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
+                  <CheckCircle2 size={15} className="text-orange-600 shrink-0" />
                   <span>100% genuine calibrated camera body &amp; OEM battery</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
+                  <CheckCircle2 size={15} className="text-orange-600 shrink-0" />
                   <span>Full damage &amp; transit insurance included</span>
                 </div>
               </div>
@@ -1027,15 +1027,15 @@ function RentalCamerasContent() {
               {/* Quick Perks */}
               <div className="flex flex-wrap gap-4 text-xs font-semibold text-slate-300">
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 size={15} className="text-emerald-400" />
+                  <CheckCircle2 size={15} className="text-orange-400" />
                   <span>Free Doorstep Delivery</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 size={15} className="text-emerald-400" />
+                  <CheckCircle2 size={15} className="text-orange-400" />
                   <span>Calibrated Sensors</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 size={15} className="text-emerald-400" />
+                  <CheckCircle2 size={15} className="text-orange-400" />
                   <span>Discounts on 3+ Days</span>
                 </div>
               </div>
@@ -1139,7 +1139,7 @@ function RentalCamerasContent() {
                     <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-lg bg-white/90 backdrop-blur-md border border-slate-200 text-[10px] font-black uppercase text-slate-800">
                       {cam.brand}
                     </span>
-                    <span className="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-700">
+                    <span className="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-orange-50 border border-orange-200 text-[10px] font-bold text-orange-700">
                       Available
                     </span>
                   </div>

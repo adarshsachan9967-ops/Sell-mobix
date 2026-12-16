@@ -75,7 +75,7 @@ class EightCategoriesBar extends StatelessWidget {
                       Text(
                         'View All',
                         style: TextStyle(
-                          color: Color(0xFF059669),
+                          color: Color(0xFFEA580C),
                           fontWeight: FontWeight.w800,
                           fontSize: 12.5,
                         ),
@@ -83,7 +83,7 @@ class EightCategoriesBar extends StatelessWidget {
                       SizedBox(width: 2),
                       Icon(
                         Icons.chevron_right_rounded,
-                        color: Color(0xFF059669),
+                        color: Color(0xFFEA580C),
                         size: 16,
                       ),
                     ],
@@ -167,7 +167,7 @@ class EightCategoriesBar extends StatelessWidget {
                               image: image,
                               fit: BoxFit.contain,
                               iconSize: 30,
-                              iconColor: const Color(0xFF059669),
+                              iconColor: const Color(0xFFEA580C),
                             ),
                           ),
                         ),

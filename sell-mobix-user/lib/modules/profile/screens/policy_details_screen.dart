@@ -21,7 +21,7 @@ class PolicyDetailsScreen extends StatelessWidget {
       title: 'Warranty & Data Protection Policy',
       subtitle: 'DoD 5220.22-M Certified Wipe & Warranty Terms',
       icon: Icons.verified_user_outlined,
-      iconColor: Color(0xFF059669),
+      iconColor: Color(0xFFEA580C),
       sections: [
         {
           'title': 'DoD 5220.22-M Data Sanitization Standard',
@@ -245,7 +245,7 @@ class PolicyDetailsScreen extends StatelessWidget {
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.verified_rounded, size: 14, color: Color(0xFF059669)),
+                    Icon(Icons.verified_rounded, size: 14, color: Color(0xFFEA580C)),
                     SizedBox(width: 6),
                     Text(
                       'Official Sell Mobix ReCommerce Compliance Standard',

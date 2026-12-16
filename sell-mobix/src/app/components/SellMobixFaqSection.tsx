@@ -92,13 +92,13 @@ export default function SellMobixFaqSection() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Centered Header (Zero Blank Space!) */}
         <div className="text-center max-w-2xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-green-50 border border-green-200 text-xs font-black uppercase tracking-wider text-[#15803D] mb-3">
-            <HelpCircle size={13} className="text-[#16A34A]" />
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-green-50 border border-green-200 text-xs font-black uppercase tracking-wider text-[#c2410c] mb-3">
+            <HelpCircle size={13} className="text-[#ea580c]" />
             <span>Frequently Asked Questions</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0B2545] tracking-tight">
             Got Questions?{' '}
-            <span className="bg-gradient-to-r from-[#15803D] to-[#65A30D] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#c2410c] to-[#f97316] bg-clip-text text-transparent">
               Clear Answers
             </span>
           </h2>
@@ -118,7 +118,7 @@ export default function SellMobixFaqSection() {
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
                   activeCategory === cat
                     ? 'bg-[#0B2545] text-white shadow-md scale-[1.02]'
-                    : 'bg-white border border-slate-200 text-slate-700 hover:border-[#16A34A] hover:text-[#15803D]'
+                    : 'bg-white border border-slate-200 text-slate-700 hover:border-[#ea580c] hover:text-[#c2410c]'
                 }`}
               >
                 {cat}
@@ -133,7 +133,7 @@ export default function SellMobixFaqSection() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search FAQs..."
-              className="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-[#0B2545] focus:outline-none focus:border-[#16A34A]"
+              className="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-[#0B2545] focus:outline-none focus:border-[#ea580c]"
             />
           </div>
         </div>
@@ -147,8 +147,8 @@ export default function SellMobixFaqSection() {
                 key={faq.id}
                 className={`rounded-2xl border transition-all duration-300 bg-white ${
                   isOpen
-                    ? 'border-[#16A34A] shadow-lg shadow-green-900/5'
-                    : 'border-slate-200 hover:border-[#16A34A]/60 hover:-translate-y-0.5'
+                    ? 'border-[#ea580c] shadow-lg shadow-green-900/5'
+                    : 'border-slate-200 hover:border-[#ea580c]/60 hover:-translate-y-0.5'
                 }`}
               >
                 <button
@@ -157,7 +157,7 @@ export default function SellMobixFaqSection() {
                   className="w-full p-5 text-left flex items-center justify-between gap-4"
                 >
                   <div>
-                    <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-[#15803D] mb-1">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-[#c2410c] mb-1">
                       <Sparkles size={10} /> {faq.category}
                     </span>
                     <h3 className="font-extrabold text-sm sm:text-base text-[#0B2545]">
@@ -167,7 +167,7 @@ export default function SellMobixFaqSection() {
                   <span
                     className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 ${
                       isOpen
-                        ? 'bg-[#16A34A] text-white rotate-180'
+                        ? 'bg-[#ea580c] text-white rotate-180'
                         : 'bg-slate-100 text-slate-600'
                     }`}
                   >
@@ -187,7 +187,7 @@ export default function SellMobixFaqSection() {
         <div className="pt-6 text-center">
           <Link
             href="/faq"
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#16A34A] text-xs font-extrabold text-[#0B2545] hover:text-[#15803D] shadow-xs transition-all"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#ea580c] text-xs font-extrabold text-[#0B2545] hover:text-[#c2410c] shadow-xs transition-all"
           >
             <span>View All FAQs</span>
             <ArrowRight size={14} />

@@ -57,7 +57,7 @@ export default function ValuationDisclaimerPage() {
                 <span>Algorithmic Real-Time Market Valuation</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-emerald-400" />
+                <CheckCircle2 size={14} className="text-orange-400" />
                 <span>7-Day Price Lock Guarantee</span>
               </div>
               <div className="flex items-center gap-2">
@@ -86,7 +86,7 @@ export default function ValuationDisclaimerPage() {
                     <li><a href="#diagnostic-pillars" className="hover:text-purple-400 transition-colors block py-1">3. The 45-Point Diagnostic Parameters</a></li>
                     <li><a href="#accessories-deductions" className="hover:text-purple-400 transition-colors block py-1">4. Impact of Accessories &amp; Bills</a></li>
                     <li><a href="#price-lock" className="hover:text-purple-400 transition-colors block py-1">5. 7-Day Price Lock Guarantee</a></li>
-                    <li><a href="#zero-pressure" className="hover:text-purple-400 transition-colors block py-1 text-emerald-400 font-semibold">6. Zero-Pressure &amp; Free Cancellation</a></li>
+                    <li><a href="#zero-pressure" className="hover:text-purple-400 transition-colors block py-1 text-orange-400 font-semibold">6. Zero-Pressure &amp; Free Cancellation</a></li>
                     <li><a href="#ineligible-devices" className="hover:text-purple-400 transition-colors block py-1 text-rose-400">7. Ineligible Devices We Cannot Buy</a></li>
                   </ul>
                 </div>
@@ -148,7 +148,7 @@ export default function ValuationDisclaimerPage() {
                     <strong className="text-blue-400">The Online Quote is an Indicative Estimate:</strong> It is derived solely from the information, options, and cosmetic condition self-declared by you during the quote questionnaire.
                   </p>
                   <p>
-                    <strong className="text-emerald-400">The Doorstep Verification is Empirical:</strong> When our certified executive arrives at your location, they perform an objective 45-point diagnostic test using specialized hardware &amp; software tools. If the physical condition matches your declared answers 100%, <strong>you receive the exact full online quoted amount</strong>.
+                    <strong className="text-orange-400">The Doorstep Verification is Empirical:</strong> When our certified executive arrives at your location, they perform an objective 45-point diagnostic test using specialized hardware &amp; software tools. If the physical condition matches your declared answers 100%, <strong>you receive the exact full online quoted amount</strong>.
                   </p>
                   <p className="text-slate-400">
                     If hidden functional defects (e.g. non-OEM replacement screen, internal motherboard heating, cracked camera lens, battery swelling) are discovered, a standardized price adjustment is computed transparently.
@@ -220,7 +220,7 @@ export default function ValuationDisclaimerPage() {
                       <strong className="text-white block">Original Manufacturer Charger / Adapter:</strong>
                       <span className="text-slate-400">Original working power brick and cable. Missing or duplicate third-party chargers slightly reduce valuation.</span>
                     </div>
-                    <span className="text-emerald-400 font-bold whitespace-nowrap">+ Higher Value</span>
+                    <span className="text-orange-400 font-bold whitespace-nowrap">+ Higher Value</span>
                   </div>
 
                   <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 flex items-start justify-between gap-4">
@@ -228,7 +228,7 @@ export default function ValuationDisclaimerPage() {
                       <strong className="text-white block">Original Retail Box with Matching IMEI/Serial:</strong>
                       <span className="text-slate-400">Authentic manufacturer packaging enhances collector and buyer trust.</span>
                     </div>
-                    <span className="text-emerald-400 font-bold whitespace-nowrap">+ Higher Value</span>
+                    <span className="text-orange-400 font-bold whitespace-nowrap">+ Higher Value</span>
                   </div>
 
                   <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 flex items-start justify-between gap-4">
@@ -236,7 +236,7 @@ export default function ValuationDisclaimerPage() {
                       <strong className="text-white block">Original Purchase Invoice / Tax Invoice:</strong>
                       <span className="text-slate-400">Provides clear proof of first-hand origin and establishes remaining OEM brand warranty if device is under 1 year old.</span>
                     </div>
-                    <span className="text-emerald-400 font-bold whitespace-nowrap">+ Higher Value</span>
+                    <span className="text-orange-400 font-bold whitespace-nowrap">+ Higher Value</span>
                   </div>
                 </div>
               </section>
@@ -253,8 +253,8 @@ export default function ValuationDisclaimerPage() {
               </section>
 
               {/* Section 6 - Core Customer Protection */}
-              <section id="zero-pressure" className="p-6 rounded-2xl bg-gradient-to-br from-emerald-950/20 via-slate-900 to-slate-900 border border-emerald-500/30 space-y-3">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/40">
+              <section id="zero-pressure" className="p-6 rounded-2xl bg-gradient-to-br from-orange-950/20 via-slate-900 to-slate-900 border border-orange-500/30 space-y-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs font-bold border border-orange-500/40">
                   <ShieldCheck size={14} />
                   OUR ZERO PRESSURE GUARANTEE
                 </div>

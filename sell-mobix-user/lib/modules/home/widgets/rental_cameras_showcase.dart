@@ -174,7 +174,7 @@ class RentalCamerasShowcase extends StatelessWidget {
                               color: const Color(0xFFF1F5F9),
                               borderRadius: BorderRadius.circular(4),
                             ),
-                            child: const Text('Available', style: TextStyle(color: Color(0xFF059669), fontSize: 8, fontWeight: FontWeight.bold)),
+                            child: const Text('Available', style: TextStyle(color: Color(0xFFEA580C), fontSize: 8, fontWeight: FontWeight.bold)),
                           ),
                         ],
                       ),

@@ -286,7 +286,7 @@ class _SellWorkflowWidgetState extends State<SellWorkflowWidget> {
                     height: 3.5,
                     margin: const EdgeInsets.symmetric(horizontal: 2),
                     decoration: BoxDecoration(
-                      color: isPassedOrCurrent ? const Color(0xFF059669) : const Color(0xFFE2E8F0),
+                      color: isPassedOrCurrent ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),

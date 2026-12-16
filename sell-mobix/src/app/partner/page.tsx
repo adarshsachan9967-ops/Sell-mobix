@@ -323,11 +323,11 @@ export default function PartnerPage() {
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 bg-emerald-500/10 rounded-2xl flex items-center justify-center text-emerald-600 border border-emerald-500/20">
+                <div className="w-11 h-11 bg-orange-500/10 rounded-2xl flex items-center justify-center text-orange-600 border border-orange-500/20">
                   <BellRing size={22} className="animate-bounce" />
                 </div>
                 <div>
-                  <span className="text-[11px] font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-lg uppercase tracking-wider inline-block">
+                  <span className="text-[11px] font-black text-orange-700 bg-orange-50 border border-orange-200 px-2.5 py-0.5 rounded-lg uppercase tracking-wider inline-block">
                     ⚡ New Order Assigned
                   </span>
                   <h3 className="text-lg font-black text-gray-900 mt-0.5">
@@ -360,12 +360,12 @@ export default function PartnerPage() {
             </div>
 
             {/* Valuation Offer Box */}
-            <div className="bg-emerald-50 rounded-2xl p-3.5 border border-emerald-200/70 mb-4 flex items-center justify-between">
+            <div className="bg-orange-50 rounded-2xl p-3.5 border border-orange-200/70 mb-4 flex items-center justify-between">
               <div>
-                <p className="text-xs font-bold text-emerald-800">Quoted Valuation Offer</p>
-                <p className="text-[11px] text-emerald-600">Buyback price payable to customer</p>
+                <p className="text-xs font-bold text-orange-800">Quoted Valuation Offer</p>
+                <p className="text-[11px] text-orange-600">Buyback price payable to customer</p>
               </div>
-              <p className="text-xl font-black text-emerald-700">
+              <p className="text-xl font-black text-orange-700">
                 ₹{(newAssignedOrder.finalPrice || newAssignedOrder.quotedPrice || 0).toLocaleString('en-IN')}
               </p>
             </div>
@@ -408,7 +408,7 @@ export default function PartnerPage() {
                 type="button"
                 onClick={handleAcceptOrder}
                 disabled={isAcceptingOrder}
-                className="flex-1 py-3 rounded-2xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 cursor-pointer transition-all shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 disabled:opacity-60"
+                className="flex-1 py-3 rounded-2xl bg-orange-600 text-white text-sm font-bold hover:bg-orange-700 cursor-pointer transition-all shadow-lg shadow-orange-600/25 flex items-center justify-center gap-2 disabled:opacity-60"
               >
                 {isAcceptingOrder ? (
                   <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />

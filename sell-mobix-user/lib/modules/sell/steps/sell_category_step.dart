@@ -70,7 +70,7 @@ class _SellCategoryStepState extends State<SellCategoryStep> {
               borderRadius: BorderRadius.circular(18),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF059669).withValues(alpha: 0.15),
+                  color: const Color(0xFFEA580C).withValues(alpha: 0.15),
                   blurRadius: 14,
                   offset: const Offset(0, 4),
                 ),
@@ -90,9 +90,9 @@ class _SellCategoryStepState extends State<SellCategoryStep> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF059669).withValues(alpha: 0.2),
+                          color: const Color(0xFFEA580C).withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(6),
-                          border: Border.all(color: const Color(0xFF059669).withValues(alpha: 0.4), width: 0.8),
+                          border: Border.all(color: const Color(0xFFEA580C).withValues(alpha: 0.4), width: 0.8),
                         ),
                         child: const Row(
                           mainAxisSize: MainAxisSize.min,
@@ -156,7 +156,7 @@ class _SellCategoryStepState extends State<SellCategoryStep> {
               color: const Color(0xFFF8FAFC),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: _searchQuery.isNotEmpty ? const Color(0xFF059669) : const Color(0xFFE2E8F0),
+                color: _searchQuery.isNotEmpty ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
                 width: 1,
               ),
             ),
@@ -245,7 +245,7 @@ class _SellCategoryStepState extends State<SellCategoryStep> {
                       _searchController.clear();
                       setState(() => _searchQuery = '');
                     },
-                    child: const Text('View All Categories', style: TextStyle(color: Color(0xFF059669), fontWeight: FontWeight.bold)),
+                    child: const Text('View All Categories', style: TextStyle(color: Color(0xFFEA580C), fontWeight: FontWeight.bold)),
                   ),
                 ],
               ),
@@ -342,7 +342,7 @@ class _SellCategoryStepState extends State<SellCategoryStep> {
                                 image: image,
                                 fit: BoxFit.contain,
                                 iconSize: 36,
-                                iconColor: const Color(0xFF059669),
+                                iconColor: const Color(0xFFEA580C),
                               ),
                             ),
                           ),
@@ -369,11 +369,11 @@ class _SellCategoryStepState extends State<SellCategoryStep> {
                                 style: TextStyle(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w700,
-                                  color: Color(0xFF059669),
+                                  color: Color(0xFFEA580C),
                                 ),
                               ),
                               SizedBox(width: 2),
-                              Icon(Icons.chevron_right_rounded, size: 12, color: Color(0xFF059669)),
+                              Icon(Icons.chevron_right_rounded, size: 12, color: Color(0xFFEA580C)),
                             ],
                           ),
                         ],
@@ -420,7 +420,7 @@ class _TrustPill extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 14, color: const Color(0xFF059669)),
+        Icon(icon, size: 14, color: const Color(0xFFEA580C)),
         const SizedBox(width: 4),
         Text(
           label,

@@ -188,7 +188,7 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                   child: const Text(
                     '✓ Tested',
                     style: TextStyle(
-                      color: Color(0xFF059669),
+                      color: Color(0xFFEA580C),
                       fontSize: 10,
                       fontWeight: FontWeight.w900,
                     ),
@@ -239,7 +239,7 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                       ),
                       prefixIcon: const Icon(
                         Icons.search_rounded,
-                        color: Color(0xFF059669),
+                        color: Color(0xFFEA580C),
                         size: 20,
                       ),
                       suffixIcon: _searchQuery.isNotEmpty
@@ -281,19 +281,19 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: isSel
-                                ? const Color(0xFF059669)
+                                ? const Color(0xFFEA580C)
                                 : const Color(0xFFF8FAFC),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
                               color: isSel
-                                  ? const Color(0xFF059669)
+                                  ? const Color(0xFFEA580C)
                                   : const Color(0xFFE2E8F0),
                               width: 1,
                             ),
                             boxShadow: isSel
                                 ? [
                                     BoxShadow(
-                                      color: const Color(0xFF059669)
+                                      color: const Color(0xFFEA580C)
                                           .withValues(alpha: 0.25),
                                       blurRadius: 6,
                                       offset: const Offset(0, 2),
@@ -386,7 +386,7 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF059669),
+                        color: Color(0xFFEA580C),
                       ),
                     ),
                   ],
@@ -399,10 +399,10 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
           Expanded(
             child: _isLoading
                 ? const Center(
-                    child: CircularProgressIndicator(color: Color(0xFF059669)),
+                    child: CircularProgressIndicator(color: Color(0xFFEA580C)),
                   )
                 : RefreshIndicator(
-                    color: const Color(0xFF059669),
+                    color: const Color(0xFFEA580C),
                     onRefresh: _fetchLiveProducts,
                     child: filtered.isEmpty
                         ? ListView(
@@ -449,7 +449,7 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                                       ElevatedButton(
                                         style: ElevatedButton.styleFrom(
                                           backgroundColor:
-                                              const Color(0xFF059669),
+                                              const Color(0xFFEA580C),
                                           foregroundColor: Colors.white,
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 20, vertical: 10),
@@ -612,13 +612,13 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6, vertical: 2.5),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFDCFCE7),
+                          color: const Color(0xFFFFEDD5),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
                           '$discount% OFF',
                           style: const TextStyle(
-                            color: Color(0xFF059669),
+                            color: Color(0xFFEA580C),
                             fontSize: 9,
                             fontWeight: FontWeight.w900,
                           ),
@@ -671,7 +671,7 @@ class _BuyRefurbishedWidgetState extends State<BuyRefurbishedWidget> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: Color(0xFF059669),
+                            color: Color(0xFFEA580C),
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
                           ),

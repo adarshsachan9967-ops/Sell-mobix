@@ -314,7 +314,7 @@ function OrderTrackerContent() {
           <div className="flex items-center justify-between mt-3 text-xs pt-3 border-t border-gray-100">
             <div className="flex items-center gap-2">
               <span className={`inline-flex items-center gap-1 font-bold px-2 py-0.5 rounded-full ${
-                isConnected ? 'bg-green-100 text-green-700' : 'bg-emerald-50 text-emerald-700'
+                isConnected ? 'bg-green-100 text-green-700' : 'bg-orange-50 text-orange-700'
               }`}>
                 {isConnected ? <Wifi size={10} /> : <CheckCircle size={10} />}
                 {isConnected ? 'Real-Time Live Updates' : 'Auto-Sync Active'}
@@ -434,7 +434,7 @@ function OrderTrackerContent() {
                           >
                             <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 ${
                               isDone
-                                ? 'bg-emerald-500 text-white shadow-xs'
+                                ? 'bg-orange-500 text-white shadow-xs'
                                 : isCurrent
                                 ? 'bg-primary text-white ring-2 ring-primary/30'
                                 : 'bg-gray-200 text-gray-400'
@@ -442,7 +442,7 @@ function OrderTrackerContent() {
                               <Icon size={13} />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <p className={`text-xs font-bold ${isCurrent ? 'text-primary' : isDone ? 'text-emerald-800' : 'text-gray-500'}`}>
+                              <p className={`text-xs font-bold ${isCurrent ? 'text-primary' : isDone ? 'text-orange-800' : 'text-gray-500'}`}>
                                 {step.label}
                               </p>
                               {isCurrent && <p className="text-[11px] text-gray-500">{step.desc}</p>}
@@ -519,16 +519,16 @@ function OrderTrackerContent() {
                 )}
               </div>
 
-              <div className="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-4">
-                <p className="text-xs font-bold text-emerald-700 uppercase mb-1">Pricing & Payout</p>
+              <div className="bg-orange-50/70 border border-orange-100 rounded-2xl p-4">
+                <p className="text-xs font-bold text-orange-700 uppercase mb-1">Pricing & Payout</p>
                 <div className="flex justify-between text-sm py-1">
                   <span className="text-gray-600">Quoted Valuation</span>
                   <span className="font-bold text-gray-900">₹{(selectedOrder.quoted_price || 0).toLocaleString('en-IN')}</span>
                 </div>
                 {selectedOrder.final_price > 0 && (
-                  <div className="flex justify-between text-sm pt-1 border-t border-emerald-200/50 mt-1">
-                    <span className="font-bold text-emerald-800">Final Payout</span>
-                    <span className="font-black text-emerald-700 text-base">₹{selectedOrder.final_price.toLocaleString('en-IN')}</span>
+                  <div className="flex justify-between text-sm pt-1 border-t border-orange-200/50 mt-1">
+                    <span className="font-bold text-orange-800">Final Payout</span>
+                    <span className="font-black text-orange-700 text-base">₹{selectedOrder.final_price.toLocaleString('en-IN')}</span>
                   </div>
                 )}
               </div>

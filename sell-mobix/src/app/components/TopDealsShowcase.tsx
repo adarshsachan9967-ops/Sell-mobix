@@ -228,8 +228,8 @@ export default function TopDealsShowcase() {
           <div>
             {/* Dynamic Status Pill */}
             {dealMode === 'sell' && (
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100/80 border border-emerald-300 text-xs font-black text-emerald-800 mb-2.5">
-                <Zap size={13} className="text-emerald-600 fill-emerald-600" />
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-orange-100/80 border border-orange-300 text-xs font-black text-orange-800 mb-2.5">
+                <Zap size={13} className="text-orange-600 fill-orange-600" />
                 <span>HIGHEST RESALE PAYOUTS FOR SMARTPHONES &amp; TECH THIS WEEK</span>
               </div>
             )}
@@ -250,7 +250,7 @@ export default function TopDealsShowcase() {
               {dealMode === 'sell' && (
                 <>
                   Top Selling{' '}
-                  <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text text-transparent">
                     Smartphones &amp; Devices
                   </span>
                 </>
@@ -292,13 +292,13 @@ export default function TopDealsShowcase() {
                 }}
                 className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                   dealMode === 'sell'
-                    ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25'
-                    : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/50'
+                    ? 'bg-orange-600 text-white shadow-md shadow-orange-600/25'
+                    : 'text-slate-600 hover:text-orange-700 hover:bg-orange-50/50'
                 }`}
               >
-                <Zap size={14} className={dealMode === 'sell' ? 'fill-white' : 'text-emerald-600'} />
+                <Zap size={14} className={dealMode === 'sell' ? 'fill-white' : 'text-orange-600'} />
                 <span>Top Selling</span>
-                <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${dealMode === 'sell' ? 'bg-emerald-700/80 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${dealMode === 'sell' ? 'bg-orange-700/80 text-white' : 'bg-slate-100 text-slate-500'}`}>
                   {deviceModels.length}
                 </span>
               </button>
@@ -351,7 +351,7 @@ export default function TopDealsShowcase() {
             className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 ${
               activeCategory === 'all'
                 ? dealMode === 'sell'
-                  ? 'bg-emerald-700 text-white shadow-md shadow-emerald-600/20'
+                  ? 'bg-orange-700 text-white shadow-md shadow-orange-600/20'
                   : dealMode === 'buy'
                   ? 'bg-indigo-700 text-white shadow-md shadow-indigo-600/20'
                   : 'bg-purple-700 text-white shadow-md shadow-purple-600/20'
@@ -368,7 +368,7 @@ export default function TopDealsShowcase() {
               className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 flex items-center gap-1.5 ${
                 activeCategory === cat.id
                   ? dealMode === 'sell'
-                    ? 'bg-emerald-700 text-white shadow-md shadow-emerald-600/20'
+                    ? 'bg-orange-700 text-white shadow-md shadow-orange-600/20'
                     : dealMode === 'buy'
                     ? 'bg-indigo-700 text-white shadow-md shadow-indigo-600/20'
                     : 'bg-purple-700 text-white shadow-md shadow-purple-600/20'
@@ -390,7 +390,7 @@ export default function TopDealsShowcase() {
             {filteredSellProducts.map((prod) => (
               <div
                 key={prod.id}
-                className="w-[280px] sm:w-[300px] flex-shrink-0 snap-start bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm hover:shadow-xl hover:border-emerald-400 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group"
+                className="w-[280px] sm:w-[300px] flex-shrink-0 snap-start bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm hover:shadow-xl hover:border-orange-400 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -405,8 +405,8 @@ export default function TopDealsShowcase() {
                         ? 'Lens'
                         : 'Camera'}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600">
-                      <Zap size={11} className="fill-emerald-500 text-emerald-500" />
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-orange-600">
+                      <Zap size={11} className="fill-orange-500 text-orange-500" />
                       Instant Cash
                     </span>
                   </div>
@@ -427,7 +427,7 @@ export default function TopDealsShowcase() {
                   </div>
 
                   {/* Product Name */}
-                  <h3 className="font-extrabold text-base text-slate-900 group-hover:text-emerald-700 transition-colors line-clamp-1 mb-1">
+                  <h3 className="font-extrabold text-base text-slate-900 group-hover:text-orange-700 transition-colors line-clamp-1 mb-1">
                     {prod.name}
                   </h3>
 
@@ -454,7 +454,7 @@ export default function TopDealsShowcase() {
 
                   <Link
                     href={`/sell-device-get-quote?model=${prod.slug}`}
-                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md shadow-emerald-600/20 hover:shadow-emerald-600/30 flex items-center gap-1 transition-all"
+                    className="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shadow-md shadow-orange-600/20 hover:shadow-orange-600/30 flex items-center gap-1 transition-all"
                   >
                     <span>Sell Now</span>
                     <ArrowRight size={12} />
@@ -481,8 +481,8 @@ export default function TopDealsShowcase() {
                     <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-[10px] font-black text-indigo-700 uppercase tracking-wide border border-indigo-200/60">
                       {prod.condition} Grade
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600">
-                      <ShieldCheck size={12} className="text-emerald-500" />
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-orange-600">
+                      <ShieldCheck size={12} className="text-orange-500" />
                       {prod.warranty}
                     </span>
                   </div>
@@ -516,7 +516,7 @@ export default function TopDealsShowcase() {
                     <span className="bg-slate-100 px-2 py-0.5 rounded text-slate-600">
                       Battery: {typeof prod.batteryHealth === 'number' ? `${prod.batteryHealth}%` : prod.batteryHealth}
                     </span>
-                    <span className="bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded border border-emerald-100 font-bold">
+                    <span className="bg-orange-50 text-orange-700 px-1.5 py-0.5 rounded border border-orange-100 font-bold">
                       {prod.discount}% OFF
                     </span>
                   </div>

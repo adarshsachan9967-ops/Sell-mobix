@@ -131,7 +131,7 @@ export default function PartnerDashboard({ onNavigate, partner }: PartnerDashboa
   const topCategories = useMemo(() => {
     if (partnerOrders.length === 0) {
       return [
-        { name: 'Cameras & Lenses', pct: 0, count: 0, color: 'bg-emerald-500' },
+        { name: 'Cameras & Lenses', pct: 0, count: 0, color: 'bg-orange-500' },
         { name: 'Smartphones', pct: 0, count: 0, color: 'bg-blue-500' },
         { name: 'Laptops', pct: 0, count: 0, color: 'bg-purple-500' },
       ];
@@ -147,7 +147,7 @@ export default function PartnerDashboard({ onNavigate, partner }: PartnerDashboa
       map[cat] = (map[cat] || 0) + 1;
     });
     const total = partnerOrders.length || 1;
-    const colors = ['bg-emerald-500', 'bg-blue-500', 'bg-purple-500', 'bg-amber-500', 'bg-cyan-500'];
+    const colors = ['bg-orange-500', 'bg-blue-500', 'bg-purple-500', 'bg-amber-500', 'bg-cyan-500'];
     return Object.entries(map).map(([name, count], i) => ({
       name,
       count,
@@ -257,15 +257,15 @@ export default function PartnerDashboard({ onNavigate, partner }: PartnerDashboa
             <AreaChart data={earningsData}>
               <defs>
                 <linearGradient id="earnGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#16a34a" stopOpacity={0.2} />
-                  <stop offset="95%" stopColor="#16a34a" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#ea580c" stopOpacity={0.2} />
+                  <stop offset="95%" stopColor="#ea580c" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
               <XAxis dataKey="day" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={v => `₹${v / 1000}K`} />
               <Tooltip formatter={(v: number) => [`₹${(v ?? 0).toLocaleString('en-IN')}`, 'Earnings']} />
-              <Area type="monotone" dataKey="earnings" stroke="#16a34a" strokeWidth={2.5} fill="url(#earnGrad)" dot={{ fill: '#16a34a', r: 5, strokeWidth: 2, stroke: '#fff' }} activeDot={{ r: 7 }} />
+              <Area type="monotone" dataKey="earnings" stroke="#ea580c" strokeWidth={2.5} fill="url(#earnGrad)" dot={{ fill: '#ea580c', r: 5, strokeWidth: 2, stroke: '#fff' }} activeDot={{ r: 7 }} />
             </AreaChart>
           </ResponsiveContainer>
         </div>

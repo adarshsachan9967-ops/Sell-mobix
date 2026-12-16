@@ -26,12 +26,12 @@ class ExchangeConfirmedStep extends StatelessWidget {
             width: 80,
             height: 80,
             decoration: const BoxDecoration(
-              color: Color(0xFFDCFCE7),
+              color: Color(0xFFFFEDD5),
               shape: BoxShape.circle,
             ),
             child: const Center(
               child: Icon(Icons.check_circle_rounded,
-                  color: Color(0xFF059669), size: 52),
+                  color: Color(0xFFEA580C), size: 52),
             ),
           ),
           const SizedBox(height: 16),
@@ -123,7 +123,7 @@ class ExchangeConfirmedStep extends StatelessWidget {
             height: 50,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF059669),
+                backgroundColor: const Color(0xFFEA580C),
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),

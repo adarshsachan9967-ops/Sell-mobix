@@ -7,9 +7,9 @@ const String kBullet = '•';
 class AppColors {
   AppColors._();
 
-  static const Color primary = Color(0xFF2563EB); // Royal Blue
-  static const Color primaryDark = Color(0xFF1D4ED8);
-  static const Color primaryLight = Color(0xFFEFF6FF);
+  static const Color primary = Color(0xFFEA580C); // Vibrant Orange
+  static const Color primaryDark = Color(0xFFC2410C);
+  static const Color primaryLight = Color(0xFFFFF7ED);
 
   static const Color success = Color(0xFF059669);
   static const Color successLight = Color(0xFFDCFCE7);
@@ -29,21 +29,21 @@ class AppColors {
   static const Color border = Color(0xFFE2E8F0);
   static const Color divider = Color(0xFFE2E8F0);
 
-  static const Color darkBg = Color(0xFF0F172A);
-  static const Color darkCard = Color(0xFF1E293B);
-  static const Color darkCardBorder = Color(0xFF334155);
+  static const Color darkBg = Color(0xFF0B2545);
+  static const Color darkCard = Color(0xFF133660);
+  static const Color darkCardBorder = Color(0xFF1E4976);
 
-  static const Color accent = Color(0xFF6366F1); // Indigo
-  static const Color accentCyan = Color(0xFF06B6D4);
+  static const Color accent = Color(0xFFF97316); // Warm Orange
+  static const Color accentCyan = Color(0xFFFB923C);
 
   static const LinearGradient primaryGradient = LinearGradient(
-    colors: [Color(0xFF2563EB), Color(0xFF1D4ED8)],
+    colors: [Color(0xFFF97316), Color(0xFFEA580C)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient heroGradient = LinearGradient(
-    colors: [Color(0xFF0F172A), Color(0xFF1E293B)],
+    colors: [Color(0xFF0B2545), Color(0xFF133660)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );

@@ -226,7 +226,7 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                     fontSize: 13,
                     fontWeight: FontWeight.normal,
                   ),
-                  prefixIcon: const Icon(Icons.search_rounded, color: Color(0xFF059669), size: 22),
+                  prefixIcon: const Icon(Icons.search_rounded, color: Color(0xFFEA580C), size: 22),
                   suffixIcon: _searchQuery.isNotEmpty
                       ? IconButton(
                           icon: const Icon(Icons.cancel_rounded, size: 18, color: Color(0xFF94A3B8)),
@@ -260,14 +260,14 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                 decoration: BoxDecoration(
                   color: const Color(0xFFECFDF5),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0xFF059669).withValues(alpha: 0.3)),
+                  border: Border.all(color: const Color(0xFFEA580C).withValues(alpha: 0.3)),
                 ),
                 child: Row(
                   children: [
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: const BoxDecoration(
-                        color: Color(0xFF059669),
+                        color: Color(0xFFEA580C),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(Icons.my_location_rounded, color: Colors.white, size: 18),
@@ -288,7 +288,7 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                                 ),
                               ),
                               SizedBox(width: 6),
-                              Icon(Icons.bolt_rounded, size: 14, color: Color(0xFF059669)),
+                              Icon(Icons.bolt_rounded, size: 14, color: Color(0xFFEA580C)),
                             ],
                           ),
                           SizedBox(height: 2),
@@ -303,7 +303,7 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                         ],
                       ),
                     ),
-                    const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: Color(0xFF059669)),
+                    const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: Color(0xFFEA580C)),
                   ],
                 ),
               ),
@@ -343,7 +343,7 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                             _currentArea = (c['areas'] as List<String>).first;
                           });
                         },
-                        selectedColor: const Color(0xFF059669),
+                        selectedColor: const Color(0xFFEA580C),
                         backgroundColor: Colors.white,
                         labelStyle: TextStyle(
                           color: isSelected ? Colors.white : const Color(0xFF334155),
@@ -351,7 +351,7 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                           fontSize: 12.5,
                         ),
                         side: BorderSide(
-                          color: isSelected ? const Color(0xFF059669) : const Color(0xFFCBD5E1),
+                          color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFCBD5E1),
                           width: isSelected ? 1.5 : 1,
                         ),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -385,14 +385,14 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                   ),
                   child: const Row(
                     children: [
-                      Icon(Icons.check_circle_rounded, size: 12, color: Color(0xFF059669)),
+                      Icon(Icons.check_circle_rounded, size: 12, color: Color(0xFFEA580C)),
                       SizedBox(width: 4),
                       Text(
                         'Doorstep Verified',
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF059669),
+                          color: Color(0xFFEA580C),
                         ),
                       ),
                     ],
@@ -449,7 +449,7 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF059669),
+                            color: Color(0xFFEA580C),
                           ),
                         ),
                       ),
@@ -487,7 +487,7 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                                   Icon(
                                     isSelected ? Icons.check_circle_rounded : Icons.place_outlined,
                                     size: 18,
-                                    color: isSelected ? const Color(0xFF059669) : const Color(0xFF94A3B8),
+                                    color: isSelected ? const Color(0xFFEA580C) : const Color(0xFF94A3B8),
                                   ),
                                   const SizedBox(width: 12),
                                   Expanded(
@@ -496,7 +496,7 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                                       style: TextStyle(
                                         fontSize: 13.5,
                                         fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                                        color: isSelected ? const Color(0xFF059669) : const Color(0xFF1E293B),
+                                        color: isSelected ? const Color(0xFFEA580C) : const Color(0xFF1E293B),
                                       ),
                                     ),
                                   ),
@@ -504,7 +504,7 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                                     Container(
                                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2.5),
                                       decoration: BoxDecoration(
-                                        color: const Color(0xFFDCFCE7),
+                                        color: const Color(0xFFFFEDD5),
                                         borderRadius: BorderRadius.circular(6),
                                       ),
                                       child: const Text(
@@ -512,7 +512,7 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                                         style: TextStyle(
                                           fontSize: 9.5,
                                           fontWeight: FontWeight.w900,
-                                          color: Color(0xFF059669),
+                                          color: Color(0xFFEA580C),
                                         ),
                                       ),
                                     )
@@ -542,7 +542,7 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
               child: const Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.verified_rounded, size: 14, color: Color(0xFF059669)),
+                  Icon(Icons.verified_rounded, size: 14, color: Color(0xFFEA580C)),
                   SizedBox(width: 6),
                   Flexible(
                     child: Text(

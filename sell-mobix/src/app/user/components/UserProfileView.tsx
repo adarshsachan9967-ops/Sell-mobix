@@ -29,13 +29,13 @@ export default function UserProfileView() {
     <div className="space-y-4 px-3.5 py-3 text-slate-100 animate-in fade-in duration-300">
       {/* Profile Header Card */}
       <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700/80 rounded-3xl p-4 flex items-center gap-3.5 shadow-xl">
-        <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 border-2 border-emerald-500 text-emerald-400 flex items-center justify-center font-black text-xl shadow-lg shadow-emerald-500/10">
+        <div className="w-14 h-14 rounded-2xl bg-orange-500/20 border-2 border-orange-500 text-orange-400 flex items-center justify-center font-black text-xl shadow-lg shadow-orange-500/10">
           AS
         </div>
         <div className="flex-1 space-y-0.5">
           <div className="flex items-center gap-2">
             <h2 className="text-sm font-black text-white">{userName}</h2>
-            <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[9px] font-bold border border-emerald-500/30">
+            <span className="px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-400 text-[9px] font-bold border border-orange-500/30">
               Verified User
             </span>
           </div>
@@ -48,10 +48,10 @@ export default function UserProfileView() {
       <div className="bg-slate-800/80 border border-slate-700/80 rounded-3xl p-4 space-y-3 shadow-md">
         <div className="flex items-center justify-between pb-2 border-b border-slate-700/70">
           <h3 className="text-xs font-black text-white flex items-center gap-2 uppercase tracking-wider">
-            <CreditCard className="w-4 h-4 text-emerald-400" />
+            <CreditCard className="w-4 h-4 text-orange-400" />
             Instant Payout UPI / Bank
           </h3>
-          <span className="text-[10px] text-emerald-400 font-bold">Active</span>
+          <span className="text-[10px] text-orange-400 font-bold">Active</span>
         </div>
 
         <div className="space-y-1">
@@ -60,7 +60,7 @@ export default function UserProfileView() {
             type="text"
             value={upiId}
             onChange={(e) => setUpiId(e.target.value)}
-            className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-emerald-400 font-bold focus:outline-none focus:border-emerald-500"
+            className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-orange-400 font-bold focus:outline-none focus:border-orange-500"
           />
           <p className="text-[10px] text-slate-500">Device buyback cash is sent directly here upon doorstep pickup.</p>
         </div>
@@ -75,14 +75,14 @@ export default function UserProfileView() {
         <div className="space-y-2 text-xs">
           <div className="flex items-center justify-between p-2 rounded-2xl bg-slate-900/60 border border-slate-800">
             <div className="flex items-center gap-2">
-              <Volume2 className="w-4 h-4 text-emerald-400" />
+              <Volume2 className="w-4 h-4 text-orange-400" />
               <span>Real-Time Audio Chime Alerts</span>
             </div>
             <input
               type="checkbox"
               checked={audioChime}
               onChange={(e) => setAudioChime(e.target.checked)}
-              className="w-4 h-4 accent-emerald-500 rounded cursor-pointer"
+              className="w-4 h-4 accent-orange-500 rounded cursor-pointer"
             />
           </div>
 

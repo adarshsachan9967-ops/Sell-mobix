@@ -47,7 +47,7 @@ class SellMobixSmartImage extends StatelessWidget {
                 value: loadingProgress.expectedTotalBytes != null
                     ? loadingProgress.cumulativeBytesLoaded / (loadingProgress.expectedTotalBytes ?? 1)
                     : null,
-                color: const Color(0xFF059669),
+                color: const Color(0xFFEA580C),
               ),
             ),
           );

@@ -778,8 +778,8 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
         <div>
           <h2 className="text-xl font-black text-gray-900 flex items-center gap-2">
             Order Management
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-              <CheckCircle size={11} className="text-emerald-600" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-700 border border-orange-200">
+              <CheckCircle size={11} className="text-orange-600" />
               {isConnected ? 'Live Synced' : `Active Store Orders (${orderList.length})`}
             </span>
           </h2>
@@ -839,8 +839,8 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                         </span>
                       )}
                       {order.deviceCollected && (
-                        <span className="text-[11px] font-black px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
-                          <CheckCircle2 size={11} className="text-emerald-700" /> Collected ({order.inspectionScore || 100}%)
+                        <span className="text-[11px] font-black px-2 py-0.5 rounded-md bg-orange-100 text-orange-800 border border-orange-300 flex items-center gap-1">
+                          <CheckCircle2 size={11} className="text-orange-700" /> Collected ({order.inspectionScore || 100}%)
                         </span>
                       )}
                       {order.inspectionScore !== null && order.inspectionScore !== undefined && !order.deviceCollected && (
@@ -855,10 +855,10 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                   {/* Pricing: Show Updated Inspection Price if available */}
                   {order.finalPrice > 0 ? (
                     <div className="text-right">
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100/90 px-2 py-0.5 rounded-full border border-emerald-300 inline-block mb-0.5">
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-orange-800 bg-orange-100/90 px-2 py-0.5 rounded-full border border-orange-300 inline-block mb-0.5">
                         Inspected Payout
                       </span>
-                      <p className="text-xl font-black text-emerald-600">
+                      <p className="text-xl font-black text-orange-600">
                         ₹{order.finalPrice.toLocaleString('en-IN')}
                       </p>
                       {order.finalPrice !== order.quotedPrice ? (
@@ -866,7 +866,7 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                           Quote: ₹{order.quotedPrice.toLocaleString('en-IN')}
                         </p>
                       ) : (
-                        <p className="text-[11px] text-emerald-700 font-semibold">100% Valuation</p>
+                        <p className="text-[11px] text-orange-700 font-semibold">100% Valuation</p>
                       )}
                     </div>
                   ) : (
@@ -948,8 +948,8 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                           <span>Fulfilled by: {order.deliveryAgentName}</span>
                         </div>
                       )}
-                      <div className="flex items-center gap-1.5 ml-auto px-3.5 py-1.5 bg-emerald-50 text-emerald-800 text-xs font-black rounded-xl border border-emerald-200 shadow-sm">
-                        <Lock size={12} className="text-emerald-600" />
+                      <div className="flex items-center gap-1.5 ml-auto px-3.5 py-1.5 bg-orange-50 text-orange-800 text-xs font-black rounded-xl border border-orange-200 shadow-sm">
+                        <Lock size={12} className="text-orange-600" />
                         <span>Completed &amp; Locked</span>
                       </div>
                     </>
@@ -979,7 +979,7 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                               orderNumber: order.orderNumber,
                             })
                           }
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
                           title="Direct phone call to delivery rider"
                         >
                           <Phone size={13} /> Call Rider
@@ -1023,7 +1023,7 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                           <button
                             type="button"
                             onClick={() => setPayoutOrder(order)}
-                            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black hover:bg-emerald-700 transition-colors shadow-md shadow-emerald-600/20 cursor-pointer"
+                            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-orange-600 text-white text-xs font-black hover:bg-orange-700 transition-colors shadow-md shadow-orange-600/20 cursor-pointer"
                           >
                             <CreditCard size={13} /> Disburse Payout (₹{order.finalPrice.toLocaleString('en-IN')})
                           </button>
@@ -1144,7 +1144,7 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                                 orderNumber: selectedOrder.orderNumber,
                               })
                             }
-                            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
+                            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
                           >
                             <Phone size={14} /> Call Rider
                           </button>
@@ -1174,20 +1174,20 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                       </div>
                     </div>
                   ) : selectedOrder.status === 'completed' ? (
-                    <div className="bg-emerald-50 border border-emerald-300 rounded-2xl p-4 shadow-sm">
+                    <div className="bg-orange-50 border border-orange-300 rounded-2xl p-4 shadow-sm">
                       <div className="flex items-center gap-2 mb-1.5">
-                        <div className="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
+                        <div className="w-7 h-7 rounded-full bg-orange-600 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
                           ✓
                         </div>
                         <div>
-                          <h4 className="text-sm font-black text-emerald-900">Order Completed &amp; Payout Finalized</h4>
-                          <p className="text-[11px] text-emerald-700 font-semibold">Payment Status: Paid · Archival Record Locked</p>
+                          <h4 className="text-sm font-black text-orange-900">Order Completed &amp; Payout Finalized</h4>
+                          <p className="text-[11px] text-orange-700 font-semibold">Payment Status: Paid · Archival Record Locked</p>
                         </div>
-                        <span className="ml-auto px-2.5 py-1 bg-emerald-200/90 text-emerald-900 text-[10px] font-extrabold rounded-md uppercase tracking-wider flex items-center gap-1">
+                        <span className="ml-auto px-2.5 py-1 bg-orange-200/90 text-orange-900 text-[10px] font-extrabold rounded-md uppercase tracking-wider flex items-center gap-1">
                           <Lock size={11} /> Locked
                         </span>
                       </div>
-                      <p className="text-xs text-emerald-800 leading-relaxed mt-2">
+                      <p className="text-xs text-orange-800 leading-relaxed mt-2">
                         Customer payout of <strong>₹{(selectedOrder.finalPrice || selectedOrder.quotedPrice).toLocaleString('en-IN')}</strong> has been finalized and disbursed. This order is in terminal completed state and cannot be modified or reverted.
                       </p>
                     </div>
@@ -1220,7 +1220,7 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                         <button
                           type="button"
                           onClick={() => handlePartnerSelfFulfill(selectedOrder.id)}
-                          className="py-2 px-2.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                          className="py-2 px-2.5 rounded-lg text-xs font-bold bg-orange-50 text-orange-800 hover:bg-orange-100 border border-orange-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <span>🏬 Handle in Store Myself</span>
                         </button>
@@ -1314,8 +1314,8 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                               }}
                               className={`py-2 px-2.5 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
                                 selectedOrder.status === 'inspection' && selectedOrder.finalPrice > 0
-                                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm hover:bg-emerald-700'
-                                  : 'bg-white text-emerald-700 border-emerald-200 hover:bg-emerald-50'
+                                  ? 'bg-orange-600 text-white border-orange-600 shadow-sm hover:bg-orange-700'
+                                  : 'bg-white text-orange-700 border-orange-200 hover:bg-orange-50'
                               }`}
                             >
                               💳 Payout
@@ -1382,11 +1382,11 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                       <p className="font-bold text-gray-900 text-sm">{selectedOrder.pickupDate || 'Today'}</p>
                       <p className="text-xs text-gray-500">{selectedOrder.pickupSlot || '10 AM - 1 PM'}</p>
                     </div>
-                    <div className="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-3.5">
-                      <p className="text-xs font-bold text-emerald-700 mb-1">
+                    <div className="bg-orange-50/70 border border-orange-100 rounded-2xl p-3.5">
+                      <p className="text-xs font-bold text-orange-700 mb-1">
                         {selectedOrder.finalPrice > 0 ? 'Updated Inspection Price' : 'Quoted Price'}
                       </p>
-                      <p className="text-xl font-black text-emerald-700">
+                      <p className="text-xl font-black text-orange-700">
                         ₹{(selectedOrder.finalPrice > 0 ? selectedOrder.finalPrice : selectedOrder.quotedPrice).toLocaleString('en-IN')}
                       </p>
                       {selectedOrder.finalPrice > 0 && selectedOrder.finalPrice !== selectedOrder.quotedPrice && (
@@ -1455,10 +1455,10 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
 
                   {/* Doorstep Inspection Completed Banner if Collected */}
                   {selectedOrder.deviceCollected && (
-                    <div className="bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-2xl p-4 shadow-md">
+                    <div className="bg-gradient-to-r from-orange-500 to-amber-600 text-white rounded-2xl p-4 shadow-md">
                       <div className="flex items-center justify-between mb-1.5">
                         <div className="flex items-center gap-2">
-                          <ShieldCheck size={18} className="text-emerald-100" />
+                          <ShieldCheck size={18} className="text-orange-100" />
                           <span className="text-xs font-black uppercase tracking-wider">Device Collected & Inspected</span>
                         </div>
                         <span className="text-xs font-black bg-white/20 px-2.5 py-0.5 rounded-full">
@@ -1467,18 +1467,18 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                       </div>
                       <div className="grid grid-cols-2 gap-2 text-xs bg-black/10 rounded-xl p-2.5 mt-2">
                         <div>
-                          <p className="text-emerald-100 text-[11px]">Final Valuation:</p>
+                          <p className="text-orange-100 text-[11px]">Final Valuation:</p>
                           <p className="text-base font-black text-white">₹{(selectedOrder.finalPrice || selectedOrder.quotedPrice).toLocaleString('en-IN')}</p>
                         </div>
                         <div>
-                          <p className="text-emerald-100 text-[11px]">Handover Timestamp:</p>
+                          <p className="text-orange-100 text-[11px]">Handover Timestamp:</p>
                           <p className="font-semibold text-white truncate">
                             {selectedOrder.collectedAt ? new Date(selectedOrder.collectedAt).toLocaleDateString('en-IN', { hour: '2-digit', minute: '2-digit' }) : 'Verified at Doorstep'}
                           </p>
                         </div>
                         {selectedOrder.deviceImei && (
                           <div className="col-span-2 border-t border-white/10 pt-1 mt-1">
-                            <p className="text-emerald-100 text-[11px]">Device IMEI: <span className="font-mono font-bold text-white">{selectedOrder.deviceImei}</span></p>
+                            <p className="text-orange-100 text-[11px]">Device IMEI: <span className="font-mono font-bold text-white">{selectedOrder.deviceImei}</span></p>
                           </div>
                         )}
                       </div>
@@ -1488,13 +1488,13 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                   {/* Order Actions inside Modal */}
                   <div className="pt-2 border-t border-gray-100 flex flex-wrap gap-2">
                     {selectedOrder.status === 'completed' || selectedOrder.status === 'paid' ? (
-                      <div className="flex-1 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center justify-between">
+                      <div className="flex-1 p-3 rounded-xl bg-orange-50 border border-orange-200 text-orange-800 text-xs font-bold flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <Lock size={15} className="text-emerald-600" />
+                          <Lock size={15} className="text-orange-600" />
                           <span>Order Fulfilled &amp; Locked</span>
                         </div>
                         {selectedOrder.deliveryAgentName && (
-                          <span className="text-[11px] text-emerald-700 bg-white px-2.5 py-1 rounded-lg border border-emerald-200">
+                          <span className="text-[11px] text-orange-700 bg-white px-2.5 py-1 rounded-lg border border-orange-200">
                             Fulfilled by: {selectedOrder.deliveryAgentName}
                           </span>
                         )}
@@ -1521,7 +1521,7 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                                 orderNumber: selectedOrder.orderNumber,
                               })
                             }
-                            className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-colors shadow-sm cursor-pointer flex items-center justify-center gap-1.5"
+                            className="flex-1 py-3 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold transition-colors shadow-sm cursor-pointer flex items-center justify-center gap-1.5"
                           >
                             <Phone size={14} /> Call Rider
                           </button>
@@ -1548,7 +1548,7 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                             onClick={() => {
                               setPayoutOrder(selectedOrder);
                             }}
-                            className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black transition-colors shadow-md shadow-emerald-600/20 cursor-pointer flex items-center justify-center gap-1.5"
+                            className="flex-1 py-3 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-black transition-colors shadow-md shadow-orange-600/20 cursor-pointer flex items-center justify-center gap-1.5"
                           >
                             <CreditCard size={14} /> Disburse Payout (₹{selectedOrder.finalPrice.toLocaleString('en-IN')})
                           </button>
@@ -1644,7 +1644,7 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
               <div className="relative bg-white rounded-3xl shadow-2xl w-full max-w-md p-6 z-10 border border-gray-100">
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-100">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                    <div className="w-8 h-8 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center font-bold">
                       <CreditCard size={18} />
                     </div>
                     <div>
@@ -1661,8 +1661,8 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                 </div>
 
                 {/* Payout Summary Box */}
-                <div className="bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-2xl p-4 mb-4 shadow-md">
-                  <div className="flex justify-between items-center text-xs text-emerald-100 mb-1">
+                <div className="bg-gradient-to-br from-orange-600 to-amber-700 text-white rounded-2xl p-4 mb-4 shadow-md">
+                  <div className="flex justify-between items-center text-xs text-orange-100 mb-1">
                     <span>Payable to Customer</span>
                     {payoutOrder.inspectionScore !== null && (
                       <span className="bg-white/20 px-2 py-0.5 rounded font-bold">
@@ -1673,7 +1673,7 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                   <p className="text-3xl font-black">
                     ₹{(payoutOrder.finalPrice > 0 ? payoutOrder.finalPrice : payoutOrder.quotedPrice).toLocaleString('en-IN')}
                   </p>
-                  <p className="text-xs text-emerald-100 mt-2">
+                  <p className="text-xs text-orange-100 mt-2">
                     {payoutOrder.customerName} · {payoutOrder.deviceName}
                   </p>
                 </div>
@@ -1693,7 +1693,7 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                         onClick={() => setPayoutMethod(m.id as any)}
                         className={`p-2.5 rounded-xl text-xs font-bold border transition-all flex flex-col items-center gap-1 cursor-pointer ${
                           payoutMethod === m.id
-                            ? 'bg-emerald-50 border-emerald-500 text-emerald-800 shadow-sm ring-1 ring-emerald-500'
+                            ? 'bg-orange-50 border-orange-500 text-orange-800 shadow-sm ring-1 ring-orange-500'
                             : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100'
                         }`}
                       >
@@ -1736,7 +1736,7 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                     type="button"
                     disabled={isProcessingPayout}
                     onClick={handleDisbursePayout}
-                    className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    className="flex-1 py-3 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-black shadow-md shadow-orange-600/20 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     {isProcessingPayout ? 'Processing...' : `Confirm & Complete Payout`}
                   </button>
@@ -1813,7 +1813,7 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                 <div className="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 mb-4 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs font-black text-slate-700">{assignDeliveryModal.orderNumber}</span>
-                    <span className="text-xs font-bold text-emerald-700">₹{(assignDeliveryModal.finalPrice || assignDeliveryModal.quotedPrice).toLocaleString('en-IN')}</span>
+                    <span className="text-xs font-bold text-orange-700">₹{(assignDeliveryModal.finalPrice || assignDeliveryModal.quotedPrice).toLocaleString('en-IN')}</span>
                   </div>
                   <p className="text-sm font-black text-slate-900">{assignDeliveryModal.deviceName}</p>
                   <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
@@ -1887,7 +1887,7 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                                 {agent.status}
                               </span>
                               {isPinMatch && (
-                                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.2 rounded-full">
+                                <span className="text-[10px] font-bold text-orange-700 bg-orange-100 px-2 py-0.2 rounded-full">
                                   PIN Match ✓
                                 </span>
                               )}

@@ -152,13 +152,13 @@ class _ServiceableCitiesScreenState extends State<ServiceableCitiesScreen> {
                           decoration: InputDecoration(
                             counterText: '',
                             hintText: 'e.g. 401107 or 110001',
-                            prefixIcon: const Icon(Icons.pin_drop_rounded, color: Color(0xFF059669), size: 20),
+                            prefixIcon: const Icon(Icons.pin_drop_rounded, color: Color(0xFFEA580C), size: 20),
                             filled: true,
                             fillColor: const Color(0xFFF8FAFC),
                             contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
                             enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
-                            focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF059669), width: 1.8)),
+                            focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFEA580C), width: 1.8)),
                           ),
                           onSubmitted: (_) => _checkPincode(),
                         ),
@@ -169,7 +169,7 @@ class _ServiceableCitiesScreenState extends State<ServiceableCitiesScreen> {
                         child: ElevatedButton(
                           onPressed: _isChecking ? null : _checkPincode,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF059669),
+                            backgroundColor: const Color(0xFFEA580C),
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                             elevation: 0,
@@ -200,7 +200,7 @@ class _ServiceableCitiesScreenState extends State<ServiceableCitiesScreen> {
                         children: [
                           Icon(
                             _isServiceable ? Icons.check_circle_rounded : Icons.info_outline_rounded,
-                            color: _isServiceable ? const Color(0xFF059669) : const Color(0xFFDC2626),
+                            color: _isServiceable ? const Color(0xFFEA580C) : const Color(0xFFDC2626),
                             size: 18,
                           ),
                           const SizedBox(width: 8),
@@ -240,7 +240,7 @@ class _ServiceableCitiesScreenState extends State<ServiceableCitiesScreen> {
               const Center(
                 child: Padding(
                   padding: EdgeInsets.symmetric(vertical: 30),
-                  child: CircularProgressIndicator(color: Color(0xFF059669)),
+                  child: CircularProgressIndicator(color: Color(0xFFEA580C)),
                 ),
               )
             else if (_cities.isEmpty)
@@ -278,7 +278,7 @@ class _ServiceableCitiesScreenState extends State<ServiceableCitiesScreen> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.location_on_rounded, size: 16, color: Color(0xFF059669)),
+                        const Icon(Icons.location_on_rounded, size: 16, color: Color(0xFFEA580C)),
                         const SizedBox(width: 6),
                         Text(
                           name,
@@ -330,7 +330,7 @@ class _PerkRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icon, size: 18, color: const Color(0xFF059669)),
+        Icon(icon, size: 18, color: const Color(0xFFEA580C)),
         const SizedBox(width: 10),
         Expanded(
           child: Text(

@@ -111,7 +111,7 @@ export default function MyOrdersPage() {
   const getStatusBadge = (status: string) => {
     switch (status.toLowerCase()) {
       case 'completed':
-        return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        return 'bg-orange-50 text-orange-700 border-orange-200';
       case 'pickup_scheduled':
       case 'handover_scheduled':
         return 'bg-blue-50 text-blue-700 border-blue-200';
@@ -133,8 +133,8 @@ export default function MyOrdersPage() {
           <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-black mb-3 border border-emerald-200">
-                  <Package size={13} className="text-emerald-600" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-black mb-3 border border-orange-200">
+                  <Package size={13} className="text-orange-600" />
                   <span>CUSTOMER DASHBOARD</span>
                 </div>
                 <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
@@ -149,7 +149,7 @@ export default function MyOrdersPage() {
               <div className="flex items-center gap-3">
                 {user ? (
                   <div className="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200 shadow-xs">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-600 text-white font-black flex items-center justify-center text-sm shadow-sm">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-orange-500 to-amber-600 text-white font-black flex items-center justify-center text-sm shadow-sm">
                       {user.name.charAt(0).toUpperCase()}
                     </div>
                     <div>
@@ -169,7 +169,7 @@ export default function MyOrdersPage() {
 
                 <Link
                   href="/exchange-device"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition-all shadow-sm shadow-emerald-600/20"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-black transition-all shadow-sm shadow-orange-600/20"
                 >
                   <RefreshCw size={13} />
                   <span>New Exchange</span>
@@ -222,7 +222,7 @@ export default function MyOrdersPage() {
                   placeholder="Lookup by Phone..."
                   value={phoneSearch}
                   onChange={(e) => setPhoneSearch(e.target.value)}
-                  className="pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 w-44"
+                  className="pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/30 w-44"
                 />
               </div>
               <button
@@ -273,12 +273,12 @@ export default function MyOrdersPage() {
                         {order.balanceOwedToUser && order.balanceOwedToUser > 0 ? (
                           <>
                             <div className="text-right">
-                              <span className="text-[10px] text-emerald-700 font-bold block">Balance to Receive</span>
-                              <span className="text-base font-black text-emerald-600">
+                              <span className="text-[10px] text-orange-700 font-bold block">Balance to Receive</span>
+                              <span className="text-base font-black text-orange-600">
                                 +₹{order.balanceOwedToUser.toLocaleString('en-IN')}
                               </span>
                             </div>
-                            <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300">
+                            <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-lg bg-orange-100 text-orange-800 border border-orange-300">
                               Payout on Handover
                             </span>
                           </>
@@ -291,7 +291,7 @@ export default function MyOrdersPage() {
                             <span
                               className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md ${
                                 order.paymentStatus === 'paid'
-                                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                  ? 'bg-orange-50 text-orange-700 border border-orange-200'
                                   : 'bg-amber-50 text-amber-700 border border-amber-200'
                               }`}
                             >
@@ -325,7 +325,7 @@ export default function MyOrdersPage() {
                               <p className="text-xs text-slate-500 font-medium">
                                 Valuation: ₹{order.oldDevice?.valuation.toLocaleString('en-IN')}
                                 {order.oldDevice?.exchangeBonus ? (
-                                  <span className="text-emerald-700 font-bold ml-1">
+                                  <span className="text-orange-700 font-bold ml-1">
                                     + ₹{order.oldDevice.exchangeBonus.toLocaleString('en-IN')} Bonus
                                   </span>
                                 ) : null}
@@ -335,17 +335,17 @@ export default function MyOrdersPage() {
 
                           {/* Middle: Exchange Arrow */}
                           <div className="md:col-span-2 flex flex-col items-center justify-center text-center">
-                            <div className="w-9 h-9 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center shadow-xs">
+                            <div className="w-9 h-9 rounded-full bg-orange-50 text-orange-600 border border-orange-200 flex items-center justify-center shadow-xs">
                               <RefreshCw size={16} />
                             </div>
-                            <span className="text-[10px] font-extrabold text-emerald-700 uppercase tracking-wider mt-1">
+                            <span className="text-[10px] font-extrabold text-orange-700 uppercase tracking-wider mt-1">
                               Doorstep Swap
                             </span>
                           </div>
 
                           {/* Right: New Upgrade Device */}
-                          <div className="md:col-span-5 p-4 rounded-2xl bg-emerald-50/40 border border-emerald-200/60 flex items-center gap-3.5">
-                            <div className="w-16 h-16 rounded-xl bg-white border border-emerald-200/60 p-1 flex items-center justify-center shrink-0">
+                          <div className="md:col-span-5 p-4 rounded-2xl bg-orange-50/40 border border-orange-200/60 flex items-center gap-3.5">
+                            <div className="w-16 h-16 rounded-xl bg-white border border-orange-200/60 p-1 flex items-center justify-center shrink-0">
                               <img
                                 src={order.newDevice?.image || '/assets/images/refurbished/iphone-15-pro.png'}
                                 alt={order.newDevice?.model || 'Upgrade Device'}
@@ -353,7 +353,7 @@ export default function MyOrdersPage() {
                               />
                             </div>
                             <div className="min-w-0">
-                              <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                              <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-orange-100 text-orange-800">
                                 Upgrade Delivered
                               </span>
                               <p className="text-sm font-black text-slate-900 truncate mt-1">
@@ -361,7 +361,7 @@ export default function MyOrdersPage() {
                               </p>
                               <p className="text-xs text-slate-600 font-medium">
                                 {order.newDevice?.storage} · {order.newDevice?.color} ·{' '}
-                                <span className="font-bold text-emerald-700">{order.newDevice?.condition}</span>
+                                <span className="font-bold text-orange-700">{order.newDevice?.condition}</span>
                               </p>
                             </div>
                           </div>
@@ -392,7 +392,7 @@ export default function MyOrdersPage() {
                         <div className="flex items-center gap-4 text-slate-600 flex-wrap">
                           {order.pickupDate && (
                             <span className="inline-flex items-center gap-1 font-semibold text-slate-800">
-                              <Clock size={13} className="text-emerald-600" />
+                              <Clock size={13} className="text-orange-600" />
                               Scheduled: {order.pickupDate} ({order.pickupSlot || '10 AM - 1 PM'})
                             </span>
                           )}
@@ -414,7 +414,7 @@ export default function MyOrdersPage() {
 
                           <Link
                             href={`/track-order?phone=${order.customerPhone}`}
-                            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition-all shadow-xs"
+                            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-black transition-all shadow-xs"
                           >
                             <Truck size={13} />
                             <span>Track Live</span>
@@ -430,7 +430,7 @@ export default function MyOrdersPage() {
           ) : (
             /* Empty State */
             <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center max-w-xl mx-auto shadow-xs">
-              <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-4 border border-emerald-200/60">
+              <div className="w-16 h-16 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mx-auto mb-4 border border-orange-200/60">
                 <ShoppingBag size={28} />
               </div>
               <h2 className="text-xl font-black text-slate-900 mb-1">No Orders Found</h2>
@@ -440,7 +440,7 @@ export default function MyOrdersPage() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   href="/exchange-device"
-                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition-all shadow-sm shadow-emerald-600/20"
+                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-black transition-all shadow-sm shadow-orange-600/20"
                 >
                   Start an Exchange &rarr;
                 </Link>
@@ -468,7 +468,7 @@ export default function MyOrdersPage() {
               </button>
 
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-200">
+                <div className="w-8 h-8 rounded-lg bg-orange-50 text-orange-700 flex items-center justify-center border border-orange-200">
                   <Receipt size={16} />
                 </div>
                 <div>
@@ -486,34 +486,34 @@ export default function MyOrdersPage() {
                   <span className="text-slate-500">Upgrade Price:</span>
                   <span className="font-bold text-slate-900">₹{selectedReceiptOrder.upgradePrice.toLocaleString('en-IN')}</span>
                 </div>
-                <div className="flex justify-between text-emerald-700">
+                <div className="flex justify-between text-orange-700">
                   <span>Your Old Gear Trade-In:</span>
                   <span className="font-bold">- ₹{selectedReceiptOrder.tradeInCredit.toLocaleString('en-IN')}</span>
                 </div>
-                <div className="flex justify-between text-emerald-700">
+                <div className="flex justify-between text-orange-700">
                   <span>Guaranteed Sell Mobix Bonus:</span>
                   <span className="font-bold">- ₹{selectedReceiptOrder.exchangeBonus.toLocaleString('en-IN')}</span>
                 </div>
                 {selectedReceiptOrder.couponDiscount > 0 && (
-                  <div className="flex justify-between text-emerald-700">
+                  <div className="flex justify-between text-orange-700">
                     <span>Coupon ({selectedReceiptOrder.couponCode}):</span>
                     <span className="font-bold">- ₹{selectedReceiptOrder.couponDiscount.toLocaleString('en-IN')}</span>
                   </div>
                 )}
                 <div className="flex justify-between pt-3 border-t border-slate-200 text-sm font-black text-slate-900">
                   <span>Net Amount to Pay on Handover:</span>
-                  <span className="text-emerald-600 text-base">
+                  <span className="text-orange-600 text-base">
                     ₹{selectedReceiptOrder.netPayable.toLocaleString('en-IN')}
                   </span>
                 </div>
 
                 {selectedReceiptOrder.balanceOwedToUser && selectedReceiptOrder.balanceOwedToUser > 0 && (
                   <div className="pt-2 border-t border-slate-200 text-xs">
-                    <div className="flex justify-between font-black text-emerald-700 text-sm">
+                    <div className="flex justify-between font-black text-orange-700 text-sm">
                       <span>Balance to be Paid to You:</span>
                       <span>+ ₹{selectedReceiptOrder.balanceOwedToUser.toLocaleString('en-IN')}</span>
                     </div>
-                    <p className="text-[11px] text-emerald-700 font-medium mt-0.5">
+                    <p className="text-[11px] text-orange-700 font-medium mt-0.5">
                       *Remaining balance will be paid to you via UPI / Bank account immediately after receiving &amp; testing your old device.
                     </p>
                   </div>

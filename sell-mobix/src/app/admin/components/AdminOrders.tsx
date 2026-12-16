@@ -791,7 +791,7 @@ export default function AdminOrders({
           <h2 className="text-xl font-black text-gray-900 flex items-center gap-2">
             Orders Management
             <span className={`inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full ${
-              isConnected ? 'bg-green-100 text-green-700' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+              isConnected ? 'bg-green-100 text-green-700' : 'bg-orange-50 text-orange-700 border border-orange-200'
             }`}>
               {isConnected ? <Wifi size={10} /> : <CheckCircle2 size={11} />}
               {isConnected ? 'Live Supabase' : `Active (${orderList.length} Orders)`}
@@ -939,7 +939,7 @@ export default function AdminOrders({
                         <div className="flex items-center gap-1.5 mt-0.5">
                           <p className="text-xs text-gray-400">{order.pickupDate}</p>
                           {(order.deviceVerificationStatus === 'verified' || order.deviceVerificationId) && (
-                            <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1 rounded border border-emerald-200">
+                            <span className="text-[10px] font-bold text-orange-700 bg-orange-50 px-1 rounded border border-orange-200">
                               ✓ Verified
                             </span>
                           )}
@@ -953,7 +953,7 @@ export default function AdminOrders({
                               Unserviceable ✕
                             </span>
                           ) : (
-                            <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded w-fit">
+                            <span className="text-[10px] font-bold text-orange-700 bg-orange-50 border border-orange-200 px-1.5 py-0.5 rounded w-fit">
                               Serviceable ✓
                             </span>
                           )}
@@ -1018,8 +1018,8 @@ export default function AdminOrders({
                           )}
 
                           {order.deviceCollected && (
-                            <div className="flex items-center gap-1 text-[10px] font-black text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-lg border border-emerald-300 w-fit">
-                              <CheckCircle2 size={10} className="text-emerald-700" />
+                            <div className="flex items-center gap-1 text-[10px] font-black text-orange-800 bg-orange-100 px-2 py-0.5 rounded-lg border border-orange-300 w-fit">
+                              <CheckCircle2 size={10} className="text-orange-700" />
                               <span>Collected ({order.inspectionScore || 100}%)</span>
                             </div>
                           )}
@@ -1043,7 +1043,7 @@ export default function AdminOrders({
                             }}
                             className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                               order.partnerId
-                                ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-600 hover:text-white border border-emerald-300'
+                                ? 'bg-orange-100 text-orange-800 hover:bg-orange-600 hover:text-white border border-orange-300'
                                 : 'bg-green-50 text-green-700 hover:bg-green-600 hover:text-white border border-green-200'
                             }`}
                             title={order.partnerId ? `Partner: ${order.partnerName} (Click to reassign/change)` : 'Assign Partner Store'}
@@ -1096,7 +1096,7 @@ export default function AdminOrders({
                 <span className={`text-xs font-bold px-2 py-1 rounded-lg capitalize ${getTypeColor(selectedOrder.type)}`}>{selectedOrder.type}</span>
                 <span className={`text-xs font-semibold px-2 py-1 rounded-lg ${getOrderStatusColor(selectedOrder.status)}`}>{getOrderStatusLabel(selectedOrder.status)}</span>
                 {selectedOrder.deviceCollected && (
-                  <span className="text-xs font-black px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800 flex items-center gap-1 border border-emerald-200">
+                  <span className="text-xs font-black px-2 py-1 rounded-lg bg-orange-100 text-orange-800 flex items-center gap-1 border border-orange-200">
                     <CheckCircle2 size={12} /> Doorstep Collected
                   </span>
                 )}
@@ -1114,7 +1114,7 @@ export default function AdminOrders({
                 </div>
 
                 {selectedOrder.status === 'completed' ? (
-                  <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-center text-xs font-bold text-emerald-800 mb-2">
+                  <div className="p-3 bg-orange-50 border border-orange-200 rounded-xl text-center text-xs font-bold text-orange-800 mb-2">
                     🔒 This order is completed & locked. No further modifications or reversals can be made.
                   </div>
                 ) : (
@@ -1185,10 +1185,10 @@ export default function AdminOrders({
 
               {/* DOORSTEP INSPECTION STATUS BANNER IF COLLECTED */}
               {selectedOrder.deviceCollected && (
-                <div className="bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-2xl p-4 shadow-md">
+                <div className="bg-gradient-to-r from-orange-500 to-amber-600 text-white rounded-2xl p-4 shadow-md">
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <ShieldCheck size={20} className="text-emerald-100" />
+                      <ShieldCheck size={20} className="text-orange-100" />
                       <span className="text-xs font-black uppercase tracking-wider">Device Collected & Inspected</span>
                     </div>
                     <span className="text-xs font-black bg-white/20 px-2.5 py-0.5 rounded-full">
@@ -1197,18 +1197,18 @@ export default function AdminOrders({
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-xs bg-black/10 rounded-xl p-2.5 mt-2">
                     <div>
-                      <p className="text-emerald-100 text-[11px]">Final Doorstep Payout:</p>
+                      <p className="text-orange-100 text-[11px]">Final Doorstep Payout:</p>
                       <p className="text-base font-black text-white">₹{(selectedOrder.finalPrice || selectedOrder.quotedPrice).toLocaleString('en-IN')}</p>
                     </div>
                     <div>
-                      <p className="text-emerald-100 text-[11px]">Handover Timestamp:</p>
+                      <p className="text-orange-100 text-[11px]">Handover Timestamp:</p>
                       <p className="font-semibold text-white truncate">
                         {selectedOrder.collectedAt ? new Date(selectedOrder.collectedAt).toLocaleDateString('en-IN', { hour: '2-digit', minute: '2-digit' }) : 'Verified at Doorstep'}
                       </p>
                     </div>
                     {selectedOrder.deviceImei && (
                       <div className="col-span-2 border-t border-white/10 pt-1.5 mt-1">
-                        <p className="text-emerald-100 text-[11px]">Verified Device IMEI: <span className="font-mono font-bold text-white">{selectedOrder.deviceImei}</span></p>
+                        <p className="text-orange-100 text-[11px]">Verified Device IMEI: <span className="font-mono font-bold text-white">{selectedOrder.deviceImei}</span></p>
                       </div>
                     )}
                   </div>
@@ -1219,7 +1219,7 @@ export default function AdminOrders({
               <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5">
                 <div className="flex items-center justify-between pb-2 border-b border-slate-200">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck size={18} className="text-emerald-600" />
+                    <ShieldCheck size={18} className="text-orange-600" />
                     <div>
                       <span className="text-[11px] font-black uppercase tracking-wider text-slate-500">Security & Inspection</span>
                       <h4 className="font-bold text-slate-900 text-xs">Device & IMEI Verification Report</h4>
@@ -1227,7 +1227,7 @@ export default function AdminOrders({
                   </div>
                   <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                     selectedOrder.deviceVerificationStatus === 'verified' || selectedOrder.deviceVerificationId
-                      ? 'bg-emerald-100 text-emerald-800'
+                      ? 'bg-orange-100 text-orange-800'
                       : selectedOrder.deviceVerificationStatus === 'mismatch'
                       ? 'bg-amber-100 text-amber-800'
                       : 'bg-slate-200 text-slate-700'
@@ -1255,13 +1255,13 @@ export default function AdminOrders({
                   </div>
                   <div>
                     <span className="text-[11px] text-gray-500 block">Device Matching</span>
-                    <span className="font-bold text-emerald-600">
+                    <span className="font-bold text-orange-600">
                       {selectedOrder.brandVerified !== false ? '✓ Matched' : '⚠ Discrepancy'}
                     </span>
                   </div>
                   <div>
                     <span className="text-[11px] text-gray-500 block">Blacklist Check</span>
-                    <span className="font-bold text-emerald-600 capitalize">
+                    <span className="font-bold text-orange-600 capitalize">
                       {selectedOrder.blacklistStatus || 'Clean'}
                     </span>
                   </div>
@@ -1358,10 +1358,10 @@ export default function AdminOrders({
               </div>
 
               {/* PARTNER STORE ALLOCATION SECTION */}
-              <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 space-y-2">
+              <div className="bg-orange-50/70 border border-orange-200 rounded-2xl p-3.5 space-y-2">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-bold text-emerald-950 flex items-center gap-1.5">
-                    <UserCheck size={14} className="text-emerald-700" /> Partner Store Allocation
+                  <p className="text-xs font-bold text-orange-950 flex items-center gap-1.5">
+                    <UserCheck size={14} className="text-orange-700" /> Partner Store Allocation
                   </p>
                   <div className="flex items-center gap-2">
                     {selectedOrder.partnerId && (
@@ -1379,7 +1379,7 @@ export default function AdminOrders({
                         setAssignModal(selectedOrder);
                         setSelectedPartner(selectedOrder.partnerId || '');
                       }}
-                      className="text-xs font-bold text-emerald-800 hover:text-emerald-900 bg-white px-2.5 py-1 rounded-lg border border-emerald-300 shadow-xs cursor-pointer"
+                      className="text-xs font-bold text-orange-800 hover:text-orange-900 bg-white px-2.5 py-1 rounded-lg border border-orange-300 shadow-xs cursor-pointer"
                     >
                       {selectedOrder.partnerId ? 'Change Store →' : '+ Assign Partner'}
                     </button>
@@ -1388,15 +1388,15 @@ export default function AdminOrders({
 
                 {selectedOrder.partnerName ? (
                   <div className="space-y-1 text-xs pt-0.5">
-                    <p className="text-sm font-black text-emerald-950 flex items-center gap-1.5">
+                    <p className="text-sm font-black text-orange-950 flex items-center gap-1.5">
                       <span>🏬</span> {selectedOrder.partnerName}
                     </p>
-                    <p className="text-emerald-800 text-[11px]">
+                    <p className="text-orange-800 text-[11px]">
                       Partner ID: <span className="font-mono font-bold">{selectedOrder.partnerId}</span> · Status: <span className="font-bold capitalize">{selectedOrder.status.replace(/_/g, ' ')}</span>
                     </p>
                   </div>
                 ) : (
-                  <p className="text-xs text-emerald-900/80">No partner store assigned yet. Click &quot;+ Assign Partner&quot; to allocate this order to an authorized franchise hub.</p>
+                  <p className="text-xs text-orange-900/80">No partner store assigned yet. Click &quot;+ Assign Partner&quot; to allocate this order to an authorized franchise hub.</p>
                 )}
               </div>
 
@@ -1460,7 +1460,7 @@ export default function AdminOrders({
                   setAssignModal(selectedOrder);
                   setSelectedPartner(selectedOrder.partnerId || '');
                 }}
-                className="py-2.5 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+                className="py-2.5 bg-orange-600 text-white rounded-xl text-xs font-bold hover:bg-orange-700 flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
               >
                 <UserCheck size={14} />
                 <span>{selectedOrder.partnerId ? 'Change Partner' : 'Assign Partner'}</span>
@@ -1554,7 +1554,7 @@ export default function AdminOrders({
                       <div className="flex items-center justify-between gap-1">
                         <p className="text-sm font-bold text-gray-900 truncate">{partner.storeName}</p>
                         {isExact ? (
-                          <span className="text-[11px] font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg flex items-center gap-1 flex-shrink-0">
+                          <span className="text-[11px] font-black text-orange-700 bg-orange-50 border border-orange-200 px-2 py-0.5 rounded-lg flex items-center gap-1 flex-shrink-0">
                             <CheckCircle size={11} /> Exact PIN Match
                           </span>
                         ) : rank <= 2 ? (
@@ -1625,7 +1625,7 @@ export default function AdminOrders({
             <div className="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 mb-4 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs font-black text-slate-700">{assignDeliveryModal.orderNumber}</span>
-                <span className="text-xs font-bold text-emerald-700">₹{assignDeliveryModal.quotedPrice.toLocaleString('en-IN')}</span>
+                <span className="text-xs font-bold text-orange-700">₹{assignDeliveryModal.quotedPrice.toLocaleString('en-IN')}</span>
               </div>
               <p className="text-sm font-black text-slate-900">{assignDeliveryModal.deviceName}</p>
               <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
@@ -1685,7 +1685,7 @@ export default function AdminOrders({
                             {agent.status}
                           </span>
                           {isPinMatch && (
-                            <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.2 rounded-full">
+                            <span className="text-[10px] font-bold text-orange-700 bg-orange-100 px-2 py-0.2 rounded-full">
                               PIN Match ✓
                             </span>
                           )}

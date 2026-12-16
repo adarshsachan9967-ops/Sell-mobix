@@ -218,7 +218,7 @@ export default function BuyRefurbishedPage() {
   const conditionBadgeColor = (condition: ProductCondition) => {
     switch (condition) {
       case 'Superb':
-        return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        return 'bg-orange-50 text-orange-700 border-orange-200';
       case 'Good':
         return 'bg-blue-50 text-blue-700 border-blue-200';
       case 'Fair':
@@ -244,8 +244,8 @@ export default function BuyRefurbishedPage() {
       subtitle: 'Pristine • Like New',
       batteryGuide: '95%+ Battery',
       icon: Sparkles,
-      activeBorder: 'border-emerald-500 ring-2 ring-emerald-500/20 bg-emerald-50/30',
-      activeBadge: 'bg-emerald-500 text-white',
+      activeBorder: 'border-orange-500 ring-2 ring-orange-500/20 bg-orange-50/30',
+      activeBadge: 'bg-orange-500 text-white',
     },
     Good: {
       title: 'Good',
@@ -286,10 +286,10 @@ export default function BuyRefurbishedPage() {
       {currentView === 'confirmed' && selectedProduct && (
         <div className="flex-1 max-w-2xl mx-auto px-4 py-12 sm:py-16 w-full">
           <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-xl text-center">
-            <div className="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5 shadow-inner">
+            <div className="w-20 h-20 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center mx-auto mb-5 shadow-inner">
               <CheckCircle size={44} />
             </div>
-            <span className="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold mb-2">
+            <span className="inline-block px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-bold mb-2">
               Order Placed Successfully
             </span>
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 mb-2">
@@ -307,7 +307,7 @@ export default function BuyRefurbishedPage() {
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-slate-500">Condition Grade</span>
-                <span className="font-bold text-emerald-600">{selectedProduct.condition} · {selectedProduct.conditionNote}</span>
+                <span className="font-bold text-orange-600">{selectedProduct.condition} · {selectedProduct.conditionNote}</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-slate-500">Warranty Coverage</span>
@@ -323,7 +323,7 @@ export default function BuyRefurbishedPage() {
               </div>
               <div className="flex justify-between items-center pt-2.5 border-t border-slate-200 text-sm font-black">
                 <span className="text-slate-900">Total Paid</span>
-                <span className="text-emerald-600">₹{selectedProduct.sellingPrice.toLocaleString('en-IN')}</span>
+                <span className="text-orange-600">₹{selectedProduct.sellingPrice.toLocaleString('en-IN')}</span>
               </div>
             </div>
 
@@ -340,7 +340,7 @@ export default function BuyRefurbishedPage() {
               </button>
               <Link
                 href="/track-order"
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm transition-all text-center"
+                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm transition-all text-center"
               >
                 Track Your Order
               </Link>
@@ -417,7 +417,7 @@ export default function BuyRefurbishedPage() {
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="Enter your full delivery address (House/Flat, Street, Area, Landmark)..."
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all"
                 />
               </div>
 
@@ -434,7 +434,7 @@ export default function BuyRefurbishedPage() {
                     value={pincode}
                     onChange={(e) => setPincode(e.target.value)}
                     placeholder="6-digit PIN"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all"
                   />
                 </div>
                 <div>
@@ -447,7 +447,7 @@ export default function BuyRefurbishedPage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 XXXXX XXXXX"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all"
                   />
                 </div>
               </div>
@@ -463,7 +463,7 @@ export default function BuyRefurbishedPage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Receiver's full name"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all"
                 />
               </div>
 
@@ -472,9 +472,9 @@ export default function BuyRefurbishedPage() {
                 <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">
                   Payment Method
                 </label>
-                <div className="p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50/60 flex items-center justify-between">
+                <div className="p-4 rounded-xl border-2 border-orange-500 bg-orange-50/60 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black text-xs shadow-sm">
+                    <div className="w-10 h-10 rounded-xl bg-orange-600 text-white flex items-center justify-center font-black text-xs shadow-sm">
                       COD
                     </div>
                     <div>
@@ -482,7 +482,7 @@ export default function BuyRefurbishedPage() {
                       <p className="text-xs text-slate-500">Pay cash or scan QR at doorstep after device inspection</p>
                     </div>
                   </div>
-                  <span className="text-xs font-bold text-emerald-800 bg-emerald-200/80 px-2.5 py-1 rounded-full">
+                  <span className="text-xs font-bold text-orange-800 bg-orange-200/80 px-2.5 py-1 rounded-full">
                     Active
                   </span>
                 </div>
@@ -496,18 +496,18 @@ export default function BuyRefurbishedPage() {
                 </div>
                 <div className="flex justify-between text-slate-600">
                   <span>Delivery</span>
-                  <span className="font-bold text-emerald-600">FREE</span>
+                  <span className="font-bold text-orange-600">FREE</span>
                 </div>
                 <div className="flex justify-between pt-2 border-t border-slate-200 text-base font-black text-slate-900">
                   <span>Total</span>
-                  <span className="text-emerald-600">₹{selectedProduct.sellingPrice.toLocaleString('en-IN')}</span>
+                  <span className="text-orange-600">₹{selectedProduct.sellingPrice.toLocaleString('en-IN')}</span>
                 </div>
               </div>
 
               {/* Place Order CTA Button */}
               <button
                 type="submit"
-                className="w-full py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-base shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2"
+                className="w-full py-4 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-base shadow-lg shadow-orange-500/25 transition-all flex items-center justify-center gap-2"
               >
                 <span>Place Order — ₹{selectedProduct.sellingPrice.toLocaleString('en-IN')}</span>
                 <ArrowRight size={18} />
@@ -554,13 +554,13 @@ export default function BuyRefurbishedPage() {
                     </span>
                   </div>
                   <div className="absolute top-3 right-3">
-                    <span className="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-500 text-white">
+                    <span className="text-xs font-extrabold px-2.5 py-1 rounded-full bg-orange-500 text-white">
                       {selectedProduct.discount}% OFF
                     </span>
                   </div>
                   {/* Selected Color & Storage Badge on Image */}
                   <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs border border-slate-200/80 text-[11px] font-bold text-slate-700 shadow-xs flex items-center gap-1.5 whitespace-nowrap">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                    <span className="w-2 h-2 rounded-full bg-orange-500" />
                     <span>{selectedProduct.color} · {selectedProduct.storage}</span>
                   </div>
                 </div>
@@ -576,7 +576,7 @@ export default function BuyRefurbishedPage() {
                         onClick={() => setActiveImageIndex(idx)}
                         className={`w-20 h-20 rounded-xl bg-slate-50 p-2 border transition-all flex items-center justify-center cursor-pointer shrink-0 ${
                           isSelected
-                            ? 'border-emerald-500 ring-2 ring-emerald-500/20 bg-white shadow-sm'
+                            ? 'border-orange-500 ring-2 ring-orange-500/20 bg-white shadow-sm'
                             : 'border-slate-200 hover:border-slate-300 bg-white/50'
                         }`}
                       >
@@ -599,11 +599,11 @@ export default function BuyRefurbishedPage() {
               <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
                 <div>
                   {/* Condition Pill & Note */}
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold border border-emerald-200 mb-3">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-extrabold border border-orange-200 mb-3">
+                    <span className="w-2 h-2 rounded-full bg-orange-500" />
                     <span>{selectedProduct.condition}</span>
-                    <span className="text-emerald-600/70">·</span>
-                    <span className="font-medium text-emerald-800">{selectedProduct.conditionNote}</span>
+                    <span className="text-orange-600/70">·</span>
+                    <span className="font-medium text-orange-800">{selectedProduct.conditionNote}</span>
                   </div>
 
                   {/* Title & Storage/Color */}
@@ -622,7 +622,7 @@ export default function BuyRefurbishedPage() {
                     <span className="text-base text-slate-400 line-through">
                       ₹{selectedProduct.originalPrice.toLocaleString('en-IN')}
                     </span>
-                    <span className="text-xs sm:text-sm font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">
+                    <span className="text-xs sm:text-sm font-extrabold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-lg border border-orange-200">
                       {selectedProduct.discount}% OFF
                     </span>
                   </div>
@@ -633,7 +633,7 @@ export default function BuyRefurbishedPage() {
                   <div className="mt-6 p-4 sm:p-5 rounded-2xl bg-slate-50/90 border border-slate-200/90 shadow-xs">
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
-                        <span className="w-5 h-5 rounded-full bg-emerald-500 text-white text-xs font-black flex items-center justify-center shadow-xs">
+                        <span className="w-5 h-5 rounded-full bg-orange-500 text-white text-xs font-black flex items-center justify-center shadow-xs">
                           1
                         </span>
                         <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider">
@@ -685,7 +685,7 @@ export default function BuyRefurbishedPage() {
                                 </div>
                                 <span
                                   className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded-md ${
-                                    count > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-400'
+                                    count > 0 ? 'bg-orange-50 text-orange-700' : 'bg-slate-100 text-slate-400'
                                   }`}
                                 >
                                   {count > 0 ? `${count} available` : 'Out of stock'}
@@ -744,7 +744,7 @@ export default function BuyRefurbishedPage() {
                                 onClick={() => handleSwitchUnit(unit)}
                                 className={`w-full p-3 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between gap-3 group cursor-pointer ${
                                   isCurrentUnit
-                                    ? 'border-emerald-500 bg-white ring-2 ring-emerald-500/20 shadow-md'
+                                    ? 'border-orange-500 bg-white ring-2 ring-orange-500/20 shadow-md'
                                     : 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50/80 shadow-xs'
                                 }`}
                               >
@@ -767,15 +767,15 @@ export default function BuyRefurbishedPage() {
                                         {unit.color}
                                       </span>
                                       {isCurrentUnit && (
-                                        <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500 text-white">
+                                        <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-orange-500 text-white">
                                           Currently Selected
                                         </span>
                                       )}
                                     </div>
 
                                     <div className="flex items-center gap-2 mt-1 text-[11px] font-medium text-slate-500 flex-wrap">
-                                      <span className="inline-flex items-center gap-1 font-bold text-emerald-700">
-                                        <BatteryCharging size={12} className="text-emerald-600" />
+                                      <span className="inline-flex items-center gap-1 font-bold text-orange-700">
+                                        <BatteryCharging size={12} className="text-orange-600" />
                                         {typeof unit.batteryHealth === 'number' ? `${unit.batteryHealth}% Battery` : unit.batteryHealth}
                                       </span>
                                       <span className="text-slate-300">·</span>
@@ -802,7 +802,7 @@ export default function BuyRefurbishedPage() {
                                     </span>
                                   </div>
                                   <div className="flex items-center justify-end gap-1.5 mt-0.5">
-                                    <span className="text-[10px] font-extrabold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                                    <span className="text-[10px] font-extrabold text-orange-600 bg-orange-50 px-1.5 py-0.5 rounded border border-orange-200">
                                       {unit.discount}% OFF
                                     </span>
                                     <span className="text-[10px] text-slate-400">
@@ -846,7 +846,7 @@ export default function BuyRefurbishedPage() {
                   <div className="grid grid-cols-2 gap-3 mt-6">
                     {/* Card 1: Battery Health or Shutter Count */}
                     <div className="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-200/80 flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center shrink-0">
                         <BatteryCharging size={20} />
                       </div>
                       <div>
@@ -898,7 +898,7 @@ export default function BuyRefurbishedPage() {
                   {/* Certified Inspection Report Card (matches Screenshot 3) */}
                   <div className="mt-6 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
                     <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                      <ClipboardCheck size={16} className="text-emerald-600" />
+                      <ClipboardCheck size={16} className="text-orange-600" />
                       <span>Certified 45-Point Inspection Report</span>
                     </h3>
                     <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
@@ -912,8 +912,8 @@ export default function BuyRefurbishedPage() {
                       ].map((item) => (
                         <div key={item.label} className="flex items-center justify-between py-1 border-b border-slate-200/60">
                           <span className="text-slate-600">{item.label}</span>
-                          <span className="inline-flex items-center gap-1 font-bold text-emerald-700">
-                            <Check size={13} strokeWidth={3} className="text-emerald-600" />
+                          <span className="inline-flex items-center gap-1 font-bold text-orange-700">
+                            <Check size={13} strokeWidth={3} className="text-orange-600" />
                             {item.status}
                           </span>
                         </div>
@@ -933,7 +933,7 @@ export default function BuyRefurbishedPage() {
                   <button
                     type="button"
                     onClick={handleStartCheckout}
-                    className="w-full py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-base shadow-xl shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-all flex items-center justify-center gap-2 btn-press"
+                    className="w-full py-4 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-black text-base shadow-xl shadow-orange-500/25 hover:shadow-orange-500/40 transition-all flex items-center justify-center gap-2 btn-press"
                   >
                     <span>Buy Now — ₹{selectedProduct.sellingPrice.toLocaleString('en-IN')}</span>
                     <ArrowRight size={18} />
@@ -974,7 +974,7 @@ export default function BuyRefurbishedPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search iPhone, Samsung, MacBook, Sony A7..."
-                  className="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 shadow-sm transition-all"
+                  className="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 shadow-sm transition-all"
                 />
                 {searchQuery && (
                   <button
@@ -1064,7 +1064,7 @@ export default function BuyRefurbishedPage() {
                       onClick={() => setActiveCategory(cat.id)}
                       className={`px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all ${
                         isActive
-                          ? 'bg-emerald-500 text-white shadow-md shadow-emerald-500/20'
+                          ? 'bg-orange-500 text-white shadow-md shadow-orange-500/20'
                           : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-slate-900'
                       }`}
                     >
@@ -1133,7 +1133,7 @@ export default function BuyRefurbishedPage() {
                     <div
                       key={product.id}
                       onClick={() => handleSelectProduct(product)}
-                      className="bg-white rounded-3xl border border-slate-200/90 hover:border-emerald-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden group cursor-pointer"
+                      className="bg-white rounded-3xl border border-slate-200/90 hover:border-orange-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden group cursor-pointer"
                     >
                       <div className="p-5">
                         {/* Top Badges & Image Showcase (matches Screenshot 2) */}
@@ -1147,7 +1147,7 @@ export default function BuyRefurbishedPage() {
 
                           {/* Discount on Top Right */}
                           <div className="absolute top-3 right-3 z-10">
-                            <span className="text-[11px] font-black text-emerald-600 tracking-tight">
+                            <span className="text-[11px] font-black text-orange-600 tracking-tight">
                               {product.discount}% OFF
                             </span>
                           </div>
@@ -1170,7 +1170,7 @@ export default function BuyRefurbishedPage() {
                         </p>
 
                         {/* Model Title */}
-                        <h3 className="text-base font-extrabold text-slate-900 truncate group-hover:text-emerald-700 transition-colors">
+                        <h3 className="text-base font-extrabold text-slate-900 truncate group-hover:text-orange-700 transition-colors">
                           {product.model}
                         </h3>
 
@@ -1182,7 +1182,7 @@ export default function BuyRefurbishedPage() {
                         {/* Battery & Warranty Line (matches Screenshot 2) */}
                         <div className="flex items-center gap-3 mt-3 text-xs text-slate-600 font-medium">
                           <span className="inline-flex items-center gap-1">
-                            <BatteryCharging size={13} className="text-emerald-600" />
+                            <BatteryCharging size={13} className="text-orange-600" />
                             <span>
                               {typeof product.batteryHealth === 'number'
                                 ? `Battery: ${product.batteryHealth}%`
@@ -1215,7 +1215,7 @@ export default function BuyRefurbishedPage() {
                             e.stopPropagation();
                             handleSelectProduct(product);
                           }}
-                          className="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-md shadow-emerald-500/20 hover:shadow-emerald-500/30 transition-all flex items-center justify-center gap-1.5"
+                          className="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-sm shadow-md shadow-orange-500/20 hover:shadow-orange-500/30 transition-all flex items-center justify-center gap-1.5"
                         >
                           View Details
                         </button>

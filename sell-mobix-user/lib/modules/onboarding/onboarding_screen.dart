@@ -19,7 +19,7 @@ class _SellMobixOnboardingScreenState extends State<SellMobixOnboardingScreen> {
       'title': 'Sell Old Tech & Cameras for Peak Cash',
       'subtitle':
           'Guaranteed highest resale payout for iPhones, MacBooks, DSLRs, Lenses & Tablets. 60-second AI valuation, free doorstep pickup & spot UPI transfer.',
-      'gradient': [const Color(0xFF064E3B), const Color(0xFF059669)],
+      'gradient': [const Color(0xFF064E3B), const Color(0xFFEA580C)],
       'accent': const Color(0xFF34D399),
       'icon': Icons.bolt_rounded,
       'pills': ['Zero Hidden Deductions', 'Spot UPI Payout', 'DoD Military Wipe'],

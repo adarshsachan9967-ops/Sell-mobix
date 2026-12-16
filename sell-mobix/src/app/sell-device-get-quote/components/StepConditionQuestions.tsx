@@ -202,11 +202,11 @@ export default function StepConditionQuestions({ sellState, onUpdate, onNext, on
   return (
     <div className="space-y-4 fade-in">
       {/* Motivational Best Price Banner & Filling Bar */}
-      <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white rounded-2xl p-5 shadow-lg relative overflow-hidden">
+      <div className="bg-gradient-to-r from-orange-600 via-teal-600 to-orange-700 text-white rounded-2xl p-5 shadow-lg relative overflow-hidden">
         <div className="absolute right-0 top-0 translate-x-4 -translate-y-4 w-32 h-32 bg-white/10 rounded-full blur-2xl pointer-events-none" />
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative z-10">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/20 backdrop-blur-md rounded-full text-[11px] font-black uppercase tracking-wider text-emerald-100">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/20 backdrop-blur-md rounded-full text-[11px] font-black uppercase tracking-wider text-orange-100">
               <Flame size={13} className="text-amber-300 animate-pulse" />
               <span>Guaranteed Best Price Lock</span>
             </div>
@@ -214,7 +214,7 @@ export default function StepConditionQuestions({ sellState, onUpdate, onNext, on
               <span>You’re just about to get the best price!</span>
               <Sparkles size={18} className="text-amber-300 animate-bounce" />
             </h2>
-            <p className="text-xs text-emerald-100/90 font-medium">
+            <p className="text-xs text-orange-100/90 font-medium">
               {answeredCount === 0
                 ? 'Select answers below to reveal your highest guaranteed cash payout.'
                 : answeredCount < questionsList.length
@@ -236,7 +236,7 @@ export default function StepConditionQuestions({ sellState, onUpdate, onNext, on
         <div className="mt-4 relative">
           <div className="w-full h-3.5 bg-black/30 rounded-full p-0.5 backdrop-blur-sm overflow-hidden border border-white/20">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-amber-300 via-emerald-300 to-white transition-all duration-500 ease-out shadow-sm"
+              className="h-full rounded-full bg-gradient-to-r from-amber-300 via-orange-300 to-white transition-all duration-500 ease-out shadow-sm"
               style={{ width: `${Math.max(progress, 4)}%` }}
             />
           </div>
@@ -252,10 +252,10 @@ export default function StepConditionQuestions({ sellState, onUpdate, onNext, on
             ₹{sellState.currentPrice.toLocaleString('en-IN')}
           </div>
           {sellState.lenses && sellState.lenses.length > 0 && (
-            <p className="text-xs text-emerald-800 font-semibold mt-1 flex items-center gap-1.5 flex-wrap">
+            <p className="text-xs text-orange-800 font-semibold mt-1 flex items-center gap-1.5 flex-wrap">
               <span>🔍 Includes {sellState.lenses.length} Camera Lens</span>
-              <span className="font-extrabold tracking-wider text-emerald-700">(+ ₹ * * * *)</span>
-              <span className="text-[11px] text-emerald-600 font-medium">• You will get the best price after review from our team</span>
+              <span className="font-extrabold tracking-wider text-orange-700">(+ ₹ * * * *)</span>
+              <span className="text-[11px] text-orange-600 font-medium">• You will get the best price after review from our team</span>
             </p>
           )}
         </div>

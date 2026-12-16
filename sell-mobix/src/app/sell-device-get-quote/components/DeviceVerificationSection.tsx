@@ -40,14 +40,14 @@ export default function DeviceVerificationSection({
     <div className="my-6">
       {/* 1. STATE: VERIFIED CONFIRMATION CARD (Section 14) */}
       {isVerified && verificationReport ? (
-        <div className="bg-white rounded-2xl border-2 border-emerald-500/80 shadow-sm p-5 fade-in bg-gradient-to-br from-white via-emerald-50/20 to-white">
+        <div className="bg-white rounded-2xl border-2 border-orange-500/80 shadow-sm p-5 fade-in bg-gradient-to-br from-white via-orange-50/20 to-white">
           <div className="flex items-center justify-between pb-3 border-b border-border/70">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center font-bold">
                 ✓
               </div>
               <div>
-                <span className="text-[11px] font-black uppercase tracking-wider text-emerald-700 block">
+                <span className="text-[11px] font-black uppercase tracking-wider text-orange-700 block">
                   Device Verified
                 </span>
                 <p className="font-extrabold text-foreground text-base">
@@ -57,7 +57,7 @@ export default function DeviceVerificationSection({
             </div>
             <div className="text-right">
               <span className="text-[10px] text-muted-foreground block uppercase font-bold">Storage / Variant</span>
-              <span className="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold inline-block">
+              <span className="px-2 py-0.5 rounded-lg bg-orange-100 text-orange-800 text-xs font-bold inline-block">
                 {verificationReport.device.storage || selectedVariant || 'Standard'}
               </span>
             </div>
@@ -72,23 +72,23 @@ export default function DeviceVerificationSection({
             </div>
 
             <div className="grid grid-cols-2 gap-1.5 pt-1 text-[11px]">
-              <div className="flex items-center gap-1.5 text-emerald-700 font-semibold">
+              <div className="flex items-center gap-1.5 text-orange-700 font-semibold">
                 <CheckCircle size={13} />
                 <span>Brand matched</span>
               </div>
-              <div className="flex items-center gap-1.5 text-emerald-700 font-semibold">
+              <div className="flex items-center gap-1.5 text-orange-700 font-semibold">
                 <CheckCircle size={13} />
                 <span>Model matched</span>
               </div>
-              <div className="flex items-center gap-1.5 text-emerald-700 font-semibold">
+              <div className="flex items-center gap-1.5 text-orange-700 font-semibold">
                 <CheckCircle size={13} />
                 <span>Variant matched</span>
               </div>
-              <div className="flex items-center gap-1.5 text-emerald-700 font-semibold">
+              <div className="flex items-center gap-1.5 text-orange-700 font-semibold">
                 <CheckCircle size={13} />
                 <span>IMEI format valid</span>
               </div>
-              <div className="flex items-center gap-1.5 text-emerald-700 font-semibold col-span-2">
+              <div className="flex items-center gap-1.5 text-orange-700 font-semibold col-span-2">
                 <CheckCircle size={13} />
                 <span>Device specifications verified</span>
               </div>
@@ -170,19 +170,19 @@ export default function DeviceVerificationSection({
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 mb-4 text-xs font-medium text-slate-700">
             <div className="flex items-center gap-1.5">
-              <span className="text-emerald-600 font-bold">✓</span> Device brand
+              <span className="text-orange-600 font-bold">✓</span> Device brand
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="text-emerald-600 font-bold">✓</span> Device model
+              <span className="text-orange-600 font-bold">✓</span> Device model
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="text-emerald-600 font-bold">✓</span> Variant & storage
+              <span className="text-orange-600 font-bold">✓</span> Variant & storage
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="text-emerald-600 font-bold">✓</span> IMEI number
+              <span className="text-orange-600 font-bold">✓</span> IMEI number
             </div>
             <div className="flex items-center gap-1.5 col-span-2">
-              <span className="text-emerald-600 font-bold">✓</span> Device specification match
+              <span className="text-orange-600 font-bold">✓</span> Device specification match
             </div>
           </div>
 

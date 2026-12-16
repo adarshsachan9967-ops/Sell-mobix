@@ -129,13 +129,13 @@ export default function DeliveryLayout({ activeSection, onSectionChange, childre
         {/* Brand Header */}
         <div className="p-5 border-b border-slate-100">
           <Link href="/delivery" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-primary to-emerald-500 flex items-center justify-center text-white font-black text-lg shadow-md shadow-primary/20 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-primary to-orange-500 flex items-center justify-center text-white font-black text-lg shadow-md shadow-primary/20 group-hover:scale-105 transition-transform">
               C
             </div>
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="font-black text-lg text-slate-900 tracking-tight">SELL MOBIX</span>
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800">Fleet</span>
+                <span className="px-1.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-orange-100 text-orange-800">Fleet</span>
               </div>
               <p className="text-xs text-slate-500 font-medium">Delivery Executive Portal</p>
             </div>
@@ -153,7 +153,7 @@ export default function DeliveryLayout({ activeSection, onSectionChange, childre
                   {agent?.name?.[0] || 'D'}
                 </div>
               )}
-              <span className={`absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full border-2 border-slate-900 ${isOnline ? 'bg-emerald-400' : 'bg-slate-400'}`} />
+              <span className={`absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full border-2 border-slate-900 ${isOnline ? 'bg-orange-400' : 'bg-slate-400'}`} />
             </div>
             <div className="min-w-0 flex-1">
               <p className="font-black text-sm text-white truncate">{agent?.name}</p>
@@ -169,13 +169,13 @@ export default function DeliveryLayout({ activeSection, onSectionChange, childre
           {/* Status Switch Inside Agent Box */}
           <div className="mt-3 pt-3 border-t border-white/10 flex items-center justify-between">
             <span className="text-xs font-bold text-slate-300 flex items-center gap-1.5">
-              <span className={`w-2 h-2 rounded-full ${isOnline ? 'bg-emerald-400 animate-pulse' : 'bg-slate-400'}`} />
+              <span className={`w-2 h-2 rounded-full ${isOnline ? 'bg-orange-400 animate-pulse' : 'bg-slate-400'}`} />
               {isOnline ? 'Active Online' : 'Offline'}
             </span>
             <button 
               type="button"
               onClick={() => setIsOnline(o => !o)}
-              className={`relative w-11 h-6 rounded-full transition-colors duration-200 cursor-pointer ${isOnline ? 'bg-emerald-500' : 'bg-slate-600'}`}
+              className={`relative w-11 h-6 rounded-full transition-colors duration-200 cursor-pointer ${isOnline ? 'bg-orange-500' : 'bg-slate-600'}`}
               title="Toggle duty status"
             >
               <div className={`absolute top-1 w-4 h-4 rounded-full bg-white shadow-md transition-all duration-200 ${isOnline ? 'left-6' : 'left-1'}`} />
@@ -225,17 +225,17 @@ export default function DeliveryLayout({ activeSection, onSectionChange, childre
         {/* Sidebar Footer Cards */}
         <div className="p-3 border-t border-slate-100 space-y-2">
           {/* Quick SOS / Support Box */}
-          <div className="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-3 flex items-center justify-between">
+          <div className="bg-orange-50/70 border border-orange-100 rounded-2xl p-3 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-xl bg-orange-500 text-white flex items-center justify-center font-bold">
                 <PhoneCall size={14} />
               </div>
               <div>
-                <p className="text-xs font-black text-emerald-950">Fleet Helpline</p>
-                <p className="text-[10px] text-emerald-700 font-medium">1800-SELL MOBIX-24</p>
+                <p className="text-xs font-black text-orange-950">Fleet Helpline</p>
+                <p className="text-[10px] text-orange-700 font-medium">1800-SELL MOBIX-24</p>
               </div>
             </div>
-            <span className="text-[10px] bg-emerald-600 text-white font-bold px-2 py-0.5 rounded-md">24/7</span>
+            <span className="text-[10px] bg-orange-600 text-white font-bold px-2 py-0.5 rounded-md">24/7</span>
           </div>
 
           {/* Logout Button */}
@@ -283,14 +283,14 @@ export default function DeliveryLayout({ activeSection, onSectionChange, childre
             <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
               {/* Online/Offline Toggle (Header) */}
               <div className="flex items-center gap-2 bg-slate-50 hover:bg-slate-100/80 border border-slate-200/80 rounded-2xl px-3 py-1.5 transition-colors">
-                <span className={`w-2.5 h-2.5 rounded-full ${isOnline ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
+                <span className={`w-2.5 h-2.5 rounded-full ${isOnline ? 'bg-orange-500 animate-pulse' : 'bg-slate-400'}`} />
                 <span className="text-xs font-bold text-slate-700 hidden sm:inline">
                   {isOnline ? 'Online & Available' : 'On Break'}
                 </span>
                 <button
                   type="button"
                   onClick={() => setIsOnline(o => !o)}
-                  className={`relative w-9 h-5 rounded-full transition-colors duration-200 cursor-pointer ${isOnline ? 'bg-emerald-500' : 'bg-slate-300'}`}
+                  className={`relative w-9 h-5 rounded-full transition-colors duration-200 cursor-pointer ${isOnline ? 'bg-orange-500' : 'bg-slate-300'}`}
                 >
                   <div className={`absolute top-0.5 w-4 h-4 rounded-full bg-white shadow-xs transition-all duration-200 ${isOnline ? 'left-4.5' : 'left-0.5'}`} />
                 </button>
@@ -330,7 +330,7 @@ export default function DeliveryLayout({ activeSection, onSectionChange, childre
           </div>
 
           {/* Sub-header Notice Strip */}
-          <div className={`px-4 sm:px-8 py-1.5 text-xs font-bold text-center transition-all ${isOnline ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}`}>
+          <div className={`px-4 sm:px-8 py-1.5 text-xs font-bold text-center transition-all ${isOnline ? 'bg-orange-600 text-white' : 'bg-slate-200 text-slate-700'}`}>
             {isOnline 
               ? '🟢 Ready for Pickup Tasks — GPS Location Active & Synced with Operations Center' 
               : '⚫ You are OFFLINE — Toggle switch above to start receiving new device collection tasks'}

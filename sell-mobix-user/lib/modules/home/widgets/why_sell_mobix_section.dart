@@ -38,7 +38,7 @@ class WhySellMobixSection extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.check_circle, color: Color(0xFF059669), size: 16),
+          const Icon(Icons.check_circle, color: Color(0xFFEA580C), size: 16),
           const SizedBox(width: 8),
           Expanded(
             child: Column(

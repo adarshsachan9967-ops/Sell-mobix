@@ -374,7 +374,7 @@ export default function CustomerHeader() {
               {/* Instant Sell CTA */}
               <Link
                 href="/sell-device-get-quote"
-                className="hidden sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#15803D] to-[#65A30D] hover:from-[#166534] hover:to-[#4D7C0F] text-white text-xs sm:text-sm font-bold shadow-md shadow-green-700/20 hover:shadow-green-700/30 transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap flex-shrink-0"
+                className="hidden sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#c2410c] to-[#f97316] hover:from-[#166534] hover:to-[#4D7C0F] text-white text-xs sm:text-sm font-bold shadow-md shadow-green-700/20 hover:shadow-green-700/30 transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap flex-shrink-0"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Sell Device</span>
@@ -569,11 +569,11 @@ export default function CustomerHeader() {
               </Link>
               <Link
                 href="/repair-device"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-bold text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50/70 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-bold text-orange-700 hover:text-orange-800 hover:bg-orange-50/70 transition-colors"
               >
-                <Wrench size={14} className="text-emerald-600" />
+                <Wrench size={14} className="text-orange-600" />
                 <span>Repair Device</span>
-                <span className="px-1.5 py-0.5 rounded-md bg-emerald-100 text-[10px] font-black text-emerald-700 uppercase">NEW</span>
+                <span className="px-1.5 py-0.5 rounded-md bg-orange-100 text-[10px] font-black text-orange-700 uppercase">NEW</span>
               </Link>
               <Link
                 href="/my-orders"
@@ -615,7 +615,7 @@ export default function CustomerHeader() {
 
             {/* Help & Support pill */}
             <div className="flex items-center gap-3 text-xs text-slate-500 flex-shrink-0 pl-3">
-              <span className="hidden xl:inline-flex items-center gap-1 font-medium text-emerald-600 whitespace-nowrap">
+              <span className="hidden xl:inline-flex items-center gap-1 font-medium text-orange-600 whitespace-nowrap">
                 <ShieldCheck size={14} /> 100% Secure Valuation
               </span>
               <span className="hidden xl:inline">•</span>
@@ -790,11 +790,11 @@ export default function CustomerHeader() {
                 <Link
                   href="/repair-device"
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-3 p-2.5 rounded-xl text-sm font-bold text-emerald-700 hover:bg-emerald-50"
+                  className="flex items-center gap-3 p-2.5 rounded-xl text-sm font-bold text-orange-700 hover:bg-orange-50"
                 >
-                  <Wrench size={16} className="text-emerald-600" />
+                  <Wrench size={16} className="text-orange-600" />
                   <span>Repair Device</span>
-                  <span className="px-1.5 py-0.5 rounded-md bg-emerald-100 text-[10px] font-black text-emerald-700 ml-auto">NEW</span>
+                  <span className="px-1.5 py-0.5 rounded-md bg-orange-100 text-[10px] font-black text-orange-700 ml-auto">NEW</span>
                 </Link>
                 <Link
                   href="/my-orders"

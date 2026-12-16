@@ -67,7 +67,7 @@ class _AddressBottomSheetState extends State<AddressBottomSheet> {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text('Doorstep address updated successfully!'),
-        backgroundColor: Color(0xFF059669),
+        backgroundColor: Color(0xFFEA580C),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -109,10 +109,10 @@ class _AddressBottomSheetState extends State<AddressBottomSheet> {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF059669).withValues(alpha: 0.1),
+                      color: const Color(0xFFEA580C).withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Icon(Icons.location_on, color: Color(0xFF059669), size: 22),
+                    child: const Icon(Icons.location_on, color: Color(0xFFEA580C), size: 22),
                   ),
                   const SizedBox(width: 12),
                   const Expanded(
@@ -138,7 +138,7 @@ class _AddressBottomSheetState extends State<AddressBottomSheet> {
                 decoration: InputDecoration(
                   labelText: 'House / Flat / Street / Landmark',
                   labelStyle: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
-                  prefixIcon: const Icon(Icons.home_outlined, size: 20, color: Color(0xFF059669)),
+                  prefixIcon: const Icon(Icons.home_outlined, size: 20, color: Color(0xFFEA580C)),
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -146,7 +146,7 @@ class _AddressBottomSheetState extends State<AddressBottomSheet> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: Color(0xFF059669), width: 1.5),
+                    borderSide: const BorderSide(color: Color(0xFFEA580C), width: 1.5),
                   ),
                 ),
                 validator: (val) {
@@ -166,7 +166,7 @@ class _AddressBottomSheetState extends State<AddressBottomSheet> {
                       decoration: InputDecoration(
                         labelText: 'City',
                         labelStyle: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
-                        prefixIcon: const Icon(Icons.location_city_outlined, size: 20, color: Color(0xFF059669)),
+                        prefixIcon: const Icon(Icons.location_city_outlined, size: 20, color: Color(0xFFEA580C)),
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -174,7 +174,7 @@ class _AddressBottomSheetState extends State<AddressBottomSheet> {
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Color(0xFF059669), width: 1.5),
+                          borderSide: const BorderSide(color: Color(0xFFEA580C), width: 1.5),
                         ),
                       ),
                       validator: (val) {
@@ -196,7 +196,7 @@ class _AddressBottomSheetState extends State<AddressBottomSheet> {
                         counterText: '',
                         labelText: 'Pincode',
                         labelStyle: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
-                        prefixIcon: const Icon(Icons.pin_drop_outlined, size: 20, color: Color(0xFF059669)),
+                        prefixIcon: const Icon(Icons.pin_drop_outlined, size: 20, color: Color(0xFFEA580C)),
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -204,7 +204,7 @@ class _AddressBottomSheetState extends State<AddressBottomSheet> {
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Color(0xFF059669), width: 1.5),
+                          borderSide: const BorderSide(color: Color(0xFFEA580C), width: 1.5),
                         ),
                       ),
                       validator: (val) {
@@ -223,7 +223,7 @@ class _AddressBottomSheetState extends State<AddressBottomSheet> {
                 height: 48,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF059669),
+                    backgroundColor: const Color(0xFFEA580C),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     elevation: 1,

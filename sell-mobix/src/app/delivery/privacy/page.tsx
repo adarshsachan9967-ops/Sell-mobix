@@ -62,7 +62,7 @@ export default function DeliveryPrivacyPolicyPage() {
                 <span>Last Updated: {lastUpdated}</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-emerald-400" />
+                <CheckCircle2 size={14} className="text-orange-400" />
                 <span>Google Play Location Policy Compliant</span>
               </div>
               <div className="flex items-center gap-2">
@@ -87,7 +87,7 @@ export default function DeliveryPrivacyPolicyPage() {
                   </h3>
                   <ul className="space-y-2 text-xs text-slate-300 font-medium">
                     <li><a href="#delivery-scope" className="hover:text-purple-400 transition-colors block py-1">1. Scope of the Application</a></li>
-                    <li><a href="#location-disclosure" className="hover:text-purple-400 transition-colors block py-1 text-emerald-400 font-bold">2. Prominent Location Disclosure (Foreground &amp; Background)</a></li>
+                    <li><a href="#location-disclosure" className="hover:text-purple-400 transition-colors block py-1 text-orange-400 font-bold">2. Prominent Location Disclosure (Foreground &amp; Background)</a></li>
                     <li><a href="#camera-permissions" className="hover:text-purple-400 transition-colors block py-1">3. Camera &amp; Inspection Media Access</a></li>
                     <li><a href="#delivery-personal-data" className="hover:text-purple-400 transition-colors block py-1">4. Executive Identification &amp; Vehicle Data</a></li>
                     <li><a href="#earnings-payouts" className="hover:text-purple-400 transition-colors block py-1">5. Earnings, Bank Transfers &amp; Fuel Allowances</a></li>
@@ -96,8 +96,8 @@ export default function DeliveryPrivacyPolicyPage() {
                   </ul>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-gradient-to-br from-emerald-900/20 to-teal-900/20 border border-emerald-500/20 text-xs">
-                  <div className="flex items-center gap-2 text-emerald-300 font-bold mb-2">
+                <div className="p-5 rounded-2xl bg-gradient-to-br from-orange-900/20 to-amber-900/20 border border-orange-500/20 text-xs">
+                  <div className="flex items-center gap-2 text-orange-300 font-bold mb-2">
                     <Navigation size={16} />
                     <span>Zero Ad-Tracking Guarantee</span>
                   </div>
@@ -153,7 +153,7 @@ export default function DeliveryPrivacyPolicyPage() {
                       <strong>Turn-by-Turn Routing:</strong> To facilitate navigation to seller and customer residences.
                     </li>
                   </ul>
-                  <div className="p-3 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 font-medium">
+                  <div className="p-3 rounded-lg bg-orange-950/40 border border-orange-500/30 text-orange-300 font-medium">
                     Important Control: Background location collection is activated ONLY when your toggle status is set to &quot;Active On Duty • Online&quot;. When you toggle to &quot;Currently Offline&quot; or sign out, location tracking terminates immediately.
                   </div>
                 </div>

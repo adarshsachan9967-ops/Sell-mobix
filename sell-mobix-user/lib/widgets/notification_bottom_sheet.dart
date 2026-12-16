@@ -47,7 +47,7 @@ class NotificationBottomSheet {
                       return ListTile(
                         leading: const CircleAvatar(
                           backgroundColor: Color(0xFFE2E8F0),
-                          child: Icon(Icons.check_circle, color: Color(0xFF059669), size: 20),
+                          child: Icon(Icons.check_circle, color: Color(0xFFEA580C), size: 20),
                         ),
                         title: Text(n['title'] as String, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
                         subtitle: Text(n['message'] as String, style: const TextStyle(fontSize: 12)),

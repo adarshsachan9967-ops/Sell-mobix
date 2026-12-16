@@ -596,13 +596,13 @@ export default function AdminPartners() {
               </div>
 
               {/* Commission Setting */}
-              <div className="p-3.5 bg-emerald-50/70 border border-emerald-200 rounded-2xl space-y-2.5">
+              <div className="p-3.5 bg-orange-50/70 border border-orange-200 rounded-2xl space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Percent size={15} className="text-emerald-700" />
-                    <span className="text-xs font-bold text-emerald-900">Set Admin Commission Split</span>
+                    <Percent size={15} className="text-orange-700" />
+                    <span className="text-xs font-bold text-orange-900">Set Admin Commission Split</span>
                   </div>
-                  <span className="text-[11px] font-semibold text-emerald-700">Commission model</span>
+                  <span className="text-[11px] font-semibold text-orange-700">Commission model</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
@@ -610,7 +610,7 @@ export default function AdminPartners() {
                     <select
                       value={formCommissionType}
                       onChange={e => setFormCommissionType(e.target.value as any)}
-                      className="w-full px-3 py-2 rounded-xl border border-emerald-300 text-sm bg-white font-semibold focus:outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-orange-300 text-sm bg-white font-semibold focus:outline-none"
                     >
                       <option value="percentage">Percentage (%) per Order</option>
                       <option value="fixed">Fixed Amount (₹) per Order</option>
@@ -627,11 +627,11 @@ export default function AdminPartners() {
                       value={formCommission}
                       onChange={e => setFormCommission(e.target.value)}
                       placeholder={formCommissionType === 'percentage' ? '5.0' : '250'}
-                      className="w-full px-3 py-2 rounded-xl border border-emerald-300 text-sm bg-white font-bold text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                      className="w-full px-3 py-2 rounded-xl border border-orange-300 text-sm bg-white font-bold text-orange-800 focus:outline-none focus:ring-2 focus:ring-orange-400"
                     />
                   </div>
                 </div>
-                <p className="text-[11px] text-emerald-800">
+                <p className="text-[11px] text-orange-800">
                   {formCommissionType === 'percentage'
                     ? `Partner retains calculated order amount minus ${formCommission}% admin platform fee.`
                     : `Admin charges a flat ₹${formCommission} platform service fee per completed order.`}

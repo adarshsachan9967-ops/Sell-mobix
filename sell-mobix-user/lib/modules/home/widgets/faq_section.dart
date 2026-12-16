@@ -149,14 +149,14 @@ class _SellMobixFaqSectionWidgetState extends State<SellMobixFaqSectionWidget> {
                 padding: const EdgeInsets.all(7),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF059669), Color(0xFF10B981)],
+                    colors: [Color(0xFFEA580C), Color(0xFF10B981)],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
                   borderRadius: BorderRadius.circular(10),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF059669).withValues(alpha: 0.25),
+                      color: const Color(0xFFEA580C).withValues(alpha: 0.25),
                       blurRadius: 8,
                       offset: const Offset(0, 3),
                     ),
@@ -202,7 +202,7 @@ class _SellMobixFaqSectionWidgetState extends State<SellMobixFaqSectionWidget> {
               color: const Color(0xFFF8FAFC),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: _searchQuery.isNotEmpty ? const Color(0xFF059669) : const Color(0xFFE2E8F0),
+                color: _searchQuery.isNotEmpty ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
                 width: 1,
               ),
             ),
@@ -254,7 +254,7 @@ class _SellMobixFaqSectionWidgetState extends State<SellMobixFaqSectionWidget> {
                       decoration: BoxDecoration(
                         gradient: isSelected
                             ? const LinearGradient(
-                                colors: [Color(0xFF059669), Color(0xFF10B981)],
+                                colors: [Color(0xFFEA580C), Color(0xFF10B981)],
                                 begin: Alignment.topLeft,
                                 end: Alignment.bottomRight,
                               )
@@ -262,13 +262,13 @@ class _SellMobixFaqSectionWidgetState extends State<SellMobixFaqSectionWidget> {
                         color: isSelected ? null : Colors.white,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
-                          color: isSelected ? const Color(0xFF059669) : const Color(0xFFE2E8F0),
+                          color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
                           width: 1,
                         ),
                         boxShadow: isSelected
                             ? [
                                 BoxShadow(
-                                  color: const Color(0xFF059669).withValues(alpha: 0.25),
+                                  color: const Color(0xFFEA580C).withValues(alpha: 0.25),
                                   blurRadius: 8,
                                   offset: const Offset(0, 3),
                                 ),
@@ -287,7 +287,7 @@ class _SellMobixFaqSectionWidgetState extends State<SellMobixFaqSectionWidget> {
                           Icon(
                             icon,
                             size: 13,
-                            color: isSelected ? Colors.white : const Color(0xFF059669),
+                            color: isSelected ? Colors.white : const Color(0xFFEA580C),
                           ),
                           const SizedBox(width: 6),
                           Text(
@@ -357,7 +357,7 @@ class _SellMobixFaqSectionWidgetState extends State<SellMobixFaqSectionWidget> {
                         _selectedCategory = 'All Questions';
                       });
                     },
-                    child: const Text('Reset Filter', style: TextStyle(color: Color(0xFF059669), fontWeight: FontWeight.bold)),
+                    child: const Text('Reset Filter', style: TextStyle(color: Color(0xFFEA580C), fontWeight: FontWeight.bold)),
                   ),
                 ],
               ),
@@ -392,9 +392,9 @@ class _SellMobixFaqSectionWidgetState extends State<SellMobixFaqSectionWidget> {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF059669).withValues(alpha: 0.2),
+                    color: const Color(0xFFEA580C).withValues(alpha: 0.2),
                     shape: BoxShape.circle,
-                    border: Border.all(color: const Color(0xFF059669).withValues(alpha: 0.4)),
+                    border: Border.all(color: const Color(0xFFEA580C).withValues(alpha: 0.4)),
                   ),
                   child: const Icon(Icons.headset_mic_rounded, color: Color(0xFF34D399), size: 22),
                 ),
@@ -429,12 +429,12 @@ class _SellMobixFaqSectionWidgetState extends State<SellMobixFaqSectionWidget> {
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [Color(0xFF059669), Color(0xFF10B981)],
+                        colors: [Color(0xFFEA580C), Color(0xFF10B981)],
                       ),
                       borderRadius: BorderRadius.circular(10),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF059669).withValues(alpha: 0.4),
+                          color: const Color(0xFFEA580C).withValues(alpha: 0.4),
                           blurRadius: 8,
                           offset: const Offset(0, 3),
                         ),
@@ -489,12 +489,12 @@ class _FaqItemCardState extends State<_FaqItemCard> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: _isExpanded ? const Color(0xFF059669) : const Color(0xFFE2E8F0),
+          color: _isExpanded ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
           width: _isExpanded ? 1.4 : 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: _isExpanded ? const Color(0xFF059669).withValues(alpha: 0.08) : Colors.black.withValues(alpha: 0.02),
+            color: _isExpanded ? const Color(0xFFEA580C).withValues(alpha: 0.08) : Colors.black.withValues(alpha: 0.02),
             blurRadius: _isExpanded ? 10 : 4,
             offset: const Offset(0, 2),
           ),
@@ -544,7 +544,7 @@ class _FaqItemCardState extends State<_FaqItemCard> {
                 style: TextStyle(
                   fontWeight: FontWeight.w800,
                   fontSize: 12.8,
-                  color: _isExpanded ? const Color(0xFF059669) : const Color(0xFF0F172A),
+                  color: _isExpanded ? const Color(0xFFEA580C) : const Color(0xFF0F172A),
                   height: 1.25,
                 ),
               ),
@@ -554,7 +554,7 @@ class _FaqItemCardState extends State<_FaqItemCard> {
             width: 28,
             height: 28,
             decoration: BoxDecoration(
-              color: _isExpanded ? const Color(0xFF059669) : const Color(0xFFF1F5F9),
+              color: _isExpanded ? const Color(0xFFEA580C) : const Color(0xFFF1F5F9),
               shape: BoxShape.circle,
             ),
             child: Icon(
@@ -585,12 +585,12 @@ class _FaqItemCardState extends State<_FaqItemCard> {
                   // Trust Tag Row
                   Row(
                     children: [
-                      const Icon(Icons.verified_rounded, size: 13, color: Color(0xFF059669)),
+                      const Icon(Icons.verified_rounded, size: 13, color: Color(0xFFEA580C)),
                       const SizedBox(width: 4),
                       Text(
                         'Verified Sell Mobix Recommerce Policy',
                         style: TextStyle(
-                          color: const Color(0xFF059669).withValues(alpha: 0.9),
+                          color: const Color(0xFFEA580C).withValues(alpha: 0.9),
                           fontSize: 10,
                           fontWeight: FontWeight.w700,
                         ),

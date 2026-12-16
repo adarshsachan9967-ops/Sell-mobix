@@ -74,7 +74,7 @@ export function getInspectionCategory(order?: Order | null): {
     return {
       type: 'lens',
       label: 'Camera Lens',
-      badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      badgeColor: 'bg-orange-50 text-orange-700 border-orange-200',
       idLabel: 'Lens Serial Number (S/N)',
       idPlaceholder: 'e.g. 21004892 (Check rear metal mount / barrel)',
       items: [
@@ -529,12 +529,12 @@ export default function PartnerInspection({ initialOrderId, onBackToOrders, part
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center max-w-xl mx-auto bg-white rounded-3xl p-8 border border-gray-100 shadow-sm font-sans">
         <div className={`w-20 h-20 rounded-full flex items-center justify-center mb-4 shadow-inner ${
-          payoutDisbursed ? 'bg-emerald-100 text-emerald-600' : 'bg-blue-100 text-blue-600'
+          payoutDisbursed ? 'bg-orange-100 text-orange-600' : 'bg-blue-100 text-blue-600'
         }`}>
           <CheckCircle size={44} />
         </div>
         <span className={`text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 ${
-          payoutDisbursed ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'
+          payoutDisbursed ? 'bg-orange-100 text-orange-800' : 'bg-blue-100 text-blue-800'
         }`}>
           {payoutDisbursed ? 'Order Completed & Locked' : 'Inspection Completed · Price Locked'}
         </span>
@@ -546,27 +546,27 @@ export default function PartnerInspection({ initialOrderId, onBackToOrders, part
         </p>
 
         {/* Payout Card */}
-        <div className="w-full bg-gradient-to-r from-emerald-600 to-teal-700 text-white rounded-2xl p-5 mb-5 text-left shadow-lg">
+        <div className="w-full bg-gradient-to-r from-orange-600 to-amber-700 text-white rounded-2xl p-5 mb-5 text-left shadow-lg">
           <div className="flex justify-between items-center mb-1">
-            <span className="text-xs text-emerald-200 uppercase font-bold tracking-wider">
+            <span className="text-xs text-orange-200 uppercase font-bold tracking-wider">
               {payoutDisbursed ? 'Disbursed Payout' : 'Exact Payout to Customer'}
             </span>
             <span className="text-xs font-bold bg-white/20 px-2.5 py-0.5 rounded-md">Score: {scorePercent}%</span>
           </div>
           <p className="text-3xl font-black">₹{finalPayoutToUser.toLocaleString('en-IN')}</p>
-          <div className="mt-3 pt-2.5 border-t border-white/20 text-xs flex justify-between text-emerald-100">
+          <div className="mt-3 pt-2.5 border-t border-white/20 text-xs flex justify-between text-orange-100">
             <span>Original Quote: ₹{quotedPrice.toLocaleString('en-IN')}</span>
             <span>Total Deductions: -₹{totalDeductionAmount.toLocaleString('en-IN')} ({totalDeductionPct}%)</span>
           </div>
         </div>
 
         {payoutDisbursed ? (
-          <div className="w-full p-4 bg-emerald-50 border border-emerald-300 rounded-2xl mb-6 text-left">
-            <p className="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
-              <CheckCircle size={15} className="text-emerald-600 flex-shrink-0" />
+          <div className="w-full p-4 bg-orange-50 border border-orange-300 rounded-2xl mb-6 text-left">
+            <p className="text-xs font-bold text-orange-900 flex items-center gap-1.5">
+              <CheckCircle size={15} className="text-orange-600 flex-shrink-0" />
               Order Shifted to Completed (Permanently Locked)
             </p>
-            <p className="text-xs text-emerald-800 mt-1">
+            <p className="text-xs text-orange-800 mt-1">
               The payout of ₹{finalPayoutToUser.toLocaleString('en-IN')} has been disbursed and verified. This order cannot be reverted or changed.
             </p>
           </div>
@@ -574,7 +574,7 @@ export default function PartnerInspection({ initialOrderId, onBackToOrders, part
           <div className="w-full space-y-3 mb-6">
             <button
               onClick={handleInstantPayout}
-              className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-sm shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl font-black text-sm shadow-md shadow-orange-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               💳 Disburse Spot Payout Now (₹{finalPayoutToUser.toLocaleString('en-IN')}) &amp; Complete Order
             </button>
@@ -698,12 +698,12 @@ export default function PartnerInspection({ initialOrderId, onBackToOrders, part
                 </span>
                 {selectedOrder.inspectionScore != null && (
                   <span className="px-2.5 py-1 bg-white/80 rounded-lg border border-amber-200">
-                    Rider Score: <strong className="text-emerald-700">{selectedOrder.inspectionScore}%</strong>
+                    Rider Score: <strong className="text-orange-700">{selectedOrder.inspectionScore}%</strong>
                   </span>
                 )}
                 {selectedOrder.finalPrice ? (
                   <span className="px-2.5 py-1 bg-white/80 rounded-lg border border-amber-200">
-                    Rider Payout: <strong className="text-emerald-700">₹{selectedOrder.finalPrice.toLocaleString('en-IN')}</strong>
+                    Rider Payout: <strong className="text-orange-700">₹{selectedOrder.finalPrice.toLocaleString('en-IN')}</strong>
                   </span>
                 ) : null}
               </div>
@@ -731,7 +731,7 @@ export default function PartnerInspection({ initialOrderId, onBackToOrders, part
                 <div className="text-right">
                   <p className="text-xs font-bold text-gray-400 uppercase">Condition Score</p>
                   <p className={`text-2xl font-black ${
-                    scorePercent >= 80 ? 'text-emerald-600' : scorePercent >= 60 ? 'text-amber-600' : 'text-red-600'
+                    scorePercent >= 80 ? 'text-orange-600' : scorePercent >= 60 ? 'text-amber-600' : 'text-red-600'
                   }`}>
                     {scorePercent}%
                   </p>
@@ -740,7 +740,7 @@ export default function PartnerInspection({ initialOrderId, onBackToOrders, part
               <div className="h-2.5 bg-gray-100 rounded-full overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-500 ${
-                    scorePercent >= 80 ? 'bg-emerald-500' : scorePercent >= 60 ? 'bg-amber-500' : 'bg-red-500'
+                    scorePercent >= 80 ? 'bg-orange-500' : scorePercent >= 60 ? 'bg-amber-500' : 'bg-red-500'
                   }`}
                   style={{ width: `${scorePercent}%` }}
                 />
@@ -782,7 +782,7 @@ export default function PartnerInspection({ initialOrderId, onBackToOrders, part
                     <div
                       key={item.id}
                       className={`flex items-center justify-between p-4 transition-colors ${
-                        isFailed ? 'bg-red-50/40' : result === 'pass' ? 'bg-emerald-50/20' : ''
+                        isFailed ? 'bg-red-50/40' : result === 'pass' ? 'bg-orange-50/20' : ''
                       }`}
                     >
                       <div className="pr-2 min-w-0 flex-1">
@@ -802,8 +802,8 @@ export default function PartnerInspection({ initialOrderId, onBackToOrders, part
                           onClick={() => handleResult(item.id, 'pass')}
                           className={`flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                             result === 'pass'
-                              ? 'bg-emerald-600 text-white shadow-sm'
-                              : 'bg-gray-100 text-gray-600 hover:bg-emerald-100 hover:text-emerald-700'
+                              ? 'bg-orange-600 text-white shadow-sm'
+                              : 'bg-gray-100 text-gray-600 hover:bg-orange-100 hover:text-orange-700'
                           }`}
                         >
                           <CheckCircle size={13} /> Pass
@@ -856,7 +856,7 @@ export default function PartnerInspection({ initialOrderId, onBackToOrders, part
               <div className="absolute top-0 right-0 w-48 h-48 bg-primary/20 rounded-full blur-3xl pointer-events-none" />
               
               <div className="flex items-center justify-between pb-3 border-b border-slate-800 relative z-10">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-orange-400 flex items-center gap-1.5">
                   <Sparkles size={14} /> Live Valuation Payout
                 </span>
                 <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 font-bold">
@@ -871,7 +871,7 @@ export default function PartnerInspection({ initialOrderId, onBackToOrders, part
                   <p className="text-3xl sm:text-4xl font-black text-white">
                     ₹{finalPayoutToUser.toLocaleString('en-IN')}
                   </p>
-                  <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded bg-orange-500/20 text-orange-300 border border-orange-500/30">
                     Live Calculated
                   </span>
                 </div>
@@ -901,7 +901,7 @@ export default function PartnerInspection({ initialOrderId, onBackToOrders, part
                     </div>
                   </div>
                 ) : (
-                  <p className="text-[11px] text-emerald-400 font-bold pt-1">
+                  <p className="text-[11px] text-orange-400 font-bold pt-1">
                     ✓ All tests passed! Customer receives full 100% quoted payout.
                   </p>
                 )}
@@ -940,7 +940,7 @@ export default function PartnerInspection({ initialOrderId, onBackToOrders, part
                   <h3 className="font-bold text-gray-900 text-sm">Device Inspection Photos</h3>
                   <p className="text-[11px] text-gray-400">Click any box to take a photo or upload from device</p>
                 </div>
-                <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">
+                <span className="text-xs font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-md">
                   {Object.keys(photos).length} / {categoryConfig.photoAngles.length} Photos
                 </span>
               </div>
@@ -972,7 +972,7 @@ export default function PartnerInspection({ initialOrderId, onBackToOrders, part
                       }}
                       className={`relative aspect-square rounded-2xl border-2 transition-all cursor-pointer overflow-hidden group flex flex-col items-center justify-center p-2 text-center ${
                         hasPhoto
-                          ? 'border-emerald-500 bg-black/5 shadow-sm'
+                          ? 'border-orange-500 bg-black/5 shadow-sm'
                           : 'border-dashed border-gray-200 hover:border-primary hover:bg-primary/5'
                       }`}
                       title={hasPhoto ? 'Click to inspect photo' : `Click to take or upload ${angle.label}`}
@@ -1026,7 +1026,7 @@ export default function PartnerInspection({ initialOrderId, onBackToOrders, part
                               <Trash2 size={14} />
                             </button>
                           </div>
-                          <span className="absolute top-2 right-2 text-[10px] font-bold bg-emerald-600 text-white px-1.5 py-0.5 rounded-md flex items-center gap-0.5 shadow">
+                          <span className="absolute top-2 right-2 text-[10px] font-bold bg-orange-600 text-white px-1.5 py-0.5 rounded-md flex items-center gap-0.5 shadow">
                             <CheckCircle2 size={10} /> Captured
                           </span>
                           <span className="absolute bottom-1.5 left-2 right-2 text-[10px] font-bold text-white bg-black/60 px-1.5 py-0.5 rounded truncate backdrop-blur-xs">
