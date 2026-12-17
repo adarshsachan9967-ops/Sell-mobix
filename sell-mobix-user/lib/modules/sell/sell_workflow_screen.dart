@@ -51,6 +51,7 @@ class _SellWorkflowWidgetState extends State<SellWorkflowWidget> {
   // Dynamic Questions from backend
   List<Map<String, dynamic>> _questions = [];
   final Map<int, int> _selectedAnswers = {}; // questionIndex -> optionIndex
+  final Map<int, Set<int>> _multiSelectedAnswers = {}; // questionIndex -> set of optionIndices
 
   int _basePrice = 58000;
   int _calculatedPrice = 58000;
@@ -126,6 +127,7 @@ class _SellWorkflowWidgetState extends State<SellWorkflowWidget> {
     setState(() {
       _questions = [];
       _selectedAnswers.clear();
+      _multiSelectedAnswers.clear();
     });
     _recalculatePrice();
 
@@ -134,6 +136,7 @@ class _SellWorkflowWidgetState extends State<SellWorkflowWidget> {
         setState(() {
           _questions = questions;
           _selectedAnswers.clear(); // Starts empty so user explicitly answers all questions
+          _multiSelectedAnswers.clear();
         });
         _recalculatePrice();
       }
@@ -143,10 +146,21 @@ class _SellWorkflowWidgetState extends State<SellWorkflowWidget> {
   void _recalculatePrice() {
     int price = _basePrice;
     for (int qIdx = 0; qIdx < _questions.length; qIdx++) {
-      final optIdx = _selectedAnswers[qIdx];
-      if (optIdx != null) {
-        final options = _questions[qIdx]['options'] as List?;
-        if (options != null && optIdx < options.length) {
+      final isMulti = _questions[qIdx]['multiSelect'] == true;
+      final options = _questions[qIdx]['options'] as List?;
+      if (isMulti) {
+        final chosenSet = _multiSelectedAnswers[qIdx] ?? {};
+        if (options != null) {
+          for (final optIdx in chosenSet) {
+            if (optIdx >= 0 && optIdx < options.length) {
+              final adj = (options[optIdx]['adj'] as num?)?.toInt() ?? 0;
+              price += adj;
+            }
+          }
+        }
+      } else {
+        final optIdx = _selectedAnswers[qIdx];
+        if (optIdx != null && options != null && optIdx < options.length) {
           final adj = (options[optIdx]['adj'] as num?)?.toInt() ?? 0;
           price += adj;
         }
@@ -401,9 +415,33 @@ class _SellWorkflowWidgetState extends State<SellWorkflowWidget> {
           calculatedPrice: _calculatedPrice,
           questions: _questions,
           selectedAnswers: _selectedAnswers,
+          multiSelectedAnswers: _multiSelectedAnswers,
           onAnswerSelected: (qIdx, optIdx) {
             setState(() {
               _selectedAnswers[qIdx] = optIdx;
+            });
+            _recalculatePrice();
+          },
+          onMultiOptionToggled: (qIdx, optIdx) {
+            setState(() {
+              final set = _multiSelectedAnswers.putIfAbsent(qIdx, () => <int>{});
+              if (set.contains(optIdx)) {
+                set.remove(optIdx);
+              } else {
+                // Keep Battery in Service (<80%) and Battery Health 80-90% mutually exclusive
+                final opts = (_questions[qIdx]['options'] as List?) ?? [];
+                final tappedId = opts.length > optIdx ? (opts[optIdx]['id']?.toString() ?? '') : '';
+                if (tappedId == 'opt-prob-bat-service' || tappedId == 'opt-prob-bat-80-90') {
+                  for (int i = 0; i < opts.length; i++) {
+                    final oid = opts[i]['id']?.toString() ?? '';
+                    if ((tappedId == 'opt-prob-bat-service' && oid == 'opt-prob-bat-80-90') ||
+                        (tappedId == 'opt-prob-bat-80-90' && oid == 'opt-prob-bat-service')) {
+                      set.remove(i);
+                    }
+                  }
+                }
+                set.add(optIdx);
+              }
             });
             _recalculatePrice();
           },

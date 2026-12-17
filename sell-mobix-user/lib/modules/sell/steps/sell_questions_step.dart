@@ -9,7 +9,9 @@ class SellQuestionsStep extends StatefulWidget {
   final int calculatedPrice;
   final List<Map<String, dynamic>> questions;
   final Map<int, int> selectedAnswers;
+  final Map<int, Set<int>> multiSelectedAnswers;
   final Function(int qIdx, int optIdx) onAnswerSelected;
+  final Function(int qIdx, int optIdx)? onMultiOptionToggled;
   final VoidCallback onProceed;
 
   const SellQuestionsStep({
@@ -21,7 +23,9 @@ class SellQuestionsStep extends StatefulWidget {
     required this.calculatedPrice,
     required this.questions,
     required this.selectedAnswers,
+    this.multiSelectedAnswers = const {},
     required this.onAnswerSelected,
+    this.onMultiOptionToggled,
     required this.onProceed,
   });
 
@@ -53,6 +57,31 @@ class _SellQuestionsStepState extends State<SellQuestionsStep> {
     }
   }
 
+  IconData _getOptionIcon(Map<String, dynamic> opt) {
+    final key = '${opt['id'] ?? ''} ${opt['label'] ?? ''}'.toLowerCase();
+    if (key.contains('front camera') || key.contains('back camera') || key.contains('camera glass')) {
+      return Icons.camera_alt_outlined;
+    }
+    if (key.contains('volume')) return Icons.volume_up_outlined;
+    if (key.contains('finger') || key.contains('touch')) return Icons.fingerprint_rounded;
+    if (key.contains('wifi')) return Icons.wifi_off_rounded;
+    if (key.contains('speaker')) return Icons.speaker_outlined;
+    if (key.contains('silent')) return Icons.notifications_off_outlined;
+    if (key.contains('face')) return Icons.face_retouching_off_outlined;
+    if (key.contains('power')) return Icons.power_settings_new_rounded;
+    if (key.contains('charging port') || key.contains('charger')) return Icons.power_outlined;
+    if (key.contains('receiver')) return Icons.phone_in_talk_outlined;
+    if (key.contains('microphone') || key.contains('mic')) return Icons.mic_off_outlined;
+    if (key.contains('bluetooth')) return Icons.bluetooth_disabled_rounded;
+    if (key.contains('vibrator')) return Icons.vibration_rounded;
+    if (key.contains('proximity')) return Icons.sensors_off_rounded;
+    if (key.contains('service') || key.contains('less than 80')) return Icons.battery_alert_rounded;
+    if (key.contains('80-90') || key.contains('battery')) return Icons.battery_charging_full_rounded;
+    if (key.contains('box')) return Icons.inventory_2_outlined;
+    if (key.contains('bill') || key.contains('invoice')) return Icons.receipt_long_outlined;
+    return Icons.phone_android_rounded;
+  }
+
   void _handleOptionTap(int optIdx) {
     widget.onAnswerSelected(_currentIndex, optIdx);
 
@@ -79,7 +108,9 @@ class _SellQuestionsStepState extends State<SellQuestionsStep> {
     final hasQuestions = totalQuestions > 0;
     final currentQ = hasQuestions && _currentIndex < totalQuestions ? widget.questions[_currentIndex] : null;
     final options = (currentQ?['options'] as List?) ?? [];
+    final isMultiSelect = currentQ?['multiSelect'] == true;
     final selectedOptIdx = widget.selectedAnswers[_currentIndex];
+    final multiSet = widget.multiSelectedAnswers[_currentIndex] ?? const <int>{};
     final answeredCount = widget.selectedAnswers.length;
     final progress = totalQuestions > 0 ? (answeredCount / totalQuestions) : 0.0;
 
@@ -312,16 +343,16 @@ class _SellQuestionsStepState extends State<SellQuestionsStep> {
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFECFDF5),
+                                  color: const Color(0xFFFFF7ED),
                                   borderRadius: BorderRadius.circular(6),
-                                  border: Border.all(color: const Color(0xFFA7F3D0)),
+                                  border: Border.all(color: const Color(0xFFFED7AA)),
                                 ),
                                 child: Text(
                                   'STEP ${_currentIndex + 1}',
                                   style: const TextStyle(
                                     fontSize: 9,
                                     fontWeight: FontWeight.w900,
-                                    color: Color(0xFF047857),
+                                    color: Color(0xFFC2410C),
                                     letterSpacing: 0.5,
                                   ),
                                 ),
@@ -354,70 +385,151 @@ class _SellQuestionsStepState extends State<SellQuestionsStep> {
                               const Divider(height: 1, color: Color(0xFFF1F5F9)),
                               const SizedBox(height: 16),
 
-                              // Options List
-                              ...List.generate(options.length, (optIdx) {
-                                final opt = options[optIdx] as Map<String, dynamic>;
-                                final label = opt['label']?.toString() ?? '';
-                                final desc = opt['desc']?.toString() ?? '';
-                                final isSelected = selectedOptIdx == optIdx;
-
-                                return Padding(
-                                  padding: const EdgeInsets.only(bottom: 10),
-                                  child: InkWell(
-                                    onTap: () => _handleOptionTap(optIdx),
-                                    borderRadius: BorderRadius.circular(14),
-                                    child: AnimatedContainer(
-                                      duration: const Duration(milliseconds: 200),
-                                      padding: const EdgeInsets.all(14),
-                                      decoration: BoxDecoration(
-                                        color: isSelected ? const Color(0xFFECFDF5) : Colors.white,
-                                        borderRadius: BorderRadius.circular(14),
-                                        border: Border.all(
-                                          color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
-                                          width: isSelected ? 2.0 : 1.2,
+                              // Options: Multi-select Grid OR Single-select List
+                              if (isMultiSelect)
+                                GridView.builder(
+                                  shrinkWrap: true,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2,
+                                    crossAxisSpacing: 10,
+                                    mainAxisSpacing: 10,
+                                    childAspectRatio: 1.18,
+                                  ),
+                                  itemCount: options.length,
+                                  itemBuilder: (context, optIdx) {
+                                    final opt = options[optIdx] as Map<String, dynamic>;
+                                    final label = opt['label']?.toString() ?? '';
+                                    final isSelected = multiSet.contains(optIdx);
+                                    return InkWell(
+                                      onTap: () => widget.onMultiOptionToggled?.call(_currentIndex, optIdx),
+                                      borderRadius: BorderRadius.circular(14),
+                                      child: AnimatedContainer(
+                                        duration: const Duration(milliseconds: 180),
+                                        padding: const EdgeInsets.all(12),
+                                        decoration: BoxDecoration(
+                                          color: isSelected ? const Color(0xFFFFF7ED) : Colors.white,
+                                          borderRadius: BorderRadius.circular(14),
+                                          border: Border.all(
+                                            color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
+                                            width: isSelected ? 2.0 : 1.2,
+                                          ),
                                         ),
-                                        boxShadow: [
-                                          if (isSelected)
-                                            BoxShadow(
-                                              color: const Color(0xFFEA580C).withValues(alpha: 0.12),
-                                              blurRadius: 8,
-                                              offset: const Offset(0, 2),
-                                            ),
-                                        ],
-                                      ),
-                                      child: Row(
-                                        children: [
-                                          // Radio / Check Icon
-                                          Container(
-                                            width: 22,
-                                            height: 22,
-                                            decoration: BoxDecoration(
-                                              shape: BoxShape.circle,
-                                              color: isSelected ? const Color(0xFFEA580C) : Colors.transparent,
-                                              border: Border.all(
-                                                color: isSelected ? const Color(0xFFEA580C) : const Color(0xFF94A3B8),
-                                                width: 2,
+                                        child: Stack(
+                                          children: [
+                                            if (isSelected)
+                                              const Positioned(
+                                                top: 0,
+                                                right: 0,
+                                                child: CircleAvatar(
+                                                  radius: 10,
+                                                  backgroundColor: Color(0xFFEA580C),
+                                                  child: Icon(Icons.check, size: 12, color: Colors.white),
+                                                ),
+                                              ),
+                                            Center(
+                                              child: Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Container(
+                                                    width: 44,
+                                                    height: 44,
+                                                    decoration: BoxDecoration(
+                                                      color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFF1F5F9),
+                                                      borderRadius: BorderRadius.circular(12),
+                                                    ),
+                                                    child: Icon(
+                                                      _getOptionIcon(opt),
+                                                      size: 22,
+                                                      color: isSelected ? Colors.white : const Color(0xFF0B2545),
+                                                    ),
+                                                  ),
+                                                  const SizedBox(height: 8),
+                                                  Text(
+                                                    label,
+                                                    textAlign: TextAlign.center,
+                                                    maxLines: 2,
+                                                    overflow: TextOverflow.ellipsis,
+                                                    style: TextStyle(
+                                                      fontSize: 11.5,
+                                                      fontWeight: FontWeight.w800,
+                                                      color: isSelected ? const Color(0xFFC2410C) : const Color(0xFF0F172A),
+                                                      height: 1.2,
+                                                    ),
+                                                  ),
+                                                ],
                                               ),
                                             ),
-                                            child: isSelected
-                                                ? const Icon(Icons.check, size: 14, color: Colors.white)
-                                                : null,
-                                          ),
-                                          const SizedBox(width: 12),
+                                          ],
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                )
+                              else
+                                ...List.generate(options.length, (optIdx) {
+                                  final opt = options[optIdx] as Map<String, dynamic>;
+                                  final label = opt['label']?.toString() ?? '';
+                                  final desc = opt['desc']?.toString() ?? '';
+                                  final isSelected = selectedOptIdx == optIdx;
 
-                                          // Option details
-                                          Expanded(
-                                            child: Column(
-                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                              children: [
-                                                Text(
-                                                  label,
-                                                  style: TextStyle(
-                                                    fontSize: 13.5,
-                                                    fontWeight: FontWeight.w800,
-                                                    color: isSelected
-                                                        ? const Color(0xFF047857)
-                                                        : const Color(0xFF0F172A),
+                                  return Padding(
+                                    padding: const EdgeInsets.only(bottom: 10),
+                                    child: InkWell(
+                                      onTap: () => _handleOptionTap(optIdx),
+                                      borderRadius: BorderRadius.circular(14),
+                                      child: AnimatedContainer(
+                                        duration: const Duration(milliseconds: 200),
+                                        padding: const EdgeInsets.all(14),
+                                        decoration: BoxDecoration(
+                                          color: isSelected ? const Color(0xFFFFF7ED) : Colors.white,
+                                          borderRadius: BorderRadius.circular(14),
+                                          border: Border.all(
+                                            color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
+                                            width: isSelected ? 2.0 : 1.2,
+                                          ),
+                                          boxShadow: [
+                                            if (isSelected)
+                                              BoxShadow(
+                                                color: const Color(0xFFEA580C).withValues(alpha: 0.12),
+                                                blurRadius: 8,
+                                                offset: const Offset(0, 2),
+                                              ),
+                                          ],
+                                        ),
+                                        child: Row(
+                                          children: [
+                                            // Radio / Check Icon
+                                            Container(
+                                              width: 22,
+                                              height: 22,
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: isSelected ? const Color(0xFFEA580C) : Colors.transparent,
+                                                border: Border.all(
+                                                  color: isSelected ? const Color(0xFFEA580C) : const Color(0xFF94A3B8),
+                                                  width: 2,
+                                                ),
+                                              ),
+                                              child: isSelected
+                                                  ? const Icon(Icons.check, size: 14, color: Colors.white)
+                                                  : null,
+                                            ),
+                                            const SizedBox(width: 12),
+
+                                            // Option details
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    label,
+                                                    style: TextStyle(
+                                                      fontSize: 13.5,
+                                                      fontWeight: FontWeight.w800,
+                                                      color: isSelected
+                                                          ? const Color(0xFFC2410C)
+                                                          : const Color(0xFF0F172A),
                                                   ),
                                                 ),
                                                 if (desc.isNotEmpty) ...[
@@ -535,7 +647,7 @@ class _SellQuestionsStepState extends State<SellQuestionsStep> {
                     children: [
                       Text(
                         _currentIndex < totalQuestions - 1
-                            ? (selectedOptIdx != null ? 'Next Question' : 'Skip')
+                            ? (isMultiSelect ? 'Continue' : (selectedOptIdx != null ? 'Next Question' : 'Skip'))
                             : 'Reveal Final Quote',
                         style: const TextStyle(
                           fontSize: 13,

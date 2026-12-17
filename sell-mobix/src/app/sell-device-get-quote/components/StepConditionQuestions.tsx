@@ -1,7 +1,57 @@
 'use client';
 import React, { useState, useRef, useEffect } from 'react';
-import { ChevronLeft, TrendingUp, TrendingDown, Sparkles, Flame, CheckCircle2 } from 'lucide-react';
+import {
+  ChevronLeft,
+  TrendingUp,
+  TrendingDown,
+  Sparkles,
+  Flame,
+  Camera,
+  Volume2,
+  Fingerprint,
+  Wifi,
+  Speaker,
+  BellOff,
+  ScanFace,
+  Power,
+  PlugZap,
+  PhoneCall,
+  Mic,
+  Bluetooth,
+  Vibrate,
+  Eye,
+  BatteryWarning,
+  BatteryCharging,
+  Package,
+  FileText,
+  Smartphone,
+  ArrowRight,
+} from 'lucide-react';
 import type { SellState } from './SellDeviceWorkflow';
+
+function getProblemOrAccessoryIcon(optId: string, label: string) {
+  const key = `${optId} ${label}`.toLowerCase();
+  if (key.includes('front camera')) return Camera;
+  if (key.includes('back camera') || key.includes('camera glass')) return Camera;
+  if (key.includes('volume')) return Volume2;
+  if (key.includes('finger') || key.includes('touch')) return Fingerprint;
+  if (key.includes('wifi')) return Wifi;
+  if (key.includes('speaker')) return Speaker;
+  if (key.includes('silent')) return BellOff;
+  if (key.includes('face')) return ScanFace;
+  if (key.includes('power')) return Power;
+  if (key.includes('charging port') || key.includes('charger')) return PlugZap;
+  if (key.includes('receiver')) return PhoneCall;
+  if (key.includes('microphone') || key.includes('mic')) return Mic;
+  if (key.includes('bluetooth')) return Bluetooth;
+  if (key.includes('vibrator')) return Vibrate;
+  if (key.includes('proximity')) return Eye;
+  if (key.includes('service') || key.includes('less than 80')) return BatteryWarning;
+  if (key.includes('80-90') || key.includes('battery')) return BatteryCharging;
+  if (key.includes('box')) return Package;
+  if (key.includes('bill') || key.includes('invoice')) return FileText;
+  return Smartphone;
+}
 
 // Default fallback condition questions
 const defaultQuestions = [
@@ -104,6 +154,7 @@ export default function StepConditionQuestions({ sellState, onUpdate, onNext, on
             id: q.id,
             question: q.question,
             subtext: q.subtext || '',
+            multiSelect: Boolean(q.multiSelect),
             options: (q.options || []).map((o: any) => ({
               id: o.id,
               label: o.label,
@@ -165,21 +216,32 @@ export default function StepConditionQuestions({ sellState, onUpdate, onNext, on
     }
 
     const newAnswers = { ...sellState.answers, [qId]: optId };
+    recomputeFromAnswers(newAnswers);
+
+    setTimeout(() => {
+      if (activeQ < questionsList.length - 1) setActiveQ(q => q + 1);
+    }, 350);
+  };
+
+  const recomputeFromAnswers = (newAnswers: Record<string, string>) => {
     let newPrice = sellState.basePrice;
     const newAdjustments: SellState['adjustments'] = [];
 
-    questionsList.forEach(q => {
-      const answeredOptId = q.id === qId ? optId : newAnswers[q.id];
-      if (!answeredOptId) return;
-      const opt = q.options.find(o => o.id === answeredOptId);
-      if (opt && opt.adjustment !== 0) {
-        newPrice += opt.adjustment;
-        newAdjustments.push({
-          label: q.question.replace('?', '').slice(0, 30),
-          amount: opt.adjustment,
-          reason: opt.label,
-        });
-      }
+    questionsList.forEach((q: any) => {
+      const rawVal = newAnswers[q.id];
+      if (!rawVal || rawVal === 'none') return;
+      const selectedIds = q.multiSelect ? rawVal.split(',').filter(Boolean) : [rawVal];
+      selectedIds.forEach((id: string) => {
+        const opt = q.options.find((o: any) => o.id === id);
+        if (opt && opt.adjustment !== 0) {
+          newPrice += opt.adjustment;
+          newAdjustments.push({
+            label: q.question.replace('?', '').slice(0, 30),
+            amount: opt.adjustment,
+            reason: opt.label,
+          });
+        }
+      });
     });
 
     const delta = newPrice - prevPrice.current;
@@ -189,10 +251,38 @@ export default function StepConditionQuestions({ sellState, onUpdate, onNext, on
     prevPrice.current = newPrice;
 
     onUpdate({ answers: newAnswers, currentPrice: Math.max(newPrice, 5000), adjustments: newAdjustments });
+  };
 
-    setTimeout(() => {
-      if (activeQ < questionsList.length - 1) setActiveQ(q => q + 1);
-    }, 350);
+  const handleMultiToggle = (qId: string, optId: string) => {
+    const raw = sellState.answers[qId] || '';
+    const current = raw && raw !== 'none' ? raw.split(',').filter(Boolean) : [];
+    let updated: string[];
+    if (current.includes(optId)) {
+      updated = current.filter(id => id !== optId);
+    } else {
+      // Keep the two battery health options mutually exclusive
+      let base = current;
+      if (optId === 'opt-prob-bat-service') {
+        base = base.filter(id => id !== 'opt-prob-bat-80-90');
+      } else if (optId === 'opt-prob-bat-80-90') {
+        base = base.filter(id => id !== 'opt-prob-bat-service');
+      }
+      updated = [...base, optId];
+    }
+    const newAnswers = { ...sellState.answers, [qId]: updated.length > 0 ? updated.join(',') : 'none' };
+    recomputeFromAnswers(newAnswers);
+  };
+
+  const handleMultiContinue = (qId: string) => {
+    if (!sellState.answers[qId]) {
+      const newAnswers = { ...sellState.answers, [qId]: 'none' };
+      recomputeFromAnswers(newAnswers);
+    }
+    if (activeQ < questionsList.length - 1) {
+      setActiveQ(q => q + 1);
+    } else {
+      onNext();
+    }
   };
 
   const answeredCount = Object.keys(sellState.answers).length;
@@ -302,61 +392,107 @@ export default function StepConditionQuestions({ sellState, onUpdate, onNext, on
           </div>
 
           {/* Active question */}
-          {questionsList.map((q, qi) => qi === activeQ && (
+          {questionsList.map((q: any, qi: number) => qi === activeQ && (
             <div key={`q-${q.id}`} className="fade-in">
-              <h3 className="text-base font-bold text-foreground mb-1">{q.question}</h3>
+              <h3 className="text-base sm:text-lg font-bold text-foreground mb-1">{q.question}</h3>
               <p className="text-xs text-muted-foreground mb-5">{q.subtext}</p>
 
-              {/* Answer cards — with direct selection and full inline details */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
-                {q.options.map((opt: any) => {
-                  const selected = sellState.answers[q.id] === opt.id;
-                  return (
+              {q.multiSelect ? (
+                <>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                    {q.options.map((opt: any) => {
+                      const raw = sellState.answers[q.id] || '';
+                      const selectedIds = raw && raw !== 'none' ? raw.split(',').filter(Boolean) : [];
+                      const selected = selectedIds.includes(opt.id);
+                      const IconComp = getProblemOrAccessoryIcon(opt.id, opt.label);
+                      return (
+                        <button
+                          key={`opt-${opt.id}`}
+                          type="button"
+                          onClick={() => handleMultiToggle(q.id, opt.id)}
+                          className={`relative flex flex-col items-center justify-center gap-2.5 p-4 rounded-2xl border-2 text-center transition-all duration-150 btn-press cursor-pointer min-h-[124px] ${selected
+                              ? 'border-primary bg-primary-50/80 shadow-green ring-2 ring-primary/20'
+                              : 'border-border bg-white hover:border-primary/50 hover:bg-primary-50/20'
+                            }`}
+                        >
+                          {selected && (
+                            <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-primary flex items-center justify-center shadow-sm">
+                              <span className="text-white text-[11px] font-bold leading-none">✓</span>
+                            </div>
+                          )}
+                          <div className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${selected ? 'bg-primary text-white' : 'bg-slate-100 text-[#0B2545]'}`}>
+                            <IconComp size={22} />
+                          </div>
+                          <p className={`text-xs sm:text-[13px] font-bold leading-snug ${selected ? 'text-primary' : 'text-foreground'}`}>
+                            {opt.label}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="mt-6 flex justify-center">
                     <button
-                      key={`opt-${opt.id}`}
                       type="button"
-                      onClick={() => handleAnswer(q.id, opt.id, opt.adjustment)}
-                      className={`relative flex flex-col items-center gap-2 p-4 rounded-2xl border-2 text-center transition-all duration-150 btn-press group cursor-pointer ${selected
-                          ? 'border-primary bg-primary-50/80 shadow-green ring-2 ring-primary/20'
-                          : 'border-border bg-white hover:border-primary/50 hover:bg-primary-50/20'
-                        }`}
+                      onClick={() => handleMultiContinue(q.id)}
+                      className="inline-flex items-center gap-2 px-8 py-3 gradient-green text-white rounded-xl font-bold text-sm shadow-green btn-press"
                     >
-                      {/* Check badge */}
-                      {selected && (
-                        <div className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-primary flex items-center justify-center shadow-sm">
-                          <span className="text-white text-xs font-bold leading-none">✓</span>
-                        </div>
-                      )}
-
-                      {/* Illustration */}
-                      <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-3xl transition-all ${selected ? 'bg-primary/10' : 'bg-gray-50 group-hover:bg-primary/5'}`}>
-                        {opt.illustration}
-                      </div>
-
-                      <p className={`text-sm font-bold leading-tight ${selected ? 'text-primary' : 'text-foreground'}`}>{opt.label}</p>
-                      <p className="text-xs text-muted-foreground leading-tight">{opt.desc}</p>
-
-                      {/* Detailed bullets shown directly inline */}
-                      {opt.bulletPoints && opt.bulletPoints.length > 0 && (
-                        <div className="w-full text-left space-y-1 mt-1 pt-2 border-t border-border/60">
-                          {opt.bulletPoints.map((bp: string, bpi: number) => (
-                            <p key={bpi} className="text-[11px] text-muted-foreground flex items-start gap-1 leading-tight">
-                              <span className="text-primary font-bold text-[9px] mt-0.5">•</span>
-                              <span>{bp}</span>
-                            </p>
-                          ))}
-                        </div>
-                      )}
-
-                      {opt.adjustment !== 0 && (
-                        <span className={`text-xs font-black px-2.5 py-0.5 rounded-full mt-auto ${opt.adjustment > 0 ? 'bg-primary-100 text-primary' : 'bg-amber-50 text-amber-700'}`}>
-                          {opt.adjustment > 0 ? '+ * * *' : '- * * *'}
-                        </span>
-                      )}
+                      <span>Continue</span>
+                      <ArrowRight size={16} />
                     </button>
-                  );
-                })}
-              </div>
+                  </div>
+                </>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
+                  {q.options.map((opt: any) => {
+                    const selected = sellState.answers[q.id] === opt.id;
+                    return (
+                      <button
+                        key={`opt-${opt.id}`}
+                        type="button"
+                        onClick={() => handleAnswer(q.id, opt.id, opt.adjustment)}
+                        className={`relative flex flex-col items-center gap-2 p-4 rounded-2xl border-2 text-center transition-all duration-150 btn-press group cursor-pointer ${selected
+                            ? 'border-primary bg-primary-50/80 shadow-green ring-2 ring-primary/20'
+                            : 'border-border bg-white hover:border-primary/50 hover:bg-primary-50/20'
+                          }`}
+                      >
+                        {/* Check badge */}
+                        {selected && (
+                          <div className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-primary flex items-center justify-center shadow-sm">
+                            <span className="text-white text-xs font-bold leading-none">✓</span>
+                          </div>
+                        )}
+
+                        {/* Illustration */}
+                        <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-3xl transition-all ${selected ? 'bg-primary/10' : 'bg-gray-50 group-hover:bg-primary/5'}`}>
+                          {opt.illustration}
+                        </div>
+
+                        <p className={`text-sm font-bold leading-tight ${selected ? 'text-primary' : 'text-foreground'}`}>{opt.label}</p>
+                        <p className="text-xs text-muted-foreground leading-tight">{opt.desc}</p>
+
+                        {/* Detailed bullets shown directly inline */}
+                        {opt.bulletPoints && opt.bulletPoints.length > 0 && (
+                          <div className="w-full text-left space-y-1 mt-1 pt-2 border-t border-border/60">
+                            {opt.bulletPoints.map((bp: string, bpi: number) => (
+                              <p key={bpi} className="text-[11px] text-muted-foreground flex items-start gap-1 leading-tight">
+                                <span className="text-primary font-bold text-[9px] mt-0.5">•</span>
+                                <span>{bp}</span>
+                              </p>
+                            ))}
+                          </div>
+                        )}
+
+                        {opt.adjustment !== 0 && (
+                          <span className={`text-xs font-black px-2.5 py-0.5 rounded-full mt-auto ${opt.adjustment > 0 ? 'bg-primary-100 text-primary' : 'bg-amber-50 text-amber-700'}`}>
+                            {opt.adjustment > 0 ? '+ * * *' : '- * * *'}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
               {/* Navigation */}
               <div className="flex items-center justify-between mt-6 pt-4 border-t border-border/60">
