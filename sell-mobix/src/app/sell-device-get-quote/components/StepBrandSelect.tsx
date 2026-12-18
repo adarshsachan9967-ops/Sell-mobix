@@ -1,7 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import { Search, ChevronLeft } from 'lucide-react';
-import { brands as allBrands } from '@/lib/sellMobixData';
+import { brands as allBrands, deviceModels } from '@/lib/sellMobixData';
 
 interface Props {
   selected: string | null;
@@ -54,7 +54,9 @@ export default function StepBrandSelect({ selected, categoryId, onSelect, onBack
               />
             </div>
             <span className="text-xs font-semibold text-foreground text-center leading-tight">{brand.name}</span>
-            <span className="text-xs text-muted-foreground">{brand.modelCount} models</span>
+            <span className="text-xs text-muted-foreground">
+              {deviceModels.filter(m => m.brandId === brand.id && m.active).length || brand.modelCount} models
+            </span>
           </button>
         ))}
       </div>

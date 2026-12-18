@@ -408,11 +408,11 @@ const baseBrands: Brand[] = [
   { id: 'brand-google-phone', categoryId: 'cat-smartphone', name: 'Google', slug: 'google-phone', logo: 'https://ik.imagekit.io/avdarinn/casmik/brands/google.svg', alt: 'Google Pixel Brand', modelCount: 2, active: true },
   { id: 'brand-oneplus-phone', categoryId: 'cat-smartphone', name: 'OnePlus', slug: 'oneplus-phone', logo: 'https://ik.imagekit.io/avdarinn/casmik/brands/oneplus.svg', alt: 'OnePlus Brand', modelCount: 2, active: true },
   { id: 'brand-xiaomi-phone', categoryId: 'cat-smartphone', name: 'Xiaomi', slug: 'xiaomi-phone', logo: 'https://ik.imagekit.io/avdarinn/casmik/brands/xiaomi.svg', alt: 'Xiaomi Brand', modelCount: 2, active: true },
-  { id: 'brand-vivo-phone', categoryId: 'cat-smartphone', name: 'Vivo', slug: 'vivo-phone', logo: 'https://ik.imagekit.io/avdarinn/casmik/categories/smartphone.png', alt: 'Vivo Brand', modelCount: 2, active: true },
-  { id: 'brand-oppo-phone', categoryId: 'cat-smartphone', name: 'OPPO', slug: 'oppo-phone', logo: 'https://ik.imagekit.io/avdarinn/casmik/categories/smartphone.png', alt: 'OPPO Brand', modelCount: 2, active: true },
-  { id: 'brand-nothing-phone', categoryId: 'cat-smartphone', name: 'Nothing', slug: 'nothing-phone', logo: 'https://ik.imagekit.io/avdarinn/casmik/categories/smartphone.png', alt: 'Nothing Phone Brand', modelCount: 2, active: true },
-  { id: 'brand-realme-phone', categoryId: 'cat-smartphone', name: 'Realme', slug: 'realme-phone', logo: 'https://ik.imagekit.io/avdarinn/casmik/categories/smartphone.png', alt: 'Realme Brand', modelCount: 2, active: true },
-  { id: 'brand-motorola-phone', categoryId: 'cat-smartphone', name: 'Motorola', slug: 'motorola-phone', logo: 'https://ik.imagekit.io/avdarinn/casmik/categories/smartphone.png', alt: 'Motorola Brand', modelCount: 2, active: true },
+  { id: 'brand-vivo-phone', categoryId: 'cat-smartphone', name: 'Vivo', slug: 'vivo-phone', logo: '/assets/images/brands/vivo.svg', alt: 'Vivo Brand', modelCount: 2, active: true },
+  { id: 'brand-oppo-phone', categoryId: 'cat-smartphone', name: 'OPPO', slug: 'oppo-phone', logo: '/assets/images/brands/oppo.svg', alt: 'OPPO Brand', modelCount: 2, active: true },
+  { id: 'brand-nothing-phone', categoryId: 'cat-smartphone', name: 'Nothing', slug: 'nothing-phone', logo: '/assets/images/brands/nothing.svg', alt: 'Nothing Phone Brand', modelCount: 2, active: true },
+  { id: 'brand-realme-phone', categoryId: 'cat-smartphone', name: 'Realme', slug: 'realme-phone', logo: '/assets/images/brands/realme.svg', alt: 'Realme Brand', modelCount: 2, active: true },
+  { id: 'brand-motorola-phone', categoryId: 'cat-smartphone', name: 'Motorola', slug: 'motorola-phone', logo: '/assets/images/brands/motorola.svg', alt: 'Motorola Brand', modelCount: 2, active: true },
 
   // Laptop Brands
   { id: 'brand-apple-laptop', categoryId: 'cat-laptop', name: 'Apple', slug: 'apple-laptop', logo: 'https://ik.imagekit.io/avdarinn/casmik/brands/apple.svg', alt: 'Apple MacBook Brand', modelCount: 4, active: true },
@@ -420,8 +420,8 @@ const baseBrands: Brand[] = [
   { id: 'brand-hp-laptop', categoryId: 'cat-laptop', name: 'HP', slug: 'hp-laptop', logo: 'https://ik.imagekit.io/avdarinn/casmik/brands/hp.svg', alt: 'HP Laptop Brand', modelCount: 2, active: true },
   { id: 'brand-lenovo-laptop', categoryId: 'cat-laptop', name: 'Lenovo', slug: 'lenovo-laptop', logo: 'https://ik.imagekit.io/avdarinn/casmik/brands/lenovo.svg', alt: 'Lenovo Laptop Brand', modelCount: 2, active: true },
   { id: 'brand-asus-laptop', categoryId: 'cat-laptop', name: 'ASUS', slug: 'asus-laptop', logo: 'https://ik.imagekit.io/avdarinn/casmik/brands/asus.svg', alt: 'ASUS Laptop Brand', modelCount: 2, active: true },
-  { id: 'brand-acer-laptop', categoryId: 'cat-laptop', name: 'Acer', slug: 'acer-laptop', logo: 'https://ik.imagekit.io/avdarinn/casmik/categories/laptop.png', alt: 'Acer Laptop Brand', modelCount: 2, active: true },
-  { id: 'brand-msi-laptop', categoryId: 'cat-laptop', name: 'MSI', slug: 'msi-laptop', logo: 'https://ik.imagekit.io/avdarinn/casmik/categories/laptop.png', alt: 'MSI Laptop Brand', modelCount: 2, active: true },
+  { id: 'brand-acer-laptop', categoryId: 'cat-laptop', name: 'Acer', slug: 'acer-laptop', logo: '/assets/images/brands/acer.svg', alt: 'Acer Laptop Brand', modelCount: 2, active: true },
+  { id: 'brand-msi-laptop', categoryId: 'cat-laptop', name: 'MSI', slug: 'msi-laptop', logo: '/assets/images/brands/msi.svg', alt: 'MSI Laptop Brand', modelCount: 2, active: true },
 
   // Tablet Brands
   { id: 'brand-apple-tablet', categoryId: 'cat-tablet', name: 'Apple', slug: 'apple-tablet', logo: 'https://ik.imagekit.io/avdarinn/casmik/brands/apple.svg', alt: 'Apple iPad Brand', modelCount: 6, active: true },
@@ -432,21 +432,24 @@ const baseBrands: Brand[] = [
   // Smartwatch Brands
   { id: 'brand-apple-watch', categoryId: 'cat-smartwatch', name: 'Apple Watch', slug: 'apple-watch', logo: 'https://ik.imagekit.io/avdarinn/casmik/brands/apple.svg', alt: 'Apple Watch Brand', modelCount: 3, active: true },
   { id: 'brand-samsung-watch', categoryId: 'cat-smartwatch', name: 'Samsung Watch', slug: 'samsung-watch', logo: 'https://ik.imagekit.io/avdarinn/casmik/brands/samsung.svg', alt: 'Samsung Galaxy Watch Brand', modelCount: 2, active: true },
-  { id: 'brand-garmin-watch', categoryId: 'cat-smartwatch', name: 'Garmin', slug: 'garmin-watch', logo: '/assets/images/categories/smartwatch.png', alt: 'Garmin Smartwatch Brand', modelCount: 2, active: true },
+  { id: 'brand-garmin-watch', categoryId: 'cat-smartwatch', name: 'Garmin', slug: 'garmin-watch', logo: '/assets/images/brands/garmin.svg', alt: 'Garmin Smartwatch Brand', modelCount: 2, active: true },
 
   // Gaming Console Brands
-  { id: 'brand-sony-console', categoryId: 'cat-gaming-console', name: 'Sony PlayStation', slug: 'sony-playstation', logo: '/assets/images/categories/gaming-console.png', alt: 'Sony PlayStation Brand', modelCount: 3, active: true },
-  { id: 'brand-xbox-console', categoryId: 'cat-gaming-console', name: 'Microsoft Xbox', slug: 'microsoft-xbox', logo: '/assets/images/categories/gaming-console.png', alt: 'Microsoft Xbox Brand', modelCount: 2, active: true },
-  { id: 'brand-nintendo-console', categoryId: 'cat-gaming-console', name: 'Nintendo', slug: 'nintendo-switch', logo: '/assets/images/categories/gaming-console.png', alt: 'Nintendo Switch Brand', modelCount: 2, active: true },
+  { id: 'brand-sony-console', categoryId: 'cat-gaming-console', name: 'Sony PlayStation', slug: 'sony-playstation', logo: '/assets/images/brands/playstation.svg', alt: 'Sony PlayStation Brand', modelCount: 3, active: true },
+  { id: 'brand-xbox-console', categoryId: 'cat-gaming-console', name: 'Microsoft Xbox', slug: 'microsoft-xbox', logo: '/assets/images/brands/xbox.svg', alt: 'Microsoft Xbox Brand', modelCount: 2, active: true },
+  { id: 'brand-nintendo-console', categoryId: 'cat-gaming-console', name: 'Nintendo', slug: 'nintendo-switch', logo: '/assets/images/brands/nintendo.svg', alt: 'Nintendo Switch Brand', modelCount: 2, active: true },
 ];
 
 export const brands: Brand[] = (() => {
   const merged = [...baseBrands];
-  const existingIds = new Set(merged.map((b) => b.id));
+  const existingMap = new Map(merged.map((b, idx) => [b.id, idx]));
   for (const xb of excelBrandsRaw as Brand[]) {
-    if (!existingIds.has(xb.id)) {
+    const idx = existingMap.get(xb.id);
+    if (idx === undefined) {
       merged.push(xb);
-      existingIds.add(xb.id);
+      existingMap.set(xb.id, merged.length - 1);
+    } else {
+      merged[idx] = { ...merged[idx], logo: xb.logo || merged[idx].logo, modelCount: xb.modelCount };
     }
   }
   return merged;
