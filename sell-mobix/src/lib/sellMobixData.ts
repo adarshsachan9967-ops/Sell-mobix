@@ -1,5 +1,7 @@
 // SELL MOBIX Shared Data Store — Camera-Exclusive Buyback, Exchange & Certified Sales
 // Aligned with https://sellmobix.com/
+import excelBrandsRaw from './excelBrands.json';
+import excelModelsRaw from './excelModels.json';
 
 export interface Category {
   id: string;
@@ -36,6 +38,7 @@ export interface DeviceModel {
   alt: string;
   basePrice: number;
   storages: string[];
+  variantPrices?: Record<string, number>;
   colors: string[];
   specs: Record<string, string>;
   active: boolean;
@@ -374,7 +377,7 @@ export const categories: Category[] = [
 
 // ─── CAMERA & TECH BRANDS ───────────────────────────────────────────────────
 
-export const brands: Brand[] = [
+const baseBrands: Brand[] = [
   // DSLR / Mirrorless Brands
   { id: 'brand-canon', categoryId: 'cat-dslr', name: 'Canon', slug: 'canon', logo: 'https://camsik.com/img/productBrand/4bd0ce5a-6914-4263-9f81-6b0127bec025.png', alt: 'Canon Camera Brand', modelCount: 2, active: true },
   { id: 'brand-nikon', categoryId: 'cat-dslr', name: 'Nikon', slug: 'nikon', logo: 'https://camsik.com/img/productBrand/9f533d3d-4304-48e9-8a0d-a7c8fdd7318c.png', alt: 'Nikon Camera Brand', modelCount: 3, active: true },
@@ -437,9 +440,21 @@ export const brands: Brand[] = [
   { id: 'brand-nintendo-console', categoryId: 'cat-gaming-console', name: 'Nintendo', slug: 'nintendo-switch', logo: '/assets/images/categories/gaming-console.png', alt: 'Nintendo Switch Brand', modelCount: 2, active: true },
 ];
 
+export const brands: Brand[] = (() => {
+  const merged = [...baseBrands];
+  const existingIds = new Set(merged.map((b) => b.id));
+  for (const xb of excelBrandsRaw as Brand[]) {
+    if (!existingIds.has(xb.id)) {
+      merged.push(xb);
+      existingIds.add(xb.id);
+    }
+  }
+  return merged;
+})();
+
 // ─── CAMERA PRODUCTS CATALOG ─────────────────────────────────────────────────
 
-export const deviceModels: DeviceModel[] = [
+const baseDeviceModels: DeviceModel[] = [
   // ── DSLR & Mirrorless Cameras ──
   {
     id: 'cam-nikon-z30',
@@ -1734,6 +1749,15 @@ export const deviceModels: DeviceModel[] = [
     active: true,
   },
 ];
+
+export const deviceModels: DeviceModel[] = (() => {
+  const excelList = excelModelsRaw as DeviceModel[];
+  const excelKeys = new Set(excelList.map((m) => `${m.categoryId}|${m.brandId}|${m.name.toLowerCase()}`));
+  const nonOverlappingBase = baseDeviceModels.filter(
+    (m) => !excelKeys.has(`${m.categoryId}|${m.brandId}|${m.name.toLowerCase()}`)
+  );
+  return [...excelList, ...nonOverlappingBase];
+})();
 
 // ─── CAMERA SPECIFIC CONDITION QUESTIONS ───────────────────────────────────────
 

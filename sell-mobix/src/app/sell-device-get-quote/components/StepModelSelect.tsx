@@ -220,7 +220,19 @@ export default function StepModelSelect({ brand, brandId, categoryId, selectedMo
 
       {canContinue && (
         <div className="mt-6 fade-in space-y-2">
-          <button onClick={() => onSelect(chosenModel!.id, chosenModel!.name, chosenStorage!, chosenColor || 'Standard', chosenModel!.basePrice, addedLenses)}
+          <button
+            onClick={() => {
+              const variantPrice =
+                chosenModel?.variantPrices?.[chosenStorage!] ?? chosenModel!.basePrice;
+              onSelect(
+                chosenModel!.id,
+                chosenModel!.name,
+                chosenStorage!,
+                chosenColor || 'Standard',
+                variantPrice,
+                addedLenses
+              );
+            }}
             className="w-full py-3.5 gradient-green text-white rounded-xl font-bold text-sm shadow-green btn-press flex items-center justify-center gap-2">
             <span>{isCamera ? 'Continue to Select Lenses →' : 'Continue to Condition Assessment →'}</span>
           </button>
