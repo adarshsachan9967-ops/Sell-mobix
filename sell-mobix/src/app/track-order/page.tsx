@@ -8,6 +8,8 @@ import type { OrderStatus, Order } from '@/lib/sellMobixData';
 import { Package, CheckCircle, Clock, Truck, Search, Wrench, CreditCard, MapPin, Phone, X, Wifi, WifiOff, ArrowRight, ShieldCheck, RefreshCw } from 'lucide-react';
 import CustomerHeader from '@/components/CustomerHeader';
 import CustomerFooter from '@/components/CustomerFooter';
+import LiveRiderTrackingModal from '@/components/LiveRiderTrackingModal';
+import OrderCallModal from '@/components/OrderCallModal';
 
 interface LiveOrder {
   id: string;
@@ -90,6 +92,8 @@ function OrderTrackerContent() {
   const [searchInput, setSearchInput] = useState('');
   const [selectedOrder, setSelectedOrder] = useState<LiveOrder | null>(null);
   const [recentUpdate, setRecentUpdate] = useState<string | null>(null);
+  const [trackingOrder, setTrackingOrder] = useState<LiveOrder | null>(null);
+  const [callModalTarget, setCallModalTarget] = useState<{ name: string; phone: string; role: string; orderNumber?: string } | null>(null);
 
   const supabase = createClient();
 
@@ -463,9 +467,32 @@ function OrderTrackerContent() {
                           </div>
                         )}
                         {order.delivery_agent_name && (
-                          <div className="flex items-center gap-1.5 text-gray-700 bg-blue-50/60 px-2.5 py-1 rounded-lg border border-blue-100">
-                            <Truck size={13} className="text-blue-600 flex-shrink-0" />
-                            <span>Rider: <strong>{order.delivery_agent_name}</strong></span>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <div className="flex items-center gap-1.5 text-gray-700 bg-blue-50/60 px-2.5 py-1 rounded-lg border border-blue-100">
+                              <Truck size={13} className="text-blue-600 flex-shrink-0" />
+                              <span>Rider: <strong>{order.delivery_agent_name}</strong></span>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setTrackingOrder(order)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0B2545] text-white font-bold hover:bg-slate-800 transition-colors cursor-pointer"
+                            >
+                              <MapPin size={12} /> Live Track Rider
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setCallModalTarget({
+                                  name: order.delivery_agent_name || 'Delivery Rider',
+                                  phone: '+91 98110 00000',
+                                  role: 'Delivery Executive',
+                                  orderNumber: order.order_number,
+                                })
+                              }
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-600 text-white font-bold hover:bg-orange-700 transition-colors cursor-pointer"
+                            >
+                              <Phone size={12} /> Masked IVR Call
+                            </button>
                           </div>
                         )}
                       </div>
@@ -557,6 +584,40 @@ function OrderTrackerContent() {
             </div>
           </div>
         </div>
+      )}
+      <OrderCallModal
+        isOpen={!!callModalTarget}
+        onClose={() => setCallModalTarget(null)}
+        contactName={callModalTarget?.name || ''}
+        contactPhone={callModalTarget?.phone || ''}
+        contactRole={callModalTarget?.role || ''}
+        orderNumber={callModalTarget?.orderNumber}
+      />
+
+      {trackingOrder && (
+        <LiveRiderTrackingModal
+          isOpen={!!trackingOrder}
+          onClose={() => setTrackingOrder(null)}
+          orderId={trackingOrder.id}
+          orderNumber={trackingOrder.order_number}
+          riderName={trackingOrder.delivery_agent_name}
+          serviceType={
+            trackingOrder.order_type?.toLowerCase() === 'repair'
+              ? 'repair'
+              : trackingOrder.order_type?.toLowerCase() === 'buy'
+              ? 'deliver'
+              : 'pickup'
+          }
+          scheduledSlot={trackingOrder.pickup_slot || '10:00 AM - 01:00 PM'}
+          onMaskedCallRider={() => {
+            setCallModalTarget({
+              name: trackingOrder.delivery_agent_name || 'Delivery Rider',
+              phone: '+91 98110 00000',
+              role: 'Delivery Executive',
+              orderNumber: trackingOrder.order_number,
+            });
+          }}
+        />
       )}
     </div>
   );

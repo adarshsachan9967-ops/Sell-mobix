@@ -12,6 +12,15 @@ export default function AdminSettings() {
   const [newCity, setNewCity] = useState('');
   const [pincodeLoading, setPincodeLoading] = useState(false);
 
+  // ZegoCloud IVR & Google Maps Integration Settings
+  const [zegoAppId, setZegoAppId] = useState('');
+  const [zegoServerSecret, setZegoServerSecret] = useState('');
+  const [zegoIvrCallerId, setZegoIvrCallerId] = useState('+91-80-4568-XXXX');
+  const [enableMaskedCalling, setEnableMaskedCalling] = useState(true);
+  const [googleMapsApiKey, setGoogleMapsApiKey] = useState('');
+  const [enableLiveTracking, setEnableLiveTracking] = useState(true);
+  const [savingIntegrations, setSavingIntegrations] = useState(false);
+
   const fetchPincodes = async () => {
     try {
       const res = await fetch('/api/pincodes');
@@ -24,6 +33,22 @@ export default function AdminSettings() {
 
   useEffect(() => {
     fetchPincodes();
+    fetch('/api/settings')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && data.settings) {
+          setZegoAppId(data.settings.zegoAppId || '');
+          setZegoServerSecret(data.settings.zegoServerSecret || '');
+          setZegoIvrCallerId(data.settings.zegoIvrCallerId || '+91-80-4568-XXXX');
+          setEnableMaskedCalling(data.settings.enableMaskedCalling ?? true);
+          setGoogleMapsApiKey(data.settings.googleMapsApiKey || '');
+          setEnableLiveTracking(data.settings.enableLiveTracking ?? true);
+          if (typeof window !== 'undefined') {
+            localStorage.setItem('sellmobix_integrations_v1', JSON.stringify(data.settings));
+          }
+        }
+      })
+      .catch(() => {});
   }, []);
 
   const handleAddPincode = async (e: React.FormEvent) => {
@@ -66,9 +91,32 @@ export default function AdminSettings() {
     } catch {}
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
+    if (activeTab === 'integrations') {
+      setSavingIntegrations(true);
+      try {
+        const payload = {
+          zegoAppId,
+          zegoServerSecret,
+          zegoIvrCallerId,
+          enableMaskedCalling,
+          googleMapsApiKey,
+          enableLiveTracking,
+        };
+        const res = await fetch('/api/settings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (data.success && typeof window !== 'undefined') {
+          localStorage.setItem('sellmobix_integrations_v1', JSON.stringify(data.settings));
+        }
+      } catch {}
+      setSavingIntegrations(false);
+    }
     setSaved(true);
-    setTimeout(() => setSaved(false), 2000);
+    setTimeout(() => setSaved(false), 2500);
   };
 
   const tabs: { key: SettingsTab; label: string; icon: React.ElementType }[] = [
@@ -410,17 +458,116 @@ export default function AdminSettings() {
           )}
 
           {activeTab === 'integrations' && (
-            <div className="space-y-5">
-              <h3 className="font-bold text-gray-900 text-base">Third-Party Integrations</h3>
-              <div className="space-y-4">
+            <div className="space-y-6">
+              <div>
+                <h3 className="font-extrabold text-gray-900 text-lg">ZegoCloud Masked IVR & Google Maps</h3>
+                <p className="text-xs text-gray-500 mt-0.5">
+                  Configure ZegoCloud for privacy-protected IVR calling (User, Partner & Rider numbers hidden) and Google Maps for live rider tracking.
+                </p>
+              </div>
+
+              {/* ZegoCloud IVR Card */}
+              <div className="p-5 rounded-2xl border border-orange-200 bg-orange-50/40 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <span className="text-2xl">📞</span>
+                    <div>
+                      <p className="font-extrabold text-gray-900 text-sm">ZegoCloud Masked IVR Calling</p>
+                      <p className="text-xs text-gray-500">
+                        Bridges calls between User, Partner & Rider without exposing real mobile numbers.
+                      </p>
+                    </div>
+                  </div>
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={enableMaskedCalling}
+                      onChange={(e) => setEnableMaskedCalling(e.target.checked)}
+                      className="sr-only peer"
+                    />
+                    <div className="w-10 h-5 bg-gray-200 rounded-full peer peer-checked:after:translate-x-5 peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+                  </label>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-xs font-bold text-gray-700 mb-1 block">ZegoCloud App ID</label>
+                    <input
+                      type="text"
+                      value={zegoAppId}
+                      onChange={(e) => setZegoAppId(e.target.value)}
+                      placeholder="e.g. 1928374650"
+                      className="w-full px-3 py-2.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold text-gray-700 mb-1 block">ZegoCloud Server Secret</label>
+                    <input
+                      type="password"
+                      value={zegoServerSecret}
+                      onChange={(e) => setZegoServerSecret(e.target.value)}
+                      placeholder="Enter 32-char ServerSecret"
+                      className="w-full px-3 py-2.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="text-xs font-bold text-gray-700 mb-1 block">Virtual IVR Caller ID (Masked Number)</label>
+                    <input
+                      type="text"
+                      value={zegoIvrCallerId}
+                      onChange={(e) => setZegoIvrCallerId(e.target.value)}
+                      placeholder="+91-80-4568-XXXX"
+                      className="w-full px-3 py-2.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Google Maps Live Tracking Card */}
+              <div className="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <span className="text-2xl">🗺️</span>
+                    <div>
+                      <p className="font-extrabold text-gray-900 text-sm">Google Maps Live Rider Tracking</p>
+                      <p className="text-xs text-gray-500">
+                        Enables live interactive Google Map tracking for User, Partner & Admin panels.
+                      </p>
+                    </div>
+                  </div>
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={enableLiveTracking}
+                      onChange={(e) => setEnableLiveTracking(e.target.checked)}
+                      className="sr-only peer"
+                    />
+                    <div className="w-10 h-5 bg-gray-200 rounded-full peer peer-checked:after:translate-x-5 peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+                  </label>
+                </div>
+
+                <div>
+                  <label className="text-xs font-bold text-gray-700 mb-1 block">Google Maps API Key</label>
+                  <input
+                    type="password"
+                    value={googleMapsApiKey}
+                    onChange={(e) => setGoogleMapsApiKey(e.target.value)}
+                    placeholder="AIzaSy... (Google Maps Embed / JS API Key)"
+                    className="w-full px-3 py-2.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  />
+                  <p className="text-[11px] text-gray-500 mt-1">
+                    Leave blank to use OpenStreetMap / live telemetry view; add your Google Maps key for Google Maps rendering.
+                  </p>
+                </div>
+              </div>
+
+              {/* Other Integrations */}
+              <div className="space-y-3">
                 {[
                   { name: 'Razorpay', desc: 'Payment gateway for UPI, cards, net banking', status: 'connected', icon: '💳' },
                   { name: 'Firebase FCM', desc: 'Push notifications for mobile apps', status: 'connected', icon: '🔔' },
-                  { name: 'Google Maps', desc: 'Location services and delivery tracking', status: 'connected', icon: '🗺️' },
                   { name: 'MSG91', desc: 'SMS OTP and notifications', status: 'disconnected', icon: '📱' },
-                  { name: 'SendGrid', desc: 'Transactional email service', status: 'connected', icon: '📧' },
-                  { name: 'Cloudinary', desc: 'Image storage and optimization', status: 'disconnected', icon: '🖼️' },
-                  { name: 'Shiprocket', desc: 'Logistics and delivery management', status: 'disconnected', icon: '🚚' },
+                  { name: 'ImageKit CDN', desc: 'Image storage and optimization (avdarinn)', status: 'connected', icon: '🖼️' },
                 ].map(intg => (
                   <div key={intg.name} className="flex items-center justify-between p-4 bg-gray-50 rounded-xl border border-gray-100">
                     <div className="flex items-center gap-3">
@@ -430,14 +577,9 @@ export default function AdminSettings() {
                         <p className="text-xs text-gray-500">{intg.desc}</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <span className={`text-xs font-bold px-2 py-1 rounded-full ${intg.status === 'connected' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
-                        {intg.status === 'connected' ? '● Connected' : '○ Disconnected'}
-                      </span>
-                      <button className="text-xs text-primary font-bold hover:underline">
-                        {intg.status === 'connected' ? 'Configure' : 'Connect'}
-                      </button>
-                    </div>
+                    <span className={`text-xs font-bold px-2 py-1 rounded-full ${intg.status === 'connected' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
+                      {intg.status === 'connected' ? '● Connected' : '○ Disconnected'}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -445,8 +587,12 @@ export default function AdminSettings() {
           )}
 
           <div className="mt-6 pt-5 border-t border-gray-100">
-            <button onClick={handleSave} className="flex items-center gap-2 px-6 py-2.5 bg-primary text-white rounded-xl text-sm font-bold hover:bg-primary/90 shadow-lg shadow-primary/20">
-              <Save size={15} /> Save Settings
+            <button
+              onClick={handleSave}
+              disabled={savingIntegrations}
+              className="flex items-center gap-2 px-6 py-2.5 bg-primary text-white rounded-xl text-sm font-bold hover:bg-primary/90 shadow-lg shadow-primary/20 disabled:opacity-60"
+            >
+              <Save size={15} /> {savingIntegrations ? 'Saving...' : 'Save Settings'}
             </button>
           </div>
         </div>

@@ -306,6 +306,19 @@ export const defaultCategoryQuestions: Record<string, CategoryQuestion[]> = {
       ],
     },
     {
+      id: 'phone-device-age',
+      categoryId: 'cat-smartphone',
+      question: 'How old is the device?',
+      subtext: 'Select the approximate age from the original purchase date.',
+      active: true,
+      options: [
+        { id: 'opt-page-1', label: 'Under 3 Months (In Brand Warranty)', sublabel: 'Almost brand new with active warranty', adj: 1500 },
+        { id: 'opt-page-2', label: '3 to 6 Months', sublabel: 'Active brand warranty remaining', adj: 500 },
+        { id: 'opt-page-3', label: '6 to 11 Months', sublabel: 'Lightly used within 1 year', adj: 0 },
+        { id: 'opt-page-4', label: 'Above 11 Months (Out of Warranty)', sublabel: 'Over 1 year old', adj: -1500 },
+      ],
+    },
+    {
       id: 'phone-functional-problems',
       categoryId: 'cat-smartphone',
       question: 'Functional or Physical Problems',
@@ -958,6 +971,112 @@ export const defaultCategoryQuestions: Record<string, CategoryQuestion[]> = {
       options: [
         { id: 'opt-gbx-1', label: 'Original Molded Hard Case + Control Cable Pack', sublabel: 'Complete factory case bundle', adj: 1000 },
         { id: 'opt-gbx-2', label: 'Gimbal Only (No Carrying Case)', sublabel: 'Gimbal hardware without outer packaging', adj: 0 },
+      ],
+    },
+  ],
+
+  // ── 9. SMARTWATCHES ──
+  'cat-smartwatch': [
+    {
+      id: 'watch-power',
+      categoryId: 'cat-smartwatch',
+      question: 'Does the smartwatch power on & pair normally?',
+      subtext: 'Check screen, touch response, Digital Crown, and Bluetooth pairing.',
+      active: true,
+      options: [
+        { id: 'opt-wpow-1', label: 'Yes, Powers On & Pairs Smoothly', sublabel: '100% functional watchOS / WearOS', adj: 0 },
+        { id: 'opt-wpow-3', label: 'Dead / Does Not Power On', sublabel: 'Does not turn on or charge', adj: -15000 },
+      ],
+    },
+    {
+      id: 'watch-display',
+      categoryId: 'cat-smartwatch',
+      question: 'How is the watch display & case condition?',
+      subtext: 'Check for sapphire/glass scratches, dents, or screen burn-in.',
+      active: true,
+      options: [
+        { id: 'opt-wdisp-1', label: 'Flawless Display & Titanium/Aluminum Case', sublabel: 'Zero scratches or scuffs', adj: 1500 },
+        { id: 'opt-wdisp-2', label: 'Minor Micro-Scratches', sublabel: 'Normal wrist wear', adj: 0 },
+        { id: 'opt-wdisp-3', label: 'Deep Scratches / Cracked Glass', sublabel: 'Glass replacement needed', adj: -5000 },
+      ],
+    },
+    {
+      id: 'watch-age',
+      categoryId: 'cat-smartwatch',
+      question: 'How old is the device?',
+      subtext: 'Select the approximate age from the original purchase date.',
+      active: true,
+      options: [
+        { id: 'opt-wage-1', label: 'Under 3 Months (In Brand Warranty)', sublabel: 'Almost brand new with active warranty', adj: 1200 },
+        { id: 'opt-wage-2', label: '3 to 6 Months', sublabel: 'Active warranty remaining', adj: 400 },
+        { id: 'opt-wage-3', label: '6 to 11 Months', sublabel: 'Within 1 year', adj: 0 },
+        { id: 'opt-wage-4', label: 'Above 11 Months (Out of Warranty)', sublabel: 'Over 1 year old', adj: -1200 },
+      ],
+    },
+    {
+      id: 'watch-accessories',
+      categoryId: 'cat-smartwatch',
+      question: 'Do you have the following?',
+      subtext: 'Please select accessories which are available',
+      multiSelect: true,
+      active: true,
+      options: [
+        { id: 'opt-acc-charger', label: 'Original Magnetic Charger', sublabel: 'Original charging puck & cable', adj: 600 },
+        { id: 'opt-acc-box', label: 'Original Box & Extra Strap', sublabel: 'Retail box & OEM strap', adj: 500 },
+        { id: 'opt-acc-bill', label: 'Valid Bill / Invoice', sublabel: 'Original purchase invoice', adj: 400 },
+      ],
+    },
+  ],
+
+  // ── 10. GAMING CONSOLES ──
+  'cat-gaming-console': [
+    {
+      id: 'console-power',
+      categoryId: 'cat-gaming-console',
+      question: 'Does the gaming console power on & output 4K HDMI?',
+      subtext: 'Check boot, disc drive (if applicable), and HDMI display output.',
+      active: true,
+      options: [
+        { id: 'opt-cpow-1', label: 'Yes, Boots & Plays Games Smoothly', sublabel: 'No overheating or HDMI issues', adj: 0 },
+        { id: 'opt-cpow-3', label: 'Dead / Does Not Power On', sublabel: 'No power or BLOD / RLOD', adj: -18000 },
+      ],
+    },
+    {
+      id: 'console-controller',
+      categoryId: 'cat-gaming-console',
+      question: 'How is the console body & wireless controller?',
+      subtext: 'Check for stick drift, broken triggers, or faceplate cracks.',
+      active: true,
+      options: [
+        { id: 'opt-ccon-1', label: 'Mint Console + Zero Stick Drift Controller', sublabel: 'All buttons & haptics 100%', adj: 1500 },
+        { id: 'opt-ccon-2', label: 'Good Condition (Minor Scuffs)', sublabel: 'Works properly', adj: 0 },
+        { id: 'opt-ccon-3', label: 'Controller Stick Drift / Missing Controller', sublabel: 'Controller repair or missing', adj: -3500 },
+      ],
+    },
+    {
+      id: 'console-age',
+      categoryId: 'cat-gaming-console',
+      question: 'How old is the device?',
+      subtext: 'Select the approximate age from the original purchase date.',
+      active: true,
+      options: [
+        { id: 'opt-cage-1', label: 'Under 3 Months (In Brand Warranty)', sublabel: 'Almost brand new with active warranty', adj: 1500 },
+        { id: 'opt-cage-2', label: '3 to 6 Months', sublabel: 'Active warranty remaining', adj: 500 },
+        { id: 'opt-cage-3', label: '6 to 11 Months', sublabel: 'Within 1 year', adj: 0 },
+        { id: 'opt-cage-4', label: 'Above 11 Months (Out of Warranty)', sublabel: 'Over 1 year old', adj: -1500 },
+      ],
+    },
+    {
+      id: 'console-accessories',
+      categoryId: 'cat-gaming-console',
+      question: 'Do you have the following?',
+      subtext: 'Please select accessories which are available',
+      multiSelect: true,
+      active: true,
+      options: [
+        { id: 'opt-acc-charger', label: 'Original Power & HDMI 2.1 Cables', sublabel: 'OEM power cord & HDMI cable', adj: 600 },
+        { id: 'opt-acc-box', label: 'Original Retail Box', sublabel: 'Matching serial number box', adj: 500 },
+        { id: 'opt-acc-bill', label: 'Valid Bill / Invoice', sublabel: 'Original purchase invoice', adj: 400 },
       ],
     },
   ],

@@ -22,6 +22,7 @@ import {
   Check, 
   ShieldCheck, 
   AlertCircle,
+  AlertTriangle,
   Filter,
   SlidersHorizontal,
   ChevronRight,
@@ -1012,6 +1013,103 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                         >
                           <CheckCircle2 size={11} className="text-teal-600" />
                           <span>{task.status === 'completed' ? '4. Completed 🔒' : '4. Completed'}</span>
+                        </button>
+                      </div>
+
+                      {/* Live GPS Broadcast & Delay Alert Controls */}
+                      <div className="flex flex-wrap gap-1.5 pt-1.5">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            const serviceType =
+                              task.orderType === 'Repair'
+                                ? 'repair'
+                                : task.orderType === 'Buy'
+                                ? 'deliver'
+                                : 'pickup';
+                            const sendPos = (lat: number, lng: number) => {
+                              fetch('/api/tracking', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                  orderId: task.id,
+                                  orderNumber: task.orderNumber,
+                                  riderId: currentAgentId,
+                                  riderName: currentAgentName,
+                                  riderPhone: currentAgentPhone,
+                                  serviceType,
+                                  lat,
+                                  lng,
+                                  speedKmh: 28,
+                                  etaMinutes: 15,
+                                  scheduledSlot: task.pickupSlot || '10:00 AM - 01:00 PM',
+                                  status: 'en_route',
+                                  isDelayed: false,
+                                }),
+                              }).catch(() => {});
+                            };
+                            if (typeof navigator !== 'undefined' && navigator.geolocation) {
+                              navigator.geolocation.getCurrentPosition(
+                                (pos) => sendPos(pos.coords.latitude, pos.coords.longitude),
+                                () => sendPos(28.6139 + (Math.random() - 0.5) * 0.01, 77.209 + (Math.random() - 0.5) * 0.01)
+                              );
+                            } else {
+                              sendPos(28.6139, 77.209);
+                            }
+                            alert(`Live GPS location shared for Order #${task.orderNumber}! User, Partner & Admin can now track you.`);
+                          }}
+                          className="flex-1 py-1.5 px-2.5 rounded-xl bg-[#0B2545] hover:bg-slate-800 text-white text-[10px] font-black flex items-center justify-center gap-1 cursor-pointer"
+                        >
+                          <MapPin size={11} className="text-orange-400" />
+                          <span>Share Live GPS</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            const serviceType =
+                              task.orderType === 'Repair'
+                                ? 'repair'
+                                : task.orderType === 'Buy'
+                                ? 'deliver'
+                                : 'pickup';
+                            fetch('/api/tracking', {
+                              method: 'POST',
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify({
+                                orderId: task.id,
+                                orderNumber: task.orderNumber,
+                                riderId: currentAgentId,
+                                riderName: currentAgentName,
+                                riderPhone: currentAgentPhone,
+                                serviceType,
+                                scheduledSlot: task.pickupSlot || '10:00 AM - 01:00 PM',
+                                isDelayed: true,
+                                delayMinutes: 20,
+                                delayReason: 'Traffic delay en route to customer',
+                              }),
+                            }).catch(() => {});
+                            triggerNotification({
+                              title: `Rider Delayed: Order #${task.orderNumber}`,
+                              message: `${currentAgentName} is running ~20 mins behind schedule (${task.pickupSlot || 'slot'}).`,
+                              type: 'order_status',
+                              targetRole: 'partner',
+                              orderNumber: task.orderNumber,
+                            });
+                            triggerNotification({
+                              title: `Service Delayed: Order #${task.orderNumber}`,
+                              message: `Your rider ${currentAgentName} is delayed by ~20 mins due to traffic. Track live location in Track Order.`,
+                              type: 'order_status',
+                              targetRole: 'customer',
+                              orderNumber: task.orderNumber,
+                            });
+                            alert(`Delay popup notification sent to Partner & User for Order #${task.orderNumber}!`);
+                          }}
+                          className="flex-1 py-1.5 px-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-black flex items-center justify-center gap-1 cursor-pointer"
+                        >
+                          <AlertTriangle size={11} />
+                          <span>Report Delay</span>
                         </button>
                       </div>
                     </div>

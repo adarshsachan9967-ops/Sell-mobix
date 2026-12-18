@@ -13,7 +13,11 @@ const serviceTiles = [
   { label: 'Buy Tablets', href: '/buy-refurbished?category=Tablets', img: '/assets/images/services/buy-tablets.png' },
   { label: 'Sell Laptop', href: '/sell-device-get-quote?cat=cat-laptop', img: '/assets/images/services/sell-laptop.png' },
   { label: 'Sell Tablet', href: '/sell-device-get-quote?cat=cat-tablet', img: '/assets/images/categories/tablet.png' },
-  { label: 'Sell Camera', href: '/sell-device-get-quote?cat=cat-dslr', img: '/assets/images/categories/dslr.png' },
+  { label: 'Sell Camera + Lenses', href: '/sell-device-get-quote?cat=cat-dslr', img: '/assets/images/categories/dslr.png' },
+  { label: 'Sell Smartwatch', href: '/sell-device-get-quote?cat=cat-smartwatch', img: '/assets/images/categories/smartwatch.png' },
+  { label: 'Sell Gaming Consoles', href: '/sell-device-get-quote?cat=cat-gaming-console', img: '/assets/images/categories/gaming-console.png' },
+  { label: 'Buy Smartwatch', href: '/buy-refurbished?category=Smartwatches', img: '/assets/images/categories/smartwatch.png' },
+  { label: 'Buy Gaming Consoles', href: '/buy-refurbished?category=Gaming%20Consoles', img: '/assets/images/categories/gaming-console.png' },
   { label: 'Nearby Stores', href: '#exclusive-stores', img: '/assets/images/services/nearby-store.png' },
   { label: 'Track Order', href: '/track-order', img: '/assets/images/services/track-order.png' },
 ];

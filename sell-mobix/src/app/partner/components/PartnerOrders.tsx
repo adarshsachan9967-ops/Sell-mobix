@@ -9,6 +9,7 @@ import { triggerNotification, playNotificationBeep } from '@/lib/notifications';
 import { checkPartnerBalance, deductPartnerBalance } from '@/lib/partnerWallet';
 import OrderChatModal from '@/components/OrderChatModal';
 import OrderCallModal from '@/components/OrderCallModal';
+import LiveRiderTrackingModal from '@/components/LiveRiderTrackingModal';
 
 const STATUS_PROGRESSION: Record<string, number> = {
   assigned: 1,
@@ -186,9 +187,10 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
   const [deliveryPickupSlot, setDeliveryPickupSlot] = useState('');
   const [partnerRidersList, setPartnerRidersList] = useState<DeliveryAgent[]>(() => getAvailableDeliveryAgents(currentPartnerId));
 
-  // Live Chat & Direct Calling Modals
+  // Live Chat, Direct Calling & Live Tracking Modals
   const [chatModalOrder, setChatModalOrder] = useState<Order | null>(null);
   const [callModalTarget, setCallModalTarget] = useState<{ name: string; phone: string; role: string; orderNumber?: string } | null>(null);
+  const [trackingOrder, setTrackingOrder] = useState<Order | null>(null);
 
   // Payout Disbursal Modal State
   const [payoutOrder, setPayoutOrder] = useState<Order | null>(null);
@@ -1523,9 +1525,16 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
                             }
                             className="flex-1 py-3 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold transition-colors shadow-sm cursor-pointer flex items-center justify-center gap-1.5"
                           >
-                            <Phone size={14} /> Call Rider
+                            <Phone size={14} /> Masked IVR Call
                           </button>
                         )}
+                        <button
+                          type="button"
+                          onClick={() => setTrackingOrder(selectedOrder)}
+                          className="flex-1 py-3 bg-[#0B2545] hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-colors shadow-sm cursor-pointer flex items-center justify-center gap-1.5"
+                        >
+                          <MapPin size={14} /> Track Rider
+                        </button>
                         <button
                           type="button"
                           onClick={() => {
@@ -1953,6 +1962,34 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
         contactRole={callModalTarget?.role || ''}
         orderNumber={callModalTarget?.orderNumber}
       />
+
+      {/* LIVE RIDER TRACKING MODAL */}
+      {trackingOrder && (
+        <LiveRiderTrackingModal
+          isOpen={!!trackingOrder}
+          onClose={() => setTrackingOrder(null)}
+          orderId={trackingOrder.id}
+          orderNumber={trackingOrder.orderNumber}
+          riderName={trackingOrder.deliveryAgentName}
+          riderPhone={trackingOrder.deliveryAgentPhone}
+          serviceType={
+            trackingOrder.orderType === 'Repair'
+              ? 'repair'
+              : trackingOrder.orderType === 'Buy'
+              ? 'deliver'
+              : 'pickup'
+          }
+          scheduledSlot={trackingOrder.pickupSlot || '10:00 AM - 01:00 PM'}
+          onMaskedCallRider={() => {
+            setCallModalTarget({
+              name: trackingOrder.deliveryAgentName || 'Delivery Rider',
+              phone: trackingOrder.deliveryAgentPhone || '+91 98110 00000',
+              role: 'Delivery Executive',
+              orderNumber: trackingOrder.orderNumber,
+            });
+          }}
+        />
+      )}
     </div>
   );
 }

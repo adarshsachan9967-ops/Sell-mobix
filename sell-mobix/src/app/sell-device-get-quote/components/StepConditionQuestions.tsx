@@ -98,6 +98,17 @@ const defaultQuestions = [
     ],
   },
   {
+    id: 'q-device-age',
+    question: 'How old is the device?',
+    subtext: 'Select the approximate age from the original purchase date.',
+    options: [
+      { id: 'q-age-1', label: 'Under 3 Months (In Brand Warranty)', desc: 'Almost brand new with active warranty', adjustment: 1500, icon: '🆕', illustration: '🆕', bulletPoints: ['Active brand warranty', 'Minimal usage'] },
+      { id: 'q-age-2', label: '3 to 6 Months', desc: 'Active brand warranty remaining', adjustment: 500, icon: '📅', illustration: '📅', bulletPoints: ['Warranty remaining', 'Light usage'] },
+      { id: 'q-age-3', label: '6 to 11 Months', desc: 'Lightly used within 1 year', adjustment: 0, icon: '🕒', illustration: '🕒', bulletPoints: ['Within 1 year', 'Standard wear'] },
+      { id: 'q-age-4', label: 'Above 11 Months (Out of Warranty)', desc: 'Over 1 year old', adjustment: -1500, icon: '📆', illustration: '📆', bulletPoints: ['Out of brand warranty', 'Over 1 year old'] },
+    ],
+  },
+  {
     id: 'q-functional',
     question: 'Is the device fully functional?',
     subtext: 'Check Face ID, cameras, speakers, microphone and charging.',

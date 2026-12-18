@@ -672,29 +672,6 @@ export default function RepairWorkflow() {
               </p>
             </div>
 
-            {/* Phnzo-style Realistic 3D Repair Parts Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-              {REPAIR_SHOWCASE_PARTS.map((part) => (
-                <button
-                  key={part.label}
-                  type="button"
-                  onClick={() => handleSelectCategory('cat-smartphone')}
-                  className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#ea580c] p-4 shadow-xs hover:shadow-lg transition-all flex flex-col items-center justify-center gap-3 hover:-translate-y-1"
-                >
-                  <div className="w-16 h-16 flex items-center justify-center">
-                    <img
-                      src={part.img}
-                      alt={part.label}
-                      className="max-w-full max-h-full object-contain group-hover:scale-110 transition-transform duration-300"
-                    />
-                  </div>
-                  <span className="text-[11px] font-black tracking-wide text-[#0B2545] uppercase text-center">
-                    {part.label}
-                  </span>
-                </button>
-              ))}
-            </div>
-
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
               {repairCategories.map((cat) => (
                 <button

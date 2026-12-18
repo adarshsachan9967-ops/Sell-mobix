@@ -1055,6 +1055,7 @@ export default function BuyRefurbishedPage() {
                   { id: 'laptops', label: 'Laptops' },
                   { id: 'tablets', label: 'Tablets' },
                   { id: 'smartwatches', label: 'Smartwatches' },
+                  { id: 'gaming consoles', label: 'Gaming Consoles' },
                 ].map((cat) => {
                   const isActive = activeCategory === cat.id;
                   return (

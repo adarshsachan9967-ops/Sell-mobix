@@ -25,7 +25,8 @@ import {
   Sparkles
 } from 'lucide-react';
 import LiveOrderTracker from '@/components/LiveOrderTracker';
-import { triggerNotification } from '@/lib/notifications';
+import OrderCallModal from '@/components/OrderCallModal';
+import LiveRiderTrackingModal from '@/components/LiveRiderTrackingModal';
 import FullVerificationReportModal from '@/app/sell-device-get-quote/components/FullVerificationReportModal';
 
 const STATUS_OPTIONS: { value: OrderStatus; label: string }[] = [
@@ -203,6 +204,8 @@ export default function AdminOrders({
   const [filterType, setFilterType] = useState(initialFilterType || 'all');
   const [filterStatus, setFilterStatus] = useState(initialFilterStatus || 'all');
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const [trackingOrder, setTrackingOrder] = useState<Order | null>(null);
+  const [callModalTarget, setCallModalTarget] = useState<{ name: string; phone: string; role: string; orderNumber?: string } | null>(null);
   const [assignModal, setAssignModal] = useState<Order | null>(null);
   const [selectedPartner, setSelectedPartner] = useState('');
   const [livePartners, setLivePartners] = useState<Partner[]>([]);
@@ -1427,17 +1430,36 @@ export default function AdminOrders({
                 </div>
 
                 {selectedOrder.deliveryAgentName ? (
-                  <div className="space-y-1 text-xs pt-0.5">
+                  <div className="space-y-2 text-xs pt-0.5">
                     <p className="text-sm font-black text-slate-900">{selectedOrder.deliveryAgentName}</p>
-                    {selectedOrder.deliveryAgentPhone && (
-                      <p className="text-slate-600 flex items-center gap-1">
-                        <Phone size={11} className="text-blue-500" />
-                        <a href={`tel:${selectedOrder.deliveryAgentPhone}`} className="hover:underline">{selectedOrder.deliveryAgentPhone}</a>
-                      </p>
-                    )}
                     <p className="text-slate-500 text-[11px]">
                       Slot: <strong>{selectedOrder.pickupDate || 'Today'} ({selectedOrder.pickupSlot || '10 AM - 1 PM'})</strong>
                     </p>
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => setTrackingOrder(selectedOrder)}
+                        className="px-3 py-1.5 rounded-xl bg-[#0B2545] hover:bg-slate-800 text-white text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <MapPin size={12} /> Live Track Rider
+                      </button>
+                      {selectedOrder.deliveryAgentPhone && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setCallModalTarget({
+                              name: selectedOrder.deliveryAgentName || 'Delivery Rider',
+                              phone: selectedOrder.deliveryAgentPhone!,
+                              role: 'Delivery Executive',
+                              orderNumber: selectedOrder.orderNumber,
+                            })
+                          }
+                          className="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <Phone size={12} /> Masked IVR Call
+                        </button>
+                      )}
+                    </div>
                   </div>
                 ) : (
                   <p className="text-xs text-slate-500">No delivery executive assigned yet. Click &quot;+ Assign Rider&quot; to dispatch an agent for doorstep inspection & collection.</p>
@@ -1731,6 +1753,42 @@ export default function AdminOrders({
         <FullVerificationReportModal
           report={adminVerificationReport}
           onClose={() => setAdminVerificationReport(null)}
+        />
+      )}
+
+      <OrderCallModal
+        isOpen={!!callModalTarget}
+        onClose={() => setCallModalTarget(null)}
+        contactName={callModalTarget?.name || ''}
+        contactPhone={callModalTarget?.phone || ''}
+        contactRole={callModalTarget?.role || ''}
+        orderNumber={callModalTarget?.orderNumber}
+      />
+
+      {trackingOrder && (
+        <LiveRiderTrackingModal
+          isOpen={!!trackingOrder}
+          onClose={() => setTrackingOrder(null)}
+          orderId={trackingOrder.id}
+          orderNumber={trackingOrder.orderNumber}
+          riderName={trackingOrder.deliveryAgentName}
+          riderPhone={trackingOrder.deliveryAgentPhone}
+          serviceType={
+            trackingOrder.orderType === 'Repair'
+              ? 'repair'
+              : trackingOrder.orderType === 'Buy'
+              ? 'deliver'
+              : 'pickup'
+          }
+          scheduledSlot={trackingOrder.pickupSlot || '10:00 AM - 01:00 PM'}
+          onMaskedCallRider={() => {
+            setCallModalTarget({
+              name: trackingOrder.deliveryAgentName || 'Delivery Rider',
+              phone: trackingOrder.deliveryAgentPhone || '+91 98110 00000',
+              role: 'Delivery Executive',
+              orderNumber: trackingOrder.orderNumber,
+            });
+          }}
         />
       )}
     </div>
