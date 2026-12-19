@@ -3484,6 +3484,26 @@ export const partners: Partner[] = [
 ];
 
 export const deliveryAgents: DeliveryAgent[] = [
+  {
+    id: 'agent-test-01',
+    name: 'Rahul Verma (Test Rider)',
+    phone: '9876543210',
+    email: 'rider@sellmobix.com',
+    password: 'Rider@1234',
+    city: 'Delhi NCR',
+    pinCodes: ['110001', '110016', '110017', '110020', '110070', '201301', '122001'],
+    status: 'online',
+    approvalStatus: 'approved',
+    rating: 4.9,
+    todayPickups: 2,
+    todayDeliveries: 1,
+    totalDeliveries: 128,
+    earnings: 4200,
+    vehicle: 'Bike (Hero Splendor)',
+    vehicleNumber: 'DL01SM9967',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80',
+    joinedAt: '2025-01-10',
+  },
   /*
   {
     id: 'agent-101',
