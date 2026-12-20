@@ -23,11 +23,11 @@ export default function UserHowItWorksPage() {
               User Home
             </Link>
             <ChevronRight size={13} />
-            <span className="text-orange-400 font-bold">How It Works</span>
+            <span className="text-emerald-400 font-bold">How It Works</span>
           </nav>
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-500/20 text-orange-300 text-xs font-bold mb-4 border border-orange-500/30">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold mb-4 border border-emerald-500/30">
               <Sparkles size={13} />
               FAST, FAIR &amp; TRANSPARENT
             </div>
@@ -62,7 +62,7 @@ export default function UserHowItWorksPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Link
               href="/user/sell-device"
-              className="px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm shadow-lg shadow-orange-500/25 flex items-center gap-2 transition-all"
+              className="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 flex items-center gap-2 transition-all"
             >
               <Zap size={16} /> Get Instant Valuation
             </Link>

@@ -114,8 +114,8 @@ export default function RentalShowcaseSection() {
                   <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900/80 backdrop-blur-md border border-slate-700/80 text-[10px] font-black uppercase tracking-wider text-rose-400">
                     {cam.brand}
                   </span>
-                  <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-orange-500/20 backdrop-blur-md border border-orange-500/30 text-[10px] font-black uppercase tracking-wider text-orange-400 flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
+                  <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-emerald-500/20 backdrop-blur-md border border-emerald-500/30 text-[10px] font-black uppercase tracking-wider text-emerald-400 flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     Available
                   </span>
                 </div>

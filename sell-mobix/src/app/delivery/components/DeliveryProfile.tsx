@@ -99,8 +99,8 @@ export default function DeliveryProfile() {
         </div>
 
         {savedSuccess && (
-          <div className="flex items-center gap-2 bg-orange-50 border border-orange-200 text-orange-800 text-xs font-bold px-4 py-2 rounded-2xl animate-in fade-in">
-            <CheckCircle2 size={16} className="text-orange-600" />
+          <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold px-4 py-2 rounded-2xl animate-in fade-in">
+            <CheckCircle2 size={16} className="text-emerald-600" />
             Profile details updated successfully!
           </div>
         )}
@@ -112,7 +112,7 @@ export default function DeliveryProfile() {
         <div className="lg:col-span-4 space-y-6">
           {/* Executive ID Badge Card */}
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 p-6 text-white shadow-xl shadow-slate-900/15">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
             
             <div className="flex flex-col items-center text-center relative z-10">
               <div className="relative mb-4">
@@ -121,17 +121,17 @@ export default function DeliveryProfile() {
                   alt={name}
                   className="w-24 h-24 rounded-3xl object-cover border-4 border-white/20 shadow-xl"
                 />
-                <label className="absolute -bottom-1 -right-1 w-8 h-8 bg-orange-500 hover:bg-orange-600 text-white rounded-full flex items-center justify-center shadow-lg cursor-pointer transition-colors">
+                <label className="absolute -bottom-1 -right-1 w-8 h-8 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full flex items-center justify-center shadow-lg cursor-pointer transition-colors">
                   <Camera size={14} />
                   <input type="file" accept="image/*" className="hidden" />
                 </label>
               </div>
 
               <h3 className="text-xl font-black text-white">{name}</h3>
-              <p className="text-xs text-orange-400 font-mono font-bold mt-0.5">AGENT ID: DLV-001 (Koramangala Hub)</p>
+              <p className="text-xs text-emerald-400 font-mono font-bold mt-0.5">AGENT ID: DLV-001 (Koramangala Hub)</p>
 
               <div className="flex items-center gap-2 mt-3">
-                <span className="inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">
+                <span className="inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                   <Shield size={12} /> Verified Fleet Pro
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
@@ -146,7 +146,7 @@ export default function DeliveryProfile() {
                   <p className="text-[10px] text-slate-400">Total Trips</p>
                 </div>
                 <div className="bg-white/5 rounded-2xl p-2.5">
-                  <p className="text-lg font-black text-orange-400">98%</p>
+                  <p className="text-lg font-black text-emerald-400">98%</p>
                   <p className="text-[10px] text-slate-400">On-Time SLA</p>
                 </div>
                 <div className="bg-white/5 rounded-2xl p-2.5">
@@ -161,7 +161,7 @@ export default function DeliveryProfile() {
           <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
             <h4 className="font-black text-slate-900 text-sm flex items-center justify-between">
               <span>Operational Territory</span>
-              <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             </h4>
 
             <div className="space-y-3 text-xs">
@@ -220,19 +220,19 @@ export default function DeliveryProfile() {
         {/* ─── RIGHT COLUMN (8 cols): Personal Info, Vehicle, Bank, KYC ──── */}
         <div className="lg:col-span-8 space-y-6">
           {/* KYC Status Banner */}
-          <div className="bg-orange-50 border border-orange-200/80 rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-emerald-50 border border-emerald-200/80 rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center flex-shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0">
                 <CheckCircle size={24} />
               </div>
               <div>
-                <h4 className="text-base font-black text-orange-900">100% KYC Verified Delivery Agent</h4>
-                <p className="text-xs text-orange-700 mt-0.5">
+                <h4 className="text-base font-black text-emerald-900">100% KYC Verified Delivery Agent</h4>
+                <p className="text-xs text-emerald-700 mt-0.5">
                   Aadhaar, Driving License, Background Check, and Vehicle RC verified by Sell Mobix Security.
                 </p>
               </div>
             </div>
-            <span className="self-start sm:self-auto px-3.5 py-1.5 bg-orange-600 text-white text-xs font-black rounded-xl shadow-sm">
+            <span className="self-start sm:self-auto px-3.5 py-1.5 bg-emerald-600 text-white text-xs font-black rounded-xl shadow-sm">
               Active Pro
             </span>
           </div>
@@ -400,7 +400,7 @@ export default function DeliveryProfile() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Pollution / PUC:</span>
-                  <span className="font-bold text-orange-700">Valid till Dec 2026</span>
+                  <span className="font-bold text-emerald-700">Valid till Dec 2026</span>
                 </div>
               </div>
             </div>
@@ -409,7 +409,7 @@ export default function DeliveryProfile() {
             <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-orange-50 text-orange-700 flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
                     <CreditCard size={18} />
                   </div>
                   <div>
@@ -417,7 +417,7 @@ export default function DeliveryProfile() {
                     <p className="text-[11px] text-slate-400">Daily NEFT & IMPS</p>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold uppercase bg-orange-100 text-orange-800 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">
                   Active
                 </span>
               </div>
@@ -446,15 +446,15 @@ export default function DeliveryProfile() {
                 <h3 className="font-black text-slate-900 text-base">KYC Compliance & Document Vault</h3>
                 <p className="text-xs text-slate-500">Government issued identity proofs and vehicle permits</p>
               </div>
-              <span className="text-xs font-bold text-orange-700 bg-orange-50 px-3 py-1 rounded-full">
+              <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
                 All 4 Approved
               </span>
             </div>
 
             <div className="p-5 sm:p-6 space-y-4">
               {uploadSuccess && (
-                <div className="flex items-center gap-2 bg-orange-50 border border-orange-200 rounded-2xl px-4 py-3 text-xs font-bold text-orange-800 animate-in fade-in">
-                  <CheckCircle2 size={16} className="text-orange-600 flex-shrink-0" />
+                <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3 text-xs font-bold text-emerald-800 animate-in fade-in">
+                  <CheckCircle2 size={16} className="text-emerald-600 flex-shrink-0" />
                   <span>{uploadSuccess} uploaded successfully and dispatched for super admin verification.</span>
                 </div>
               )}
@@ -473,8 +473,8 @@ export default function DeliveryProfile() {
                         </div>
                       </div>
 
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 flex-shrink-0">
-                        <CheckCircle2 size={10} className="text-orange-600" /> Verified
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 flex-shrink-0">
+                        <CheckCircle2 size={10} className="text-emerald-600" /> Verified
                       </span>
                     </div>
 

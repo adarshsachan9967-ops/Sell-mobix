@@ -179,9 +179,9 @@ export default function AdminNotifications() {
       case 'payout':
         return {
           icon: CreditCard,
-          color: 'text-orange-600',
-          bg: 'bg-orange-100',
-          border: 'border-orange-200',
+          color: 'text-emerald-600',
+          bg: 'bg-emerald-100',
+          border: 'border-emerald-200',
           label: 'Spot Payout',
         };
       default:
@@ -220,12 +220,12 @@ export default function AdminNotifications() {
               onClick={handleTestSound}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border ${
                 soundFeedback
-                  ? 'bg-orange-500 text-white border-orange-500 scale-105 shadow-md shadow-orange-500/20'
+                  ? 'bg-emerald-500 text-white border-emerald-500 scale-105 shadow-md shadow-emerald-500/20'
                   : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-200 hover:border-slate-300'
               }`}
               title="Play harmonic bell chime preview"
             >
-              <Play size={13} className={soundFeedback ? 'animate-spin' : 'text-orange-600 fill-orange-600'} />
+              <Play size={13} className={soundFeedback ? 'animate-spin' : 'text-emerald-600 fill-emerald-600'} />
               <span>{soundFeedback ? 'Playing Chime...' : 'Test Sound Chime'}</span>
             </button>
 
@@ -238,7 +238,7 @@ export default function AdminNotifications() {
               }`}
               title={muted ? 'Unmute notification sound' : 'Mute notification sound'}
             >
-              {muted ? <VolumeX size={15} /> : <Volume2 size={15} className="text-orange-600" />}
+              {muted ? <VolumeX size={15} /> : <Volume2 size={15} className="text-emerald-600" />}
               <span>{muted ? 'Sound Muted' : 'Sound Active'}</span>
             </button>
 
@@ -289,7 +289,7 @@ export default function AdminNotifications() {
             </button>
             <button
               onClick={() => handleCreateSampleNotification('payout')}
-              className="px-2.5 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-700 rounded-lg font-bold transition-colors"
+              className="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg font-bold transition-colors"
             >
               + Sim Payout Done
             </button>
@@ -318,8 +318,8 @@ export default function AdminNotifications() {
             label: 'Completed Payouts',
             value: notifications.filter((n) => n.type === 'payout').length,
             icon: CreditCard,
-            color: 'text-orange-600',
-            bg: 'bg-orange-50',
+            color: 'text-emerald-600',
+            bg: 'bg-emerald-50',
           },
         ].map((s) => {
           const Icon = s.icon;
@@ -368,7 +368,7 @@ export default function AdminNotifications() {
         {unreadCount > 0 && (
           <button
             onClick={handleShiftAllToRead}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black bg-orange-50 text-orange-700 hover:bg-orange-100 border border-orange-200 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition-colors"
           >
             <CheckCheck size={14} />
             <span>Shift All to Read ({unreadCount})</span>
@@ -391,7 +391,7 @@ export default function AdminNotifications() {
               key={n.id}
               className={`flex items-start gap-4 p-4 sm:p-5 rounded-2xl border transition-all ${
                 !n.read
-                  ? 'bg-gradient-to-r from-orange-50/50 via-white to-white border-orange-300 shadow-sm'
+                  ? 'bg-gradient-to-r from-emerald-50/50 via-white to-white border-emerald-300 shadow-sm'
                   : 'bg-white border-slate-200/80 hover:border-slate-300'
               }`}
             >
@@ -414,8 +414,8 @@ export default function AdminNotifications() {
                     </span>
                   )}
                   {!n.read && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-black text-orange-700 bg-orange-100 px-2 py-0.5 rounded-full">
-                      <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-ping" />
+                    <span className="inline-flex items-center gap-1 text-[10px] font-black text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
                       NEW
                     </span>
                   )}
@@ -431,7 +431,7 @@ export default function AdminNotifications() {
                 {n.price && (
                   <div className="mt-2.5 inline-flex items-center gap-2 px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs">
                     <span className="text-slate-500 font-medium">Order Value:</span>
-                    <span className="font-bold text-orange-600">₹{n.price.toLocaleString('en-IN')}</span>
+                    <span className="font-bold text-emerald-600">₹{n.price.toLocaleString('en-IN')}</span>
                   </div>
                 )}
               </div>
@@ -441,7 +441,7 @@ export default function AdminNotifications() {
                 {!n.read ? (
                   <button
                     onClick={() => handleShiftToRead(n.id)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-700 text-xs font-black transition-colors border border-orange-200/80 shadow-xs"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-black transition-colors border border-emerald-200/80 shadow-xs"
                     title="Shift this notification to Read"
                   >
                     <CheckCheck size={13} />
@@ -463,8 +463,8 @@ export default function AdminNotifications() {
         })}
 
         {filtered.length === 0 && filter === 'unread' && (
-          <div className="text-center py-16 bg-white rounded-3xl border border-dashed border-orange-200 p-8">
-            <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600">
+          <div className="text-center py-16 bg-white rounded-3xl border border-dashed border-emerald-200 p-8">
+            <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-600">
               <CheckCheck size={28} />
             </div>
             <h3 className="text-base font-black text-slate-800">All Caught Up!</h3>

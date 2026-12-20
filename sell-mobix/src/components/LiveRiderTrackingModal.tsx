@@ -102,7 +102,7 @@ export default function LiveRiderTrackingModal({
 
   const serviceBadge =
     activeService === 'repair'
-      ? { label: 'Out for Doorstep Repair', icon: Wrench, color: 'bg-orange-100 text-orange-800' }
+      ? { label: 'Out for Doorstep Repair', icon: Wrench, color: 'bg-emerald-100 text-emerald-800' }
       : activeService === 'deliver'
       ? { label: 'Out for Refurbished Delivery', icon: Package, color: 'bg-blue-100 text-blue-800' }
       : { label: 'Out for Sell Pickup', icon: Truck, color: 'bg-emerald-100 text-emerald-800' };
@@ -119,7 +119,7 @@ export default function LiveRiderTrackingModal({
         {/* Header */}
         <div className="bg-[#0B2545] text-white px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-orange-500/20 border border-orange-400/40 flex items-center justify-center text-orange-400">
+            <div className="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
               <Navigation size={20} />
             </div>
             <div>
@@ -188,7 +188,7 @@ export default function LiveRiderTrackingModal({
         <div className="p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center font-black text-lg">
+              <div className="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-black text-lg">
                 {(tracking?.riderName || riderName || 'R').charAt(0).toUpperCase()}
               </div>
               <div>
@@ -206,7 +206,7 @@ export default function LiveRiderTrackingModal({
               <button
                 type="button"
                 onClick={onMaskedCallRider}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-black shadow-md shadow-orange-600/20 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow-md shadow-emerald-600/20 transition-all cursor-pointer"
               >
                 <PhoneCall size={14} />
                 <span>Masked IVR Call Rider</span>
@@ -217,7 +217,7 @@ export default function LiveRiderTrackingModal({
           <div className="grid grid-cols-3 gap-3">
             <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200">
               <p className="text-[11px] text-slate-500 font-semibold flex items-center gap-1">
-                <Clock size={12} className="text-orange-600" /> Estimated ETA
+                <Clock size={12} className="text-emerald-600" /> Estimated ETA
               </p>
               <p className="text-base font-black text-slate-900 mt-0.5">
                 {tracking?.etaMinutes ?? 18} mins
@@ -225,7 +225,7 @@ export default function LiveRiderTrackingModal({
             </div>
             <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200">
               <p className="text-[11px] text-slate-500 font-semibold flex items-center gap-1">
-                <MapPin size={12} className="text-orange-600" /> Speed
+                <MapPin size={12} className="text-emerald-600" /> Speed
               </p>
               <p className="text-base font-black text-slate-900 mt-0.5">
                 {tracking?.speedKmh ?? 26} km/h
@@ -233,7 +233,7 @@ export default function LiveRiderTrackingModal({
             </div>
             <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200">
               <p className="text-[11px] text-slate-500 font-semibold flex items-center gap-1">
-                <ShieldCheck size={12} className="text-orange-600" /> Slot
+                <ShieldCheck size={12} className="text-emerald-600" /> Slot
               </p>
               <p className="text-xs font-black text-slate-900 mt-1 truncate">
                 {tracking?.scheduledSlot || scheduledSlot}

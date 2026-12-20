@@ -31,7 +31,7 @@ interface Props {
 }
 
 const statusColors: Record<TicketStatus, string> = { open: 'bg-blue-50 text-blue-700', in_progress: 'bg-yellow-50 text-yellow-700', resolved: 'bg-green-50 text-green-700', closed: 'bg-gray-100 text-gray-500' };
-const priorityColors: Record<TicketPriority, string> = { low: 'bg-gray-100 text-gray-600', medium: 'bg-blue-50 text-blue-700', high: 'bg-orange-50 text-orange-700', urgent: 'bg-red-50 text-red-700' };
+const priorityColors: Record<TicketPriority, string> = { low: 'bg-gray-100 text-gray-600', medium: 'bg-blue-50 text-blue-700', high: 'bg-emerald-50 text-emerald-700', urgent: 'bg-red-50 text-red-700' };
 
 const sampleTickets: Record<string, SupportTicket[]> = {
   partner: [

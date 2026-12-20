@@ -484,7 +484,7 @@ export default function AdminDelivery() {
                   </span>
                 </div>
                 <div className="flex items-center gap-1">
-                  <span className="text-[11px] font-black text-orange-700 bg-orange-50 px-2 py-0.5 rounded-lg border border-orange-200">
+                  <span className="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">
                     {commPayout}
                   </span>
                 </div>
@@ -689,13 +689,13 @@ export default function AdminDelivery() {
               </div>
 
               {/* Set Commission Payout */}
-              <div className="p-3.5 bg-orange-50/70 border border-orange-200 rounded-2xl space-y-2.5">
+              <div className="p-3.5 bg-emerald-50/70 border border-emerald-200 rounded-2xl space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <DollarSign size={15} className="text-orange-700" />
-                    <span className="text-xs font-bold text-orange-900">Set Delivery Rider Payout / Commission</span>
+                    <DollarSign size={15} className="text-emerald-700" />
+                    <span className="text-xs font-bold text-emerald-900">Set Delivery Rider Payout / Commission</span>
                   </div>
-                  <span className="text-[11px] font-semibold text-orange-700">Earnings per delivery</span>
+                  <span className="text-[11px] font-semibold text-emerald-700">Earnings per delivery</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
@@ -703,7 +703,7 @@ export default function AdminDelivery() {
                     <select
                       value={formCommissionType}
                       onChange={e => setFormCommissionType(e.target.value as any)}
-                      className="w-full px-3 py-2 rounded-xl border border-orange-300 text-sm bg-white font-semibold focus:outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-emerald-300 text-sm bg-white font-semibold focus:outline-none"
                     >
                       <option value="fixed">Fixed ₹ Payout per Pickup/Delivery</option>
                       <option value="percentage">Percentage (%) of Delivery Fee</option>
@@ -720,7 +720,7 @@ export default function AdminDelivery() {
                       value={formCommission}
                       onChange={e => setFormCommission(e.target.value)}
                       placeholder={formCommissionType === 'fixed' ? '150' : '10'}
-                      className="w-full px-3 py-2 rounded-xl border border-orange-300 text-sm bg-white font-bold text-orange-800 focus:outline-none focus:ring-2 focus:ring-orange-400"
+                      className="w-full px-3 py-2 rounded-xl border border-emerald-300 text-sm bg-white font-bold text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-400"
                     />
                   </div>
                 </div>

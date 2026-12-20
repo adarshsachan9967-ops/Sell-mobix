@@ -692,9 +692,9 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
             <div className="flex items-center gap-3">
               <h2 className="text-2xl font-black text-slate-900 tracking-tight">Executive Task Queue</h2>
               <span className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full ${
-                isConnected ? 'bg-orange-50 text-orange-700 border border-orange-200' : 'bg-slate-100 text-slate-600'
+                isConnected ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-600'
               }`}>
-                {isConnected ? <Wifi size={12} className="text-orange-600" /> : <WifiOff size={12} />}
+                {isConnected ? <Wifi size={12} className="text-emerald-600" /> : <WifiOff size={12} />}
                 {isConnected ? 'Real-Time Sync' : 'Live Buffer'}
               </span>
             </div>
@@ -719,11 +719,11 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
               onClick={() => setActiveTab('live')}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === 'live'
-                  ? 'bg-orange-600 text-white shadow-md shadow-orange-600/20'
+                  ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
-              <span className="w-2 h-2 rounded-full bg-orange-400 animate-ping inline-block" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping inline-block" />
               Live Route Radar
             </button>
           </div>
@@ -758,13 +758,13 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
             <p className="text-[11px] text-indigo-700/70 mt-0.5">Collected devices on bike</p>
           </div>
 
-          <div className="bg-orange-50/60 rounded-2xl p-4 border border-orange-100/70">
+          <div className="bg-emerald-50/60 rounded-2xl p-4 border border-emerald-100/70">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-xs font-bold text-orange-700">Completed</span>
-              <CheckCircle size={14} className="text-orange-600" />
+              <span className="text-xs font-bold text-emerald-700">Completed</span>
+              <CheckCircle size={14} className="text-emerald-600" />
             </div>
-            <p className="text-2xl font-black text-orange-900">{stats.completed}</p>
-            <p className="text-[11px] text-orange-700/70 mt-0.5">Deposited to partner</p>
+            <p className="text-2xl font-black text-emerald-900">{stats.completed}</p>
+            <p className="text-[11px] text-emerald-700/70 mt-0.5">Deposited to partner</p>
           </div>
         </div>
       </div>
@@ -865,7 +865,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                             className="text-slate-400 hover:text-slate-700 transition-colors"
                             title="Copy Order ID"
                           >
-                            {copiedId === task.id ? <Check size={12} className="text-orange-600" /> : <Copy size={12} />}
+                            {copiedId === task.id ? <Check size={12} className="text-emerald-600" /> : <Copy size={12} />}
                           </button>
                         </div>
                         <h3 className="text-base font-black text-slate-900 group-hover:text-primary transition-colors mt-0.5 line-clamp-1">
@@ -874,11 +874,11 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                       </div>
 
                       <div className="text-right flex flex-col items-end">
-                        <span className="text-base font-black text-orange-700">
+                        <span className="text-base font-black text-emerald-700">
                           ₹{(task.finalPrice || task.quotedPrice)?.toLocaleString('en-IN')}
                         </span>
                         <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full mt-1 ${
-                          task.type === 'sell' ? 'bg-orange-100 text-orange-800' :
+                          task.type === 'sell' ? 'bg-emerald-100 text-emerald-800' :
                           task.type === 'buy' ? 'bg-blue-100 text-blue-800' :
                           'bg-amber-100 text-amber-800'
                         }`}>
@@ -889,12 +889,12 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
 
                     {/* Doorstep Collection Banner if Already Collected */}
                     {task.deviceCollected && (
-                      <div className="bg-orange-50 border border-orange-200/90 rounded-2xl p-2.5 flex items-center justify-between text-xs">
-                        <span className="text-orange-800 font-black flex items-center gap-1.5">
-                          <CheckCircle size={14} className="text-orange-600" />
+                      <div className="bg-emerald-50 border border-emerald-200/90 rounded-2xl p-2.5 flex items-center justify-between text-xs">
+                        <span className="text-emerald-800 font-black flex items-center gap-1.5">
+                          <CheckCircle size={14} className="text-emerald-600" />
                           <span>Device Collected ({task.inspectionScore || 100}%)</span>
                         </span>
-                        <span className="text-orange-700 font-mono text-[11px] font-bold">
+                        <span className="text-emerald-700 font-mono text-[11px] font-bold">
                           {task.deviceImei ? `IMEI: ${task.deviceImei.slice(-6)}` : 'Verified'}
                         </span>
                       </div>
@@ -917,7 +917,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                       <div className="flex items-center justify-between">
                         <p className="text-xs font-black text-slate-900 flex items-center gap-1.5">
                           <span>{task.customerName}</span>
-                          <ShieldCheck size={13} className="text-orange-600" />
+                          <ShieldCheck size={13} className="text-emerald-600" />
                         </p>
                         <span className="text-[11px] font-mono font-semibold text-slate-500">
                           PIN: {task.pinCode || '400050'}
@@ -987,12 +987,12 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                           }}
                           className={`py-1.5 px-2 rounded-xl text-[10px] font-black flex items-center justify-center gap-1 transition-all ${
                             task.paymentStatus === 'paid' || task.status === 'completed'
-                              ? 'bg-orange-100 text-orange-900 border border-orange-300 opacity-90 cursor-not-allowed'
-                              : 'bg-white text-slate-700 hover:bg-orange-50 border border-slate-200 shadow-sm cursor-pointer'
+                              ? 'bg-emerald-100 text-emerald-900 border border-emerald-300 opacity-90 cursor-not-allowed'
+                              : 'bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200 shadow-sm cursor-pointer'
                           }`}
                           title="Step 3: Disburse Doorstep Instant Payout"
                         >
-                          <IndianRupee size={11} className={task.paymentStatus === 'paid' ? 'text-orange-600' : ''} />
+                          <IndianRupee size={11} className={task.paymentStatus === 'paid' ? 'text-emerald-600' : ''} />
                           <span>3. Amount Paid</span>
                         </button>
 
@@ -1061,7 +1061,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                           }}
                           className="flex-1 py-1.5 px-2.5 rounded-xl bg-[#0B2545] hover:bg-slate-800 text-white text-[10px] font-black flex items-center justify-center gap-1 cursor-pointer"
                         >
-                          <MapPin size={11} className="text-orange-400" />
+                          <MapPin size={11} className="text-emerald-400" />
                           <span>Share Live GPS</span>
                         </button>
                         <button
@@ -1131,7 +1131,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                             e.stopPropagation();
                             handleUpdateOrderStatus(task, e.target.value as OrderStatus);
                           }}
-                          className={`text-[11px] font-bold py-1 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20 ${task.status === 'completed' ? 'opacity-80 cursor-not-allowed bg-orange-50 text-orange-800' : 'cursor-pointer'}`}
+                          className={`text-[11px] font-bold py-1 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20 ${task.status === 'completed' ? 'opacity-80 cursor-not-allowed bg-emerald-50 text-emerald-800' : 'cursor-pointer'}`}
                         >
                           {[
                             { value: 'assigned', label: 'Assigned' },
@@ -1178,7 +1178,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                           role: 'Customer',
                           orderNumber: task.orderNumber
                         })}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-orange-600 hover:bg-orange-50 hover:border-orange-200 text-xs font-bold transition-all shadow-sm cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-emerald-600 hover:bg-emerald-50 hover:border-emerald-200 text-xs font-bold transition-all shadow-sm cursor-pointer"
                         title={`Call Customer: ${task.customerPhone}`}
                       >
                         <Phone size={13} />
@@ -1256,7 +1256,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-[11px] font-mono font-bold text-primary">{activeTask.orderNumber}</span>
-                  <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">
+                  <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                     Doorstep Inspection
                   </span>
                 </div>
@@ -1318,7 +1318,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                   <div className="text-right">
                     <span className="text-[10px] text-slate-400 uppercase font-black">Score</span>
                     <p className={`text-2xl font-black ${
-                      scorePercent >= 80 ? 'text-orange-400' : scorePercent >= 60 ? 'text-amber-400' : 'text-red-400'
+                      scorePercent >= 80 ? 'text-emerald-400' : scorePercent >= 60 ? 'text-amber-400' : 'text-red-400'
                     }`}>
                       {scorePercent}%
                     </p>
@@ -1343,7 +1343,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                           <div
                             key={item.id}
                             className={`p-3 rounded-2xl border transition-all flex items-center justify-between ${
-                              isFailed ? 'bg-red-50/60 border-red-200' : result === 'pass' ? 'bg-orange-50/40 border-orange-200' : 'bg-slate-50 border-slate-200/80'
+                              isFailed ? 'bg-red-50/60 border-red-200' : result === 'pass' ? 'bg-emerald-50/40 border-emerald-200' : 'bg-slate-50 border-slate-200/80'
                             }`}
                           >
                             <div className="min-w-0 flex-1 pr-2">
@@ -1363,7 +1363,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                                 type="button"
                                 onClick={() => setInspectionResults(prev => ({ ...prev, [item.id]: 'pass' }))}
                                 className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                                  result === 'pass' ? 'bg-orange-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-orange-50'
+                                  result === 'pass' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-emerald-50'
                                 }`}
                               >
                                 Pass
@@ -1440,7 +1440,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                                 }
                               }}
                               className={`relative aspect-square rounded-2xl border-2 transition-all cursor-pointer overflow-hidden flex flex-col items-center justify-center p-1.5 text-center ${
-                                hasPhoto ? 'border-orange-500 bg-black/5' : 'border-dashed border-slate-200 hover:border-primary hover:bg-primary/5'
+                                hasPhoto ? 'border-emerald-500 bg-black/5' : 'border-dashed border-slate-200 hover:border-primary hover:bg-primary/5'
                               }`}
                             >
                               <input
@@ -1556,7 +1556,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
 
                     <div className="bg-white rounded-2xl p-3 border border-slate-200 text-xs text-slate-600 space-y-1">
                       <p className="font-bold text-slate-800 flex items-center gap-1">
-                        <ShieldCheck size={14} className="text-orange-600" /> Handover Confirmation:
+                        <ShieldCheck size={14} className="text-emerald-600" /> Handover Confirmation:
                       </p>
                       <p>✓ Device physically placed in anti-shock security pouch</p>
                       <p>✓ Instant live sync to Admin Order &amp; Partner Order consoles</p>
@@ -1574,7 +1574,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                         type="button"
                         onClick={handleFinalizeInspectionAndCollect}
                         disabled={isSubmitting || otpInput.length < 4}
-                        className="flex-1 py-3.5 bg-gradient-to-r from-primary to-orange-600 text-white rounded-2xl font-black text-xs hover:opacity-95 shadow-lg shadow-primary/20 disabled:opacity-50 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                        className="flex-1 py-3.5 bg-gradient-to-r from-primary to-emerald-600 text-white rounded-2xl font-black text-xs hover:opacity-95 shadow-lg shadow-primary/20 disabled:opacity-50 transition-all flex items-center justify-center gap-2 cursor-pointer"
                       >
                         {isSubmitting ? (
                           <>
@@ -1595,7 +1595,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
             ) : (
               /* Success State */
               <div className="p-8 text-center space-y-4">
-                <div className="w-16 h-16 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center mx-auto shadow-inner">
+                <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-inner">
                   <CheckCircle size={36} />
                 </div>
                 <div>
@@ -1608,7 +1608,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                 <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-left text-xs space-y-2 max-w-sm mx-auto">
                   <div className="flex justify-between">
                     <span className="text-slate-400">Handover Status:</span>
-                    <span className="font-bold text-orange-700">Collected in Transit</span>
+                    <span className="font-bold text-emerald-700">Collected in Transit</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-400">Inspection Score:</span>
@@ -1636,7 +1636,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                       setOtpInput('');
                       if (current) handleOpenPayoutModal(current);
                     }}
-                    className="w-full py-3.5 bg-gradient-to-r from-orange-600 to-amber-600 text-white rounded-2xl font-black text-xs hover:opacity-95 transition-all flex items-center justify-center gap-2 shadow-lg shadow-orange-600/20 cursor-pointer"
+                    className="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-amber-600 text-white rounded-2xl font-black text-xs hover:opacity-95 transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 cursor-pointer"
                   >
                     <IndianRupee size={15} />
                     <span>Proceed to Step 3: Disburse Payout (₹{finalPayoutToUser.toLocaleString('en-IN')})</span>
@@ -1680,21 +1680,21 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
 
             {/* If Device Collected: Show Details Banner */}
             {selectedTask.deviceCollected && (
-              <div className="bg-orange-50 border border-orange-300 rounded-2xl p-4 text-xs space-y-1.5">
+              <div className="bg-emerald-50 border border-emerald-300 rounded-2xl p-4 text-xs space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="font-black text-orange-900 flex items-center gap-1.5">
-                    <CheckCircle size={15} className="text-orange-600" />
+                  <span className="font-black text-emerald-900 flex items-center gap-1.5">
+                    <CheckCircle size={15} className="text-emerald-600" />
                     Device Collected &amp; Inspected at Doorstep
                   </span>
-                  <span className="px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 font-bold">
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">
                     Score: {selectedTask.inspectionScore || 100}%
                   </span>
                 </div>
-                <p className="text-orange-700">
+                <p className="text-emerald-700">
                   Collected on: {new Date(selectedTask.collectedAt || selectedTask.updatedAt).toLocaleString()}
                 </p>
                 {selectedTask.deviceImei && (
-                  <p className="font-mono text-orange-800">IMEI: {selectedTask.deviceImei}</p>
+                  <p className="font-mono text-emerald-800">IMEI: {selectedTask.deviceImei}</p>
                 )}
               </div>
             )}
@@ -1710,7 +1710,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
               </div>
               <div className="text-right">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Payout</span>
-                <p className="text-xl font-black text-orange-700">
+                <p className="text-xl font-black text-emerald-700">
                   ₹{(selectedTask.finalPrice || selectedTask.quotedPrice)?.toLocaleString('en-IN')}
                 </p>
               </div>
@@ -1773,7 +1773,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                       role: 'Customer',
                       orderNumber: selectedTask.orderNumber
                     })}
-                    className="flex items-center gap-1 px-3 py-1.5 bg-orange-100 text-orange-800 rounded-xl text-xs font-bold hover:bg-orange-200 transition-colors cursor-pointer"
+                    className="flex items-center gap-1 px-3 py-1.5 bg-emerald-100 text-emerald-800 rounded-xl text-xs font-bold hover:bg-emerald-200 transition-colors cursor-pointer"
                   >
                     <Phone size={13} /> Call User
                   </button>
@@ -1838,11 +1838,11 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                   onClick={() => handleOpenPayoutModal(selectedTask)}
                   className={`p-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition-all ${
                     selectedTask.paymentStatus === 'paid' || selectedTask.status === 'completed'
-                      ? 'bg-orange-100 text-orange-900 border border-orange-300 opacity-90 cursor-not-allowed'
-                      : 'bg-white border border-slate-200 text-slate-700 hover:bg-orange-50 cursor-pointer'
+                      ? 'bg-emerald-100 text-emerald-900 border border-emerald-300 opacity-90 cursor-not-allowed'
+                      : 'bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50 cursor-pointer'
                   }`}
                 >
-                  <IndianRupee size={14} className="text-orange-600" />
+                  <IndianRupee size={14} className="text-emerald-600" />
                   <span>3. Amount Paid</span>
                 </button>
 
@@ -1868,7 +1868,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                   value={selectedTask.status}
                   disabled={selectedTask.status === 'completed'}
                   onChange={(e) => handleUpdateOrderStatus(selectedTask, e.target.value as OrderStatus)}
-                  className={`font-bold py-1.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-800 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20 ${selectedTask.status === 'completed' ? 'opacity-80 cursor-not-allowed bg-orange-50 text-orange-800' : 'cursor-pointer'}`}
+                  className={`font-bold py-1.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-800 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20 ${selectedTask.status === 'completed' ? 'opacity-80 cursor-not-allowed bg-emerald-50 text-emerald-800' : 'cursor-pointer'}`}
                 >
                   {[
                     { value: 'assigned', label: 'Assigned' },
@@ -1923,7 +1923,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
           <div className="relative bg-white rounded-3xl shadow-2xl w-full max-w-md p-6 z-10 border border-slate-100 animate-in fade-in zoom-in-95 duration-200 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <div className="w-9 h-9 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
                   <IndianRupee size={18} />
                 </div>
                 <div>
@@ -1940,12 +1940,12 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
             </div>
 
             {/* Payout Summary */}
-            <div className="bg-gradient-to-br from-orange-600 to-amber-700 text-white rounded-2xl p-4 shadow-md">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-orange-200">Amount To Disburse</span>
+            <div className="bg-gradient-to-br from-emerald-600 to-amber-700 text-white rounded-2xl p-4 shadow-md">
+              <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-200">Amount To Disburse</span>
               <p className="text-3xl font-black mt-0.5">
                 ₹{(payoutModalTask.finalPrice || payoutModalTask.quotedPrice).toLocaleString('en-IN')}
               </p>
-              <div className="mt-2 pt-2 border-t border-white/20 text-xs flex justify-between text-orange-100">
+              <div className="mt-2 pt-2 border-t border-white/20 text-xs flex justify-between text-emerald-100">
                 <span>Customer: <strong>{payoutModalTask.customerName}</strong></span>
                 <span>{payoutModalTask.customerPhone}</span>
               </div>
@@ -1966,7 +1966,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                     onClick={() => setPayoutMethod(mode.id as any)}
                     className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                       payoutMethod === mode.id
-                        ? 'border-orange-500 bg-orange-50/70 ring-2 ring-orange-500/20 text-orange-900'
+                        ? 'border-emerald-500 bg-emerald-50/70 ring-2 ring-emerald-500/20 text-emerald-900'
                         : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                     }`}
                   >
@@ -1987,7 +1987,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                 value={payoutRef}
                 onChange={(e) => setPayoutRef(e.target.value)}
                 placeholder="e.g. 402819284910 or Cash Receipt #"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
               />
             </div>
 
@@ -2004,7 +2004,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                 type="button"
                 onClick={handleConfirmAmountPaid}
                 disabled={isProcessingPayout}
-                className="flex-1 py-3 rounded-xl bg-orange-600 text-white text-xs font-black hover:bg-orange-700 transition-all flex items-center justify-center gap-1.5 shadow-md shadow-orange-600/20 cursor-pointer disabled:opacity-50"
+                className="flex-1 py-3 rounded-xl bg-emerald-600 text-white text-xs font-black hover:bg-emerald-700 transition-all flex items-center justify-center gap-1.5 shadow-md shadow-emerald-600/20 cursor-pointer disabled:opacity-50"
               >
                 {isProcessingPayout ? <RefreshCw size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}
                 <span>Confirm Amount Paid</span>

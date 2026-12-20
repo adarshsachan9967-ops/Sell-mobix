@@ -123,8 +123,8 @@ export default function PartnerSettings({ partner, onUpdateSession }: PartnerSet
       </div>
 
       {savedSuccess && (
-        <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200 text-orange-800 text-xs font-bold flex items-center gap-2 animate-in fade-in-50">
-          <CheckCircle2 size={16} className="text-orange-600" />
+        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-2 animate-in fade-in-50">
+          <CheckCircle2 size={16} className="text-emerald-600" />
           Settings successfully updated and synchronized with your store profile.
         </div>
       )}
@@ -204,7 +204,7 @@ export default function PartnerSettings({ partner, onUpdateSession }: PartnerSet
                   type="button"
                   onClick={() => setWhatsappAlerts(!whatsappAlerts)}
                   className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
-                    whatsappAlerts ? 'bg-orange-600' : 'bg-gray-300'
+                    whatsappAlerts ? 'bg-emerald-600' : 'bg-gray-300'
                   }`}
                 >
                   <span className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition ${whatsappAlerts ? 'translate-x-5' : 'translate-x-0'}`} />

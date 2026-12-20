@@ -32,7 +32,7 @@ export default function AdminSectionPartners() {
           { label: 'Total Partners', value: partners.length, color: 'text-blue-600' },
           { label: 'Active', value: partners.filter(p => p.status === 'active').length, color: 'text-green-600' },
           { label: 'Pending Approval', value: partners.filter(p => p.status === 'pending').length, color: 'text-yellow-600' },
-          { label: 'Total Payouts Due', value: `₹${partners.reduce((s, p) => s + p.pendingPayout, 0).toLocaleString('en-IN')}`, color: 'text-orange-600' },
+          { label: 'Total Payouts Due', value: `₹${partners.reduce((s, p) => s + p.pendingPayout, 0).toLocaleString('en-IN')}`, color: 'text-emerald-600' },
         ].map(stat => (
           <div key={stat.label} className="bg-white rounded-2xl p-4 border border-border">
             <p className="text-xs text-muted-foreground">{stat.label}</p>
@@ -109,7 +109,7 @@ export default function AdminSectionPartners() {
                       </div>
                     </td>
                     <td className="px-4 py-3 font-semibold text-green-600">₹{p.totalEarnings.toLocaleString('en-IN')}</td>
-                    <td className="px-4 py-3 font-semibold text-orange-600">₹{p.pendingPayout.toLocaleString('en-IN')}</td>
+                    <td className="px-4 py-3 font-semibold text-emerald-600">₹{p.pendingPayout.toLocaleString('en-IN')}</td>
                     <td className="px-4 py-3">
                       <span className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full ${sc.color}`}>
                         <Icon size={10} />{sc.label}

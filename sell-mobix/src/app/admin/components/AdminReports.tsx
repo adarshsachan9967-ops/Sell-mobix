@@ -15,7 +15,7 @@ import { Download, TrendingUp, Package, Star, CheckCircle } from 'lucide-react';
   */
 // ];
 
-const COLORS = ['#fb923c', '#3b82f6', '#8b5cf6', '#f59e0b', '#ef4444'];
+const COLORS = ['#22c55e', '#3b82f6', '#8b5cf6', '#f59e0b', '#ef4444'];
 
 export default function AdminReports() {
   const [activeTab, setActiveTab] = useState<'partners' | 'delivery' | 'orders'>('partners');
@@ -148,7 +148,7 @@ export default function AdminReports() {
     { label: 'Total Revenue', value: totalRev >= 100000 ? `₹${(totalRev / 100000).toFixed(1)}L` : `₹${totalRev.toLocaleString('en-IN')}`, change: 'Live', icon: '💰', color: 'bg-green-50 text-green-700' },
     { label: 'Total Orders', value: String(filteredOrders.length), change: 'Live', icon: '📦', color: 'bg-blue-50 text-blue-700' },
     { label: 'Active Partners', value: String(activePartnersCount), change: 'Live', icon: '🤝', color: 'bg-purple-50 text-purple-700' },
-    { label: 'Delivery Agents', value: String(reportAgents.length), change: 'Live', icon: '🚚', color: 'bg-orange-50 text-orange-700' },
+    { label: 'Delivery Agents', value: String(reportAgents.length), change: 'Live', icon: '🚚', color: 'bg-emerald-50 text-emerald-700' },
   ];
 
   return (
@@ -196,7 +196,7 @@ export default function AdminReports() {
               <XAxis dataKey="month" tick={{ fontSize: 11 }} />
               <YAxis tick={{ fontSize: 11 }} />
               <Tooltip formatter={(v: number, n: string) => [n === 'revenue' ? `₹${v.toLocaleString('en-IN')}` : v, n === 'revenue' ? 'Revenue' : 'Orders']} />
-              <Bar dataKey="orders" fill="#fb923c" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="orders" fill="#22c55e" radius={[4, 4, 0, 0]} />
               <Bar dataKey="completed" fill="#86efac" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
@@ -404,7 +404,7 @@ export default function AdminReports() {
                 <XAxis dataKey="month" tick={{ fontSize: 11 }} />
                 <YAxis tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Line type="monotone" dataKey="orders" stroke="#fb923c" strokeWidth={2} dot={{ r: 4 }} />
+                <Line type="monotone" dataKey="orders" stroke="#22c55e" strokeWidth={2} dot={{ r: 4 }} />
                 <Line type="monotone" dataKey="completed" stroke="#3b82f6" strokeWidth={2} dot={{ r: 4 }} />
               </LineChart>
             </ResponsiveContainer>

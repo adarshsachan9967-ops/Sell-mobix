@@ -110,18 +110,18 @@ export default function ContactUsPage() {
           </nav>
 
           {/* Hero Header Banner */}
-          <div className="relative rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-orange-950 text-white p-6 sm:p-10 lg:p-12 overflow-hidden shadow-xl border border-slate-700/40">
+          <div className="relative rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white p-6 sm:p-10 lg:p-12 overflow-hidden shadow-xl border border-slate-700/40">
             {/* Subtle background glow */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
+            <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
             <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none -mb-20" />
 
             <div className="relative z-10 max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/15 border border-orange-400/30 text-orange-300 text-xs font-bold uppercase tracking-wider mb-4 backdrop-blur-md">
-                <Sparkles size={14} className="text-orange-400" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-4 backdrop-blur-md">
+                <Sparkles size={14} className="text-emerald-400" />
                 Direct Tech Valuation &amp; ReCommerce Experience Desk
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight sm:leading-tight">
-                Let&apos;s Connect with Our <span className="text-orange-400">Tech Specialists</span>
+                Let&apos;s Connect with Our <span className="text-emerald-400">Tech Specialists</span>
               </h1>
               <p className="mt-3 sm:mt-4 text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
                 Looking to sell used smartphones, MacBooks, tablets, DSLR bodies, trade-in lenses, or visit our registered Mumbai inspection hub? We&apos;re here 7 days a week.
@@ -131,7 +131,7 @@ export default function ContactUsPage() {
             {/* Quick Value Metrics Bar */}
             <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8 pt-6 border-t border-white/10 text-xs sm:text-sm">
               <div className="flex items-center gap-3 bg-white/5 backdrop-blur-md rounded-2xl p-3 border border-white/10">
-                <div className="w-9 h-9 rounded-xl bg-orange-500/20 text-orange-300 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
                   <Zap size={18} />
                 </div>
                 <div>
@@ -179,12 +179,12 @@ export default function ContactUsPage() {
             <div className="lg:col-span-5 bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 lg:p-9 shadow-sm flex flex-col justify-between space-y-6">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-bold uppercase tracking-wider border border-orange-200">
-                    <Sparkles size={13} className="text-orange-600" />
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider border border-emerald-200">
+                    <Sparkles size={13} className="text-emerald-600" />
                     Official Headquarters
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 bg-orange-50 px-2.5 py-1 rounded-full border border-orange-200/60">
-                    <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200/60">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                     Open Today
                   </span>
                 </div>
@@ -198,9 +198,9 @@ export default function ContactUsPage() {
 
                 <div className="space-y-4">
                   {/* Address Card */}
-                  <div className="p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-200/70 hover:border-orange-300 transition-colors group">
+                  <div className="p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-200/70 hover:border-emerald-300 transition-colors group">
                     <div className="flex items-start gap-3.5">
-                      <div className="w-11 h-11 rounded-2xl bg-orange-500/10 text-orange-600 flex items-center justify-center shrink-0 shadow-xs group-hover:bg-orange-600 group-hover:text-white transition-all">
+                      <div className="w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0 shadow-xs group-hover:bg-emerald-600 group-hover:text-white transition-all">
                         <MapPin size={22} />
                       </div>
                       <div className="flex-1">
@@ -211,13 +211,13 @@ export default function ContactUsPage() {
                           <button
                             type="button"
                             onClick={handleCopyAddress}
-                            className="text-xs font-semibold text-slate-600 hover:text-orange-600 flex items-center gap-1 bg-white px-2 py-0.5 rounded-md border border-slate-200 shadow-xs"
+                            className="text-xs font-semibold text-slate-600 hover:text-emerald-600 flex items-center gap-1 bg-white px-2 py-0.5 rounded-md border border-slate-200 shadow-xs"
                             title="Copy full address"
                           >
                             {copiedAddress ? (
                               <>
-                                <Check size={12} className="text-orange-600" />
-                                <span className="text-orange-600 font-bold">Copied</span>
+                                <Check size={12} className="text-emerald-600" />
+                                <span className="text-emerald-600 font-bold">Copied</span>
                               </>
                             ) : (
                               <>
@@ -234,7 +234,7 @@ export default function ContactUsPage() {
                           Mumbai, Maharashtra - 401107
                         </p>
                         <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-50 text-orange-800 font-bold border border-orange-200/60">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-bold border border-emerald-200/60">
                             <Train size={12} /> 2 mins from Mira Road Stn (Platform 1)
                           </span>
                           <a
@@ -310,7 +310,7 @@ export default function ContactUsPage() {
                   href="https://wa.me/918976000010?text=Hi%20SellMobix%20team,%20I%20want%20to%20sell/trade-in%20my%20device"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 px-5 rounded-2xl bg-orange-600 hover:bg-orange-500 text-white font-extrabold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5 btn-press"
+                  className="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5 btn-press"
                 >
                   <MessageCircle size={20} />
                   Chat on WhatsApp (+91 8976000010)
@@ -363,7 +363,7 @@ export default function ContactUsPage() {
                       onClick={() => setSelectedInquiry(type.id)}
                       className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border ${
                         selectedInquiry === type.id
-                          ? 'bg-orange-600 text-white border-orange-600 shadow-sm'
+                          ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
                           : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
@@ -374,14 +374,14 @@ export default function ContactUsPage() {
               </div>
 
               {submitted ? (
-                <div className="p-8 rounded-3xl bg-orange-50/90 border border-orange-200 text-center animate-fade-in my-6">
-                  <div className="w-16 h-16 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center mx-auto mb-4 shadow-sm">
+                <div className="p-8 rounded-3xl bg-emerald-50/90 border border-emerald-200 text-center animate-fade-in my-6">
+                  <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 shadow-sm">
                     <CheckCircle2 size={36} />
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-black text-orange-950 mb-2">
+                  <h3 className="text-xl sm:text-2xl font-black text-emerald-950 mb-2">
                     Inquiry Submitted Successfully!
                   </h3>
-                  <p className="text-sm text-orange-800 max-w-md mx-auto mb-6 leading-relaxed">
+                  <p className="text-sm text-emerald-800 max-w-md mx-auto mb-6 leading-relaxed">
                     Thank you, <strong>{formData.name}</strong>. Your inquiry regarding <strong>{INQUIRY_TYPES.find(t => t.id === selectedInquiry)?.label}</strong> has been routed to our Mumbai desk. A Sell Mobix advisor will reach out to you via <strong>{formData.phone}</strong> shortly.
                   </p>
                   <div className="flex flex-wrap justify-center gap-3">
@@ -390,7 +390,7 @@ export default function ContactUsPage() {
                         setSubmitted(false);
                         setFormData({ name: '', email: '', phone: '', company: '', preferredContact: 'whatsapp', message: '' });
                       }}
-                      className="px-6 py-2.5 rounded-xl bg-white text-orange-700 font-extrabold text-xs uppercase tracking-wider border border-orange-300 hover:bg-orange-100 transition-colors"
+                      className="px-6 py-2.5 rounded-xl bg-white text-emerald-700 font-extrabold text-xs uppercase tracking-wider border border-emerald-300 hover:bg-emerald-100 transition-colors"
                     >
                       Send Another Inquiry
                     </button>
@@ -398,7 +398,7 @@ export default function ContactUsPage() {
                       href={`https://wa.me/918976000010?text=Hi%20SellMobix,%20I%20just%20submitted%20an%20inquiry%20for%20${encodeURIComponent(formData.name)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-extrabold text-xs uppercase tracking-wider shadow-sm flex items-center gap-1.5 transition-colors"
+                      className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs uppercase tracking-wider shadow-sm flex items-center gap-1.5 transition-colors"
                     >
                       <MessageCircle size={14} /> Open in WhatsApp
                     </a>
@@ -418,7 +418,7 @@ export default function ContactUsPage() {
                         placeholder="e.g. Rahul Sharma"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 focus:bg-white transition-all"
+                        className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all"
                       />
                     </div>
 
@@ -437,7 +437,7 @@ export default function ContactUsPage() {
                           placeholder="8976000010"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="w-full pl-12 pr-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 focus:bg-white transition-all"
+                          className="w-full pl-12 pr-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all"
                         />
                       </div>
                     </div>
@@ -455,7 +455,7 @@ export default function ContactUsPage() {
                         placeholder="rahul@example.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 focus:bg-white transition-all"
+                        className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all"
                       />
                     </div>
 
@@ -469,7 +469,7 @@ export default function ContactUsPage() {
                         placeholder="Wedding Studio / Production House"
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                        className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 focus:bg-white transition-all"
+                        className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all"
                       />
                     </div>
                   </div>
@@ -517,7 +517,7 @@ export default function ContactUsPage() {
                       placeholder="Mention device (e.g. iPhone 15 Pro, MacBook M3, Sony A7 IV), storage, condition, accessories, or questions..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 focus:bg-white transition-all resize-none"
+                      className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:bg-white transition-all resize-none"
                     />
                   </div>
 
@@ -526,7 +526,7 @@ export default function ContactUsPage() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-orange-600 hover:bg-orange-500 text-white font-black text-sm uppercase tracking-wider shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 btn-press disabled:opacity-60"
+                      className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm uppercase tracking-wider shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 btn-press disabled:opacity-60"
                     >
                       {loading ? (
                         <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -546,8 +546,8 @@ export default function ContactUsPage() {
           <div className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 lg:p-10 shadow-sm">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-bold uppercase tracking-wider border border-orange-200 mb-2">
-                  <MapPin size={13} className="text-orange-600" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider border border-emerald-200 mb-2">
+                  <MapPin size={13} className="text-emerald-600" />
                   Live Location &amp; Navigation
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
@@ -565,7 +565,7 @@ export default function ContactUsPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all shadow-sm"
                 >
-                  <Navigation size={14} className="text-orange-400" />
+                  <Navigation size={14} className="text-emerald-400" />
                   Open in Google Maps
                 </a>
               </div>
@@ -591,7 +591,7 @@ export default function ContactUsPage() {
               {/* Floating Overlay Badge on Map (Desktop & Tablet) */}
               <div className="hidden sm:block absolute top-4 left-4 max-w-sm bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-slate-200/80 z-10 text-xs">
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                   <span className="font-extrabold text-slate-900 uppercase tracking-wider text-[11px]">
                     Sell Mobix Registered Office
                   </span>
@@ -610,7 +610,7 @@ export default function ContactUsPage() {
                     href={mapDirectionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-orange-600 hover:text-orange-700 font-bold flex items-center gap-1"
+                    className="text-emerald-600 hover:text-emerald-700 font-bold flex items-center gap-1"
                   >
                     Directions <ChevronRight size={12} />
                   </a>
@@ -621,7 +621,7 @@ export default function ContactUsPage() {
             {/* Travel & Commute Highlights */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
-                <div className="w-9 h-9 rounded-xl bg-orange-500/10 text-orange-600 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
                   <Train size={18} />
                 </div>
                 <div>
@@ -667,7 +667,7 @@ export default function ContactUsPage() {
           {/* 3-Step Walk-In Selling Process */}
           <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-6 sm:p-8 lg:p-10 text-white shadow-xl">
             <div className="max-w-2xl mb-8">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs font-bold uppercase tracking-wider mb-2 border border-orange-500/30">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-2 border border-emerald-500/30">
                 <Award size={13} />
                 Walk-In Experience
               </div>
@@ -681,7 +681,7 @@ export default function ContactUsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="p-6 rounded-2xl bg-white/5 border border-white/10 relative">
-                <div className="w-10 h-10 rounded-xl bg-orange-500/20 text-orange-400 font-black text-lg flex items-center justify-center mb-4">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 font-black text-lg flex items-center justify-center mb-4">
                   1
                 </div>
                 <h3 className="text-base font-black text-white mb-2">
@@ -739,7 +739,7 @@ export default function ContactUsPage() {
                     onClick={() => setOpenFaq(isOpen ? null : index)}
                     className={`p-5 rounded-2xl border transition-all cursor-pointer ${
                       isOpen
-                        ? 'bg-slate-50/80 border-orange-400 shadow-sm'
+                        ? 'bg-slate-50/80 border-emerald-400 shadow-sm'
                         : 'bg-white border-slate-200/80 hover:border-slate-300 hover:bg-slate-50/40'
                     }`}
                   >
@@ -750,7 +750,7 @@ export default function ContactUsPage() {
                       <ChevronRight
                         size={16}
                         className={`shrink-0 text-slate-400 transition-transform ${
-                          isOpen ? 'rotate-90 text-orange-600' : ''
+                          isOpen ? 'rotate-90 text-emerald-600' : ''
                         }`}
                       />
                     </div>
@@ -774,7 +774,7 @@ export default function ContactUsPage() {
           href="https://wa.me/918976000010?text=Hi%20SellMobix%20team,%20I%20have%20an%20inquiry"
           target="_blank"
           rel="noopener noreferrer"
-          className="w-13 h-13 rounded-full bg-orange-500 text-white shadow-xl flex items-center justify-center hover:scale-110 transition-transform ring-4 ring-orange-500/20 group relative"
+          className="w-13 h-13 rounded-full bg-emerald-500 text-white shadow-xl flex items-center justify-center hover:scale-110 transition-transform ring-4 ring-emerald-500/20 group relative"
           aria-label="Chat on WhatsApp"
         >
           <MessageCircle size={26} />

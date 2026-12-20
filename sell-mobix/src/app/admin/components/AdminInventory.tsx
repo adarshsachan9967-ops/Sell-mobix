@@ -115,8 +115,8 @@ export default function AdminInventory() {
             <p className="text-xs text-gray-500 font-medium uppercase tracking-wide">Total Tracked Items</p>
             <p className="text-3xl font-black text-gray-900 mt-1">{totalTracked}</p>
           </div>
-          <div className="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center">
-            <Package size={22} className="text-orange-500" />
+          <div className="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center">
+            <Package size={22} className="text-emerald-500" />
           </div>
         </div>
         <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm flex items-center justify-between">

@@ -53,8 +53,8 @@ const pillars = [
     sellUrl: '/sell-device-get-quote?cat=cat-dslr',
     buyUrl: '/buy-refurbished',
     exchangeUrl: '/exchange-device',
-    color: 'from-orange-600 to-amber-700',
-    borderGlow: 'hover:border-orange-400',
+    color: 'from-emerald-600 to-amber-700',
+    borderGlow: 'hover:border-emerald-400',
     tag: '🔬 Digital Shutter Check',
   },
   {
@@ -67,7 +67,7 @@ const pillars = [
     sellUrl: '/sell-device-get-quote?cat=cat-tablet',
     buyUrl: '/buy-refurbished',
     exchangeUrl: '/exchange-device',
-    color: 'from-amber-600 to-orange-700',
+    color: 'from-amber-600 to-emerald-700',
     borderGlow: 'hover:border-amber-400',
     tag: '✨ Battery & Screen QA',
   },
@@ -84,7 +84,7 @@ export default function DeviceEcosystemShowcase() {
             Complete ReCommerce Ecosystem
           </div>
           <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            One Platform to <span className="bg-gradient-to-r from-[#0B2545] via-[#c2410c] to-[#f97316] bg-clip-text text-transparent">Sell, Buy &amp; Repair</span> All Tech
+            One Platform to <span className="bg-gradient-to-r from-[#0B2545] via-[#15803d] to-[#65a30d] bg-clip-text text-transparent">Sell, Buy &amp; Repair</span> All Tech
           </h2>
           <p className="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
             Whether upgrading your daily smartphone, liquidating studio gear, or picking up a certified MacBook, Sell Mobix delivers peak value with 100% security.
@@ -138,10 +138,10 @@ export default function DeviceEcosystemShowcase() {
                 <div className="pt-4 border-t border-slate-100 space-y-2">
                   <Link
                     href={item.sellUrl}
-                    className="flex items-center justify-between p-2 rounded-xl text-xs font-bold text-orange-700 hover:bg-orange-50 transition-colors"
+                    className="flex items-center justify-between p-2 rounded-xl text-xs font-bold text-emerald-700 hover:bg-emerald-50 transition-colors"
                   >
                     <span className="flex items-center gap-1.5">
-                      <Zap size={13} className="text-orange-600" />
+                      <Zap size={13} className="text-emerald-600" />
                       Sell for Instant Cash
                     </span>
                     <ArrowRight size={13} />

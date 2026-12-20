@@ -7,7 +7,7 @@ import {
 
 // Backend integration point: fetch from /api/v1/admin/reports/orders-by-type
 const orderTypeData = [
-  { type: 'Sell', count: 1842, color: '#ea580c' },
+  { type: 'Sell', count: 1842, color: '#16a34a' },
   { type: 'Buy', count: 764, color: '#3b82f6' },
   { type: 'Exchange', count: 312, color: '#8b5cf6' },
   { type: 'Repair', count: 198, color: '#f59e0b' },

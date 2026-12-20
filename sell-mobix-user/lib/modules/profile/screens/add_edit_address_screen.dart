@@ -293,7 +293,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                                   SizedBox(
                                     width: 12,
                                     height: 12,
-                                    child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFFEA580C)),
+                                    child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF16A34A)),
                                   ),
                                   SizedBox(width: 8),
                                   Text('Checking doorstep serviceability...', style: TextStyle(fontSize: 11, color: Color(0xFF64748B))),
@@ -306,7 +306,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                                   Icon(
                                     _pincodeValid ? Icons.check_circle : Icons.info_outline,
                                     size: 14,
-                                    color: _pincodeValid ? const Color(0xFFEA580C) : const Color(0xFFE11D48),
+                                    color: _pincodeValid ? const Color(0xFF16A34A) : const Color(0xFFE11D48),
                                   ),
                                   const SizedBox(width: 6),
                                   Expanded(
@@ -315,7 +315,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                                       style: TextStyle(
                                         fontSize: 11,
                                         fontWeight: FontWeight.w600,
-                                        color: _pincodeValid ? const Color(0xFFEA580C) : const Color(0xFFE11D48),
+                                        color: _pincodeValid ? const Color(0xFF16A34A) : const Color(0xFFE11D48),
                                       ),
                                     ),
                                   ),
@@ -345,7 +345,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                             'Used automatically for instant doorstep pickup & delivery',
                             style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
                           ),
-                          activeTrackColor: const Color(0xFFEA580C),
+                          activeTrackColor: const Color(0xFF16A34A),
                           value: _isDefault,
                           onChanged: (val) {
                             setState(() => _isDefault = val);
@@ -377,7 +377,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                 height: 50,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFEA580C),
+                    backgroundColor: const Color(0xFF16A34A),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     elevation: 0,
@@ -405,16 +405,16 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFEA580C) : Colors.white,
+          color: isSelected ? const Color(0xFF16A34A) : Colors.white,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
+            color: isSelected ? const Color(0xFF16A34A) : const Color(0xFFE2E8F0),
             width: isSelected ? 1.5 : 1,
           ),
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: const Color(0xFFEA580C).withValues(alpha: 0.25),
+                    color: const Color(0xFF16A34A).withValues(alpha: 0.25),
                     blurRadius: 8,
                     offset: const Offset(0, 3),
                   )
@@ -451,7 +451,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
       counterText: counterText,
       labelStyle: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
       hintStyle: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
-      prefixIcon: Icon(icon, size: 20, color: const Color(0xFFEA580C)),
+      prefixIcon: Icon(icon, size: 20, color: const Color(0xFF16A34A)),
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
       enabledBorder: OutlineInputBorder(
@@ -460,7 +460,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Color(0xFFEA580C), width: 1.5),
+        borderSide: const BorderSide(color: Color(0xFF16A34A), width: 1.5),
       ),
     );
   }

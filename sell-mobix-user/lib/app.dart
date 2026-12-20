@@ -163,8 +163,8 @@ class _SellMobixUserAppState extends State<SellMobixUserApp> {
           useMaterial3: true,
           fontFamily: 'Roboto',
           colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFFEA580C), // Sell Mobix Orange
-            primary: const Color(0xFFEA580C),
+            seedColor: const Color(0xFF16A34A), // Sell Mobix Orange
+            primary: const Color(0xFF16A34A),
             secondary: const Color(0xFF0B2545), // Sell Mobix Deep Navy
             surface: const Color(0xFFF8FAFC),
             brightness: Brightness.light,
@@ -191,14 +191,14 @@ class _SellMobixUserAppState extends State<SellMobixUserApp> {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(color: Color(0xFFEA580C), width: 1.8),
+              borderSide: const BorderSide(color: Color(0xFF16A34A), width: 1.8),
             ),
             hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
           ),
           elevatedButtonTheme: ElevatedButtonThemeData(
             style: ElevatedButton.styleFrom(
               elevation: 0,
-              backgroundColor: const Color(0xFFEA580C),
+              backgroundColor: const Color(0xFF16A34A),
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),

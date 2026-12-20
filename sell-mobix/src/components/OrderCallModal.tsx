@@ -99,7 +99,7 @@ export default function OrderCallModal({
 
         {/* Ambient Ringing Glow */}
         {callState === 'calling' && (
-          <div className="absolute inset-0 bg-orange-500/10 pointer-events-none animate-pulse" />
+          <div className="absolute inset-0 bg-emerald-500/10 pointer-events-none animate-pulse" />
         )}
 
         {/* Contact Avatar */}
@@ -107,16 +107,16 @@ export default function OrderCallModal({
           <div
             className={`w-20 h-20 rounded-3xl flex items-center justify-center text-2xl font-black shadow-lg transition-all duration-300 ${
               callState === 'connected'
-                ? 'bg-gradient-to-tr from-orange-500 to-amber-600 text-white ring-4 ring-orange-500/30'
+                ? 'bg-gradient-to-tr from-emerald-500 to-amber-600 text-white ring-4 ring-emerald-500/30'
                 : callState === 'calling'
-                ? 'bg-orange-600 text-white animate-bounce'
-                : 'bg-slate-800 border border-slate-700 text-orange-400'
+                ? 'bg-emerald-600 text-white animate-bounce'
+                : 'bg-slate-800 border border-slate-700 text-emerald-400'
             }`}
           >
             {contactName ? contactName.charAt(0).toUpperCase() : 'C'}
           </div>
           {callState === 'connected' && (
-            <span className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-orange-500 border-2 border-slate-900 flex items-center justify-center text-[10px]">
+            <span className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-slate-900 flex items-center justify-center text-[10px]">
               ✓
             </span>
           )}
@@ -125,7 +125,7 @@ export default function OrderCallModal({
         {/* Contact Info */}
         <h3 className="text-lg font-black text-white tracking-tight">{contactName}</h3>
         <div className="flex items-center justify-center gap-1.5 mt-1 mb-2">
-          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-orange-400 border border-slate-700">
+          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-emerald-400 border border-slate-700">
             {contactRole}
           </span>
           {orderNumber && (
@@ -135,15 +135,15 @@ export default function OrderCallModal({
 
         {/* Masked Number & ZegoCloud IVR Privacy Badge */}
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/60 border border-slate-700/60 text-xs font-mono text-slate-200 mb-3">
-          <ShieldCheck size={14} className="text-orange-400" />
+          <ShieldCheck size={14} className="text-emerald-400" />
           <span>{maskedPhone}</span>
-          <span className="text-[10px] font-sans font-bold px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-300">
+          <span className="text-[10px] font-sans font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">
             NUMBER HIDDEN
           </span>
         </div>
 
         <p className="text-[11px] text-slate-400 mb-5 px-2">
-          Powered by <span className="font-bold text-orange-400">ZegoCloud Masked IVR</span>
+          Powered by <span className="font-bold text-emerald-400">ZegoCloud Masked IVR</span>
           {zegoConfig.zegoAppId ? ` (App #${zegoConfig.zegoAppId})` : ''} · Session{' '}
           <span className="font-mono text-slate-300">{ivrSessionId}</span>
         </p>
@@ -152,12 +152,12 @@ export default function OrderCallModal({
         <div className="mb-6">
           {callState === 'calling' ? (
             <div className="space-y-1">
-              <p className="text-sm font-bold text-orange-400 animate-pulse">Connecting ZegoCloud Masked IVR...</p>
+              <p className="text-sm font-bold text-emerald-400 animate-pulse">Connecting ZegoCloud Masked IVR...</p>
               <p className="text-xs text-slate-400">Bridging encrypted audio without revealing numbers</p>
             </div>
           ) : callState === 'connected' ? (
             <div className="space-y-1">
-              <p className="text-xs font-extrabold uppercase tracking-widest text-orange-400">Masked IVR Connected</p>
+              <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-400">Masked IVR Connected</p>
               <p className="text-2xl font-black font-mono text-white">{formatTimer(callDuration)}</p>
             </div>
           ) : callState === 'ended' ? (
@@ -176,14 +176,14 @@ export default function OrderCallModal({
               <button
                 type="button"
                 onClick={handleStartInAppCall}
-                className="w-full py-3 px-4 rounded-2xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-black flex items-center justify-center gap-2 transition-all shadow-lg shadow-orange-600/30 cursor-pointer"
+                className="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-600/30 cursor-pointer"
               >
                 <PhoneCall size={16} />
                 <span>Start Masked IVR Call (ZegoCloud)</span>
               </button>
 
               <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400 pt-1">
-                <Volume2 size={13} className="text-orange-400" />
+                <Volume2 size={13} className="text-emerald-400" />
                 <span>Virtual Caller ID: {zegoConfig.zegoIvrCallerId || '+91-80-4568-XXXX'}</span>
               </div>
             </>

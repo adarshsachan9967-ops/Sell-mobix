@@ -111,7 +111,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            backgroundColor: const Color(0xFFEA580C),
+            backgroundColor: const Color(0xFF16A34A),
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             content: Text('Delivery address "${newAddress.tag}" added & selected!'),
@@ -147,7 +147,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            backgroundColor: const Color(0xFFEA580C),
+            backgroundColor: const Color(0xFF16A34A),
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             content: const Text('Delivery address updated successfully'),
@@ -246,7 +246,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('🎉 Coupon $_appliedCoupon applied! Saved ${formatCurrency(_couponDiscount)}'),
-          backgroundColor: const Color(0xFFEA580C),
+          backgroundColor: const Color(0xFF16A34A),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         ),
@@ -424,7 +424,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
                   border: Border.all(color: const Color(0xFFA7F3D0), width: 2),
                 ),
                 child: const Center(
-                  child: Icon(Icons.check_circle_rounded, color: Color(0xFFEA580C), size: 48),
+                  child: Icon(Icons.check_circle_rounded, color: Color(0xFF16A34A), size: 48),
                 ),
               ),
               const SizedBox(height: 16),
@@ -462,10 +462,10 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEA580C).withValues(alpha: 0.1),
+                        color: const Color(0xFF16A34A).withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: const Icon(Icons.pin_rounded, color: Color(0xFFEA580C), size: 24),
+                      child: const Icon(Icons.pin_rounded, color: Color(0xFF16A34A), size: 24),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
@@ -515,7 +515,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFF7ED),
+                  color: const Color(0xFFF0FDF4),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: const Color(0xFFA7F3D0)),
                 ),
@@ -523,7 +523,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.local_shipping_outlined, size: 18, color: Color(0xFFEA580C)),
+                        const Icon(Icons.local_shipping_outlined, size: 18, color: Color(0xFF16A34A)),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -536,7 +536,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
                     const SizedBox(height: 8),
                     Row(
                       children: [
-                        const Icon(Icons.verified_user_outlined, size: 18, color: Color(0xFFEA580C)),
+                        const Icon(Icons.verified_user_outlined, size: 18, color: Color(0xFF16A34A)),
                         const SizedBox(width: 8),
                         const Expanded(
                           child: Text(
@@ -557,7 +557,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
                 height: 52,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFEA580C),
+                    backgroundColor: const Color(0xFF16A34A),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                     elevation: 0,
@@ -634,11 +634,11 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
             child: const Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.lock_rounded, size: 12, color: Color(0xFFEA580C)),
+                Icon(Icons.lock_rounded, size: 12, color: Color(0xFF16A34A)),
                 SizedBox(width: 4),
                 Text(
                   '100% SECURE',
-                  style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w900, color: Color(0xFFEA580C)),
+                  style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w900, color: Color(0xFF16A34A)),
                 ),
               ],
             ),
@@ -785,7 +785,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
                           style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w900,
-                            color: Color(0xFFEA580C),
+                            color: Color(0xFF16A34A),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -833,10 +833,10 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
         Container(
           padding: const EdgeInsets.all(5),
           decoration: BoxDecoration(
-            color: const Color(0xFFEA580C).withValues(alpha: 0.12),
+            color: const Color(0xFF16A34A).withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(7),
           ),
-          child: Icon(icon, size: 14, color: const Color(0xFFEA580C)),
+          child: Icon(icon, size: 14, color: const Color(0xFF16A34A)),
         ),
         const SizedBox(width: 8),
         Text(
@@ -855,14 +855,14 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
             decoration: BoxDecoration(
               color: const Color(0xFFECFDF5),
               borderRadius: BorderRadius.circular(5),
-              border: Border.all(color: const Color(0xFFEA580C).withValues(alpha: 0.2)),
+              border: Border.all(color: const Color(0xFF16A34A).withValues(alpha: 0.2)),
             ),
             child: Text(
               badge,
               style: const TextStyle(
                 fontSize: 9.5,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFFEA580C),
+                color: Color(0xFF16A34A),
               ),
             ),
           ),
@@ -894,19 +894,19 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
                   decoration: BoxDecoration(
                     color: const Color(0xFFECFDF5),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: const Color(0xFFEA580C).withValues(alpha: 0.3)),
+                    border: Border.all(color: const Color(0xFF16A34A).withValues(alpha: 0.3)),
                   ),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.swap_horiz_rounded, size: 14, color: Color(0xFFEA580C)),
+                      Icon(Icons.swap_horiz_rounded, size: 14, color: Color(0xFF16A34A)),
                       SizedBox(width: 4),
                       Text(
                         'Switch',
                         style: TextStyle(
                           fontSize: 11.5,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFFEA580C),
+                          color: Color(0xFF16A34A),
                         ),
                       ),
                     ],
@@ -934,7 +934,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
         child: const SizedBox(
           width: 22,
           height: 22,
-          child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFFEA580C)),
+          child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF16A34A)),
         ),
       );
     }
@@ -964,12 +964,12 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
               decoration: BoxDecoration(
                 color: const Color(0xFFECFDF5),
                 shape: BoxShape.circle,
-                border: Border.all(color: const Color(0xFFEA580C).withValues(alpha: 0.2)),
+                border: Border.all(color: const Color(0xFF16A34A).withValues(alpha: 0.2)),
               ),
               child: const Icon(
                 Icons.add_location_alt_rounded,
                 size: 26,
-                color: Color(0xFFEA580C),
+                color: Color(0xFF16A34A),
               ),
             ),
             const SizedBox(height: 10),
@@ -998,7 +998,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
               child: ElevatedButton.icon(
                 onPressed: _navigateToAddAddress,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFEA580C),
+                  backgroundColor: const Color(0xFF16A34A),
                   foregroundColor: Colors.white,
                   elevation: 0,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -1030,10 +1030,10 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFEA580C), width: 1.5),
+        border: Border.all(color: const Color(0xFF16A34A), width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFEA580C).withValues(alpha: 0.08),
+            color: const Color(0xFF16A34A).withValues(alpha: 0.08),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -1050,7 +1050,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
                     color: tag == 'Home'
-                        ? const Color(0xFFFFEDD5)
+                        ? const Color(0xFFDCFCE7)
                         : tag == 'Office'
                             ? const Color(0xFFEDE9FE)
                             : const Color(0xFFFEF3C7),
@@ -1067,7 +1067,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
                                 : Icons.location_on_rounded,
                         size: 12,
                         color: tag == 'Home'
-                            ? const Color(0xFFEA580C)
+                            ? const Color(0xFF16A34A)
                             : tag == 'Office'
                                 ? const Color(0xFF7C3AED)
                                 : const Color(0xFFD97706),
@@ -1080,7 +1080,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
                           fontWeight: FontWeight.w900,
                           letterSpacing: 0.4,
                           color: tag == 'Home'
-                              ? const Color(0xFFEA580C)
+                              ? const Color(0xFF16A34A)
                               : tag == 'Office'
                                   ? const Color(0xFF7C3AED)
                                   : const Color(0xFFD97706),
@@ -1175,14 +1175,14 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.swap_horiz_rounded, size: 14, color: Color(0xFFEA580C)),
+                      Icon(Icons.swap_horiz_rounded, size: 14, color: Color(0xFF16A34A)),
                       SizedBox(width: 4),
                       Text(
                         'Change Address',
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFFEA580C),
+                          color: Color(0xFF16A34A),
                         ),
                       ),
                     ],
@@ -1229,7 +1229,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
         children: [
           const Row(
             children: [
-              Icon(Icons.schedule_rounded, size: 20, color: Color(0xFFEA580C)),
+              Icon(Icons.schedule_rounded, size: 20, color: Color(0xFF16A34A)),
               SizedBox(width: 8),
               Text(
                 'Delivery Schedule',
@@ -1259,7 +1259,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
                         color: isSel ? const Color(0xFFECFDF5) : const Color(0xFFF8FAFC),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: isSel ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
+                          color: isSel ? const Color(0xFF16A34A) : const Color(0xFFE2E8F0),
                           width: isSel ? 1.5 : 1,
                         ),
                       ),
@@ -1278,7 +1278,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
                             'Guaranteed',
                             style: TextStyle(
                               fontSize: 9.5,
-                              color: isSel ? const Color(0xFFEA580C) : const Color(0xFF94A3B8),
+                              color: isSel ? const Color(0xFF16A34A) : const Color(0xFF94A3B8),
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -1302,7 +1302,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
                 label: Text(s),
                 selected: isSel,
                 onSelected: (v) => setState(() => _selectedSlot = s),
-                selectedColor: const Color(0xFFEA580C),
+                selectedColor: const Color(0xFF16A34A),
                 backgroundColor: const Color(0xFFF8FAFC),
                 labelStyle: TextStyle(
                   color: isSel ? Colors.white : const Color(0xFF334155),
@@ -1312,7 +1312,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                   side: BorderSide(
-                    color: isSel ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
+                    color: isSel ? const Color(0xFF16A34A) : const Color(0xFFE2E8F0),
                   ),
                 ),
               );
@@ -1337,7 +1337,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
         children: [
           const Row(
             children: [
-              Icon(Icons.local_offer_outlined, size: 20, color: Color(0xFFEA580C)),
+              Icon(Icons.local_offer_outlined, size: 20, color: Color(0xFF16A34A)),
               SizedBox(width: 8),
               Text(
                 'Apply Promo Code / Coupon',
@@ -1357,7 +1357,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.check_circle_rounded, color: Color(0xFFEA580C), size: 18),
+                  const Icon(Icons.check_circle_rounded, color: Color(0xFF16A34A), size: 18),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(
@@ -1407,7 +1407,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
                 const SizedBox(width: 8),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFEA580C),
+                    backgroundColor: const Color(0xFF16A34A),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
@@ -1462,7 +1462,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
         ),
         child: Row(
           children: [
-            const Icon(Icons.stars_rounded, color: Color(0xFFEA580C), size: 14),
+            const Icon(Icons.stars_rounded, color: Color(0xFF16A34A), size: 14),
             const SizedBox(width: 5),
             Text(
               code,
@@ -1493,7 +1493,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
         children: [
           const Row(
             children: [
-              Icon(Icons.payment_rounded, size: 20, color: Color(0xFFEA580C)),
+              Icon(Icons.payment_rounded, size: 20, color: Color(0xFF16A34A)),
               SizedBox(width: 8),
               Text(
                 'Payment Mode',
@@ -1508,7 +1508,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
             title: 'Cash on Delivery (Pay on Doorstep)',
             subtitle: 'Inspect device first at your doorstep, then pay Cash or scan QR',
             badge: 'Zero Advance Required • COD',
-            badgeColor: const Color(0xFFEA580C),
+            badgeColor: const Color(0xFF16A34A),
             icon: Icons.handshake_rounded,
           ),
         ],
@@ -1531,10 +1531,10 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFFFF7ED) : const Color(0xFFF8FAFC),
+          color: isSelected ? const Color(0xFFF0FDF4) : const Color(0xFFF8FAFC),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
+            color: isSelected ? const Color(0xFF16A34A) : const Color(0xFFE2E8F0),
             width: isSelected ? 1.8 : 1,
           ),
         ),
@@ -1543,7 +1543,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
+                color: isSelected ? const Color(0xFF16A34A) : const Color(0xFFE2E8F0),
                 shape: BoxShape.circle,
               ),
               child: Icon(icon, color: isSelected ? Colors.white : const Color(0xFF475569), size: 18),
@@ -1593,7 +1593,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: isSelected ? const Color(0xFFEA580C) : Colors.grey.shade400,
+                  color: isSelected ? const Color(0xFF16A34A) : Colors.grey.shade400,
                   width: isSelected ? 6 : 2,
                 ),
                 color: Colors.white,
@@ -1652,7 +1652,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
                 style: const TextStyle(
                   fontSize: 19,
                   fontWeight: FontWeight.w900,
-                  color: Color(0xFFEA580C),
+                  color: Color(0xFF16A34A),
                 ),
               ),
             ],
@@ -1695,7 +1695,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
               fontWeight: FontWeight.w700,
               decoration: isStrikethrough ? TextDecoration.lineThrough : null,
               color: isGreen
-                  ? const Color(0xFFEA580C)
+                  ? const Color(0xFF16A34A)
                   : isStrikethrough
                       ? const Color(0xFF94A3B8)
                       : const Color(0xFF0F172A),
@@ -1793,7 +1793,7 @@ class _BuyCheckoutScreenState extends State<BuyCheckoutScreen> {
                 height: 52,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFEA580C),
+                    backgroundColor: const Color(0xFF16A34A),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                     elevation: 0,
@@ -1837,7 +1837,7 @@ class _InclusionBadge extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 14, color: const Color(0xFFEA580C)),
+        Icon(icon, size: 14, color: const Color(0xFF16A34A)),
         const SizedBox(width: 4),
         Text(
           label,

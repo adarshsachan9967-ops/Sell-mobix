@@ -152,7 +152,7 @@ class ExchangeQuestionsStep extends StatelessWidget {
                                     fontSize: 11,
                                     fontWeight: FontWeight.bold,
                                     color: adj > 0
-                                        ? const Color(0xFFEA580C)
+                                        ? const Color(0xFF16A34A)
                                         : const Color(0xFFEF4444),
                                   ),
                                 ),

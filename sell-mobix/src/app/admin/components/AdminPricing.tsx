@@ -367,7 +367,7 @@ export default function AdminPricing({ initialTab = 'lenses' }: { initialTab?: '
     <div className="space-y-6">
       {/* Success Notification Banner */}
       {saveSuccessMsg && (
-        <div className="fixed top-5 right-5 z-50 bg-orange-600 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 animate-bounce">
+        <div className="fixed top-5 right-5 z-50 bg-emerald-600 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 animate-bounce">
           <Check size={18} />
           <span className="text-sm font-bold">{saveSuccessMsg}</span>
         </div>
@@ -439,7 +439,7 @@ export default function AdminPricing({ initialTab = 'lenses' }: { initialTab?: '
       {/* ──────────────── TAB 1: CAMERA LENSES ──────────────── */}
       {activeTab === 'lenses' && (
         <div className="space-y-4">
-          <div className="bg-gradient-to-r from-orange-50 to-amber-50 rounded-2xl p-4 border border-orange-100 flex items-center justify-between">
+          <div className="bg-gradient-to-r from-emerald-50 to-amber-50 rounded-2xl p-4 border border-emerald-100 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <span className="text-2xl">📷</span>
               <div>
@@ -449,7 +449,7 @@ export default function AdminPricing({ initialTab = 'lenses' }: { initialTab?: '
                 </p>
               </div>
             </div>
-            <div className="text-xs font-black text-orange-800 bg-orange-100/80 px-3 py-1 rounded-xl">
+            <div className="text-xs font-black text-emerald-800 bg-emerald-100/80 px-3 py-1 rounded-xl">
               MongoDB Live Database
             </div>
           </div>
@@ -493,7 +493,7 @@ export default function AdminPricing({ initialTab = 'lenses' }: { initialTab?: '
                   <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
                     <div>
                       <p className="text-[11px] font-bold text-gray-400">BUNDLE BONUS</p>
-                      <p className="text-lg font-black text-orange-600">
+                      <p className="text-lg font-black text-emerald-600">
                         +₹{lens.price.toLocaleString('en-IN')}
                       </p>
                     </div>
@@ -504,7 +504,7 @@ export default function AdminPricing({ initialTab = 'lenses' }: { initialTab?: '
                         className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                           lens.active
                             ? 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                            : 'bg-orange-50 text-orange-700 hover:bg-orange-100'
+                            : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
                         }`}
                         title="Toggle Active"
                       >
@@ -537,7 +537,7 @@ export default function AdminPricing({ initialTab = 'lenses' }: { initialTab?: '
       {activeTab === 'questions' && (
         <div className="space-y-4">
           {/* Price Rule Summary */}
-          <div className="bg-gradient-to-r from-green-50 to-orange-50 rounded-2xl p-5 border border-green-100">
+          <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl p-5 border border-green-100">
             <h3 className="font-bold text-gray-900 mb-3">Price Calculation Formula</h3>
             <div className="flex items-center gap-3 flex-wrap text-sm">
               <span className="bg-white px-3 py-1.5 rounded-xl font-bold text-gray-900 shadow-sm">
@@ -620,7 +620,7 @@ export default function AdminPricing({ initialTab = 'lenses' }: { initialTab?: '
                 <span>Add Question</span>
               </button>
               <div className="text-xs font-bold text-gray-600 bg-gray-100 px-3 py-1.5 rounded-xl flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>Category Questions:</span>
                 <span className="text-primary font-black">{questions.length}</span>
               </div>
@@ -747,7 +747,7 @@ export default function AdminPricing({ initialTab = 'lenses' }: { initialTab?: '
                                 />
                                 <button
                                   onClick={handleAdjustmentSave}
-                                  className="p-1 rounded-lg bg-orange-600 text-white"
+                                  className="p-1 rounded-lg bg-emerald-600 text-white"
                                 >
                                   <Save size={12} />
                                 </button>
@@ -858,7 +858,7 @@ export default function AdminPricing({ initialTab = 'lenses' }: { initialTab?: '
                     type="number"
                     value={editingLens.price}
                     onChange={e => setEditingLens({ ...editingLens, price: Number(e.target.value) })}
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-bold text-orange-700 focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-bold text-emerald-700 focus:outline-none focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
                 <p className="text-[11px] text-gray-500 mt-1">
@@ -947,7 +947,7 @@ export default function AdminPricing({ initialTab = 'lenses' }: { initialTab?: '
                     type="number"
                     value={newLens.price}
                     onChange={e => setNewLens({ ...newLens, price: Number(e.target.value) })}
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-bold text-orange-700 focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-bold text-emerald-700 focus:outline-none focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
               </div>

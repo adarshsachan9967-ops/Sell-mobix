@@ -30,15 +30,15 @@ import {
 } from '@/lib/refurbishedCatalog';
 
 const conditionColors: Record<ProductCondition, string> = {
-  Superb: 'bg-orange-50 text-orange-700 border border-orange-200',
+  Superb: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
   Good: 'bg-blue-50 text-blue-700 border border-blue-200',
   Fair: 'bg-amber-50 text-amber-700 border border-amber-200',
 };
 
 const statusColors = {
-  available: 'bg-orange-50 text-orange-700',
+  available: 'bg-emerald-50 text-emerald-700',
   sold: 'bg-gray-100 text-gray-500',
-  reserved: 'bg-orange-50 text-orange-700',
+  reserved: 'bg-emerald-50 text-emerald-700',
 };
 
 export default function AdminRefurbished() {
@@ -340,7 +340,7 @@ export default function AdminRefurbished() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-extrabold mb-1">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold mb-1">
             <Sparkles size={13} />
             LIVE CATALOG STORE SYNC
           </div>
@@ -373,7 +373,7 @@ export default function AdminRefurbished() {
           <button
             type="button"
             onClick={openAddModal}
-            className="flex items-center gap-2 bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-md transition-colors"
+            className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-md transition-colors"
           >
             <Plus size={16} />
             <span>Add Device</span>
@@ -385,7 +385,7 @@ export default function AdminRefurbished() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { label: 'Total Listings', value: devices.length, color: 'text-blue-600', bg: 'bg-blue-50' },
-          { label: 'Total Stock Available', value: totalStock + ' units', color: 'text-orange-600', bg: 'bg-orange-50' },
+          { label: 'Total Stock Available', value: totalStock + ' units', color: 'text-emerald-600', bg: 'bg-emerald-50' },
           { label: 'Avg Buyer Discount', value: avgDiscount + '%', color: 'text-purple-600', bg: 'bg-purple-50' },
           {
             label: 'Active Listings',
@@ -409,7 +409,7 @@ export default function AdminRefurbished() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search model, brand or specs..."
-            className="w-full pl-9 pr-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+            className="w-full pl-9 pr-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
           />
         </div>
 
@@ -417,7 +417,7 @@ export default function AdminRefurbished() {
           <select
             value={filterCategory}
             onChange={(e) => setFilterCategory(e.target.value)}
-            className="appearance-none pl-3 pr-8 py-2 text-xs font-bold border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/20 bg-white"
+            className="appearance-none pl-3 pr-8 py-2 text-xs font-bold border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 bg-white"
           >
             <option value="all">All Categories</option>
             <option value="Smartphones">Smartphones</option>
@@ -433,7 +433,7 @@ export default function AdminRefurbished() {
           <select
             value={filterModel}
             onChange={(e) => setFilterModel(e.target.value)}
-            className="appearance-none pl-3 pr-8 py-2 text-xs font-bold border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/20 bg-white max-w-[200px] truncate"
+            className="appearance-none pl-3 pr-8 py-2 text-xs font-bold border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 bg-white max-w-[200px] truncate"
           >
             <option value="all">All Models Family</option>
             {uniqueModels.map((m) => (
@@ -449,7 +449,7 @@ export default function AdminRefurbished() {
           <select
             value={filterCondition}
             onChange={(e) => setFilterCondition(e.target.value)}
-            className="appearance-none pl-3 pr-8 py-2 text-xs font-bold border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/20 bg-white"
+            className="appearance-none pl-3 pr-8 py-2 text-xs font-bold border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 bg-white"
           >
             <option value="all">All Conditions</option>
             <option value="Superb">Superb</option>
@@ -473,7 +473,7 @@ export default function AdminRefurbished() {
                 <span className={`absolute top-3 left-3 text-[10px] font-extrabold px-2.5 py-1 rounded-md ${conditionColors[device.condition]}`}>
                   {device.condition}
                 </span>
-                <span className="absolute top-3 right-3 text-xs font-black px-2 py-0.5 rounded-lg bg-orange-50 text-orange-700">
+                <span className="absolute top-3 right-3 text-xs font-black px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700">
                   {device.discount}% OFF
                 </span>
               </div>
@@ -521,7 +521,7 @@ export default function AdminRefurbished() {
                 <button
                   type="button"
                   onClick={() => openAddVariantModal(device)}
-                  className="px-2 py-1 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-700 text-[11px] font-extrabold transition-colors flex items-center gap-1 cursor-pointer"
+                  className="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-extrabold transition-colors flex items-center gap-1 cursor-pointer"
                   title="Add another condition variant for this model"
                 >
                   <Plus size={12} />
@@ -574,7 +574,7 @@ export default function AdminRefurbished() {
                 <div className="flex items-center justify-between mb-1">
                   <label className="text-xs font-bold text-gray-700">Model Family & Name</label>
                   {uniqueModels.length > 0 && (
-                    <span className="text-[10px] text-orange-600 font-bold">Quick pick existing to link variants</span>
+                    <span className="text-[10px] text-emerald-600 font-bold">Quick pick existing to link variants</span>
                   )}
                 </div>
 
@@ -594,7 +594,7 @@ export default function AdminRefurbished() {
                           if (match.specs) setFormSpecs(match.specs);
                         }
                       }}
-                      className="w-full border border-orange-200 bg-orange-50/40 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500/20 mb-1.5"
+                      className="w-full border border-emerald-200 bg-emerald-50/40 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500/20 mb-1.5"
                     >
                       <option value="">-- Or Select Existing Model to Add Variant --</option>
                       {uniqueModels.map((m) => (
@@ -616,7 +616,7 @@ export default function AdminRefurbished() {
                     }
                   }}
                   placeholder="e.g. iPhone 15 Pro, Sony Alpha A7 IV, MacBook Air M2"
-                  className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                 />
               </div>
 
@@ -628,7 +628,7 @@ export default function AdminRefurbished() {
                     value={formBrand}
                     onChange={(e) => setFormBrand(e.target.value)}
                     placeholder="Apple, Samsung, Sony..."
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   />
                 </div>
                 <div>
@@ -636,7 +636,7 @@ export default function AdminRefurbished() {
                   <select
                     value={formCategory}
                     onChange={(e) => setFormCategory(e.target.value as ProductCategory)}
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 bg-white"
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 bg-white"
                   >
                     <option value="Smartphones">Smartphones</option>
                     <option value="Cameras">Cameras & Optics</option>
@@ -659,7 +659,7 @@ export default function AdminRefurbished() {
                       if (cond === 'Good') setFormConditionNote('Flawless display, minor back scuffs');
                       if (cond === 'Fair') setFormConditionNote('Visible signs of use, 100% functional');
                     }}
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 bg-white"
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 bg-white"
                   >
                     <option value="Superb">Superb (Pristine / Like New)</option>
                     <option value="Good">Good (Lightly Used)</option>
@@ -672,7 +672,7 @@ export default function AdminRefurbished() {
                     value={formConditionNote}
                     onChange={(e) => setFormConditionNote(e.target.value)}
                     placeholder="Like new, minimal marks"
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   />
                 </div>
               </div>
@@ -684,7 +684,7 @@ export default function AdminRefurbished() {
                     value={formStorage}
                     onChange={(e) => setFormStorage(e.target.value)}
                     placeholder="128GB, Body Only, 256GB SSD"
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   />
                 </div>
                 <div>
@@ -693,7 +693,7 @@ export default function AdminRefurbished() {
                     value={formColor}
                     onChange={(e) => setFormColor(e.target.value)}
                     placeholder="Natural Titanium, Black"
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   />
                 </div>
               </div>
@@ -706,7 +706,7 @@ export default function AdminRefurbished() {
                     type="number"
                     value={formSellingPrice}
                     onChange={(e) => setFormSellingPrice(e.target.value)}
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   />
                 </div>
                 <div>
@@ -716,7 +716,7 @@ export default function AdminRefurbished() {
                     type="number"
                     value={formOriginalPrice}
                     onChange={(e) => setFormOriginalPrice(e.target.value)}
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   />
                 </div>
               </div>
@@ -728,7 +728,7 @@ export default function AdminRefurbished() {
                     value={formBattery}
                     onChange={(e) => setFormBattery(e.target.value)}
                     placeholder="98 or Shutter: 3,420"
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   />
                 </div>
                 <div>
@@ -737,7 +737,7 @@ export default function AdminRefurbished() {
                     value={formWarranty}
                     onChange={(e) => setFormWarranty(e.target.value)}
                     placeholder="12 months"
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   />
                 </div>
                 <div>
@@ -746,7 +746,7 @@ export default function AdminRefurbished() {
                     type="number"
                     value={formStock}
                     onChange={(e) => setFormStock(e.target.value)}
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   />
                 </div>
               </div>
@@ -758,7 +758,7 @@ export default function AdminRefurbished() {
                   value={formImage}
                   onChange={(e) => setFormImage(e.target.value)}
                   placeholder="/assets/images/refurbished/... or https://..."
-                  className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                 />
               </div>
 
@@ -783,7 +783,7 @@ export default function AdminRefurbished() {
                       key={preset.label}
                       type="button"
                       onClick={() => setFormImage(preset.url)}
-                      className="px-2 py-1 rounded-lg bg-gray-100 hover:bg-orange-50 hover:text-orange-700 border border-gray-200 transition-colors"
+                      className="px-2 py-1 rounded-lg bg-gray-100 hover:bg-emerald-50 hover:text-emerald-700 border border-gray-200 transition-colors"
                     >
                       {preset.label}
                     </button>
@@ -798,7 +798,7 @@ export default function AdminRefurbished() {
                   value={formSpecs}
                   onChange={(e) => setFormSpecs(e.target.value)}
                   placeholder="Key specs, processor, display, camera details..."
-                  className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                 />
               </div>
 
@@ -815,7 +815,7 @@ export default function AdminRefurbished() {
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 bg-orange-600 hover:bg-orange-700 text-white py-2.5 rounded-xl text-sm font-bold transition-colors shadow-md"
+                  className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl text-sm font-bold transition-colors shadow-md"
                 >
                   {editProduct ? 'Save Changes' : 'Add to Inventory'}
                 </button>

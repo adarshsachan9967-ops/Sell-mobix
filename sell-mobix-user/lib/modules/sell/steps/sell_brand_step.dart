@@ -60,7 +60,7 @@ class _SellBrandStepState extends State<SellBrandStep> {
               borderRadius: BorderRadius.circular(18),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFFEA580C).withValues(alpha: 0.15),
+                  color: const Color(0xFF16A34A).withValues(alpha: 0.15),
                   blurRadius: 14,
                   offset: const Offset(0, 4),
                 ),
@@ -80,9 +80,9 @@ class _SellBrandStepState extends State<SellBrandStep> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFEA580C).withValues(alpha: 0.2),
+                          color: const Color(0xFF16A34A).withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(6),
-                          border: Border.all(color: const Color(0xFFEA580C).withValues(alpha: 0.4), width: 0.8),
+                          border: Border.all(color: const Color(0xFF16A34A).withValues(alpha: 0.4), width: 0.8),
                         ),
                         child: const Row(
                           mainAxisSize: MainAxisSize.min,
@@ -193,7 +193,7 @@ class _SellBrandStepState extends State<SellBrandStep> {
               if (_searchQuery.isNotEmpty)
                 Text(
                   'Filtered by "$_searchQuery"',
-                  style: const TextStyle(fontSize: 11, color: Color(0xFFEA580C), fontWeight: FontWeight.w600),
+                  style: const TextStyle(fontSize: 11, color: Color(0xFF16A34A), fontWeight: FontWeight.w600),
                 ),
             ],
           ),
@@ -205,7 +205,7 @@ class _SellBrandStepState extends State<SellBrandStep> {
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 40),
               child: Center(
-                child: CircularProgressIndicator(color: Color(0xFFEA580C)),
+                child: CircularProgressIndicator(color: Color(0xFF16A34A)),
               ),
             )
           else if (filteredBrands.isEmpty)
@@ -296,7 +296,7 @@ class _SellBrandStepState extends State<SellBrandStep> {
                                       style: const TextStyle(
                                         fontSize: 20,
                                         fontWeight: FontWeight.w900,
-                                        color: Color(0xFFEA580C),
+                                        color: Color(0xFF16A34A),
                                       ),
                                     ),
                                   ),

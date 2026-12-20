@@ -62,7 +62,7 @@ export default function PartnerPrivacyPolicyPage() {
                 <span>Last Updated: {lastUpdated}</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-orange-400" />
+                <CheckCircle2 size={14} className="text-emerald-400" />
                 <span>Applicable to Sell Mobix Partner App &amp; Web Portal</span>
               </div>
               <div className="flex items-center gap-2">
@@ -88,7 +88,7 @@ export default function PartnerPrivacyPolicyPage() {
                   <ul className="space-y-2 text-xs text-slate-300 font-medium">
                     <li><a href="#partner-scope" className="hover:text-purple-400 transition-colors block py-1">1. Scope &amp; Eligibility</a></li>
                     <li><a href="#partner-data" className="hover:text-purple-400 transition-colors block py-1">2. Information Collected from Partners</a></li>
-                    <li><a href="#customer-confidentiality" className="hover:text-purple-400 transition-colors block py-1 text-orange-400 font-semibold">3. Customer Data Confidentiality Mandate</a></li>
+                    <li><a href="#customer-confidentiality" className="hover:text-purple-400 transition-colors block py-1 text-emerald-400 font-semibold">3. Customer Data Confidentiality Mandate</a></li>
                     <li><a href="#commission-banking" className="hover:text-purple-400 transition-colors block py-1">4. Payouts &amp; Financial Security</a></li>
                     <li><a href="#device-sourcing" className="hover:text-purple-400 transition-colors block py-1">5. Anti-Theft Verification &amp; KYC</a></li>
                     <li><a href="#partner-rights" className="hover:text-purple-400 transition-colors block py-1">6. Partner Rights (DPDP Act 2023)</a></li>
@@ -149,8 +149,8 @@ export default function PartnerPrivacyPolicyPage() {
                 </div>
               </section>
 
-              <section id="customer-confidentiality" className="p-6 rounded-2xl bg-gradient-to-br from-orange-950/30 via-slate-900 to-slate-900 border border-orange-500/30 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs font-bold border border-orange-500/40">
+              <section id="customer-confidentiality" className="p-6 rounded-2xl bg-gradient-to-br from-emerald-950/30 via-slate-900 to-slate-900 border border-emerald-500/30 space-y-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/40">
                   <ShieldCheck size={14} />
                   MANDATORY B2B CONFIDENTIALITY OBLIGATION
                 </div>
@@ -158,7 +158,7 @@ export default function PartnerPrivacyPolicyPage() {
                 <p>
                   Partners interact directly with retail customers trading pre-owned gadgets. Under the <strong>Digital Personal Data Protection Act, 2023</strong> and Sell Mobix policy:
                 </p>
-                <div className="p-4 rounded-xl bg-slate-950/60 border border-orange-500/20 space-y-2 text-xs">
+                <div className="p-4 rounded-xl bg-slate-950/60 border border-emerald-500/20 space-y-2 text-xs">
                   <ul className="list-disc list-inside space-y-1.5 text-slate-300">
                     <li><strong>Zero Local Data Storage:</strong> Partners must NEVER copy, download, backup, or inspect customer files, personal photos, video galleries, contacts, or chat databases from traded gadgets.</li>
                     <li><strong>Enforced Factory Reset:</strong> Any device accepted at a Partner hub must have cloud activation locks (Apple iCloud, Google FRP, Knox) removed and undergo certified reset before dispatch.</li>

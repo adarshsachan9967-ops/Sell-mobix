@@ -37,7 +37,7 @@ export default function UserHomeView({ onNavigateTab }: UserHomeViewProps) {
       subtitle: 'Get up to ₹85,000 for your old phone, laptop or camera',
       tag: '🔥 Diwali Super Bonus +₹2,500',
       actionTab: 'sell',
-      gradient: 'from-orange-600 via-teal-700 to-slate-900',
+      gradient: 'from-emerald-600 via-teal-700 to-slate-900',
       btnText: 'Calculate Value'
     },
     {
@@ -106,12 +106,12 @@ export default function UserHomeView({ onNavigateTab }: UserHomeViewProps) {
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5 text-xs text-slate-300">
-            <MapPin className="w-3.5 h-3.5 text-orange-400" />
+            <MapPin className="w-3.5 h-3.5 text-emerald-400" />
             <span className="text-slate-400">Doorstep Service in:</span>
             <select 
               value={selectedCity}
               onChange={(e) => setSelectedCity(e.target.value)}
-              className="bg-transparent text-orange-400 font-bold border-none outline-none cursor-pointer text-xs"
+              className="bg-transparent text-emerald-400 font-bold border-none outline-none cursor-pointer text-xs"
             >
               <option value="New Delhi" className="bg-slate-900 text-slate-100">Delhi NCR</option>
               <option value="Mumbai" className="bg-slate-900 text-slate-100">Mumbai</option>
@@ -120,8 +120,8 @@ export default function UserHomeView({ onNavigateTab }: UserHomeViewProps) {
               <option value="Pune" className="bg-slate-900 text-slate-100">Pune</option>
             </select>
           </div>
-          <span className="flex items-center gap-1 text-[11px] text-orange-400 font-bold bg-orange-500/10 px-2 py-0.5 rounded-full border border-orange-500/20">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-ping" />
+          <span className="flex items-center gap-1 text-[11px] text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
             Live Pickup Available
           </span>
         </div>
@@ -134,7 +134,7 @@ export default function UserHomeView({ onNavigateTab }: UserHomeViewProps) {
             placeholder="Search iPhone, MacBook, Sony A7, Canon..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-slate-800/90 border border-slate-700/80 rounded-2xl pl-10 pr-4 py-2.5 text-xs text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-orange-500 transition-all shadow-inner"
+            className="w-full bg-slate-800/90 border border-slate-700/80 rounded-2xl pl-10 pr-4 py-2.5 text-xs text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 transition-all shadow-inner"
           />
         </div>
       </div>
@@ -179,13 +179,13 @@ export default function UserHomeView({ onNavigateTab }: UserHomeViewProps) {
       <div className="grid grid-cols-3 gap-2">
         <button
           onClick={() => onNavigateTab('sell')}
-          className="bg-gradient-to-b from-orange-500/20 to-orange-950/40 border border-orange-500/40 rounded-2xl p-3 flex flex-col items-center justify-center text-center space-y-1.5 hover:border-orange-400 active:scale-95 transition-all group shadow-lg"
+          className="bg-gradient-to-b from-emerald-500/20 to-emerald-950/40 border border-emerald-500/40 rounded-2xl p-3 flex flex-col items-center justify-center text-center space-y-1.5 hover:border-emerald-400 active:scale-95 transition-all group shadow-lg"
         >
-          <div className="w-10 h-10 rounded-xl bg-orange-500 text-white flex items-center justify-center shadow-md shadow-orange-500/30 group-hover:scale-110 transition-transform">
+          <div className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shadow-md shadow-emerald-500/30 group-hover:scale-110 transition-transform">
             <Zap className="w-5 h-5" />
           </div>
           <span className="text-xs font-black text-white">Sell Device</span>
-          <span className="text-[9px] text-orange-400 font-medium">Instant Cash</span>
+          <span className="text-[9px] text-emerald-400 font-medium">Instant Cash</span>
         </button>
 
         <button
@@ -215,7 +215,7 @@ export default function UserHomeView({ onNavigateTab }: UserHomeViewProps) {
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
           <h2 className="text-xs font-black text-white tracking-wider uppercase flex items-center gap-1.5">
-            <Cpu className="w-3.5 h-3.5 text-orange-400" />
+            <Cpu className="w-3.5 h-3.5 text-emerald-400" />
             Device Categories
           </h2>
           <span className="text-[11px] text-slate-400">{filteredCategories.length} Categories</span>
@@ -243,14 +243,14 @@ export default function UserHomeView({ onNavigateTab }: UserHomeViewProps) {
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <TrendingUp className="w-3.5 h-3.5 text-orange-400" />
+            <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
             <h2 className="text-xs font-black text-white tracking-wider uppercase">
               Top Deals of the Day
             </h2>
           </div>
           <button 
             onClick={() => onNavigateTab('buy')}
-            className="text-[11px] font-bold text-orange-400 flex items-center hover:underline"
+            className="text-[11px] font-bold text-emerald-400 flex items-center hover:underline"
           >
             View All
             <ChevronRight className="w-3 h-3" />
@@ -266,7 +266,7 @@ export default function UserHomeView({ onNavigateTab }: UserHomeViewProps) {
               <div className="flex items-center gap-3">
                 <div className="w-14 h-14 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center p-1 relative overflow-hidden flex-shrink-0">
                   <span className="text-2xl">📱</span>
-                  <span className="absolute top-0 right-0 bg-orange-500 text-white text-[8px] font-black px-1 rounded-bl">
+                  <span className="absolute top-0 right-0 bg-emerald-500 text-white text-[8px] font-black px-1 rounded-bl">
                     {deal.discount}
                   </span>
                 </div>
@@ -277,7 +277,7 @@ export default function UserHomeView({ onNavigateTab }: UserHomeViewProps) {
                   <div className="flex items-center gap-2 mt-0.5 text-[10px] text-slate-400">
                     <span>{deal.category}</span>
                     <span>•</span>
-                    <span className="text-orange-400 font-semibold">{deal.condition}</span>
+                    <span className="text-emerald-400 font-semibold">{deal.condition}</span>
                   </div>
                   <div className="flex items-baseline gap-2 mt-1">
                     <span className="text-sm font-black text-white">{deal.price}</span>
@@ -288,7 +288,7 @@ export default function UserHomeView({ onNavigateTab }: UserHomeViewProps) {
 
               <button
                 onClick={() => onNavigateTab('buy')}
-                className="px-3 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-[11px] font-bold shadow-md shadow-orange-500/20 active:scale-95 transition-all flex-shrink-0"
+                className="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-[11px] font-bold shadow-md shadow-emerald-500/20 active:scale-95 transition-all flex-shrink-0"
               >
                 Buy Now
               </button>
@@ -300,13 +300,13 @@ export default function UserHomeView({ onNavigateTab }: UserHomeViewProps) {
       {/* Sell Mobix 4 Pillars of Protection */}
       <div className="bg-slate-800/50 border border-slate-700/60 rounded-2xl p-3.5 space-y-3">
         <h3 className="text-xs font-black text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-          <ShieldCheck className="w-4 h-4 text-orange-400" />
+          <ShieldCheck className="w-4 h-4 text-emerald-400" />
           Sell Mobix Trust & Security Guarantee
         </h3>
 
         <div className="grid grid-cols-2 gap-2 text-[10px]">
           <div className="flex items-start gap-1.5 bg-slate-900/60 p-2 rounded-xl border border-slate-800">
-            <CheckCircle2 className="w-3.5 h-3.5 text-orange-400 flex-shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0 mt-0.5" />
             <div>
               <span className="font-bold text-slate-200 block">DoD Data Wipe</span>
               <span className="text-slate-400">100% certified data erasure</span>

@@ -108,7 +108,7 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
       { id: 'categories', icon: Tag, label: 'Categories' },
       { id: 'brands', icon: Globe, label: 'Brands' },
       { id: 'models', icon: Package, label: 'Models' },
-      { id: 'lenses', icon: Aperture, label: 'Camera Lenses', badge: 'Live', badgeColor: 'bg-orange-600' },
+      { id: 'lenses', icon: Aperture, label: 'Camera Lenses', badge: 'Live', badgeColor: 'bg-emerald-600' },
       { id: 'refurbished', icon: RefreshCw, label: 'Refurbished Devices' },
       { id: 'rental_cameras', icon: Camera, label: 'Rental Cameras (Fleet)', badge: 'Pro', badgeColor: 'bg-rose-600' },
       { id: 'repair_issues', icon: Wrench, label: 'Repair Issues' },
@@ -123,7 +123,7 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
       { id: 'delivery', icon: Truck, label: 'Delivery Agents' },
     ]},
     { group: 'Finance', items: [
-      { id: 'payouts', icon: CreditCard, label: 'Wallet & Payouts', badge: '₹2.4L', badgeColor: 'bg-orange-500' },
+      { id: 'payouts', icon: CreditCard, label: 'Wallet & Payouts', badge: '₹2.4L', badgeColor: 'bg-emerald-500' },
       { id: 'coupons', icon: Percent, label: 'Coupons & Offers' },
     ]},
     { group: 'Support', items: [

@@ -188,7 +188,7 @@ class _BuyProductDetailViewState extends State<BuyProductDetailView> {
                           child: Text(
                             _activeCondition,
                             style: const TextStyle(
-                              color: Color(0xFFEA580C),
+                              color: Color(0xFF16A34A),
                               fontWeight: FontWeight.w900,
                               fontSize: 11,
                             ),
@@ -202,7 +202,7 @@ class _BuyProductDetailViewState extends State<BuyProductDetailView> {
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEA580C),
+                            color: const Color(0xFF16A34A),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(
@@ -235,7 +235,7 @@ class _BuyProductDetailViewState extends State<BuyProductDetailView> {
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(
-                                color: isSel ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
+                                color: isSel ? const Color(0xFF16A34A) : const Color(0xFFE2E8F0),
                                 width: isSel ? 2 : 1,
                               ),
                             ),
@@ -277,7 +277,7 @@ class _BuyProductDetailViewState extends State<BuyProductDetailView> {
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFFEA580C),
+                            color: Color(0xFF16A34A),
                           ),
                         ),
                       ),
@@ -334,7 +334,7 @@ class _BuyProductDetailViewState extends State<BuyProductDetailView> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2.5),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFEDD5),
+                          color: const Color(0xFFDCFCE7),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
@@ -342,7 +342,7 @@ class _BuyProductDetailViewState extends State<BuyProductDetailView> {
                           style: const TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w900,
-                            color: Color(0xFFEA580C),
+                            color: Color(0xFF16A34A),
                           ),
                         ),
                       ),
@@ -368,7 +368,7 @@ class _BuyProductDetailViewState extends State<BuyProductDetailView> {
                             Container(
                               padding: const EdgeInsets.all(5),
                               decoration: const BoxDecoration(
-                                color: Color(0xFFEA580C),
+                                color: Color(0xFF16A34A),
                                 shape: BoxShape.circle,
                               ),
                               child: const Text('1', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w900)),
@@ -515,15 +515,15 @@ class _BuyProductDetailViewState extends State<BuyProductDetailView> {
                         margin: const EdgeInsets.only(bottom: 10),
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: isSel ? const Color(0xFFFFF7ED) : Colors.white,
+                          color: isSel ? const Color(0xFFF0FDF4) : Colors.white,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: isSel ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
+                            color: isSel ? const Color(0xFF16A34A) : const Color(0xFFE2E8F0),
                             width: isSel ? 2.0 : 1.0,
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: isSel ? const Color(0xFFEA580C).withValues(alpha: 0.08) : Colors.black.withValues(alpha: 0.02),
+                              color: isSel ? const Color(0xFF16A34A).withValues(alpha: 0.08) : Colors.black.withValues(alpha: 0.02),
                               blurRadius: 8,
                               offset: const Offset(0, 2),
                             ),
@@ -563,7 +563,7 @@ class _BuyProductDetailViewState extends State<BuyProductDetailView> {
                                         Container(
                                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                           decoration: BoxDecoration(
-                                            color: const Color(0xFFEA580C),
+                                            color: const Color(0xFF16A34A),
                                             borderRadius: BorderRadius.circular(6),
                                           ),
                                           child: const Text(
@@ -577,7 +577,7 @@ class _BuyProductDetailViewState extends State<BuyProductDetailView> {
                                   const SizedBox(height: 3),
                                   Row(
                                     children: [
-                                      Text('⚡ $uBatt', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFFEA580C))),
+                                      Text('⚡ $uBatt', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF16A34A))),
                                       const SizedBox(width: 8),
                                       Flexible(
                                         child: Text(
@@ -617,7 +617,7 @@ class _BuyProductDetailViewState extends State<BuyProductDetailView> {
                                     const SizedBox(width: 4),
                                     Text(
                                       '$uDiscount% OFF',
-                                      style: const TextStyle(fontSize: 9.5, color: Color(0xFFEA580C), fontWeight: FontWeight.w800),
+                                      style: const TextStyle(fontSize: 9.5, color: Color(0xFF16A34A), fontWeight: FontWeight.w800),
                                     ),
                                   ],
                                 ),
@@ -648,7 +648,7 @@ class _BuyProductDetailViewState extends State<BuyProductDetailView> {
                   Expanded(
                     child: _buildStatTile(
                       icon: Icons.battery_charging_full_rounded,
-                      iconColor: const Color(0xFFEA580C),
+                      iconColor: const Color(0xFF16A34A),
                       bgColor: const Color(0xFFECFDF5),
                       label: 'Battery Health',
                       value: '$battery%',
@@ -706,7 +706,7 @@ class _BuyProductDetailViewState extends State<BuyProductDetailView> {
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.assignment_turned_in_rounded, color: Color(0xFFEA580C), size: 18),
+                      const Icon(Icons.assignment_turned_in_rounded, color: Color(0xFF16A34A), size: 18),
                       const SizedBox(width: 8),
                       const Text(
                         'CERTIFIED 45-POINT INSPECTION REPORT',
@@ -765,7 +765,7 @@ class _BuyProductDetailViewState extends State<BuyProductDetailView> {
             height: 52,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFEA580C),
+                backgroundColor: const Color(0xFF16A34A),
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 elevation: 0,
@@ -808,16 +808,16 @@ class _BuyProductDetailViewState extends State<BuyProductDetailView> {
           duration: const Duration(milliseconds: 150),
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: isSelected ? const Color(0xFFFFF7ED) : Colors.white,
+            color: isSelected ? const Color(0xFFF0FDF4) : Colors.white,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
+              color: isSelected ? const Color(0xFF16A34A) : const Color(0xFFE2E8F0),
               width: isSelected ? 2 : 1,
             ),
             boxShadow: isSelected
                 ? [
                     BoxShadow(
-                      color: const Color(0xFFEA580C).withValues(alpha: 0.12),
+                      color: const Color(0xFF16A34A).withValues(alpha: 0.12),
                       blurRadius: 8,
                       offset: const Offset(0, 2),
                     ),
@@ -835,7 +835,7 @@ class _BuyProductDetailViewState extends State<BuyProductDetailView> {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w900,
-                      color: isSelected ? const Color(0xFFEA580C) : const Color(0xFF0F172A),
+                      color: isSelected ? const Color(0xFF16A34A) : const Color(0xFF0F172A),
                     ),
                   ),
                   Text(
@@ -859,7 +859,7 @@ class _BuyProductDetailViewState extends State<BuyProductDetailView> {
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w900,
-                  color: isSelected ? const Color(0xFFEA580C) : const Color(0xFF0F172A),
+                  color: isSelected ? const Color(0xFF16A34A) : const Color(0xFF0F172A),
                 ),
               ),
             ],
@@ -930,7 +930,7 @@ class _BuyProductDetailViewState extends State<BuyProductDetailView> {
           width: halfWidth,
           child: Row(
             children: [
-              const Icon(Icons.check_rounded, color: Color(0xFFEA580C), size: 16),
+              const Icon(Icons.check_rounded, color: Color(0xFF16A34A), size: 16),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
@@ -940,7 +940,7 @@ class _BuyProductDetailViewState extends State<BuyProductDetailView> {
               ),
               Text(
                 c['status']!,
-                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w900, color: Color(0xFFEA580C)),
+                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w900, color: Color(0xFF16A34A)),
               ),
             ],
           ),

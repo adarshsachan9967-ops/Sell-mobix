@@ -260,11 +260,11 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
             </div>
             <div className="flex justify-between items-center text-sm py-2 border-b border-border/50">
               <span className="text-muted-foreground font-medium">Guaranteed Quoted Value</span>
-              <span className="font-black text-lg text-orange-600">₹{price.toLocaleString('en-IN')}</span>
+              <span className="font-black text-lg text-emerald-600">₹{price.toLocaleString('en-IN')}</span>
             </div>
             <div className="flex justify-between items-center text-sm py-2 border-b border-border/50">
               <span className="text-muted-foreground font-medium">Device Evaluation</span>
-              <span className="font-bold text-orange-600 flex items-center gap-1.5">
+              <span className="font-bold text-emerald-600 flex items-center gap-1.5">
                 <ShieldCheck size={15} /> Instant Guaranteed Quote
               </span>
             </div>
@@ -285,7 +285,7 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
             <button
               type="button"
               onClick={() => setShowReceiptModal(true)}
-              className="py-3 px-4 bg-[#0B2545] text-white rounded-xl font-bold text-sm text-center shadow-md hover:bg-[#c2410c] transition-all flex items-center justify-center gap-2"
+              className="py-3 px-4 bg-[#0B2545] text-white rounded-xl font-bold text-sm text-center shadow-md hover:bg-[#15803d] transition-all flex items-center justify-center gap-2"
             >
               <FileText size={16} />
               <span>Purchase Receipt</span>
@@ -387,7 +387,7 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
               <label className="block text-sm font-semibold text-foreground mb-2">Payment Method</label>
               <div className="p-3.5 rounded-xl border-2 border-primary bg-primary-50/60 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-orange-600 text-white flex items-center justify-center font-black text-xs shadow-sm">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-black text-xs shadow-sm">
                     COD
                   </div>
                   <div>
@@ -395,7 +395,7 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
                     <p className="text-[11px] text-slate-500">Receive cash or spot IMPS/UPI at doorstep right upon verification</p>
                   </div>
                 </div>
-                <span className="text-[11px] font-bold text-orange-800 bg-orange-200/80 px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-bold text-emerald-800 bg-emerald-200/80 px-2 py-0.5 rounded-full">
                   Guaranteed
                 </span>
               </div>
@@ -468,14 +468,14 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
       </div>
 
       {/* Sell Mobix Best Price & Safe Handover Assurance */}
-      <div className="bg-gradient-to-r from-orange-500/10 via-primary/5 to-orange-500/10 rounded-2xl border border-orange-500/20 p-5 fade-in">
-        <div className="flex items-center justify-between pb-3 border-b border-orange-500/20 mb-3">
+      <div className="bg-gradient-to-r from-emerald-500/10 via-primary/5 to-emerald-500/10 rounded-2xl border border-emerald-500/20 p-5 fade-in">
+        <div className="flex items-center justify-between pb-3 border-b border-emerald-500/20 mb-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center font-bold shadow-sm">
+            <div className="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold shadow-sm">
               <ShieldCheck size={20} />
             </div>
             <div>
-              <span className="text-[11px] font-black uppercase tracking-wider text-orange-700">
+              <span className="text-[11px] font-black uppercase tracking-wider text-emerald-700">
                 Guaranteed Assessment
               </span>
               <h4 className="font-extrabold text-foreground text-sm">
@@ -483,25 +483,25 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
               </h4>
             </div>
           </div>
-          <span className="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold flex items-center gap-1 shadow-sm">
+          <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center gap-1 shadow-sm">
             ✓ 100% Guaranteed
           </span>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-          <div className="p-2.5 rounded-xl bg-white/70 border border-orange-200/50">
+          <div className="p-2.5 rounded-xl bg-white/70 border border-emerald-200/50">
             <span className="text-muted-foreground block text-[11px]">Free Pickup</span>
             <span className="font-bold text-foreground">Zero Doorstep Charges</span>
           </div>
-          <div className="p-2.5 rounded-xl bg-white/70 border border-orange-200/50">
+          <div className="p-2.5 rounded-xl bg-white/70 border border-emerald-200/50">
             <span className="text-muted-foreground block text-[11px]">Payment Mode</span>
-            <span className="font-bold text-orange-600">Instant UPI / Bank</span>
+            <span className="font-bold text-emerald-600">Instant UPI / Bank</span>
           </div>
-          <div className="p-2.5 rounded-xl bg-white/70 border border-orange-200/50">
+          <div className="p-2.5 rounded-xl bg-white/70 border border-emerald-200/50">
             <span className="text-muted-foreground block text-[11px]">Deductions</span>
-            <span className="font-bold text-orange-600">Zero Hidden Cuts</span>
+            <span className="font-bold text-emerald-600">Zero Hidden Cuts</span>
           </div>
-          <div className="p-2.5 rounded-xl bg-white/70 border border-orange-200/50">
+          <div className="p-2.5 rounded-xl bg-white/70 border border-emerald-200/50">
             <span className="text-muted-foreground block text-[11px]">Data Security</span>
             <span className="font-bold text-foreground">100% Certified Data Wipe</span>
           </div>

@@ -237,7 +237,7 @@ export default function UserBuyExchangeView({ onOrderBooked }: UserBuyExchangeVi
                         <span className="text-xs text-slate-500 line-through">
                           ₹{prod.originalPrice.toLocaleString('en-IN')}
                         </span>
-                        <span className="text-[10px] font-bold text-orange-400">
+                        <span className="text-[10px] font-bold text-emerald-400">
                           {prod.discount}
                         </span>
                       </div>
@@ -355,7 +355,7 @@ export default function UserBuyExchangeView({ onOrderBooked }: UserBuyExchangeVi
                   </div>
                   <div className="flex justify-between text-slate-400">
                     <span>Old Device Trade-In:</span>
-                    <span className="text-orange-400 font-bold">- ₹{oldVal.toLocaleString('en-IN')}</span>
+                    <span className="text-emerald-400 font-bold">- ₹{oldVal.toLocaleString('en-IN')}</span>
                   </div>
                   <div className="flex justify-between text-slate-400">
                     <span>Festive Exchange Bonus:</span>

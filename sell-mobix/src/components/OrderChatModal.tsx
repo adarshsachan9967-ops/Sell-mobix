@@ -172,13 +172,13 @@ export default function OrderChatModal({
         <div className="bg-slate-900 text-white p-4 border-b border-slate-800">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-2xl bg-orange-500/20 text-orange-400 border border-orange-500/30 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0">
                 {React.createElement(counterpartIcon, { size: 20 })}
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   <h3 className="text-sm font-black text-white truncate">{counterpartName}</h3>
-                  <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">
+                  <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                     {counterpartBadge}
                   </span>
                 </div>
@@ -197,7 +197,7 @@ export default function OrderChatModal({
                       ? onOpenCall({ name: counterpartName, phone: counterpartPhone, role: counterpartBadge })
                       : window.open(`tel:${counterpartPhone}`)
                   }
-                  className="p-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white transition-all shadow-xs cursor-pointer"
+                  className="p-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-xs cursor-pointer"
                   title={`Call ${counterpartName}`}
                 >
                   <Phone size={15} />
@@ -220,7 +220,7 @@ export default function OrderChatModal({
                 type="button"
                 onClick={() => setActiveTab('user')}
                 className={`py-1.5 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                  activeTab === 'user' ? 'bg-orange-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'
+                  activeTab === 'user' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'
                 }`}
               >
                 <User size={13} />
@@ -230,7 +230,7 @@ export default function OrderChatModal({
                 type="button"
                 onClick={() => setActiveTab('partner')}
                 className={`py-1.5 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                  activeTab === 'partner' ? 'bg-orange-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'
+                  activeTab === 'partner' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'
                 }`}
               >
                 <Store size={13} />
@@ -272,7 +272,7 @@ export default function OrderChatModal({
                   <div
                     className={`max-w-[82%] px-4 py-2.5 rounded-2xl text-xs leading-relaxed shadow-xs ${
                       isMe
-                        ? 'bg-orange-600 text-white rounded-br-xs'
+                        ? 'bg-emerald-600 text-white rounded-br-xs'
                         : 'bg-white text-slate-800 border border-slate-200/90 rounded-bl-xs'
                     }`}
                   >
@@ -292,7 +292,7 @@ export default function OrderChatModal({
               key={i}
               type="button"
               onClick={() => handleSendMessage(reply)}
-              className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 hover:bg-orange-50 text-slate-700 hover:text-orange-700 border border-slate-200/80 shrink-0 transition-colors cursor-pointer"
+              className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200/80 shrink-0 transition-colors cursor-pointer"
             >
               {reply}
             </button>
@@ -312,12 +312,12 @@ export default function OrderChatModal({
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
             placeholder={`Message ${counterpartName}...`}
-            className="flex-1 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+            className="flex-1 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
           />
           <button
             type="submit"
             disabled={!inputText.trim()}
-            className="p-2.5 rounded-2xl bg-orange-600 hover:bg-orange-700 disabled:opacity-40 text-white font-bold transition-all shadow-xs cursor-pointer shrink-0"
+            className="p-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white font-bold transition-all shadow-xs cursor-pointer shrink-0"
           >
             <Send size={15} />
           </button>

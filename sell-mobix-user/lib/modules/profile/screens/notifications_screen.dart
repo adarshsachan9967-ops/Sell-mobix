@@ -88,9 +88,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: _loadNotifications,
-        color: const Color(0xFFEA580C),
+        color: const Color(0xFF16A34A),
         child: _isLoading
-            ? const Center(child: CircularProgressIndicator(color: Color(0xFFEA580C)))
+            ? const Center(child: CircularProgressIndicator(color: Color(0xFF16A34A)))
             : _notifications.isEmpty
                 ? _buildEmptyState()
                 : ListView.separated(
@@ -137,7 +137,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                               ),
                               child: const Icon(
                                 Icons.notifications_active_rounded,
-                                color: Color(0xFFEA580C),
+                                color: Color(0xFF16A34A),
                                 size: 20,
                               ),
                             ),
@@ -238,7 +238,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 child: const Icon(
                   Icons.notifications_none_rounded,
                   size: 36,
-                  color: Color(0xFFEA580C),
+                  color: Color(0xFF16A34A),
                 ),
               ),
               const SizedBox(height: 16),

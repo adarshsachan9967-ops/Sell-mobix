@@ -85,7 +85,7 @@ export default function StepLensSelect({
           </p>
         </div>
         {addedLenses.length > 0 && (
-          <div className="px-3 py-1.5 bg-orange-100 border border-orange-300 text-orange-900 text-xs font-black rounded-lg self-start sm:self-auto flex items-center gap-1.5 shadow-sm">
+          <div className="px-3 py-1.5 bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-black rounded-lg self-start sm:self-auto flex items-center gap-1.5 shadow-sm">
             <span>✓</span>
             <span>+{addedLenses.length} Lens Added (+ ₹ * * * *)</span>
           </div>
@@ -93,13 +93,13 @@ export default function StepLensSelect({
       </div>
 
       {/* Review Guarantee Banner */}
-      <div className="bg-orange-50/90 border border-orange-200 rounded-xl p-3.5 flex items-start gap-2.5 text-xs text-orange-900 shadow-sm">
+      <div className="bg-emerald-50/90 border border-emerald-200 rounded-xl p-3.5 flex items-start gap-2.5 text-xs text-emerald-900 shadow-sm">
         <span className="text-base leading-none mt-0.5">⭐</span>
         <div>
-          <p className="font-extrabold text-orange-950">
+          <p className="font-extrabold text-emerald-950">
             You will get the best price after review from our team.
           </p>
-          <p className="text-[11px] text-orange-800 mt-0.5 leading-relaxed">
+          <p className="text-[11px] text-emerald-800 mt-0.5 leading-relaxed">
             Select your lenses below without any guesswork. Our certified camera specialists will inspect and evaluate each lens to grant you the maximum market valuation.
           </p>
         </div>
@@ -115,8 +115,8 @@ export default function StepLensSelect({
               onClick={() => toggleLens(lens)}
               className={`flex items-start gap-3 p-3.5 rounded-xl border-2 text-left transition-all ${
                 isSelected
-                  ? 'border-orange-600 bg-orange-50/70 shadow-sm ring-1 ring-orange-500/20'
-                  : 'border-slate-200 bg-white hover:border-orange-300'
+                  ? 'border-emerald-600 bg-emerald-50/70 shadow-sm ring-1 ring-emerald-500/20'
+                  : 'border-slate-200 bg-white hover:border-emerald-300'
               }`}
             >
               <span className="text-lg mt-0.5">{lens.icon}</span>
@@ -125,7 +125,7 @@ export default function StepLensSelect({
                   <p className="text-xs font-bold text-slate-900 truncate">{lens.name}</p>
                   <span
                     className={`text-xs font-black ml-2 tracking-widest ${
-                      isSelected ? 'text-orange-700' : 'text-slate-500'
+                      isSelected ? 'text-emerald-700' : 'text-slate-500'
                     }`}
                   >
                     + ₹ * * * *
@@ -133,12 +133,12 @@ export default function StepLensSelect({
                 </div>
                 <div className="flex items-center justify-between mt-0.5">
                   <p className="text-[11px] text-slate-500">{lens.type}</p>
-                  <span className="text-[10px] font-bold text-orange-700">Best price on review</span>
+                  <span className="text-[10px] font-bold text-emerald-700">Best price on review</span>
                 </div>
               </div>
               <div
                 className={`w-4 h-4 rounded-md border flex items-center justify-center flex-shrink-0 mt-0.5 ${
-                  isSelected ? 'bg-orange-600 border-orange-600 text-white' : 'border-slate-300 bg-white'
+                  isSelected ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 bg-white'
                 }`}
               >
                 {isSelected && <span className="text-[10px] font-bold">✓</span>}
@@ -186,12 +186,12 @@ export default function StepLensSelect({
       )}
 
       {addedLenses.length > 0 && (
-        <div className="flex flex-col gap-1 text-xs px-3.5 py-2.5 bg-orange-50 text-orange-900 rounded-xl font-semibold border border-orange-200">
+        <div className="flex flex-col gap-1 text-xs px-3.5 py-2.5 bg-emerald-50 text-emerald-900 rounded-xl font-semibold border border-emerald-200">
           <div className="flex justify-between items-center">
             <span>Camera Base Quote:</span>
             <span className="font-black text-sm">₹{basePrice.toLocaleString('en-IN')}</span>
           </div>
-          <div className="flex justify-between items-center text-[11px] text-orange-800 font-bold">
+          <div className="flex justify-between items-center text-[11px] text-emerald-800 font-bold">
             <span>+ {addedLenses.length} Lens Included:</span>
             <span className="tracking-widest font-black">+ ₹ * * * *</span>
           </div>

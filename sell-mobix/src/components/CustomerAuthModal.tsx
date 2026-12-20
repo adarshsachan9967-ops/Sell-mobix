@@ -128,7 +128,7 @@ export default function CustomerAuthModal({
     <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in">
       <div className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
         {/* Header decoration */}
-        <div className="bg-gradient-to-r from-orange-600 via-teal-600 to-primary p-6 text-white text-center relative">
+        <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-primary p-6 text-white text-center relative">
           <button
             onClick={onClose}
             className="absolute top-4 right-4 p-2 rounded-full bg-white/20 hover:bg-white/30 text-white transition-colors"
@@ -155,7 +155,7 @@ export default function CustomerAuthModal({
             }}
             className={`pb-3 px-3 text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 ${
               authMode === 'quick'
-                ? 'border-orange-600 text-orange-700'
+                ? 'border-emerald-600 text-emerald-700'
                 : 'border-transparent text-slate-400 hover:text-slate-700'
             }`}
           >
@@ -169,7 +169,7 @@ export default function CustomerAuthModal({
             }}
             className={`pb-3 px-3 text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 ${
               authMode === 'password'
-                ? 'border-orange-600 text-orange-700'
+                ? 'border-emerald-600 text-emerald-700'
                 : 'border-transparent text-slate-400 hover:text-slate-700'
             }`}
           >
@@ -198,7 +198,7 @@ export default function CustomerAuthModal({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Enter your name"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -216,14 +216,14 @@ export default function CustomerAuthModal({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
                     placeholder="10-digit mobile number"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Continue to Booking</span>
                 <ArrowRight size={16} />
@@ -239,11 +239,11 @@ export default function CustomerAuthModal({
 
           {authMode === 'quick' && otpStep && (
             <form onSubmit={handleVerifyOtp} className="space-y-4">
-              <div className="p-3 bg-orange-50 border border-orange-200 rounded-xl text-center">
-                <p className="text-xs text-orange-800 font-semibold">
+              <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-center">
+                <p className="text-xs text-emerald-800 font-semibold">
                   OTP sent to <span className="font-bold">+91 {phone}</span>
                 </p>
-                <p className="text-[11px] text-orange-600 mt-0.5">
+                <p className="text-[11px] text-emerald-600 mt-0.5">
                   Auto-filled demo OTP code: <span className="font-mono font-bold tracking-wider">{generatedOtp}</span>
                 </p>
               </div>
@@ -259,7 +259,7 @@ export default function CustomerAuthModal({
                   value={otpInput}
                   onChange={(e) => setOtpInput(e.target.value)}
                   placeholder={generatedOtp}
-                  className="w-full text-center tracking-widest text-lg font-mono py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+                  className="w-full text-center tracking-widest text-lg font-mono py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                 />
               </div>
 
@@ -273,7 +273,7 @@ export default function CustomerAuthModal({
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl text-xs transition-all shadow-md flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition-all shadow-md flex items-center justify-center gap-1.5"
                 >
                   <CheckCircle2 size={15} />
                   <span>Verify &amp; Confirm</span>
@@ -296,7 +296,7 @@ export default function CustomerAuthModal({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="Enter phone or email"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -313,7 +313,7 @@ export default function CustomerAuthModal({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter account password"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -321,7 +321,7 @@ export default function CustomerAuthModal({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 bg-orange-600 hover:bg-orange-700 disabled:opacity-50 text-white font-bold rounded-xl text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold rounded-xl text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>{loading ? 'Signing in...' : 'Sign In & Book'}</span>
                 <ArrowRight size={16} />
@@ -330,7 +330,7 @@ export default function CustomerAuthModal({
               <div className="pt-2 text-center">
                 <Link
                   href="/login"
-                  className="text-xs text-orange-600 font-bold hover:underline"
+                  className="text-xs text-emerald-600 font-bold hover:underline"
                 >
                   Create new customer account or full login →
                 </Link>

@@ -63,10 +63,10 @@ class CustomerSupportSheet extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEA580C).withValues(alpha: 0.1),
+                  color: const Color(0xFF16A34A).withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(Icons.support_agent, color: Color(0xFFEA580C), size: 24),
+                child: const Icon(Icons.support_agent, color: Color(0xFF16A34A), size: 24),
               ),
               const SizedBox(width: 12),
               const Expanded(

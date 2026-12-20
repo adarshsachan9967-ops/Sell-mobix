@@ -127,13 +127,13 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
   if (isSubmitted) {
     return (
       <div className="p-4 space-y-4 text-center animate-in zoom-in-95 duration-300">
-        <div className="w-16 h-16 rounded-full bg-orange-500/20 border-2 border-orange-500 text-orange-400 flex items-center justify-center mx-auto shadow-xl shadow-orange-500/20">
+        <div className="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-500 text-emerald-400 flex items-center justify-center mx-auto shadow-xl shadow-emerald-500/20">
           <CheckCircle2 className="w-8 h-8 animate-bounce" />
         </div>
 
         <div className="space-y-1">
           <h2 className="text-lg font-black text-white">Doorstep Pickup Scheduled!</h2>
-          <p className="text-xs text-slate-400">Order ID: <span className="font-mono text-orange-400 font-bold">CSK-849201</span></p>
+          <p className="text-xs text-slate-400">Order ID: <span className="font-mono text-emerald-400 font-bold">CSK-849201</span></p>
         </div>
 
         <div className="bg-slate-800/90 border border-slate-700/80 rounded-2xl p-4 text-left space-y-2.5">
@@ -143,7 +143,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
           </div>
           <div className="flex justify-between items-center text-xs">
             <span className="text-slate-400">Assured Value:</span>
-            <span className="font-black text-orange-400 text-sm">₹{quotePrice.toLocaleString('en-IN')}</span>
+            <span className="font-black text-emerald-400 text-sm">₹{quotePrice.toLocaleString('en-IN')}</span>
           </div>
           <div className="flex justify-between items-center text-xs">
             <span className="text-slate-400">Scheduled Slot:</span>
@@ -155,8 +155,8 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
           </div>
         </div>
 
-        <div className="bg-orange-500/10 border border-orange-500/30 rounded-2xl p-3 flex items-center gap-2.5 text-left text-[11px] text-orange-300">
-          <ShieldCheck className="w-5 h-5 flex-shrink-0 text-orange-400" />
+        <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-3 flex items-center gap-2.5 text-left text-[11px] text-emerald-300">
+          <ShieldCheck className="w-5 h-5 flex-shrink-0 text-emerald-400" />
           <span>A Sell Mobix delivery executive will arrive at your doorstep, verify the device, and disburse instant cash.</span>
         </div>
 
@@ -179,7 +179,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
       <div className="space-y-1.5">
         <div className="flex justify-between text-[11px] font-bold text-slate-400">
           <span>Step {step} of 4</span>
-          <span className="text-orange-400 font-semibold">
+          <span className="text-emerald-400 font-semibold">
             {step === 1 && 'Select Device'}
             {step === 2 && 'Assess Condition'}
             {step === 3 && 'Instant Valuation'}
@@ -188,7 +188,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
         </div>
         <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
           <div 
-            className="h-full bg-gradient-to-r from-orange-500 to-amber-400 transition-all duration-300"
+            className="h-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all duration-300"
             style={{ width: `${(step / 4) * 100}%` }}
           />
         </div>
@@ -199,7 +199,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
         <div className="space-y-4 animate-in fade-in duration-200">
           <div className="space-y-1">
             <h2 className="text-sm font-black text-white flex items-center gap-1.5">
-              <Zap className="w-4 h-4 text-orange-400" />
+              <Zap className="w-4 h-4 text-emerald-400" />
               Choose Your Device Category
             </h2>
             <p className="text-[11px] text-slate-400">Select what you are selling today</p>
@@ -217,7 +217,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
                 onClick={() => setSelectedCategory(cat.label)}
                 className={`p-3 rounded-2xl border text-left transition-all duration-200 active:scale-95 ${
                   selectedCategory === cat.label
-                    ? 'bg-orange-500/15 border-orange-500 text-white shadow-md'
+                    ? 'bg-emerald-500/15 border-emerald-500 text-white shadow-md'
                     : 'bg-slate-800/60 border-slate-700/70 text-slate-300 hover:bg-slate-800'
                 }`}
               >
@@ -237,7 +237,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
                   onClick={() => setSelectedBrand(brand)}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                     selectedBrand === brand
-                      ? 'bg-orange-500 text-white shadow-md'
+                      ? 'bg-emerald-500 text-white shadow-md'
                       : 'bg-slate-800 text-slate-400 border border-slate-700 hover:text-slate-200'
                   }`}
                 >
@@ -262,12 +262,12 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
                   onClick={() => setSelectedModel(model)}
                   className={`w-full p-2.5 rounded-xl border text-left flex items-center justify-between transition-all ${
                     selectedModel === model
-                      ? 'bg-orange-500/15 border-orange-500 text-white'
+                      ? 'bg-emerald-500/15 border-emerald-500 text-white'
                       : 'bg-slate-800/60 border-slate-700 text-slate-300 hover:bg-slate-800'
                   }`}
                 >
                   <span className="text-xs font-bold">{model}</span>
-                  {selectedModel === model && <CheckCircle2 className="w-4 h-4 text-orange-400" />}
+                  {selectedModel === model && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
                 </button>
               ))}
             </div>
@@ -275,7 +275,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
 
           <button
             onClick={() => setStep(2)}
-            className="w-full py-3 rounded-2xl bg-orange-500 hover:bg-orange-400 text-white font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-orange-500/25 active:scale-95 transition-all mt-2"
+            className="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 active:scale-95 transition-all mt-2"
           >
             <span>Proceed to Diagnostics</span>
             <ArrowRight className="w-4 h-4" />
@@ -304,7 +304,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
                   onClick={() => setScreenCondition(cond.id as any)}
                   className={`w-full p-2.5 rounded-xl border text-left flex items-center justify-between transition-all ${
                     screenCondition === cond.id
-                      ? 'bg-orange-500/15 border-orange-500 text-white'
+                      ? 'bg-emerald-500/15 border-emerald-500 text-white'
                       : 'bg-slate-800/60 border-slate-700 text-slate-300'
                   }`}
                 >
@@ -312,7 +312,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
                     <span className="text-xs font-bold block">{cond.label}</span>
                     <span className="text-[10px] text-slate-400">{cond.desc}</span>
                   </div>
-                  {screenCondition === cond.id && <CheckCircle2 className="w-4 h-4 text-orange-400" />}
+                  {screenCondition === cond.id && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
                 </button>
               ))}
             </div>
@@ -331,7 +331,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
                   onClick={() => setBodyCondition(cond.id as any)}
                   className={`w-full p-2.5 rounded-xl border text-left flex items-center justify-between transition-all ${
                     bodyCondition === cond.id
-                      ? 'bg-orange-500/15 border-orange-500 text-white'
+                      ? 'bg-emerald-500/15 border-emerald-500 text-white'
                       : 'bg-slate-800/60 border-slate-700 text-slate-300'
                   }`}
                 >
@@ -339,7 +339,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
                     <span className="text-xs font-bold block">{cond.label}</span>
                     <span className="text-[10px] text-slate-400">{cond.desc}</span>
                   </div>
-                  {bodyCondition === cond.id && <CheckCircle2 className="w-4 h-4 text-orange-400" />}
+                  {bodyCondition === cond.id && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
                 </button>
               ))}
             </div>
@@ -354,7 +354,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
             </button>
             <button
               onClick={() => setStep(3)}
-              className="w-2/3 py-3 rounded-2xl bg-orange-500 hover:bg-orange-400 text-white font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-orange-500/25 active:scale-95"
+              className="w-2/3 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 active:scale-95"
             >
               <span>Get Valuation</span>
               <ArrowRight className="w-4 h-4" />
@@ -366,15 +366,15 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
       {/* STEP 3: INSTANT VALUATION */}
       {step === 3 && (
         <div className="space-y-4 animate-in zoom-in-95 duration-200">
-          <div className="bg-gradient-to-br from-slate-800 via-slate-900 to-orange-950 border border-orange-500/40 rounded-3xl p-5 text-center space-y-3 shadow-2xl relative overflow-hidden">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-[10px] font-bold border border-orange-500/30">
-              <Sparkles className="w-3.5 h-3.5 text-orange-400 animate-spin" />
+          <div className="bg-gradient-to-br from-slate-800 via-slate-900 to-emerald-950 border border-emerald-500/40 rounded-3xl p-5 text-center space-y-3 shadow-2xl relative overflow-hidden">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold border border-emerald-500/30">
+              <Sparkles className="w-3.5 h-3.5 text-emerald-400 animate-spin" />
               Calculated Best Market Quote
             </div>
 
             <div className="space-y-1">
               <span className="text-xs text-slate-400">Total Cash Payout for {selectedModel}</span>
-              <div className="text-3xl font-black text-orange-400 tracking-tight">
+              <div className="text-3xl font-black text-emerald-400 tracking-tight">
                 ₹{quotePrice.toLocaleString('en-IN')}
               </div>
               <span className="text-[10px] text-slate-400 block">+ ₹2,500 Festival bonus already included</span>
@@ -394,15 +394,15 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
 
           <div className="space-y-2 text-xs text-slate-300">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-orange-400" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               <span>Doorstep physical inspection in 10 minutes</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-orange-400" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               <span>Instant Bank or UPI payout before rider leaves</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-orange-400" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               <span>Zero cancellation fee if you change your mind</span>
             </div>
           </div>
@@ -416,7 +416,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
             </button>
             <button
               onClick={() => setStep(4)}
-              className="w-2/3 py-3 rounded-2xl bg-orange-500 hover:bg-orange-400 text-white font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-orange-500/25 active:scale-95"
+              className="w-2/3 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 active:scale-95"
             >
               <span>Schedule Free Pickup</span>
               <ArrowRight className="w-4 h-4" />
@@ -442,7 +442,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
                 placeholder="e.g. Adarsh Sachan"
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
-                className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-orange-500"
+                className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -454,7 +454,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
                 placeholder="e.g. +91 98765 43210"
                 value={customerPhone}
                 onChange={(e) => setCustomerPhone(e.target.value)}
-                className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-orange-500"
+                className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -466,7 +466,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
                 placeholder="House/Flat No, Street, Landmark, Pin Code"
                 value={customerAddress}
                 onChange={(e) => setCustomerAddress(e.target.value)}
-                className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-orange-500"
+                className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -478,7 +478,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
                   required
                   value={pickupDate}
                   onChange={(e) => setPickupDate(e.target.value)}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-orange-500"
+                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
@@ -487,7 +487,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
                 <select
                   value={pickupSlot}
                   onChange={(e) => setPickupSlot(e.target.value)}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-orange-500"
+                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
                 >
                   <option value="10:00 AM - 01:00 PM">10:00 AM - 01:00 PM</option>
                   <option value="01:00 PM - 04:00 PM">01:00 PM - 04:00 PM</option>
@@ -505,7 +505,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
                   placeholder="e.g. yourname@oksbi / @paytm"
                   value={upiId}
                   onChange={(e) => setUpiId(e.target.value)}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-orange-500"
+                  className="w-full bg-slate-800 border border-slate-700 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500"
                 />
               </div>
             </div>
@@ -521,7 +521,7 @@ export default function UserSellQuoteView({ onOrderBooked }: UserSellQuoteViewPr
             </button>
             <button
               type="submit"
-              className="w-2/3 py-3 rounded-2xl bg-orange-500 hover:bg-orange-400 text-white font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-orange-500/25 active:scale-95"
+              className="w-2/3 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 active:scale-95"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Confirm Booking</span>

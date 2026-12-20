@@ -102,7 +102,7 @@ export default function PurchaseReceiptModal({
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#c2410c] hover:bg-[#166534] text-white text-xs font-bold shadow-sm transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-xs font-bold shadow-sm transition-colors"
             >
               <Printer size={14} /> Print / Save PDF
             </button>
@@ -130,7 +130,7 @@ export default function PurchaseReceiptModal({
           </div>
 
           {/* Dashed Green/Teal Inner Frame */}
-          <div className="border-2 border-dashed border-[#c2410c] p-5 sm:p-7 space-y-5">
+          <div className="border-2 border-dashed border-[#15803d] p-5 sm:p-7 space-y-5">
             <h1 className="text-center text-lg sm:text-xl font-black tracking-wide text-[#0B2545] uppercase">
               PURCHASE RECEIPT
             </h1>
@@ -139,11 +139,11 @@ export default function PurchaseReceiptModal({
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs pb-2.5 border-b-2 border-[#0B2545]">
               <div>
                 <span className="font-bold text-slate-800">Service No. </span>
-                <span className="font-bold text-[#c2410c]">{orderNumber}</span>
+                <span className="font-bold text-[#15803d]">{orderNumber}</span>
               </div>
               <div>
                 <span className="font-bold text-slate-800">Date: </span>
-                <span className="font-bold text-[#c2410c]">{formattedDate}</span>
+                <span className="font-bold text-[#15803d]">{formattedDate}</span>
               </div>
             </div>
 
@@ -170,7 +170,7 @@ export default function PurchaseReceiptModal({
                   <p className="font-bold">{sellerName || 'Verified Customer'}</p>
                   <p>{sellerAddress || 'India'}</p>
                   <p>Contact: {maskedPhone || 'Verified'}</p>
-                  <p className="text-[#c2410c] font-semibold">
+                  <p className="text-[#15803d] font-semibold">
                     Email: {sellerEmail || 'customer@sellmobix.in'}
                   </p>
                 </div>
@@ -209,14 +209,14 @@ export default function PurchaseReceiptModal({
             <div className="space-y-3 text-xs pt-1">
               <div className="flex flex-wrap justify-between items-center gap-2 pb-2.5 border-b border-slate-200">
                 <span className="font-extrabold text-slate-900">Amount Payable (in words)</span>
-                <span className="font-bold text-[#c2410c]">
+                <span className="font-bold text-[#15803d]">
                   Rs. {numberToIndianWords(totalAmount)} Only
                 </span>
               </div>
 
               <div className="flex flex-wrap justify-between items-center gap-2 pb-2.5 border-b border-slate-200">
                 <span className="font-extrabold text-slate-900">Payment Mode</span>
-                <span className="font-bold text-[#c2410c] uppercase">{paymentMode}</span>
+                <span className="font-bold text-[#15803d] uppercase">{paymentMode}</span>
               </div>
             </div>
 

@@ -281,7 +281,7 @@ class _SellQuestionsStepState extends State<SellQuestionsStep> {
                 style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFFEA580C),
+                  color: Color(0xFF16A34A),
                 ),
               ),
               const SizedBox(width: 8),
@@ -293,7 +293,7 @@ class _SellQuestionsStepState extends State<SellQuestionsStep> {
                     value: totalQuestions > 0 ? (_currentIndex + 1) / totalQuestions : 0,
                     minHeight: 5,
                     backgroundColor: const Color(0xFFE2E8F0),
-                    valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFEA580C)),
+                    valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF16A34A)),
                   ),
                 ),
               ),
@@ -343,16 +343,16 @@ class _SellQuestionsStepState extends State<SellQuestionsStep> {
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFFFF7ED),
+                                  color: const Color(0xFFF0FDF4),
                                   borderRadius: BorderRadius.circular(6),
-                                  border: Border.all(color: const Color(0xFFFED7AA)),
+                                  border: Border.all(color: const Color(0xFFD1FAE5)),
                                 ),
                                 child: Text(
                                   'STEP ${_currentIndex + 1}',
                                   style: const TextStyle(
                                     fontSize: 9,
                                     fontWeight: FontWeight.w900,
-                                    color: Color(0xFFC2410C),
+                                    color: Color(0xFF15803D),
                                     letterSpacing: 0.5,
                                   ),
                                 ),
@@ -408,10 +408,10 @@ class _SellQuestionsStepState extends State<SellQuestionsStep> {
                                         duration: const Duration(milliseconds: 180),
                                         padding: const EdgeInsets.all(12),
                                         decoration: BoxDecoration(
-                                          color: isSelected ? const Color(0xFFFFF7ED) : Colors.white,
+                                          color: isSelected ? const Color(0xFFF0FDF4) : Colors.white,
                                           borderRadius: BorderRadius.circular(14),
                                           border: Border.all(
-                                            color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
+                                            color: isSelected ? const Color(0xFF16A34A) : const Color(0xFFE2E8F0),
                                             width: isSelected ? 2.0 : 1.2,
                                           ),
                                         ),
@@ -423,7 +423,7 @@ class _SellQuestionsStepState extends State<SellQuestionsStep> {
                                                 right: 0,
                                                 child: CircleAvatar(
                                                   radius: 10,
-                                                  backgroundColor: Color(0xFFEA580C),
+                                                  backgroundColor: Color(0xFF16A34A),
                                                   child: Icon(Icons.check, size: 12, color: Colors.white),
                                                 ),
                                               ),
@@ -435,7 +435,7 @@ class _SellQuestionsStepState extends State<SellQuestionsStep> {
                                                     width: 44,
                                                     height: 44,
                                                     decoration: BoxDecoration(
-                                                      color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFF1F5F9),
+                                                      color: isSelected ? const Color(0xFF16A34A) : const Color(0xFFF1F5F9),
                                                       borderRadius: BorderRadius.circular(12),
                                                     ),
                                                     child: Icon(
@@ -453,7 +453,7 @@ class _SellQuestionsStepState extends State<SellQuestionsStep> {
                                                     style: TextStyle(
                                                       fontSize: 11.5,
                                                       fontWeight: FontWeight.w800,
-                                                      color: isSelected ? const Color(0xFFC2410C) : const Color(0xFF0F172A),
+                                                      color: isSelected ? const Color(0xFF15803D) : const Color(0xFF0F172A),
                                                       height: 1.2,
                                                     ),
                                                   ),
@@ -482,16 +482,16 @@ class _SellQuestionsStepState extends State<SellQuestionsStep> {
                                         duration: const Duration(milliseconds: 200),
                                         padding: const EdgeInsets.all(14),
                                         decoration: BoxDecoration(
-                                          color: isSelected ? const Color(0xFFFFF7ED) : Colors.white,
+                                          color: isSelected ? const Color(0xFFF0FDF4) : Colors.white,
                                           borderRadius: BorderRadius.circular(14),
                                           border: Border.all(
-                                            color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
+                                            color: isSelected ? const Color(0xFF16A34A) : const Color(0xFFE2E8F0),
                                             width: isSelected ? 2.0 : 1.2,
                                           ),
                                           boxShadow: [
                                             if (isSelected)
                                               BoxShadow(
-                                                color: const Color(0xFFEA580C).withValues(alpha: 0.12),
+                                                color: const Color(0xFF16A34A).withValues(alpha: 0.12),
                                                 blurRadius: 8,
                                                 offset: const Offset(0, 2),
                                               ),
@@ -505,9 +505,9 @@ class _SellQuestionsStepState extends State<SellQuestionsStep> {
                                               height: 22,
                                               decoration: BoxDecoration(
                                                 shape: BoxShape.circle,
-                                                color: isSelected ? const Color(0xFFEA580C) : Colors.transparent,
+                                                color: isSelected ? const Color(0xFF16A34A) : Colors.transparent,
                                                 border: Border.all(
-                                                  color: isSelected ? const Color(0xFFEA580C) : const Color(0xFF94A3B8),
+                                                  color: isSelected ? const Color(0xFF16A34A) : const Color(0xFF94A3B8),
                                                   width: 2,
                                                 ),
                                               ),
@@ -528,7 +528,7 @@ class _SellQuestionsStepState extends State<SellQuestionsStep> {
                                                       fontSize: 13.5,
                                                       fontWeight: FontWeight.w800,
                                                       color: isSelected
-                                                          ? const Color(0xFFC2410C)
+                                                          ? const Color(0xFF15803D)
                                                           : const Color(0xFF0F172A),
                                                   ),
                                                 ),
@@ -636,7 +636,7 @@ class _SellQuestionsStepState extends State<SellQuestionsStep> {
                 child: ElevatedButton(
                   onPressed: _goToNextOrProceed,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFEA580C),
+                    backgroundColor: const Color(0xFF16A34A),
                     foregroundColor: Colors.white,
                     elevation: 0,
                     padding: const EdgeInsets.symmetric(vertical: 14),

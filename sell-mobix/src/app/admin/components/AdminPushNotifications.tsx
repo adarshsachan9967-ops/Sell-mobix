@@ -11,7 +11,7 @@ const audienceOptions = [
   { key: 'all_users', label: 'All Users', desc: `${customers.length} registered users`, icon: Users, color: 'bg-blue-50 border-blue-200 text-blue-700' },
   { key: 'all_partners', label: 'All Partners', desc: `${partners.length} active partners`, icon: Handshake, color: 'bg-purple-50 border-purple-200 text-purple-700' },
   { key: 'all_delivery', label: 'All Delivery Agents', desc: `${deliveryAgents.length} delivery agents`, icon: Truck, color: 'bg-green-50 border-green-200 text-green-700' },
-  { key: 'custom', label: 'Custom Selection', desc: 'Search and select specific recipients', icon: Search, color: 'bg-orange-50 border-orange-200 text-orange-700' },
+  { key: 'custom', label: 'Custom Selection', desc: 'Search and select specific recipients', icon: Search, color: 'bg-emerald-50 border-emerald-200 text-emerald-700' },
 ];
 
 const sentHistory: { id: number; title: string; body: string; audience: string; sent: string; recipients: number; opened: number }[] = [

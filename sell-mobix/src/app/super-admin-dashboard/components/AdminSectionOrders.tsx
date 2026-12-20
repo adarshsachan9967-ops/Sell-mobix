@@ -99,7 +99,7 @@ export default function AdminSectionOrders({ type }: Props) {
                   </td>
                   <td className="px-4 py-3">
                     <p className="font-semibold text-foreground">₹{o.quotedPrice.toLocaleString('en-IN')}</p>
-                    <p className={`text-xs font-medium ${o.paymentStatus === 'paid' ? 'text-green-600' : 'text-orange-500'}`}>{o.paymentStatus}</p>
+                    <p className={`text-xs font-medium ${o.paymentStatus === 'paid' ? 'text-green-600' : 'text-emerald-500'}`}>{o.paymentStatus}</p>
                   </td>
                   <td className="px-4 py-3">
                     {o.partnerName ? (

@@ -136,7 +136,7 @@ const defaultBanners: BannerSlide[] = [
     ctaText: 'Sell Video / Action Gear',
     ctaLink: '/sell-device-get-quote?cat=cat-action-camera',
     categoryFilter: 'cat-action-camera',
-    bgGradient: 'from-orange-950 via-slate-900 to-amber-950',
+    bgGradient: 'from-emerald-950 via-slate-900 to-amber-950',
     accentColor: '#10b981',
     image: 'https://camsik.com/img/Category/209c7dc4-2916-40fe-b812-723f5c0b6a0b.png',
     imageAlt: 'Sell Video Cameras and Action Cameras on Sell Mobix',

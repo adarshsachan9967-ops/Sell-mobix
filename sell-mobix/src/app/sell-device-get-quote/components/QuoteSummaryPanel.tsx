@@ -123,7 +123,7 @@ export default function QuoteSummaryPanel({ sellState, currentStep }: Props) {
                     <span>🔍</span>
                     Included Lenses ({sellState.lenses.length})
                   </span>
-                  <span className="text-[11px] font-black text-orange-800 bg-orange-100 px-2.5 py-0.5 rounded-full tracking-wider">
+                  <span className="text-[11px] font-black text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full tracking-wider">
                     + ₹ * * * *
                   </span>
                 </div>
@@ -131,11 +131,11 @@ export default function QuoteSummaryPanel({ sellState, currentStep }: Props) {
                   {sellState.lenses.map((lens) => (
                     <div key={lens.id} className="flex justify-between items-center">
                       <span className="text-slate-600 truncate max-w-[160px]">{lens.name}</span>
-                      <span className="font-bold text-orange-700 tracking-wider">+ ₹ * * * *</span>
+                      <span className="font-bold text-emerald-700 tracking-wider">+ ₹ * * * *</span>
                     </div>
                   ))}
                   <div className="pt-1.5 border-t border-slate-200/80">
-                    <p className="text-[10px] text-orange-700 font-semibold flex items-center gap-1">
+                    <p className="text-[10px] text-emerald-700 font-semibold flex items-center gap-1">
                       <span>⭐</span>
                       <span>You will get the best price after review from our team</span>
                     </p>
@@ -214,10 +214,10 @@ export default function QuoteSummaryPanel({ sellState, currentStep }: Props) {
             href="https://wa.me/918976000010?text=Hi%20SellMobix%20team,%20I%20need%20help%20with%20my%20device%20valuation"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full flex items-center gap-3 p-3 rounded-xl border border-border hover:bg-muted hover:border-orange-500/30 transition-all duration-150"
+            className="w-full flex items-center gap-3 p-3 rounded-xl border border-border hover:bg-muted hover:border-emerald-500/30 transition-all duration-150"
           >
-            <div className="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center flex-shrink-0">
-              <MessageCircle size={14} className="text-orange-600" />
+            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
+              <MessageCircle size={14} className="text-emerald-600" />
             </div>
             <span className="text-sm font-semibold text-foreground">Live WhatsApp Chat</span>
           </a>

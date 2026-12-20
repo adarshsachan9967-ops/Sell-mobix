@@ -137,7 +137,7 @@ class _SellPickupStepState extends State<SellPickupStep> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Address "${newAddress.tag}" added & selected!'),
-            backgroundColor: const Color(0xFFEA580C),
+            backgroundColor: const Color(0xFF16A34A),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -178,7 +178,7 @@ class _SellPickupStepState extends State<SellPickupStep> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Pickup address updated successfully'),
-            backgroundColor: Color(0xFFEA580C),
+            backgroundColor: Color(0xFF16A34A),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -313,19 +313,19 @@ class _SellPickupStepState extends State<SellPickupStep> {
                     decoration: BoxDecoration(
                       color: const Color(0xFFECFDF5),
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: const Color(0xFFEA580C).withValues(alpha: 0.3)),
+                      border: Border.all(color: const Color(0xFF16A34A).withValues(alpha: 0.3)),
                     ),
                     child: const Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.swap_horiz_rounded, size: 14, color: Color(0xFFEA580C)),
+                        Icon(Icons.swap_horiz_rounded, size: 14, color: Color(0xFF16A34A)),
                         SizedBox(width: 4),
                         Text(
                           'Switch',
                           style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFFEA580C),
+                            color: Color(0xFF16A34A),
                           ),
                         ),
                       ],
@@ -376,7 +376,7 @@ class _SellPickupStepState extends State<SellPickupStep> {
         border: Border.all(color: Colors.white.withValues(alpha: 0.12), width: 1.2),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFEA580C).withValues(alpha: 0.18),
+            color: const Color(0xFF16A34A).withValues(alpha: 0.18),
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),
@@ -398,7 +398,7 @@ class _SellPickupStepState extends State<SellPickupStep> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEA580C).withValues(alpha: 0.22),
+                    color: const Color(0xFF16A34A).withValues(alpha: 0.22),
                     borderRadius: BorderRadius.circular(6),
                     border: Border.all(color: const Color(0xFF34D399).withValues(alpha: 0.4), width: 0.8),
                   ),
@@ -579,10 +579,10 @@ class _SellPickupStepState extends State<SellPickupStep> {
         Container(
           padding: const EdgeInsets.all(5),
           decoration: BoxDecoration(
-            color: const Color(0xFFEA580C).withValues(alpha: 0.12),
+            color: const Color(0xFF16A34A).withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(7),
           ),
-          child: Icon(icon, size: 14, color: const Color(0xFFEA580C)),
+          child: Icon(icon, size: 14, color: const Color(0xFF16A34A)),
         ),
         const SizedBox(width: 8),
         Text(
@@ -601,14 +601,14 @@ class _SellPickupStepState extends State<SellPickupStep> {
             decoration: BoxDecoration(
               color: const Color(0xFFECFDF5),
               borderRadius: BorderRadius.circular(5),
-              border: Border.all(color: const Color(0xFFEA580C).withValues(alpha: 0.2)),
+              border: Border.all(color: const Color(0xFF16A34A).withValues(alpha: 0.2)),
             ),
             child: Text(
               badge,
               style: const TextStyle(
                 fontSize: 9.5,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFFEA580C),
+                color: Color(0xFF16A34A),
               ),
             ),
           ),
@@ -647,7 +647,7 @@ class _SellPickupStepState extends State<SellPickupStep> {
                 decoration: BoxDecoration(
                   gradient: isSelected
                       ? const LinearGradient(
-                          colors: [Color(0xFFEA580C), Color(0xFF047857)],
+                          colors: [Color(0xFF16A34A), Color(0xFF047857)],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                         )
@@ -655,13 +655,13 @@ class _SellPickupStepState extends State<SellPickupStep> {
                   color: isSelected ? null : Colors.white,
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(
-                    color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
+                    color: isSelected ? const Color(0xFF16A34A) : const Color(0xFFE2E8F0),
                     width: isSelected ? 1.8 : 1,
                   ),
                   boxShadow: [
                     BoxShadow(
                       color: isSelected
-                          ? const Color(0xFFEA580C).withValues(alpha: 0.25)
+                          ? const Color(0xFF16A34A).withValues(alpha: 0.25)
                           : Colors.black.withValues(alpha: 0.03),
                       blurRadius: isSelected ? 8 : 4,
                       offset: const Offset(0, 2),
@@ -724,13 +724,13 @@ class _SellPickupStepState extends State<SellPickupStep> {
               color: isSelected ? const Color(0xFFECFDF5) : Colors.white,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
+                color: isSelected ? const Color(0xFF16A34A) : const Color(0xFFE2E8F0),
                 width: isSelected ? 1.6 : 1,
               ),
               boxShadow: [
                 BoxShadow(
                   color: isSelected
-                      ? const Color(0xFFEA580C).withValues(alpha: 0.12)
+                      ? const Color(0xFF16A34A).withValues(alpha: 0.12)
                       : Colors.black.withValues(alpha: 0.02),
                   blurRadius: 4,
                   offset: const Offset(0, 1),
@@ -743,7 +743,7 @@ class _SellPickupStepState extends State<SellPickupStep> {
                 Icon(
                   isSelected ? Icons.check_circle_rounded : Icons.schedule_rounded,
                   size: 14,
-                  color: isSelected ? const Color(0xFFEA580C) : const Color(0xFF94A3B8),
+                  color: isSelected ? const Color(0xFF16A34A) : const Color(0xFF94A3B8),
                 ),
                 const SizedBox(width: 6),
                 Text(
@@ -776,7 +776,7 @@ class _SellPickupStepState extends State<SellPickupStep> {
         child: const SizedBox(
           width: 22,
           height: 22,
-          child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFFEA580C)),
+          child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF16A34A)),
         ),
       );
     }
@@ -806,12 +806,12 @@ class _SellPickupStepState extends State<SellPickupStep> {
               decoration: BoxDecoration(
                 color: const Color(0xFFECFDF5),
                 shape: BoxShape.circle,
-                border: Border.all(color: const Color(0xFFEA580C).withValues(alpha: 0.2)),
+                border: Border.all(color: const Color(0xFF16A34A).withValues(alpha: 0.2)),
               ),
               child: const Icon(
                 Icons.add_location_alt_rounded,
                 size: 26,
-                color: Color(0xFFEA580C),
+                color: Color(0xFF16A34A),
               ),
             ),
             const SizedBox(height: 10),
@@ -840,7 +840,7 @@ class _SellPickupStepState extends State<SellPickupStep> {
               child: ElevatedButton.icon(
                 onPressed: _navigateToAddAddress,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFEA580C),
+                  backgroundColor: const Color(0xFF16A34A),
                   foregroundColor: Colors.white,
                   elevation: 0,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -871,10 +871,10 @@ class _SellPickupStepState extends State<SellPickupStep> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFEA580C), width: 1.5),
+        border: Border.all(color: const Color(0xFF16A34A), width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFEA580C).withValues(alpha: 0.08),
+            color: const Color(0xFF16A34A).withValues(alpha: 0.08),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -892,7 +892,7 @@ class _SellPickupStepState extends State<SellPickupStep> {
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
                     color: tag == 'Home'
-                        ? const Color(0xFFFFEDD5)
+                        ? const Color(0xFFDCFCE7)
                         : tag == 'Office'
                             ? const Color(0xFFEDE9FE)
                             : const Color(0xFFFEF3C7),
@@ -909,7 +909,7 @@ class _SellPickupStepState extends State<SellPickupStep> {
                                 : Icons.location_on_rounded,
                         size: 12,
                         color: tag == 'Home'
-                            ? const Color(0xFFEA580C)
+                            ? const Color(0xFF16A34A)
                             : tag == 'Office'
                                 ? const Color(0xFF7C3AED)
                                 : const Color(0xFFD97706),
@@ -922,7 +922,7 @@ class _SellPickupStepState extends State<SellPickupStep> {
                           fontWeight: FontWeight.w900,
                           letterSpacing: 0.4,
                           color: tag == 'Home'
-                              ? const Color(0xFFEA580C)
+                              ? const Color(0xFF16A34A)
                               : tag == 'Office'
                                   ? const Color(0xFF7C3AED)
                                   : const Color(0xFFD97706),
@@ -1026,14 +1026,14 @@ class _SellPickupStepState extends State<SellPickupStep> {
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.swap_horiz_rounded, size: 14, color: Color(0xFFEA580C)),
+                      Icon(Icons.swap_horiz_rounded, size: 14, color: Color(0xFF16A34A)),
                       SizedBox(width: 4),
                       Text(
                         'Change Address',
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFFEA580C),
+                          color: Color(0xFF16A34A),
                         ),
                       ),
                     ],
@@ -1099,12 +1099,12 @@ class _SellPickupStepState extends State<SellPickupStep> {
                 fontSize: 13,
                 fontWeight: FontWeight.normal,
               ),
-              prefixIcon: const Icon(Icons.account_balance_wallet_rounded, color: Color(0xFFEA580C), size: 20),
+              prefixIcon: const Icon(Icons.account_balance_wallet_rounded, color: Color(0xFF16A34A), size: 20),
               suffixIcon: ValueListenableBuilder<TextEditingValue>(
                 valueListenable: widget.upiController,
                 builder: (context, val, child) {
                   if (val.text.trim().isNotEmpty) {
-                    return const Icon(Icons.verified_rounded, color: Color(0xFFEA580C), size: 20);
+                    return const Icon(Icons.verified_rounded, color: Color(0xFF16A34A), size: 20);
                   }
                   return const SizedBox.shrink();
                 },
@@ -1122,7 +1122,7 @@ class _SellPickupStepState extends State<SellPickupStep> {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: Color(0xFFEA580C), width: 1.8),
+                borderSide: const BorderSide(color: Color(0xFF16A34A), width: 1.8),
               ),
             ),
           ),
@@ -1172,7 +1172,7 @@ class _SellPickupStepState extends State<SellPickupStep> {
           const SizedBox(height: 8),
           const Row(
             children: [
-              Icon(Icons.bolt_rounded, size: 13, color: Color(0xFFEA580C)),
+              Icon(Icons.bolt_rounded, size: 13, color: Color(0xFF16A34A)),
               SizedBox(width: 4),
               Expanded(
                 child: Text(
@@ -1200,13 +1200,13 @@ class _SellPickupStepState extends State<SellPickupStep> {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         gradient: const LinearGradient(
-          colors: [Color(0xFFEA580C), Color(0xFF047857)],
+          colors: [Color(0xFF16A34A), Color(0xFF047857)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFEA580C).withValues(alpha: 0.38),
+            color: const Color(0xFF16A34A).withValues(alpha: 0.38),
             blurRadius: 14,
             offset: const Offset(0, 5),
           ),
@@ -1272,7 +1272,7 @@ class _SellPickupStepState extends State<SellPickupStep> {
         child: const Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.lock_rounded, size: 12, color: Color(0xFFEA580C)),
+            Icon(Icons.lock_rounded, size: 12, color: Color(0xFF16A34A)),
             SizedBox(width: 4),
             Text(
               'Zero Cancellation Fee • Free Rescheduling Anytime',

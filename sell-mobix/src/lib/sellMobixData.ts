@@ -318,7 +318,7 @@ export const categories: Category[] = [
     description: 'Sell 4K broadcast camcorders, cinematic cameras from Canon, Sony & Panasonic.',
     brandCount: 3,
     modelCount: 20,
-    active: true,
+    active: false,
     sortOrder: 6,
   },
   {
@@ -344,7 +344,7 @@ export const categories: Category[] = [
     description: 'Turn your DJI Ronin, Zhiyun Crane & FeiyuTech 3-axis gimbals into instant money.',
     brandCount: 3,
     modelCount: 18,
-    active: true,
+    active: false,
     sortOrder: 8,
   },
   {
@@ -3645,7 +3645,7 @@ export function getOrderStatusColor(status: OrderStatus): string {
   switch (status) {
     case 'completed':
     case 'paid':
-      return 'text-orange-600 bg-orange-50 border-orange-200';
+      return 'text-emerald-600 bg-emerald-50 border-emerald-200';
     case 'pickup_scheduled':
     case 'assigned':
       return 'text-blue-600 bg-blue-50 border-blue-200';
@@ -3669,7 +3669,7 @@ export function getTypeColor(type: 'sell' | 'buy' | 'exchange' | 'repair' | 'ren
     case 'buy':
       return 'text-blue-600 bg-blue-50 border-blue-200';
     case 'exchange':
-      return 'text-orange-600 bg-orange-50 border-orange-200';
+      return 'text-emerald-600 bg-emerald-50 border-emerald-200';
     case 'repair':
       return 'text-amber-600 bg-amber-50 border-amber-200';
     case 'rent':

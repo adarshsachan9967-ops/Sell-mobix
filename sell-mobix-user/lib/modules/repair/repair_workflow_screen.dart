@@ -31,7 +31,7 @@ const List<RepairIssueItem> _kRepairIssues = [
     price: 3499,
     duration: '45 mins',
     icon: Icons.phone_android_rounded,
-    color: Color(0xFFEA580C),
+    color: Color(0xFF16A34A),
   ),
   RepairIssueItem(
     id: 'battery',
@@ -67,7 +67,7 @@ const List<RepairIssueItem> _kRepairIssues = [
     price: 999,
     duration: '30 mins',
     icon: Icons.volume_up_rounded,
-    color: Color(0xFFEA580C),
+    color: Color(0xFF16A34A),
   ),
   RepairIssueItem(
     id: 'board',
@@ -221,7 +221,7 @@ class _RepairWorkflowScreenState extends State<RepairWorkflowScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const tealPrimary = Color(0xFFEA580C);
+    const tealPrimary = Color(0xFF16A34A);
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
@@ -242,14 +242,14 @@ class _RepairWorkflowScreenState extends State<RepairWorkflowScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: const Color(0xFFFFEDD5)),
+                    border: Border.all(color: const Color(0xFFDCFCE7)),
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const CircleAvatar(
                         radius: 34,
-                        backgroundColor: Color(0xFFFFEDD5),
+                        backgroundColor: Color(0xFFDCFCE7),
                         child: Icon(Icons.check_circle_rounded, color: tealPrimary, size: 42),
                       ),
                       const SizedBox(height: 16),
@@ -330,9 +330,9 @@ class _RepairWorkflowScreenState extends State<RepairWorkflowScreen> {
           padding: const EdgeInsets.symmetric(vertical: 8),
           decoration: BoxDecoration(
             color: active
-                ? const Color(0xFFEA580C)
+                ? const Color(0xFF16A34A)
                 : done
-                    ? const Color(0xFFFFF7ED)
+                    ? const Color(0xFFF0FDF4)
                     : const Color(0xFFF1F5F9),
             borderRadius: BorderRadius.circular(10),
           ),
@@ -345,7 +345,7 @@ class _RepairWorkflowScreenState extends State<RepairWorkflowScreen> {
               color: active
                   ? Colors.white
                   : done
-                      ? const Color(0xFFC2410C)
+                      ? const Color(0xFF15803D)
                       : const Color(0xFF64748B),
             ),
           ),
@@ -390,7 +390,7 @@ class _RepairWorkflowScreenState extends State<RepairWorkflowScreen> {
               child: Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: selected ? const Color(0xFFFFF7ED) : Colors.white,
+                  color: selected ? const Color(0xFFF0FDF4) : Colors.white,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                     color: selected ? accent : const Color(0xFFE2E8F0),

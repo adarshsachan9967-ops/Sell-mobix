@@ -76,7 +76,7 @@ export default function WhySellMobixPage() {
             </Link>
             <Link
               href="/exchange-device"
-              className="px-6 py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-md shadow-orange-600/25 flex items-center gap-2 transition-all btn-press"
+              className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/25 flex items-center gap-2 transition-all btn-press"
             >
               <span>1-Step Exchange</span>
               <ArrowRight size={16} />

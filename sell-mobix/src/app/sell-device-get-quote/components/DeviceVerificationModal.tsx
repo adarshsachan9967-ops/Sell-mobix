@@ -310,7 +310,7 @@ export default function DeviceVerificationModal({
                   return (
                     <div key={idx} className="flex items-center gap-2.5 text-xs">
                       {isDone ? (
-                        <div className="w-4 h-4 rounded-full bg-orange-500 text-white flex items-center justify-center text-[10px] font-bold">
+                        <div className="w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-bold">
                           ✓
                         </div>
                       ) : isCurrent ? (
@@ -405,11 +405,11 @@ export default function DeviceVerificationModal({
                 </div>
               )}
 
-              <div className="p-3.5 bg-orange-50/60 border border-orange-200 rounded-2xl flex items-center gap-2.5">
-                <Keyboard size={18} className="text-orange-700 flex-shrink-0" />
+              <div className="p-3.5 bg-emerald-50/60 border border-emerald-200 rounded-2xl flex items-center gap-2.5">
+                <Keyboard size={18} className="text-emerald-700 flex-shrink-0" />
                 <div>
-                  <p className="text-xs font-bold text-orange-950">Manual IMEI Verification</p>
-                  <p className="text-[11px] text-orange-800">Enter your device&apos;s 15-digit IMEI number below to verify against national registries and unlock your quote.</p>
+                  <p className="text-xs font-bold text-emerald-950">Manual IMEI Verification</p>
+                  <p className="text-[11px] text-emerald-800">Enter your device&apos;s 15-digit IMEI number below to verify against national registries and unlock your quote.</p>
                 </div>
               </div>
 
@@ -432,7 +432,7 @@ export default function DeviceVerificationModal({
                 <div className="flex items-center justify-between mt-1 text-[11px] text-muted-foreground">
                   <span>15 digits required ({imeiInput.length}/15)</span>
                   {imeiInput.length === 15 && isValidLuhn(imeiInput) && (
-                    <span className="text-orange-600 font-bold flex items-center gap-0.5">
+                    <span className="text-emerald-600 font-bold flex items-center gap-0.5">
                       ✓ Format Valid
                     </span>
                   )}

@@ -245,7 +245,7 @@ export default function PartnerProfile({ partner, onUpdateSession }: PartnerProf
     <div className="space-y-6 w-full max-w-7xl mx-auto font-sans">
       
       {/* 1. Full-Width Responsive Hero Card */}
-      <div className="bg-gradient-to-r from-orange-600 via-primary to-amber-700 rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl">
+      <div className="bg-gradient-to-r from-emerald-600 via-primary to-amber-700 rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl">
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
         <div className="absolute bottom-0 left-1/3 w-64 h-64 bg-black/10 rounded-full blur-2xl pointer-events-none" />
 
@@ -282,7 +282,7 @@ export default function PartnerProfile({ partner, onUpdateSession }: PartnerProf
                 <span className="text-white/60">&bull;</span>
                 <span className="text-white/90 font-medium">{metrics.completedOrders} Orders Completed</span>
                 <span className="text-white/60">&bull;</span>
-                <span className="text-orange-200 font-semibold flex items-center gap-1">
+                <span className="text-emerald-200 font-semibold flex items-center gap-1">
                   <CheckCircle2 size={13} /> {partner?.status === 'active' ? 'Active & Verified' : partner?.status === 'pending' ? 'Application Under Review' : 'Verified Partner'}
                 </span>
               </div>
@@ -312,7 +312,7 @@ export default function PartnerProfile({ partner, onUpdateSession }: PartnerProf
           </div>
           <div className="bg-black/20 backdrop-blur-md rounded-2xl p-3.5 border border-white/10">
             <p className="text-[11px] text-white/70 font-semibold uppercase tracking-wider">Order Completion</p>
-            <p className="text-xl sm:text-2xl font-black text-orange-300 mt-0.5">{metrics.completionRate}</p>
+            <p className="text-xl sm:text-2xl font-black text-emerald-300 mt-0.5">{metrics.completionRate}</p>
           </div>
           <div className="bg-black/20 backdrop-blur-md rounded-2xl p-3.5 border border-white/10">
             <p className="text-[11px] text-white/70 font-semibold uppercase tracking-wider">Daily Capacity</p>
@@ -322,23 +322,23 @@ export default function PartnerProfile({ partner, onUpdateSession }: PartnerProf
       </div>
 
       {/* 2. Verification Alert Pill */}
-      <div className="bg-orange-50 border border-orange-200/80 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+      <div className="bg-emerald-50 border border-emerald-200/80 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0 text-orange-700">
+          <div className="w-10 h-10 bg-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0 text-emerald-700">
             <Shield size={20} />
           </div>
           <div>
-            <p className="text-sm font-bold text-orange-900">
+            <p className="text-sm font-bold text-emerald-900">
               {partner?.status === 'active' ? 'Verified Sell Mobix Partner Store' : 'Sell Mobix Partner Store'}
             </p>
-            <p className="text-xs text-orange-700 mt-0.5">
+            <p className="text-xs text-emerald-700 mt-0.5">
               KYC documents {partner?.documents?.verified ? 'verified' : 'in review'} &bull; Territory: {partner?.city || 'Delhi NCR'} ({partner?.pinCodes?.join(', ') || 'Service Pincodes'}) &bull; Active since {partner?.joinedAt ? new Date(partner.joinedAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }) : 'Recently Joined'}
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
           <span className={`text-xs font-bold px-3 py-1 rounded-lg ${
-            partner?.status === 'active' ? 'text-orange-800 bg-orange-200/60' : 'text-amber-800 bg-amber-100'
+            partner?.status === 'active' ? 'text-emerald-800 bg-emerald-200/60' : 'text-amber-800 bg-amber-100'
           }`}>
             {partner?.status === 'active' ? 'Authorized' : partner?.status === 'pending' ? 'Under Review' : 'Active'}
           </span>
@@ -546,7 +546,7 @@ export default function PartnerProfile({ partner, onUpdateSession }: PartnerProf
                 </h3>
                 <p className="text-xs text-gray-500">Auto-settlement account for weekly commission &amp; customer payouts</p>
               </div>
-              <span className="text-xs font-bold text-orange-700 bg-orange-50 px-2.5 py-1 rounded-lg border border-orange-200">
+              <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
                 Verified IMPS Ready
               </span>
             </div>
@@ -590,9 +590,9 @@ export default function PartnerProfile({ partner, onUpdateSession }: PartnerProf
 
             <div className="p-6 space-y-3.5">
               {uploadSuccess && (
-                <div className="flex items-center gap-2 bg-orange-50 border border-orange-200 rounded-xl p-3">
-                  <CheckCircle2 size={16} className="text-orange-600 flex-shrink-0" />
-                  <p className="text-xs font-bold text-orange-800">
+                <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                  <CheckCircle2 size={16} className="text-emerald-600 flex-shrink-0" />
+                  <p className="text-xs font-bold text-emerald-800">
                     {uploadSuccess} uploaded! Sell Mobix Super Admin notified.
                   </p>
                 </div>
@@ -606,7 +606,7 @@ export default function PartnerProfile({ partner, onUpdateSession }: PartnerProf
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5 flex-1 min-w-0">
                         <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                          state.status === 'verified' ? 'bg-orange-50 text-orange-600' :
+                          state.status === 'verified' ? 'bg-emerald-50 text-emerald-600' :
                           state.status === 'uploaded' ? 'bg-blue-50 text-blue-600' : 'bg-amber-50 text-amber-600'
                         }`}>
                           <DocIcon size={16} />
@@ -619,7 +619,7 @@ export default function PartnerProfile({ partner, onUpdateSession }: PartnerProf
 
                       <div className="flex items-center gap-2">
                         <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md capitalize ${
-                          state.status === 'verified' ? 'bg-orange-100 text-orange-800' :
+                          state.status === 'verified' ? 'bg-emerald-100 text-emerald-800' :
                           state.status === 'uploaded' ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800'
                         }`}>
                           {state.status}

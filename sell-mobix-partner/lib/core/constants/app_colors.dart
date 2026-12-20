@@ -7,9 +7,9 @@ const String kBullet = '•';
 class AppColors {
   AppColors._();
 
-  static const Color primary = Color(0xFFEA580C); // Vibrant Orange
-  static const Color primaryDark = Color(0xFFC2410C);
-  static const Color primaryLight = Color(0xFFFFF7ED);
+  static const Color primary = Color(0xFF16A34A); // Brand Green
+  static const Color primaryDark = Color(0xFF15803D);
+  static const Color primaryLight = Color(0xFFF0FDF4);
 
   static const Color success = Color(0xFF059669);
   static const Color successLight = Color(0xFFDCFCE7);
@@ -33,11 +33,11 @@ class AppColors {
   static const Color darkCard = Color(0xFF133660);
   static const Color darkCardBorder = Color(0xFF1E4976);
 
-  static const Color accent = Color(0xFFF97316); // Warm Orange
-  static const Color accentCyan = Color(0xFFFB923C);
+  static const Color accent = Color(0xFF65A30D); // Leaf Green
+  static const Color accentCyan = Color(0xFF22C55E);
 
   static const LinearGradient primaryGradient = LinearGradient(
-    colors: [Color(0xFFF97316), Color(0xFFEA580C)],
+    colors: [Color(0xFF16A34A), Color(0xFF15803D)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );

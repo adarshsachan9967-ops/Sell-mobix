@@ -111,7 +111,7 @@ export default function DeliveryEarnings() {
 
           <button
             onClick={() => setInstantPayoutModal(true)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-600 text-white text-xs font-black hover:opacity-95 transition-all shadow-md shadow-orange-600/20 cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-amber-600 text-white text-xs font-black hover:opacity-95 transition-all shadow-md shadow-emerald-600/20 cursor-pointer"
           >
             <Zap size={14} /> Instant Payout (₹{totalToday})
           </button>
@@ -119,7 +119,7 @@ export default function DeliveryEarnings() {
       </div>
 
       {/* ─── FULL-WIDTH HERO EARNINGS BANNER ─────────────────────────────── */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-orange-700 via-orange-600 to-amber-800 p-6 sm:p-8 text-white shadow-xl shadow-orange-900/10">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-700 via-emerald-600 to-amber-800 p-6 sm:p-8 text-white shadow-xl shadow-emerald-900/10">
         {/* Background glow effects */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
         <div className="absolute bottom-0 left-1/3 w-64 h-64 bg-teal-400/10 rounded-full blur-2xl pointer-events-none" />
@@ -127,14 +127,14 @@ export default function DeliveryEarnings() {
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-4 gap-6 items-center">
           {/* Main Today Metric */}
           <div className="lg:col-span-1 lg:border-r border-white/20 lg:pr-6">
-            <span className="inline-block px-2.5 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-white/20 text-orange-100 mb-2">
+            <span className="inline-block px-2.5 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-white/20 text-emerald-100 mb-2">
               Today&apos;s Net Earnings
             </span>
             <p className="text-4xl sm:text-5xl font-black tracking-tight mb-2">
               ₹{totalToday.toLocaleString('en-IN')}
             </p>
-            <div className="flex items-center gap-2 text-orange-200 text-xs font-bold">
-              <TrendingUp size={15} className="text-orange-300" />
+            <div className="flex items-center gap-2 text-emerald-200 text-xs font-bold">
+              <TrendingUp size={15} className="text-emerald-300" />
               <span>+28% higher than yesterday</span>
             </div>
           </div>
@@ -142,26 +142,26 @@ export default function DeliveryEarnings() {
           {/* Quick Stat Blocks */}
           <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15">
-              <span className="text-xs font-bold text-orange-100 block mb-1">Weekly Accumulated</span>
+              <span className="text-xs font-bold text-emerald-100 block mb-1">Weekly Accumulated</span>
               <p className="text-2xl font-black">₹{weeklyTotal.toLocaleString('en-IN')}</p>
-              <p className="text-[11px] text-orange-200 mt-1 font-medium">{weeklyTrips} total trips this week</p>
+              <p className="text-[11px] text-emerald-200 mt-1 font-medium">{weeklyTrips} total trips this week</p>
             </div>
 
             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15">
-              <span className="text-xs font-bold text-orange-100 block mb-1">Direct Bank Deposit</span>
+              <span className="text-xs font-bold text-emerald-100 block mb-1">Direct Bank Deposit</span>
               <p className="text-base font-black text-white truncate">HDFC Bank •••• 4029</p>
-              <p className="text-[11px] text-orange-200 mt-1 font-medium">Daily automated NEFT at 10:00 PM</p>
+              <p className="text-[11px] text-emerald-200 mt-1 font-medium">Daily automated NEFT at 10:00 PM</p>
             </div>
 
             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15 flex flex-col justify-between">
               <div>
-                <span className="text-xs font-bold text-orange-100 block mb-1">Fleet Tier Status</span>
+                <span className="text-xs font-bold text-emerald-100 block mb-1">Fleet Tier Status</span>
                 <div className="flex items-center gap-1.5">
                   <Award size={18} className="text-amber-300" />
                   <span className="text-base font-black text-white">Gold Tier Agent</span>
                 </div>
               </div>
-              <span className="text-[11px] text-orange-200 font-semibold mt-1">
+              <span className="text-[11px] text-emerald-200 font-semibold mt-1">
                 Eligible for ₹50 extra peak bonus
               </span>
             </div>
@@ -175,7 +175,7 @@ export default function DeliveryEarnings() {
           <div key={item.label} className="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm hover:border-primary/40 transition-all">
             <div className="flex items-center justify-between mb-3">
               <span className="text-2xl">{item.icon}</span>
-              <span className="text-base font-black text-orange-700 bg-orange-50 px-3 py-1 rounded-full">
+              <span className="text-base font-black text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
                 +₹{item.amount}
               </span>
             </div>
@@ -250,9 +250,9 @@ export default function DeliveryEarnings() {
                 <p className="text-xl font-black text-slate-900">{weeklyTrips}</p>
                 <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mt-0.5">Total Trips</p>
               </div>
-              <div className="bg-orange-50/60 rounded-2xl p-3.5 text-center border border-orange-100/60">
-                <p className="text-xl font-black text-orange-800">₹{weeklyTotal.toLocaleString('en-IN')}</p>
-                <p className="text-[11px] font-bold text-orange-700 uppercase tracking-wider mt-0.5">Total Disbursed</p>
+              <div className="bg-emerald-50/60 rounded-2xl p-3.5 text-center border border-emerald-100/60">
+                <p className="text-xl font-black text-emerald-800">₹{weeklyTotal.toLocaleString('en-IN')}</p>
+                <p className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider mt-0.5">Total Disbursed</p>
               </div>
               <div className="bg-amber-50/60 rounded-2xl p-3.5 text-center border border-amber-100/60">
                 <p className="text-xl font-black text-amber-900 flex items-center justify-center gap-1">
@@ -282,7 +282,7 @@ export default function DeliveryEarnings() {
             </div>
 
             <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden mt-3">
-              <div className="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full w-4/5 transition-all duration-500" />
+              <div className="h-full bg-gradient-to-r from-amber-500 to-emerald-500 rounded-full w-4/5 transition-all duration-500" />
             </div>
           </div>
         </div>
@@ -293,7 +293,7 @@ export default function DeliveryEarnings() {
           <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
             <div className="p-5 border-b border-slate-100 flex items-center justify-between">
               <h3 className="font-black text-slate-900 text-base">Today&apos;s Pay Slip Breakdown</h3>
-              <span className="text-xs font-bold text-orange-700 bg-orange-50 px-2.5 py-1 rounded-full">
+              <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
                 Active Cycle
               </span>
             </div>
@@ -305,18 +305,18 @@ export default function DeliveryEarnings() {
                     <p className="text-sm font-bold text-slate-900">{item.label}</p>
                     <p className="text-xs text-slate-400 mt-0.5">{item.desc}</p>
                   </div>
-                  <span className="text-sm font-black text-orange-700 flex-shrink-0">
+                  <span className="text-sm font-black text-emerald-700 flex-shrink-0">
                     +₹{item.amount}
                   </span>
                 </div>
               ))}
 
-              <div className="p-4 bg-orange-50/50 flex items-center justify-between">
+              <div className="p-4 bg-emerald-50/50 flex items-center justify-between">
                 <div>
                   <p className="font-black text-slate-900 text-sm">Net Payable Today</p>
-                  <p className="text-xs text-orange-700">TDS / Platform fee waived</p>
+                  <p className="text-xs text-emerald-700">TDS / Platform fee waived</p>
                 </div>
-                <p className="text-xl font-black text-orange-800">
+                <p className="text-xl font-black text-emerald-800">
                   ₹{totalToday.toLocaleString('en-IN')}
                 </p>
               </div>
@@ -327,10 +327,10 @@ export default function DeliveryEarnings() {
           <div className="bg-slate-900 rounded-3xl p-6 text-white shadow-md shadow-slate-900/10 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <ShieldCheck size={18} className="text-orange-400" />
+                <ShieldCheck size={18} className="text-emerald-400" />
                 <h4 className="font-black text-sm text-white">Guaranteed Fleet Payout Card</h4>
               </div>
-              <span className="text-[10px] font-bold uppercase tracking-wider bg-white/10 px-2 py-0.5 rounded text-orange-300">
+              <span className="text-[10px] font-bold uppercase tracking-wider bg-white/10 px-2 py-0.5 rounded text-emerald-300">
                 Verified
               </span>
             </div>
@@ -346,7 +346,7 @@ export default function DeliveryEarnings() {
               </div>
               <div className="flex justify-between py-1.5 border-b border-white/10">
                 <span className="text-slate-300">Monsoon / Rain Allowance:</span>
-                <span className="font-bold text-orange-400">+₹40 / trip</span>
+                <span className="font-bold text-emerald-400">+₹40 / trip</span>
               </div>
               <div className="flex justify-between py-1.5">
                 <span className="text-slate-300">Extended Radius (&gt;8 km):</span>
@@ -394,7 +394,7 @@ export default function DeliveryEarnings() {
                   <td className="py-4 px-6 text-xs text-slate-600">
                     <span className="font-bold text-slate-900">{row.trips}</span> pickups
                   </td>
-                  <td className="py-4 px-6 text-sm font-black text-orange-700">
+                  <td className="py-4 px-6 text-sm font-black text-emerald-700">
                     ₹{row.amount.toLocaleString('en-IN')}
                   </td>
                   <td className="py-4 px-6 text-xs text-slate-600">
@@ -404,8 +404,8 @@ export default function DeliveryEarnings() {
                     </div>
                   </td>
                   <td className="py-4 px-6">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800">
-                      <CheckCircle2 size={11} className="text-orange-600" /> {row.status}
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                      <CheckCircle2 size={11} className="text-emerald-600" /> {row.status}
                     </span>
                   </td>
                   <td className="py-4 px-6 text-right">
@@ -433,7 +433,7 @@ export default function DeliveryEarnings() {
               <div className="space-y-5">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                   <div>
-                    <span className="text-[11px] font-bold text-orange-700 uppercase">Express Transfer</span>
+                    <span className="text-[11px] font-bold text-emerald-700 uppercase">Express Transfer</span>
                     <h3 className="text-lg font-black text-slate-900">Instant Spot Payout</h3>
                   </div>
                   <button onClick={() => setInstantPayoutModal(false)} className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500">
@@ -441,10 +441,10 @@ export default function DeliveryEarnings() {
                   </button>
                 </div>
 
-                <div className="bg-orange-50 rounded-2xl p-4 border border-orange-100 text-center">
-                  <span className="text-xs font-bold text-orange-800">Available Spot Withdrawal</span>
-                  <p className="text-3xl font-black text-orange-900 mt-1">₹{totalToday.toLocaleString('en-IN')}</p>
-                  <p className="text-[11px] text-orange-700 mt-1">Direct IMPS to HDFC Bank A/c •••• 4029</p>
+                <div className="bg-emerald-50 rounded-2xl p-4 border border-emerald-100 text-center">
+                  <span className="text-xs font-bold text-emerald-800">Available Spot Withdrawal</span>
+                  <p className="text-3xl font-black text-emerald-900 mt-1">₹{totalToday.toLocaleString('en-IN')}</p>
+                  <p className="text-[11px] text-emerald-700 mt-1">Direct IMPS to HDFC Bank A/c •••• 4029</p>
                 </div>
 
                 <div className="space-y-2 text-xs text-slate-600 bg-slate-50 p-3.5 rounded-2xl">
@@ -458,21 +458,21 @@ export default function DeliveryEarnings() {
                   </div>
                   <div className="flex justify-between">
                     <span>Processing Fee:</span>
-                    <span className="font-bold text-orange-700">₹0 (Free for Top Tier)</span>
+                    <span className="font-bold text-emerald-700">₹0 (Free for Top Tier)</span>
                   </div>
                 </div>
 
                 <button
                   type="button"
                   onClick={handleInstantPayout}
-                  className="w-full py-4 bg-gradient-to-r from-orange-600 to-amber-600 text-white rounded-2xl font-black text-sm hover:opacity-95 transition-all shadow-lg shadow-orange-600/20 cursor-pointer"
+                  className="w-full py-4 bg-gradient-to-r from-emerald-600 to-amber-600 text-white rounded-2xl font-black text-sm hover:opacity-95 transition-all shadow-lg shadow-emerald-600/20 cursor-pointer"
                 >
                   Authorize Instant Transfer of ₹{totalToday}
                 </button>
               </div>
             ) : (
               <div className="py-6 text-center space-y-4">
-                <div className="w-16 h-16 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center mx-auto">
+                <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
                   <CheckCircle2 size={36} />
                 </div>
                 <h4 className="text-xl font-black text-slate-900">Payout Initiated Successfully!</h4>

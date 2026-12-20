@@ -134,8 +134,8 @@ export default function TopCamerasCarousel() {
                       ? 'Action Cam'
                       : 'Gimbal'}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-orange-600">
-                    <Zap size={11} className="fill-orange-500 text-orange-500" />
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600">
+                    <Zap size={11} className="fill-emerald-500 text-emerald-500" />
                     Instant Cash
                   </span>
                 </div>

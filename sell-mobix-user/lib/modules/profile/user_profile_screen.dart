@@ -34,7 +34,7 @@ class UserProfileWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return RefreshIndicator(
       onRefresh: onRefreshOrders ?? () async {},
-      color: const Color(0xFFEA580C),
+      color: const Color(0xFF16A34A),
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.all(16),
@@ -56,7 +56,7 @@ class UserProfileWidget extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 30,
-                    backgroundColor: const Color(0xFFEA580C),
+                    backgroundColor: const Color(0xFF16A34A),
                     child: Text(
                       profile.name.isNotEmpty
                           ? profile.name.substring(0, 1).toUpperCase()
@@ -121,7 +121,7 @@ class UserProfileWidget extends StatelessWidget {
                     Text(
                       '${orders.length} Active',
                       style: const TextStyle(
-                        color: Color(0xFFEA580C),
+                        color: Color(0xFF16A34A),
                         fontWeight: FontWeight.bold,
                         fontSize: 12,
                       ),
@@ -134,13 +134,13 @@ class UserProfileWidget extends StatelessWidget {
                         child: Container(
                           padding: const EdgeInsets.all(4),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEA580C).withValues(alpha: 0.1),
+                            color: const Color(0xFF16A34A).withValues(alpha: 0.1),
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(
                             Icons.refresh_rounded,
                             size: 14,
-                            color: Color(0xFFEA580C),
+                            color: Color(0xFF16A34A),
                           ),
                         ),
                       ),
@@ -366,7 +366,7 @@ class UserProfileWidget extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(icon, color: const Color(0xFFEA580C), size: 20),
+              Icon(icon, color: const Color(0xFF16A34A), size: 20),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(

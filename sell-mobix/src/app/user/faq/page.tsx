@@ -71,7 +71,7 @@ export default function FaqPage() {
                 href="https://wa.me/918976000010?text=Hi%20SellMobix%20team,%20I%20have%20a%20question%20about%20my%20device"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-orange-600/25 transition-all btn-press"
+                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/25 transition-all btn-press"
               >
                 <MessageCircle size={16} />
                 <span>Chat on WhatsApp</span>

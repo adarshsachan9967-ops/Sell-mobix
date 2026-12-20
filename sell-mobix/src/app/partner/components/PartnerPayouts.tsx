@@ -166,7 +166,7 @@ export default function PartnerPayouts({ partner: propPartner }: PartnerPayoutsP
         {[
           { label: 'Available Balance', value: `₹${(balance ?? 0).toLocaleString('en-IN')}`, icon: '💳', color: 'bg-blue-50 text-blue-700', sub: 'Ready for instant withdrawal transfer' },
           { label: 'Total Earnings', value: `₹${(totalEarnings ?? 0).toLocaleString('en-IN')}`, icon: '💰', color: 'bg-green-50 text-green-700', sub: 'All time store volume' },
-          { label: 'Pending Payout', value: `₹${(pendingPayout ?? 0).toLocaleString('en-IN')}`, icon: '⏳', color: 'bg-orange-50 text-orange-700', sub: 'Under admin verification' },
+          { label: 'Pending Payout', value: `₹${(pendingPayout ?? 0).toLocaleString('en-IN')}`, icon: '⏳', color: 'bg-emerald-50 text-emerald-700', sub: 'Under admin verification' },
           { label: 'Total Disbursed', value: `₹${Math.max(0, (totalEarnings ?? 0) - (pendingPayout ?? 0)).toLocaleString('en-IN')}`, icon: '✅', color: 'bg-purple-50 text-purple-700', sub: 'Completed payouts' },
         ]?.map(card => (
           <div key={card?.label} className={`${card?.color} rounded-2xl p-4 border border-white`}>

@@ -109,7 +109,7 @@ export default function AppDownloadCTA() {
           
           {/* Dynamic ambient background glows inside the card */}
           <div className="absolute top-0 right-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 right-0 w-[450px] h-[450px] bg-orange-500/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 right-0 w-[450px] h-[450px] bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute top-1/3 -left-20 w-80 h-80 bg-purple-600/15 rounded-full blur-3xl pointer-events-none" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
@@ -117,13 +117,13 @@ export default function AppDownloadCTA() {
             {/* Left Column: Heading, Value Props & Download Badges */}
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/20 text-xs font-bold text-primary mb-5 border border-primary/30 shadow-sm backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-orange-400 animate-ping" />
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                 OFFICIAL SELL MOBIX RECOMMERCE APP • IOS &amp; ANDROID
               </div>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4 leading-tight">
                 Trade, Buy &amp; Sell Tech Smarter with the{' '}
-                <span className="bg-gradient-to-r from-orange-400 via-teal-300 to-primary bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-primary bg-clip-text text-transparent">
                   Sell Mobix App
                 </span>
               </h2>
@@ -140,7 +140,7 @@ export default function AppDownloadCTA() {
                   ))}
                 </div>
                 <span className="text-xs sm:text-sm font-semibold text-slate-200">
-                  <strong className="text-white font-black">4.9/5 Rating</strong> (35,000+ Reviews) &bull; <span className="text-orange-400 font-bold">2,50,000+ Users &amp; Creators Trust Us</span>
+                  <strong className="text-white font-black">4.9/5 Rating</strong> (35,000+ Reviews) &bull; <span className="text-emerald-400 font-bold">2,50,000+ Users &amp; Creators Trust Us</span>
                 </span>
               </div>
 
@@ -152,7 +152,7 @@ export default function AppDownloadCTA() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-3.5 px-5 py-3.5 bg-slate-900 border border-slate-700/80 rounded-2xl hover:border-primary hover:bg-slate-800 transition-all hover:scale-105 shadow-lg group"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center font-black text-xs">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-black text-xs">
                     GP
                   </div>
                   <div className="text-left">
@@ -190,15 +190,15 @@ export default function AppDownloadCTA() {
               {/* App Capabilities (Distinct from Footer Badges) */}
               <div className="flex flex-wrap items-center gap-y-2 gap-x-5 text-xs text-slate-400 font-medium pt-2">
                 <span className="flex items-center gap-1.5 text-slate-300">
-                  <CheckCircle2 size={14} className="text-orange-400" />
+                  <CheckCircle2 size={14} className="text-emerald-400" />
                   Free Automated 45-Pt Hardware Diagnostics
                 </span>
                 <span className="flex items-center gap-1.5 text-slate-300">
-                  <CheckCircle2 size={14} className="text-orange-400" />
+                  <CheckCircle2 size={14} className="text-emerald-400" />
                   Real-time Technician GPS Tracking
                 </span>
                 <span className="flex items-center gap-1.5 text-slate-300">
-                  <CheckCircle2 size={14} className="text-orange-400" />
+                  <CheckCircle2 size={14} className="text-emerald-400" />
                   Zero Obligations &bull; Guaranteed Payout Lock
                 </span>
               </div>
@@ -234,7 +234,7 @@ export default function AppDownloadCTA() {
 
               {/* Mockup Display Card */}
               <div className="relative w-full max-w-md">
-                <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-primary/30 via-orange-500/20 to-purple-600/30 blur-2xl animate-pulse" />
+                <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-primary/30 via-emerald-500/20 to-purple-600/30 blur-2xl animate-pulse" />
                 
                 <div className="relative z-10 w-full rounded-3xl border-2 border-slate-700/80 bg-slate-900/95 p-5 sm:p-6 flex flex-col justify-between shadow-2xl backdrop-blur-xl transition-all">
                   
@@ -242,15 +242,15 @@ export default function AppDownloadCTA() {
                   <div className="flex items-center justify-between pb-3.5 border-b border-slate-800">
                     <div className="flex items-center gap-2.5">
                       <span className="relative flex h-3 w-3">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75" />
-                        <span className="relative inline-flex rounded-full h-3 w-3 bg-orange-500" />
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
                       </span>
                       <div>
                         <span className="text-xs font-bold text-white block">Sell Mobix AI Smart Diagnostic</span>
                         <span className="text-[10px] text-slate-400">Automated 45-Pt Verification</span>
                       </div>
                     </div>
-                    <span className="text-[10px] px-2.5 py-1 rounded-full bg-orange-500/20 text-orange-400 font-bold border border-orange-500/30">
+                    <span className="text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">
                       Live Connected
                     </span>
                   </div>
@@ -260,7 +260,7 @@ export default function AppDownloadCTA() {
                     <div className="p-3.5 rounded-2xl bg-slate-800/80 border border-slate-700/80">
                       <div className="flex items-center justify-between">
                         <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Detected Device</p>
-                        <span className="text-[10px] font-bold text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded-md">
+                        <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">
                           100% Genuine
                         </span>
                       </div>
@@ -271,27 +271,27 @@ export default function AppDownloadCTA() {
                     <div className="grid grid-cols-2 gap-2.5">
                       <div className="p-3 rounded-xl bg-slate-800/70 border border-slate-700/70">
                         <p className="text-[10px] text-slate-400 font-semibold">{activeDevice.metric1Label}</p>
-                        <p className="text-sm sm:text-base font-black text-orange-400 mt-0.5">{activeDevice.metric1Value}</p>
+                        <p className="text-sm sm:text-base font-black text-emerald-400 mt-0.5">{activeDevice.metric1Value}</p>
                         <p className="text-[10px] text-slate-400 truncate mt-0.5">{activeDevice.metric1Sub}</p>
                       </div>
                       <div className="p-3 rounded-xl bg-slate-800/70 border border-slate-700/70">
                         <p className="text-[10px] text-slate-400 font-semibold">{activeDevice.metric2Label}</p>
                         <p className="text-sm sm:text-base font-black text-white mt-0.5">{activeDevice.metric2Value}</p>
-                        <p className="text-[10px] text-orange-400 font-bold mt-0.5">Verified Passed</p>
+                        <p className="text-[10px] text-emerald-400 font-bold mt-0.5">Verified Passed</p>
                       </div>
                     </div>
 
                     {/* Guaranteed Valuation */}
-                    <div className="p-4 rounded-2xl bg-gradient-to-r from-orange-500/20 via-teal-500/15 to-primary/20 border border-orange-500/40 flex justify-between items-center shadow-inner">
+                    <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/20 via-teal-500/15 to-primary/20 border border-emerald-500/40 flex justify-between items-center shadow-inner">
                       <div>
-                        <p className="text-[10px] text-orange-400 uppercase font-extrabold tracking-wider">Instant Valuation</p>
+                        <p className="text-[10px] text-emerald-400 uppercase font-extrabold tracking-wider">Instant Valuation</p>
                         <p className="text-2xl sm:text-3xl font-black text-white">{activeDevice.valuation}</p>
                       </div>
                       <div className="text-right">
                         <span className="text-xs font-black bg-primary px-3 py-1.5 rounded-xl text-white shadow-md block">
                           Price Locked
                         </span>
-                        <span className="text-[10px] text-orange-300 font-semibold block mt-1">
+                        <span className="text-[10px] text-emerald-300 font-semibold block mt-1">
                           {activeDevice.badge}
                         </span>
                       </div>

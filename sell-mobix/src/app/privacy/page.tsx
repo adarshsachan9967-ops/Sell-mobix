@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
                 <span>Last Updated: {lastUpdated}</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-orange-400" />
+                <CheckCircle2 size={14} className="text-emerald-400" />
                 <span>Compliant with DPDP Act 2023 &amp; IT Act 2000</span>
               </div>
               <div className="flex items-center gap-2">
@@ -95,7 +95,7 @@ export default function PrivacyPolicyPage() {
                       </a>
                     </li>
                     <li>
-                      <a href="#data-wipe" className="hover:text-purple-400 transition-colors block py-1 text-orange-400 font-semibold">
+                      <a href="#data-wipe" className="hover:text-purple-400 transition-colors block py-1 text-emerald-400 font-semibold">
                         3. Certified DoD 5220.22-M Data Wipe
                       </a>
                     </li>
@@ -228,8 +228,8 @@ export default function PrivacyPolicyPage() {
               </section>
 
               {/* Section 3 - Core Guarantee */}
-              <section id="data-wipe" className="p-6 rounded-2xl bg-gradient-to-br from-orange-950/30 via-slate-900 to-slate-900 border border-orange-500/30 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs font-bold border border-orange-500/40">
+              <section id="data-wipe" className="p-6 rounded-2xl bg-gradient-to-br from-emerald-950/30 via-slate-900 to-slate-900 border border-emerald-500/30 space-y-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/40">
                   <ShieldCheck size={14} />
                   OUR FLAGSHIP SECURITY COMMITMENT
                 </div>
@@ -239,8 +239,8 @@ export default function PrivacyPolicyPage() {
                 <p>
                   One of the biggest concerns when selling a pre-owned smartphone, laptop, or camera is personal data privacy (photos, messages, banking tokens, saved passwords, family media).
                 </p>
-                <div className="p-4 rounded-xl bg-slate-950/60 border border-orange-500/20 space-y-2 text-xs">
-                  <p className="font-semibold text-orange-400">Every device handled by Sell Mobix undergoes certified sanitization:</p>
+                <div className="p-4 rounded-xl bg-slate-950/60 border border-emerald-500/20 space-y-2 text-xs">
+                  <p className="font-semibold text-emerald-400">Every device handled by Sell Mobix undergoes certified sanitization:</p>
                   <ul className="list-disc list-inside space-y-1.5 text-slate-300">
                     <li><strong>Factory Grade Multi-Pass Overwrite:</strong> Conforming to U.S. Department of Defense (DoD 5220.22-M) and NIST Special Publication 800-88 Rev. 1 guidelines for media sanitization.</li>
                     <li><strong>Internal Flash &amp; Storage Scrub:</strong> SSDs, eMMC drives, and device flash partitions are securely scrubbed, preventing forensically recoverable remnants.</li>

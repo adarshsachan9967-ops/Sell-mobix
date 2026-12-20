@@ -12,7 +12,7 @@ export default function AdminSectionPayouts() {
     <div className="space-y-6">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: 'Total Pending Payouts', value: `₹${totalPending?.toLocaleString('en-IN')}`, color: 'text-orange-600', icon: Clock },
+          { label: 'Total Pending Payouts', value: `₹${totalPending?.toLocaleString('en-IN')}`, color: 'text-emerald-600', icon: Clock },
           { label: 'Total Earnings (All)', value: `₹${(totalEarnings / 100000)?.toFixed(1)}L`, color: 'text-green-600', icon: TrendingUp },
           { label: 'Partners Awaiting', value: activePartners?.filter(p => p?.pendingPayout > 0)?.length, color: 'text-red-600', icon: DollarSign },
           { label: 'Processed This Month', value: '₹3.2L', color: 'text-blue-600', icon: CheckCircle },
@@ -60,7 +60,7 @@ export default function AdminSectionPayouts() {
                   </td>
                   <td className="px-4 py-3 font-semibold text-foreground">₹{p?.totalEarnings?.toLocaleString('en-IN')}</td>
                   <td className="px-4 py-3 font-semibold text-blue-600">₹{p?.availableBalance?.toLocaleString('en-IN')}</td>
-                  <td className="px-4 py-3 font-semibold text-orange-600">₹{p?.pendingPayout?.toLocaleString('en-IN')}</td>
+                  <td className="px-4 py-3 font-semibold text-emerald-600">₹{p?.pendingPayout?.toLocaleString('en-IN')}</td>
                   <td className="px-4 py-3 text-sm text-foreground">{p?.commission}%</td>
                   <td className="px-4 py-3">
                     <span className={`inline-block text-xs font-medium px-2 py-1 rounded-full ${p?.status === 'active' ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-600'}`}>

@@ -93,7 +93,7 @@ export default function AdminRepairIssues() {
           { label: 'Total Services', value: issues.length, color: 'text-blue-600' },
           { label: 'Active', value: issues.filter(i => i.active).length, color: 'text-green-600' },
           { label: 'Total Bookings', value: issues.reduce((s, i) => s + i.bookings, 0), color: 'text-purple-600' },
-          { label: 'Categories', value: [...new Set(issues.map(i => i.category))].length, color: 'text-orange-600' },
+          { label: 'Categories', value: [...new Set(issues.map(i => i.category))].length, color: 'text-emerald-600' },
         ].map(s => (
           <div key={s.label} className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
             <p className={`text-2xl font-black ${s.color}`}>{s.value}</p>

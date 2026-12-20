@@ -27,7 +27,7 @@ export default function AdminSectionDelivery() {
           { label: 'Total Agents', value: deliveryAgents.length, color: 'text-blue-600' },
           { label: 'Online Now', value: deliveryAgents.filter(a => a.status === 'online').length, color: 'text-green-600' },
           { label: 'On Trip', value: deliveryAgents.filter(a => a.status === 'on_trip').length, color: 'text-blue-600' },
-          { label: "Today's Pickups", value: deliveryAgents.reduce((s, a) => s + a.todayPickups, 0), color: 'text-orange-600' },
+          { label: "Today's Pickups", value: deliveryAgents.reduce((s, a) => s + a.todayPickups, 0), color: 'text-emerald-600' },
         ].map(stat => (
           <div key={stat.label} className="bg-white rounded-2xl p-4 border border-border">
             <p className="text-xs text-muted-foreground">{stat.label}</p>

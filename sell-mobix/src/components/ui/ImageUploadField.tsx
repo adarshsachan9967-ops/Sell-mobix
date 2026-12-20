@@ -178,7 +178,7 @@ export default function ImageUploadField({
             </button>
 
             {uploadStatus === 'success' && (
-              <span className="text-xs text-orange-600 font-semibold flex items-center gap-1 animate-fade-in">
+              <span className="text-xs text-emerald-600 font-semibold flex items-center gap-1 animate-fade-in">
                 <CheckCircle2 size={14} /> Saved to Cloud
               </span>
             )}

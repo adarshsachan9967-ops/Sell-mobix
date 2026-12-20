@@ -7,9 +7,9 @@ const String kBullet = '•';
 class AppColors {
   AppColors._();
 
-  static const Color primary = Color(0xFFEA580C); // Vibrant Orange
-  static const Color primaryDark = Color(0xFFC2410C);
-  static const Color primaryLight = Color(0xFFFFEDD5);
+  static const Color primary = Color(0xFF16A34A); // Brand Green
+  static const Color primaryDark = Color(0xFF15803D);
+  static const Color primaryLight = Color(0xFFDCFCE7);
 
   static const Color secondary = Color(0xFF0B2545); // Deep Navy
 

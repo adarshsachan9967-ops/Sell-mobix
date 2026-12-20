@@ -73,12 +73,12 @@ export default function UserProfilePage() {
               User Home
             </Link>
             <ChevronRight size={13} />
-            <span className="text-orange-400 font-bold">My Account</span>
+            <span className="text-emerald-400 font-bold">My Account</span>
           </nav>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-3xl bg-orange-500/20 border border-orange-500/30 text-orange-400 flex items-center justify-center text-2xl font-black">
+              <div className="w-16 h-16 rounded-3xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-2xl font-black">
                 {user?.name?.[0]?.toUpperCase() || 'U'}
               </div>
               <div>
@@ -86,7 +86,7 @@ export default function UserProfilePage() {
                 <p className="text-xs sm:text-sm text-slate-400 flex items-center gap-2 mt-1">
                   <span>{user?.phone ? `+91 ${user.phone}` : '+91 98765 43210'}</span>
                   <span>•</span>
-                  <span className="inline-flex items-center gap-1 text-orange-400 font-semibold">
+                  <span className="inline-flex items-center gap-1 text-emerald-400 font-semibold">
                     <ShieldCheck size={14} /> KYC Verified
                   </span>
                 </p>
@@ -111,9 +111,9 @@ export default function UserProfilePage() {
             <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
-                  <CreditCard className="text-orange-600 w-5 h-5" /> Instant Payout UPI
+                  <CreditCard className="text-emerald-600 w-5 h-5" /> Instant Payout UPI
                 </h2>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                   Verified
                 </span>
               </div>
@@ -129,12 +129,12 @@ export default function UserProfilePage() {
                     placeholder="e.g. yourname@okhdfcbank"
                     value={upiId}
                     onChange={(e) => setUpiId(e.target.value)}
-                    className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                    className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                   <div className="flex gap-2">
                     <button
                       type="submit"
-                      className="flex-1 py-2 rounded-xl bg-orange-600 text-white text-xs font-bold hover:bg-orange-700"
+                      className="flex-1 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700"
                     >
                       Save UPI
                     </button>
@@ -155,7 +155,7 @@ export default function UserProfilePage() {
                   </div>
                   <button
                     onClick={() => setIsEditingUpi(true)}
-                    className="p-1.5 rounded-lg text-slate-500 hover:text-orange-600 hover:bg-white"
+                    className="p-1.5 rounded-lg text-slate-500 hover:text-emerald-600 hover:bg-white"
                   >
                     <Edit3 size={15} />
                   </button>
@@ -181,7 +181,7 @@ export default function UserProfilePage() {
                 </div>
                 <div className="flex justify-between py-2">
                   <span className="text-slate-500">Total Sell Mobix Cash Earned:</span>
-                  <span className="font-bold text-orange-600">₹{orders.reduce((acc, o) => acc + (o.netPayable || o.tradeInCredit || 0), 0).toLocaleString('en-IN')}</span>
+                  <span className="font-bold text-emerald-600">₹{orders.reduce((acc, o) => acc + (o.netPayable || o.tradeInCredit || 0), 0).toLocaleString('en-IN')}</span>
                 </div>
               </div>
             </div>
@@ -193,9 +193,9 @@ export default function UserProfilePage() {
             <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
-                  <MapPin className="text-orange-600 w-5 h-5" /> Saved Pickup &amp; Delivery Addresses
+                  <MapPin className="text-emerald-600 w-5 h-5" /> Saved Pickup &amp; Delivery Addresses
                 </h2>
-                <button className="text-xs font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1">
+                <button className="text-xs font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1">
                   <Plus size={14} /> Add New
                 </button>
               </div>
@@ -205,11 +205,11 @@ export default function UserProfilePage() {
                   <div
                     key={addr.id}
                     className={`p-4 rounded-2xl border text-xs relative ${
-                      addr.isDefault ? 'border-orange-500 bg-orange-50/30' : 'border-slate-200 bg-white'
+                      addr.isDefault ? 'border-emerald-500 bg-emerald-50/30' : 'border-slate-200 bg-white'
                     }`}
                   >
                     {addr.isDefault && (
-                      <span className="absolute top-3 right-3 text-[10px] font-bold px-1.5 py-0.5 rounded bg-orange-100 text-orange-800">
+                      <span className="absolute top-3 right-3 text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">
                         Default
                       </span>
                     )}
@@ -229,7 +229,7 @@ export default function UserProfilePage() {
               </div>
               <Link
                 href="/user/my-orders"
-                className="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs shadow-lg shadow-orange-500/25 flex items-center gap-2 whitespace-nowrap"
+                className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs shadow-lg shadow-emerald-500/25 flex items-center gap-2 whitespace-nowrap"
               >
                 <Package size={15} /> My Orders ({orders.length})
               </Link>

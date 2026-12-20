@@ -44,7 +44,7 @@ export default function AdminSectionCustomers() {
           { label: 'Total Customers', value: allCustomers.length, color: 'text-blue-600' },
           { label: 'Active', value: allCustomers.filter(c => c.status === 'active').length, color: 'text-green-600' },
           { label: 'Total Orders', value: totalOrders, color: 'text-purple-600' },
-          { label: 'Total Value', value: `₹${(totalValue / 100000).toFixed(1)}L`, color: 'text-orange-600' },
+          { label: 'Total Value', value: `₹${(totalValue / 100000).toFixed(1)}L`, color: 'text-emerald-600' },
         ].map(stat => (
           <div key={stat.label} className="bg-white rounded-2xl p-4 border border-border">
             <p className="text-xs text-muted-foreground">{stat.label}</p>

@@ -966,8 +966,8 @@ export default function ExchangeDevicePage() {
         <section className="bg-white border-b border-slate-200/80 pt-6 pb-4 sm:pt-8 sm:pb-6 shadow-2xs">
           <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16">
             <div className="max-w-4xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-black mb-3 border border-orange-200/80 shadow-2xs">
-                <RefreshCw size={13} className="text-orange-600" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-black mb-3 border border-emerald-200/80 shadow-2xs">
+                <RefreshCw size={13} className="text-emerald-600" />
                 <span>UPGRADE &amp; TRADE-IN PROGRAM</span>
               </div>
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
@@ -1001,7 +1001,7 @@ export default function ExchangeDevicePage() {
                         <div
                           className={`w-8 h-8 rounded-full flex items-center justify-center font-black text-xs transition-all shrink-0 ${
                             isCurrent
-                              ? 'bg-orange-600 text-white ring-4 ring-orange-100 shadow-sm'
+                              ? 'bg-emerald-600 text-white ring-4 ring-emerald-100 shadow-sm'
                               : isPast
                               ? 'bg-slate-900 text-white'
                               : 'bg-slate-100 text-slate-400'
@@ -1049,7 +1049,7 @@ export default function ExchangeDevicePage() {
                     placeholder="Search your device (e.g. Sony A7, iPhone 14, MacBook)..."
                     value={oldSearchQuery}
                     onChange={(e) => setOldSearchQuery(e.target.value)}
-                    className="w-full pl-11 pr-10 py-3 rounded-2xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 bg-slate-50/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/30 transition-all shadow-2xs"
+                    className="w-full pl-11 pr-10 py-3 rounded-2xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 bg-slate-50/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all shadow-2xs"
                   />
                   {oldSearchQuery && (
                     <button
@@ -1095,7 +1095,7 @@ export default function ExchangeDevicePage() {
                       key={item.id}
                       type="button"
                       onClick={() => handleSelectOldDevice(item)}
-                      className="p-4 sm:p-5 rounded-3xl border border-slate-200 bg-white hover:border-orange-500 hover:shadow-xl hover:-translate-y-0.5 transition-all text-left flex items-center gap-4 group cursor-pointer"
+                      className="p-4 sm:p-5 rounded-3xl border border-slate-200 bg-white hover:border-emerald-500 hover:shadow-xl hover:-translate-y-0.5 transition-all text-left flex items-center gap-4 group cursor-pointer"
                     >
                       <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-slate-50/90 p-2 flex items-center justify-center shrink-0 border border-slate-100 group-hover:scale-105 transition-transform duration-300">
                         <img
@@ -1108,13 +1108,13 @@ export default function ExchangeDevicePage() {
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <span className="text-[10px] font-black uppercase text-orange-700 tracking-wider px-2 py-0.5 rounded-md bg-orange-50 inline-block mb-1">
+                        <span className="text-[10px] font-black uppercase text-emerald-700 tracking-wider px-2 py-0.5 rounded-md bg-emerald-50 inline-block mb-1">
                           {item.brand}
                         </span>
                         <p className="text-sm sm:text-base font-black text-slate-900 truncate leading-snug">
                           {item.name}
                         </p>
-                        <p className="text-xs sm:text-sm font-extrabold text-orange-600 mt-1">
+                        <p className="text-xs sm:text-sm font-extrabold text-emerald-600 mt-1">
                           Up to ₹{item.basePrice.toLocaleString('en-IN')}
                         </p>
                       </div>
@@ -1132,7 +1132,7 @@ export default function ExchangeDevicePage() {
                       setOldSearchQuery('');
                       setOldCategoryFilter('all');
                     }}
-                    className="mt-3 text-sm font-bold text-orange-600 hover:underline cursor-pointer"
+                    className="mt-3 text-sm font-bold text-emerald-600 hover:underline cursor-pointer"
                   >
                     Clear search filter
                   </button>
@@ -1216,7 +1216,7 @@ export default function ExchangeDevicePage() {
                                 onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: opt.adj }))}
                                 className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                                   isSelected
-                                    ? 'border-orange-500 bg-white ring-2 ring-orange-500/20 shadow-xs'
+                                    ? 'border-emerald-500 bg-white ring-2 ring-emerald-500/20 shadow-xs'
                                     : 'border-slate-200 bg-white hover:border-slate-300'
                                 }`}
                               >
@@ -1225,7 +1225,7 @@ export default function ExchangeDevicePage() {
                                     <span className={`text-xs font-black ${isSelected ? 'text-slate-900' : 'text-slate-800'}`}>
                                       {opt.label}
                                     </span>
-                                    {isSelected && <Check size={14} className="text-orange-600 shrink-0 ml-1" />}
+                                    {isSelected && <Check size={14} className="text-emerald-600 shrink-0 ml-1" />}
                                   </div>
                                   <p className="text-[11px] text-slate-500 font-medium leading-tight">
                                     {opt.sublabel}
@@ -1251,7 +1251,7 @@ export default function ExchangeDevicePage() {
                     <span className="text-xs font-black uppercase text-slate-400 tracking-wider">
                       Live Trade-in Valuation
                     </span>
-                    <span className="text-[11px] font-bold text-orange-700 bg-orange-50 px-2.5 py-0.5 rounded-full border border-orange-200">
+                    <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
                       Real-time Lock
                     </span>
                   </div>
@@ -1264,7 +1264,7 @@ export default function ExchangeDevicePage() {
 
                     <div className="flex justify-between text-slate-600">
                       <span>Condition Adjustments:</span>
-                      <span className={`font-bold ${diagnosticAdjustmentsTotal >= 0 ? 'text-orange-600' : 'text-amber-600'}`}>
+                      <span className={`font-bold ${diagnosticAdjustmentsTotal >= 0 ? 'text-emerald-600' : 'text-amber-600'}`}>
                         {diagnosticAdjustmentsTotal >= 0 ? `+₹${diagnosticAdjustmentsTotal}` : `-₹${Math.abs(diagnosticAdjustmentsTotal)}`}
                       </span>
                     </div>
@@ -1274,14 +1274,14 @@ export default function ExchangeDevicePage() {
                       <span className="font-bold text-slate-900">₹{oldDeviceNetValuation.toLocaleString('en-IN')}</span>
                     </div>
 
-                    <div className="flex justify-between text-orange-700 font-bold bg-orange-50/70 p-2.5 rounded-xl border border-orange-200/60">
+                    <div className="flex justify-between text-emerald-700 font-bold bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200/60">
                       <span>Guaranteed Exchange Bonus:</span>
                       <span>+ ₹{exchangeBonus.toLocaleString('en-IN')}</span>
                     </div>
 
                     <div className="pt-4 border-t border-slate-200 flex justify-between items-baseline">
                       <span className="text-sm font-black text-slate-900">Total Trade-In Credit:</span>
-                      <span className="text-2xl sm:text-3xl font-black text-orange-600">
+                      <span className="text-2xl sm:text-3xl font-black text-emerald-600">
                         ₹{totalTradeInCredit.toLocaleString('en-IN')}
                       </span>
                     </div>
@@ -1293,14 +1293,14 @@ export default function ExchangeDevicePage() {
                       setStep('select-new');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="w-full py-4 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-orange-600/30 transition-all cursor-pointer flex items-center justify-center gap-2 group"
+                    className="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-emerald-600/30 transition-all cursor-pointer flex items-center justify-center gap-2 group"
                   >
                     <span>Choose Upgrade Gear</span>
                     <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
                   </button>
 
                   <div className="mt-4 pt-4 border-t border-slate-100 space-y-2 text-[11px] text-slate-500 font-medium">
-                    <div className="flex items-center gap-2 text-orange-700 font-semibold">
+                    <div className="flex items-center gap-2 text-emerald-700 font-semibold">
                       <ShieldCheck size={14} />
                       <span>Instant doorstep inspection &amp; instant price lock</span>
                     </div>
@@ -1321,18 +1321,18 @@ export default function ExchangeDevicePage() {
         {step === 'select-new' && (
           <section className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 py-8">
             {/* Top Trade-in Credit Reminder Bar */}
-            <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-orange-600 via-teal-600 to-orange-700 text-white flex flex-wrap items-center justify-between gap-4 mb-8 shadow-md">
+            <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white flex flex-wrap items-center justify-between gap-4 mb-8 shadow-md">
               <div className="flex items-center gap-3.5">
                 <div className="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center text-white shrink-0">
                   <RefreshCw size={20} />
                 </div>
                 <div>
-                  <p className="text-xs font-black uppercase text-orange-100 tracking-wider">
+                  <p className="text-xs font-black uppercase text-emerald-100 tracking-wider">
                     Trade-In Gear Active: {selectedOldDevice?.name}
                   </p>
                   <p className="text-base sm:text-lg font-black">
                     Total Credit Applied: ₹{totalTradeInCredit.toLocaleString('en-IN')}{' '}
-                    <span className="text-xs font-medium text-orange-200">(Includes ₹3,000 Exchange Bonus)</span>
+                    <span className="text-xs font-medium text-emerald-200">(Includes ₹3,000 Exchange Bonus)</span>
                   </p>
                 </div>
               </div>
@@ -1363,7 +1363,7 @@ export default function ExchangeDevicePage() {
                     placeholder="Search upgrade model (e.g. iPhone 15 Pro, Sony A7 III)..."
                     value={newSearchQuery}
                     onChange={(e) => setNewSearchQuery(e.target.value)}
-                    className="w-full pl-11 pr-10 py-3 rounded-2xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 bg-slate-50/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/30 transition-all shadow-2xs"
+                    className="w-full pl-11 pr-10 py-3 rounded-2xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 bg-slate-50/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all shadow-2xs"
                   />
                   {newSearchQuery && (
                     <button
@@ -1414,7 +1414,7 @@ export default function ExchangeDevicePage() {
                     return (
                       <div
                         key={prod.id}
-                        className="p-5 sm:p-6 rounded-3xl border border-slate-200 bg-white hover:border-orange-500 hover:shadow-xl transition-all flex flex-col justify-between group"
+                        className="p-5 sm:p-6 rounded-3xl border border-slate-200 bg-white hover:border-emerald-500 hover:shadow-xl transition-all flex flex-col justify-between group"
                       >
                         <div>
                           <div className="relative aspect-square rounded-2xl bg-slate-50 border border-slate-100 overflow-hidden p-4 mb-4 flex items-center justify-center">
@@ -1432,7 +1432,7 @@ export default function ExchangeDevicePage() {
                               </span>
                             </div>
                             <div className="absolute top-3 right-3">
-                              <span className="text-[10px] font-black px-2.5 py-1 rounded-full bg-orange-500 text-white shadow-2xs">
+                              <span className="text-[10px] font-black px-2.5 py-1 rounded-full bg-emerald-500 text-white shadow-2xs">
                                 {prod.discount}% OFF
                               </span>
                             </div>
@@ -1464,10 +1464,10 @@ export default function ExchangeDevicePage() {
 
                             {isExtraBack ? (
                               <div className="text-right">
-                                <p className="text-[10px] font-black text-orange-700 uppercase tracking-wide">
+                                <p className="text-[10px] font-black text-emerald-700 uppercase tracking-wide">
                                   You Receive Extra
                                 </p>
-                                <p className="text-lg font-black text-orange-600">
+                                <p className="text-lg font-black text-emerald-600">
                                   +₹{extraBackAmount.toLocaleString('en-IN')}
                                 </p>
                               </div>
@@ -1481,15 +1481,15 @@ export default function ExchangeDevicePage() {
                             )}
                           </div>
 
-                          <div className="p-2.5 rounded-xl bg-orange-50 text-orange-900 text-[11px] font-bold flex items-center justify-between mb-2.5 border border-orange-200/70">
+                          <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-900 text-[11px] font-bold flex items-center justify-between mb-2.5 border border-emerald-200/70">
                             <span>Trade-In Credit:</span>
                             <span>- ₹{totalTradeInCredit.toLocaleString('en-IN')}</span>
                           </div>
 
                           {/* Extra balance payout notice if trade-in > buying price */}
                           {isExtraBack && (
-                            <div className="p-2.5 rounded-xl bg-orange-100/70 text-orange-900 text-[11px] font-bold border border-orange-300/80 mb-3 flex items-start gap-1.5 leading-snug">
-                              <Coins size={14} className="text-orange-700 shrink-0 mt-0.5" />
+                            <div className="p-2.5 rounded-xl bg-emerald-100/70 text-emerald-900 text-[11px] font-bold border border-emerald-300/80 mb-3 flex items-start gap-1.5 leading-snug">
+                              <Coins size={14} className="text-emerald-700 shrink-0 mt-0.5" />
                               <span>
                                 Remaining balance of ₹{extraBackAmount.toLocaleString('en-IN')} will be paid to you after receiving the device!
                               </span>
@@ -1535,14 +1535,14 @@ export default function ExchangeDevicePage() {
             </button>
 
             {/* Trade-In Active Highlight Banner */}
-            <div className="p-4 sm:p-5 rounded-3xl bg-orange-50 border border-orange-200 text-orange-900 flex flex-wrap items-center justify-between gap-4 mb-8">
+            <div className="p-4 sm:p-5 rounded-3xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex flex-wrap items-center justify-between gap-4 mb-8">
               <div className="flex items-center gap-3.5">
-                <div className="w-9 h-9 rounded-xl bg-orange-600 text-white flex items-center justify-center font-black text-sm shadow-xs">
+                <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black text-sm shadow-xs">
                   ✓
                 </div>
                 <div>
                   <p className="text-xs font-black">Trade-In Gear: {selectedOldDevice?.name}</p>
-                  <p className="text-xs text-orange-700">
+                  <p className="text-xs text-emerald-700">
                     Total Credit: ₹{totalTradeInCredit.toLocaleString('en-IN')} (Includes ₹3,000 Extra Exchange Bonus)
                   </p>
                 </div>
@@ -1550,8 +1550,8 @@ export default function ExchangeDevicePage() {
 
               {selectedUpgradeProduct.sellingPrice < totalTradeInCredit ? (
                 <div className="text-right">
-                  <span className="text-xs font-black text-orange-800 uppercase block">You Receive Extra</span>
-                  <span className="text-lg font-black text-orange-600">
+                  <span className="text-xs font-black text-emerald-800 uppercase block">You Receive Extra</span>
+                  <span className="text-lg font-black text-emerald-600">
                     + ₹{(totalTradeInCredit - selectedUpgradeProduct.sellingPrice).toLocaleString('en-IN')}
                   </span>
                 </div>
@@ -1567,21 +1567,21 @@ export default function ExchangeDevicePage() {
 
             {/* Extra balance notification banner if applicable */}
             {selectedUpgradeProduct.sellingPrice < totalTradeInCredit && (
-              <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-orange-500/15 via-teal-500/10 to-orange-500/15 border-2 border-orange-400 text-orange-950 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 shadow-xs">
+              <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-emerald-500/15 border-2 border-emerald-400 text-emerald-950 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 shadow-xs">
                 <div className="flex items-start gap-3.5">
-                  <div className="w-11 h-11 rounded-2xl bg-orange-600 text-white flex items-center justify-center font-black text-xl shrink-0 shadow-sm">
+                  <div className="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-black text-xl shrink-0 shadow-sm">
                     💸
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-black uppercase tracking-wider bg-orange-600 text-white px-2.5 py-0.5 rounded-md">
+                      <span className="text-xs font-black uppercase tracking-wider bg-emerald-600 text-white px-2.5 py-0.5 rounded-md">
                         Payout to You
                       </span>
-                      <span className="text-base font-black text-orange-900">
+                      <span className="text-base font-black text-emerald-900">
                         ₹{(totalTradeInCredit - selectedUpgradeProduct.sellingPrice).toLocaleString('en-IN')} Balance
                       </span>
                     </div>
-                    <p className="text-xs sm:text-sm font-semibold text-orange-900 mt-1">
+                    <p className="text-xs sm:text-sm font-semibold text-emerald-900 mt-1">
                       Your old device valuation (₹{totalTradeInCredit.toLocaleString('en-IN')}) is higher than this upgrade price! 
                       <span className="font-bold underline ml-1">
                         Remaining balance of ₹{(totalTradeInCredit - selectedUpgradeProduct.sellingPrice).toLocaleString('en-IN')} will be paid directly after receiving and inspecting your device at your doorstep.
@@ -1611,17 +1611,17 @@ export default function ExchangeDevicePage() {
                       }}
                     />
                     <div className="absolute top-4 left-4">
-                      <span className="text-xs font-bold px-3 py-1 rounded-full border bg-orange-50 text-orange-700 border-orange-200 shadow-2xs">
+                      <span className="text-xs font-bold px-3 py-1 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 shadow-2xs">
                         {selectedUpgradeProduct.condition}
                       </span>
                     </div>
                     <div className="absolute top-4 right-4">
-                      <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-orange-500 text-white shadow-2xs">
+                      <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-500 text-white shadow-2xs">
                         {selectedUpgradeProduct.discount}% OFF
                       </span>
                     </div>
                     <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-xs border border-slate-200/80 text-xs font-bold text-slate-700 shadow-xs flex items-center gap-2 whitespace-nowrap">
-                      <span className="w-2.5 h-2.5 rounded-full bg-orange-500" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                       <span>{selectedUpgradeProduct.color} · {selectedUpgradeProduct.storage}</span>
                     </div>
                   </div>
@@ -1640,7 +1640,7 @@ export default function ExchangeDevicePage() {
                           onClick={() => setActiveImageIndex(idx)}
                           className={`w-20 h-20 sm:w-22 sm:h-22 rounded-2xl bg-slate-50 p-2 border transition-all flex items-center justify-center cursor-pointer shrink-0 ${
                             isSelected
-                              ? 'border-orange-500 ring-2 ring-orange-500/20 bg-white shadow-md'
+                              ? 'border-emerald-500 ring-2 ring-emerald-500/20 bg-white shadow-md'
                               : 'border-slate-200 hover:border-slate-300 bg-white/50'
                           }`}
                         >
@@ -1662,11 +1662,11 @@ export default function ExchangeDevicePage() {
                 <div className="lg:col-span-6 2xl:col-span-7 flex flex-col justify-between space-y-6">
                   <div>
                     {/* Condition Pill & Note */}
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-extrabold border border-orange-200 mb-3">
-                      <span className="w-2 h-2 rounded-full bg-orange-500" />
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold border border-emerald-200 mb-3">
+                      <span className="w-2 h-2 rounded-full bg-emerald-500" />
                       <span>{selectedUpgradeProduct.condition}</span>
-                      <span className="text-orange-600/70">·</span>
-                      <span className="font-medium text-orange-800">{selectedUpgradeProduct.conditionNote}</span>
+                      <span className="text-emerald-600/70">·</span>
+                      <span className="font-medium text-emerald-800">{selectedUpgradeProduct.conditionNote}</span>
                     </div>
 
                     {/* Title & Storage/Color */}
@@ -1685,7 +1685,7 @@ export default function ExchangeDevicePage() {
                       <span className="text-base text-slate-400 line-through">
                         ₹{selectedUpgradeProduct.originalPrice.toLocaleString('en-IN')}
                       </span>
-                      <span className="text-xs sm:text-sm font-extrabold text-orange-600 bg-orange-50 px-2.5 py-0.5 rounded-lg border border-orange-200">
+                      <span className="text-xs sm:text-sm font-extrabold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">
                         {selectedUpgradeProduct.discount}% OFF
                       </span>
                     </div>
@@ -1694,7 +1694,7 @@ export default function ExchangeDevicePage() {
                     <div className="mt-6 p-5 rounded-3xl bg-slate-50/90 border border-slate-200/90 shadow-xs">
                       <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center gap-2">
-                          <span className="w-5 h-5 rounded-full bg-orange-500 text-white text-xs font-black flex items-center justify-center shadow-xs">
+                          <span className="w-5 h-5 rounded-full bg-emerald-500 text-white text-xs font-black flex items-center justify-center shadow-xs">
                             1
                           </span>
                           <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider">
@@ -1721,7 +1721,7 @@ export default function ExchangeDevicePage() {
                               onClick={() => handleSelectConditionGrade(cond)}
                               className={`relative p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between group ${
                                 isSelected
-                                  ? 'border-orange-500 bg-white ring-2 ring-orange-500/20 shadow-md'
+                                  ? 'border-emerald-500 bg-white ring-2 ring-emerald-500/20 shadow-md'
                                   : 'border-slate-200 bg-white hover:border-slate-300'
                               }`}
                             >
@@ -1730,7 +1730,7 @@ export default function ExchangeDevicePage() {
                                   {cond}
                                 </span>
                                 {isSelected && (
-                                  <div className="w-4 h-4 rounded-full bg-orange-500 text-white flex items-center justify-center">
+                                  <div className="w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center">
                                     <Check size={10} strokeWidth={3} />
                                   </div>
                                 )}
@@ -1750,7 +1750,7 @@ export default function ExchangeDevicePage() {
                     {/* Individual Certified Units Switcher */}
                     <div className="mt-5 p-5 rounded-3xl bg-slate-50/90 border border-slate-200/90 shadow-xs">
                       <div className="flex items-center gap-2 mb-3">
-                        <span className="w-5 h-5 rounded-full bg-orange-500 text-white text-xs font-black flex items-center justify-center shadow-xs">
+                        <span className="w-5 h-5 rounded-full bg-emerald-500 text-white text-xs font-black flex items-center justify-center shadow-xs">
                           2
                         </span>
                         <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider">
@@ -1769,7 +1769,7 @@ export default function ExchangeDevicePage() {
                                 onClick={() => handleSwitchUnit(unit)}
                                 className={`w-full p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${
                                   isSelected
-                                    ? 'border-orange-500 bg-orange-50/70 ring-2 ring-orange-500/20 shadow-xs'
+                                    ? 'border-emerald-500 bg-emerald-50/70 ring-2 ring-emerald-500/20 shadow-xs'
                                     : 'border-slate-200 bg-white hover:border-slate-300'
                                 }`}
                               >
@@ -1790,7 +1790,7 @@ export default function ExchangeDevicePage() {
                                         {unit.color} · {unit.storage}
                                       </p>
                                       {isSelected && (
-                                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-orange-500 text-white">
+                                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500 text-white">
                                           Active
                                         </span>
                                       )}
@@ -1809,7 +1809,7 @@ export default function ExchangeDevicePage() {
                                   <p className="text-sm font-black text-slate-900">
                                     ₹{unit.sellingPrice.toLocaleString('en-IN')}
                                   </p>
-                                  <p className="text-[10px] text-orange-600 font-extrabold">
+                                  <p className="text-[10px] text-emerald-600 font-extrabold">
                                     {unit.discount}% OFF
                                   </p>
                                 </div>
@@ -1830,8 +1830,8 @@ export default function ExchangeDevicePage() {
                     <div>
                       {selectedUpgradeProduct.sellingPrice < totalTradeInCredit ? (
                         <div>
-                          <p className="text-xs font-bold text-orange-700">Remaining Balance Paid to You:</p>
-                          <p className="text-2xl sm:text-3xl font-black text-orange-600">
+                          <p className="text-xs font-bold text-emerald-700">Remaining Balance Paid to You:</p>
+                          <p className="text-2xl sm:text-3xl font-black text-emerald-600">
                             + ₹{(totalTradeInCredit - selectedUpgradeProduct.sellingPrice).toLocaleString('en-IN')}
                           </p>
                           <p className="text-[11px] text-slate-500 font-medium mt-0.5">
@@ -1841,7 +1841,7 @@ export default function ExchangeDevicePage() {
                       ) : (
                         <div>
                           <p className="text-xs text-slate-400">Net Payable After Trade-In:</p>
-                          <p className="text-2xl sm:text-3xl font-black text-orange-700">
+                          <p className="text-2xl sm:text-3xl font-black text-emerald-700">
                             ₹{(selectedUpgradeProduct.sellingPrice - totalTradeInCredit).toLocaleString('en-IN')}
                           </p>
                         </div>
@@ -1854,7 +1854,7 @@ export default function ExchangeDevicePage() {
                         setStep('checkout');
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
-                      className="px-8 py-4 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white font-black text-sm shadow-lg shadow-orange-600/30 transition-all cursor-pointer flex items-center justify-center gap-2 group"
+                      className="px-8 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-lg shadow-emerald-600/30 transition-all cursor-pointer flex items-center justify-center gap-2 group"
                     >
                       <span>Proceed to Exchange Checkout</span>
                       <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
@@ -1882,17 +1882,17 @@ export default function ExchangeDevicePage() {
 
             {/* If Trade-In Credit > Buying Price, show special alert banner */}
             {balanceOwedToUser > 0 && (
-              <div className="p-5 rounded-3xl bg-gradient-to-r from-orange-500/15 via-teal-500/15 to-orange-500/15 border-2 border-orange-500 text-orange-950 mb-8 shadow-sm">
+              <div className="p-5 rounded-3xl bg-gradient-to-r from-emerald-500/15 via-teal-500/15 to-emerald-500/15 border-2 border-emerald-500 text-emerald-950 mb-8 shadow-sm">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-orange-600 text-white flex items-center justify-center font-black text-2xl shrink-0 shadow-md">
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-black text-2xl shrink-0 shadow-md">
                     🎉
                   </div>
                   <div>
-                    <h3 className="text-base sm:text-lg font-black text-orange-900">
+                    <h3 className="text-base sm:text-lg font-black text-emerald-900">
                       Positive Balance: You Receive ₹{balanceOwedToUser.toLocaleString('en-IN')} Extra!
                     </h3>
-                    <p className="text-xs sm:text-sm font-semibold text-orange-800 mt-1 leading-relaxed">
-                      Your old device valuation exceeds this upgrade device price. You pay <strong className="text-orange-950 underline">₹0</strong> today, and the <strong className="text-orange-950">remaining balance of ₹{balanceOwedToUser.toLocaleString('en-IN')} will be paid directly after receiving and inspecting your device at your doorstep</strong>.
+                    <p className="text-xs sm:text-sm font-semibold text-emerald-800 mt-1 leading-relaxed">
+                      Your old device valuation exceeds this upgrade device price. You pay <strong className="text-emerald-950 underline">₹0</strong> today, and the <strong className="text-emerald-950">remaining balance of ₹{balanceOwedToUser.toLocaleString('en-IN')} will be paid directly after receiving and inspecting your device at your doorstep</strong>.
                     </p>
                   </div>
                 </div>
@@ -1905,7 +1905,7 @@ export default function ExchangeDevicePage() {
                 {/* 1. Comparative Trade-In Visual Card */}
                 <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-sm">
                   <h3 className="text-base sm:text-lg font-black text-slate-900 mb-4 flex items-center gap-2">
-                    <RefreshCw size={18} className="text-orange-600" />
+                    <RefreshCw size={18} className="text-emerald-600" />
                     <span>Doorstep Exchange Overview</span>
                   </h3>
 
@@ -1935,16 +1935,16 @@ export default function ExchangeDevicePage() {
                           </p>
                         </div>
                       </div>
-                      <div className="mt-3 pt-2.5 border-t border-amber-200/60 text-xs font-bold text-orange-700 flex items-center justify-between">
+                      <div className="mt-3 pt-2.5 border-t border-amber-200/60 text-xs font-bold text-emerald-700 flex items-center justify-between">
                         <span>Guaranteed Bonus:</span>
                         <span>+ ₹{exchangeBonus.toLocaleString('en-IN')}</span>
                       </div>
                     </div>
 
                     {/* New Upgrade */}
-                    <div className="p-4 rounded-2xl bg-orange-50/50 border border-orange-200/70 flex flex-col justify-between">
+                    <div className="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200/70 flex flex-col justify-between">
                       <div className="flex items-center gap-3.5">
-                        <div className="w-16 h-16 rounded-xl bg-white p-1 border border-orange-200/80 flex items-center justify-center shrink-0">
+                        <div className="w-16 h-16 rounded-xl bg-white p-1 border border-emerald-200/80 flex items-center justify-center shrink-0">
                           <img
                             src={
                               selectedUpgradeProduct.gallery && selectedUpgradeProduct.gallery[0]
@@ -1959,7 +1959,7 @@ export default function ExchangeDevicePage() {
                           />
                         </div>
                         <div className="min-w-0">
-                          <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-orange-100 text-orange-800">
+                          <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
                             Upgrade Delivered
                           </span>
                           <p className="text-sm font-black text-slate-900 truncate mt-1">
@@ -1970,9 +1970,9 @@ export default function ExchangeDevicePage() {
                           </p>
                         </div>
                       </div>
-                      <div className="mt-3 pt-2.5 border-t border-orange-200/60 text-xs font-bold text-slate-700 flex items-center justify-between">
+                      <div className="mt-3 pt-2.5 border-t border-emerald-200/60 text-xs font-bold text-slate-700 flex items-center justify-between">
                         <span>Certified Condition:</span>
-                        <span className="text-orange-700 font-black">{selectedUpgradeProduct.condition} ({selectedUpgradeProduct.warranty})</span>
+                        <span className="text-emerald-700 font-black">{selectedUpgradeProduct.condition} ({selectedUpgradeProduct.warranty})</span>
                       </div>
                     </div>
                   </div>
@@ -1981,7 +1981,7 @@ export default function ExchangeDevicePage() {
                 {/* 2. Schedule Doorstep Handover Slot */}
                 <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-sm">
                   <h3 className="text-base sm:text-lg font-black text-slate-900 mb-4 flex items-center gap-2">
-                    <Calendar size={18} className="text-orange-600" />
+                    <Calendar size={18} className="text-emerald-600" />
                     <span>Schedule Simultaneous Doorstep Handover</span>
                   </h3>
 
@@ -1995,7 +1995,7 @@ export default function ExchangeDevicePage() {
                         value={pickupDate}
                         onChange={(e) => setPickupDate(e.target.value)}
                         min={new Date().toISOString().split('T')[0]}
-                        className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500/30"
+                        className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                       />
                     </div>
 
@@ -2006,7 +2006,7 @@ export default function ExchangeDevicePage() {
                       <select
                         value={pickupSlot}
                         onChange={(e) => setPickupSlot(e.target.value)}
-                        className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500/30"
+                        className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                       >
                         <option value="10:00 AM - 1:00 PM">10:00 AM - 1:00 PM (Morning)</option>
                         <option value="1:00 PM - 4:00 PM">1:00 PM - 4:00 PM (Afternoon)</option>
@@ -2019,7 +2019,7 @@ export default function ExchangeDevicePage() {
                 {/* 3. Doorstep Delivery & Pickup Address */}
                 <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-sm">
                   <h3 className="text-base sm:text-lg font-black text-slate-900 mb-4 flex items-center gap-2">
-                    <MapPin size={18} className="text-orange-600" />
+                    <MapPin size={18} className="text-emerald-600" />
                     <span>Doorstep Address &amp; Contact Details</span>
                   </h3>
 
@@ -2032,7 +2032,7 @@ export default function ExchangeDevicePage() {
                           placeholder="e.g. Adarsh Sachan"
                           value={customerName}
                           onChange={(e) => setCustomerName(e.target.value)}
-                          className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500/30"
+                          className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                         />
                       </div>
                       <div>
@@ -2042,7 +2042,7 @@ export default function ExchangeDevicePage() {
                           placeholder="10-digit mobile number"
                           value={customerPhone}
                           onChange={(e) => setCustomerPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                          className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500/30"
+                          className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                         />
                       </div>
                     </div>
@@ -2054,7 +2054,7 @@ export default function ExchangeDevicePage() {
                         placeholder="House/Flat No., Building Name, Street, Landmark..."
                         value={customerAddress}
                         onChange={(e) => setCustomerAddress(e.target.value)}
-                        className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500/30 resize-none"
+                        className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 resize-none"
                       />
                     </div>
 
@@ -2066,7 +2066,7 @@ export default function ExchangeDevicePage() {
                           placeholder="e.g. Delhi NCR, Mumbai..."
                           value={customerCity}
                           onChange={(e) => setCustomerCity(e.target.value)}
-                          className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500/30"
+                          className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                         />
                       </div>
                       <div>
@@ -2076,7 +2076,7 @@ export default function ExchangeDevicePage() {
                           placeholder="6-digit PIN code"
                           value={customerPincode}
                           onChange={(e) => setCustomerPincode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                          className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500/30"
+                          className="w-full px-4 py-3 rounded-2xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                         />
                       </div>
                     </div>
@@ -2084,7 +2084,7 @@ export default function ExchangeDevicePage() {
                     {/* Bank / UPI details input if remaining balance is to be paid to customer */}
                     {balanceOwedToUser > 0 && (
                       <div className="pt-3 border-t border-slate-100">
-                        <label className="block text-xs font-black text-orange-800 mb-1.5">
+                        <label className="block text-xs font-black text-emerald-800 mb-1.5">
                           Bank Account / UPI ID for ₹{balanceOwedToUser.toLocaleString('en-IN')} Balance Payout
                         </label>
                         <input
@@ -2092,9 +2092,9 @@ export default function ExchangeDevicePage() {
                           placeholder="e.g. username@okhdfcbank or Account Number & IFSC"
                           value={payoutDetails}
                           onChange={(e) => setPayoutDetails(e.target.value)}
-                          className="w-full px-4 py-3 rounded-2xl border-2 border-orange-300 bg-orange-50/40 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500/30"
+                          className="w-full px-4 py-3 rounded-2xl border-2 border-emerald-300 bg-emerald-50/40 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                         />
-                        <p className="text-[11px] text-orange-700 font-semibold mt-1">
+                        <p className="text-[11px] text-emerald-700 font-semibold mt-1">
                           Remaining balance will be credited instantly after the technician receives and verifies your old device.
                         </p>
                       </div>
@@ -2105,7 +2105,7 @@ export default function ExchangeDevicePage() {
                 {/* 4. Payment Preference */}
                 <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-sm">
                   <h3 className="text-base sm:text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
-                    <CreditCard size={18} className="text-orange-600" />
+                    <CreditCard size={18} className="text-emerald-600" />
                     <span>
                       {balanceOwedToUser > 0
                         ? 'Doorstep Handover Payout Method'
@@ -2114,21 +2114,21 @@ export default function ExchangeDevicePage() {
                   </h3>
 
                   {balanceOwedToUser > 0 ? (
-                    <div className="p-4 rounded-2xl bg-orange-50 border border-orange-200 flex items-center gap-3">
-                      <Wallet size={20} className="text-orange-600 shrink-0" />
+                    <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center gap-3">
+                      <Wallet size={20} className="text-emerald-600 shrink-0" />
                       <div>
                         <p className="text-xs font-black text-slate-900">
                           Direct Instant Payout on Handover
                         </p>
-                        <p className="text-[11px] text-orange-800 mt-0.5">
+                        <p className="text-[11px] text-emerald-800 mt-0.5">
                           Technician will inspect your old device and transfer ₹{balanceOwedToUser.toLocaleString('en-IN')} via UPI/IMPS on the spot!
                         </p>
                       </div>
                     </div>
                   ) : (
-                    <div className="p-4 rounded-2xl border-2 border-orange-500 bg-orange-50/60 flex items-center justify-between">
+                    <div className="p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/60 flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-orange-600 text-white flex items-center justify-center font-black text-xs shadow-sm">
+                        <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black text-xs shadow-sm">
                           COD
                         </div>
                         <div>
@@ -2136,7 +2136,7 @@ export default function ExchangeDevicePage() {
                           <p className="text-[11px] text-slate-500 mt-0.5">Pay remaining difference via cash or UPI to technician upon doorstep delivery</p>
                         </div>
                       </div>
-                      <span className="text-xs font-bold text-orange-800 bg-orange-200/80 px-2.5 py-1 rounded-full">
+                      <span className="text-xs font-bold text-emerald-800 bg-emerald-200/80 px-2.5 py-1 rounded-full">
                         Active
                       </span>
                     </div>
@@ -2149,7 +2149,7 @@ export default function ExchangeDevicePage() {
                 {/* Available Coupon Codes Engine */}
                 <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-sm">
                   <div className="flex items-center gap-2 mb-3">
-                    <Tag size={17} className="text-orange-600" />
+                    <Tag size={17} className="text-emerald-600" />
                     <h3 className="text-sm font-black text-slate-900">Apply Exchange Coupon</h3>
                   </div>
 
@@ -2162,7 +2162,7 @@ export default function ExchangeDevicePage() {
                           key={c.code}
                           className={`p-3.5 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
                             isApplied
-                              ? 'border-orange-500 bg-orange-50/70 ring-1 ring-orange-500'
+                              ? 'border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500'
                               : 'border-slate-200 bg-slate-50/70 hover:border-slate-300'
                           }`}
                         >
@@ -2171,7 +2171,7 @@ export default function ExchangeDevicePage() {
                               <span className="text-xs font-black text-slate-900 px-2 py-0.5 rounded-md bg-white border border-slate-200">
                                 {c.code}
                               </span>
-                              <span className="text-xs font-extrabold text-orange-700">Save ₹{c.discount}</span>
+                              <span className="text-xs font-extrabold text-emerald-700">Save ₹{c.discount}</span>
                             </div>
                             <p className="text-[11px] text-slate-500 font-medium mt-1">{c.description}</p>
                           </div>
@@ -2182,7 +2182,7 @@ export default function ExchangeDevicePage() {
                             className={`px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer transition-all ${
                               isApplied
                                 ? 'bg-slate-900 text-white'
-                                : 'bg-orange-600 hover:bg-orange-700 text-white'
+                                : 'bg-emerald-600 hover:bg-emerald-700 text-white'
                             }`}
                           >
                             {isApplied ? 'Applied' : 'Apply'}
@@ -2199,7 +2199,7 @@ export default function ExchangeDevicePage() {
                       placeholder="Have another promo code?"
                       value={customCouponInput}
                       onChange={(e) => setCustomCouponInput(e.target.value)}
-                      className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-900 uppercase focus:outline-none focus:ring-2 focus:ring-orange-500/30"
+                      className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-900 uppercase focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                     />
                     <button
                       type="submit"
@@ -2237,7 +2237,7 @@ export default function ExchangeDevicePage() {
                       </span>
                     </div>
 
-                    <div className="flex justify-between items-center text-orange-700">
+                    <div className="flex justify-between items-center text-emerald-700">
                       <span className="font-medium">
                         Your Gear Valuation ({selectedOldDevice.name})
                       </span>
@@ -2246,7 +2246,7 @@ export default function ExchangeDevicePage() {
                       </span>
                     </div>
 
-                    <div className="flex justify-between items-center text-orange-700">
+                    <div className="flex justify-between items-center text-emerald-700">
                       <span className="font-medium">Special Sell Mobix Exchange Bonus</span>
                       <span className="font-bold">
                         - ₹{exchangeBonus.toLocaleString('en-IN')}
@@ -2254,7 +2254,7 @@ export default function ExchangeDevicePage() {
                     </div>
 
                     {appliedCoupon && (
-                      <div className="flex justify-between items-center text-orange-700 font-semibold">
+                      <div className="flex justify-between items-center text-emerald-700 font-semibold">
                         <span>Coupon Discount ({appliedCoupon.code})</span>
                         <span>- ₹{appliedCoupon.discount.toLocaleString('en-IN')}</span>
                       </div>
@@ -2262,20 +2262,20 @@ export default function ExchangeDevicePage() {
 
                     <div className="flex justify-between items-center pt-3.5 border-t border-slate-200 font-black text-base">
                       <span className="text-slate-900">Net Amount to Pay on Delivery</span>
-                      <span className="text-orange-600 text-2xl font-black">
+                      <span className="text-emerald-600 text-2xl font-black">
                         ₹{netPayableAmount.toLocaleString('en-IN')}
                       </span>
                     </div>
 
                     {/* Remaining balance callout if trade-in valuation exceeds upgrade price */}
                     {balanceOwedToUser > 0 && (
-                      <div className="mt-3 p-3 rounded-xl bg-orange-100/70 border border-orange-300/80 text-orange-950 text-xs font-bold flex items-start gap-2">
-                        <CheckCircle2 size={16} className="text-orange-700 shrink-0 mt-0.5" />
+                      <div className="mt-3 p-3 rounded-xl bg-emerald-100/70 border border-emerald-300/80 text-emerald-950 text-xs font-bold flex items-start gap-2">
+                        <CheckCircle2 size={16} className="text-emerald-700 shrink-0 mt-0.5" />
                         <div>
-                          <p className="font-black text-orange-900">
+                          <p className="font-black text-emerald-900">
                             Extra Balance Paid to You: +₹{balanceOwedToUser.toLocaleString('en-IN')}
                           </p>
-                          <p className="text-[11px] text-orange-800 font-medium mt-0.5">
+                          <p className="text-[11px] text-emerald-800 font-medium mt-0.5">
                             Remaining balance will be paid directly to your bank account / UPI after receiving your device at your doorstep!
                           </p>
                         </div>
@@ -2287,7 +2287,7 @@ export default function ExchangeDevicePage() {
                   <button
                     type="button"
                     onClick={handleConfirmOrder}
-                    className="w-full py-4 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white font-black text-sm uppercase tracking-wider shadow-lg shadow-orange-600/30 hover:shadow-orange-600/40 transition-all cursor-pointer flex items-center justify-center gap-2 group"
+                    className="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm uppercase tracking-wider shadow-lg shadow-emerald-600/30 hover:shadow-emerald-600/40 transition-all cursor-pointer flex items-center justify-center gap-2 group"
                   >
                     <span>
                       {balanceOwedToUser > 0
@@ -2312,11 +2312,11 @@ export default function ExchangeDevicePage() {
         {step === 'confirmed' && confirmedOrder && (
           <section className="w-full max-w-4xl mx-auto px-4 sm:px-6 py-12">
             <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden text-center p-8 sm:p-12">
-              <div className="w-20 h-20 rounded-full bg-orange-50 text-orange-600 border border-orange-200 flex items-center justify-center mx-auto mb-6 shadow-sm">
+              <div className="w-20 h-20 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center mx-auto mb-6 shadow-sm">
                 <CheckCircle size={44} />
               </div>
 
-              <span className="text-xs font-extrabold uppercase px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 mb-3 inline-block">
+              <span className="text-xs font-extrabold uppercase px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 mb-3 inline-block">
                 Doorstep Exchange Scheduled
               </span>
 
@@ -2339,35 +2339,35 @@ export default function ExchangeDevicePage() {
                     {confirmedOrder.newDevice?.brand} {confirmedOrder.newDevice?.model} ({confirmedOrder.newDevice?.storage})
                   </span>
                 </div>
-                <div className="flex justify-between text-orange-700">
+                <div className="flex justify-between text-emerald-700">
                   <span>Trade-In Valuation Applied:</span>
                   <span className="font-bold">- ₹{confirmedOrder.tradeInCredit.toLocaleString('en-IN')}</span>
                 </div>
-                <div className="flex justify-between text-orange-700">
+                <div className="flex justify-between text-emerald-700">
                   <span>Special Sell Mobix Exchange Bonus:</span>
                   <span className="font-bold">- ₹{confirmedOrder.exchangeBonus.toLocaleString('en-IN')}</span>
                 </div>
                 {confirmedOrder.couponDiscount > 0 && (
-                  <div className="flex justify-between text-orange-700">
+                  <div className="flex justify-between text-emerald-700">
                     <span>Coupon Discount ({confirmedOrder.couponCode}):</span>
                     <span className="font-bold">- ₹{confirmedOrder.couponDiscount.toLocaleString('en-IN')}</span>
                   </div>
                 )}
                 <div className="flex justify-between pt-3 border-t border-slate-200 text-base font-black text-slate-900">
                   <span>Net Amount to Pay on Handover:</span>
-                  <span className="text-orange-600 text-xl font-black">
+                  <span className="text-emerald-600 text-xl font-black">
                     ₹{confirmedOrder.netPayable.toLocaleString('en-IN')}
                   </span>
                 </div>
 
                 {confirmedOrder.balanceOwedToUser && confirmedOrder.balanceOwedToUser > 0 && (
-                  <div className="p-3.5 rounded-xl bg-orange-100/80 border border-orange-300 text-orange-950 font-bold flex items-start gap-2 mt-2">
-                    <Coins size={16} className="text-orange-700 shrink-0 mt-0.5" />
+                  <div className="p-3.5 rounded-xl bg-emerald-100/80 border border-emerald-300 text-emerald-950 font-bold flex items-start gap-2 mt-2">
+                    <Coins size={16} className="text-emerald-700 shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-black text-sm text-orange-900">
+                      <p className="font-black text-sm text-emerald-900">
                         Remaining Balance to be Paid to You: +₹{confirmedOrder.balanceOwedToUser.toLocaleString('en-IN')}
                       </p>
-                      <p className="text-xs text-orange-800 mt-0.5">
+                      <p className="text-xs text-emerald-800 mt-0.5">
                         Will be deposited to your UPI / Bank account immediately after receiving &amp; testing your old device.
                       </p>
                     </div>
@@ -2394,7 +2394,7 @@ export default function ExchangeDevicePage() {
 
                 <Link
                   href={`/track-order?phone=${confirmedOrder.customerPhone}`}
-                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-black text-xs uppercase tracking-wider transition-all shadow-md shadow-orange-600/30 flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-wider transition-all shadow-md shadow-emerald-600/30 flex items-center justify-center gap-2"
                 >
                   <Truck size={15} />
                   <span>Track Live Status</span>
@@ -2420,7 +2420,7 @@ export default function ExchangeDevicePage() {
               </button>
 
               <div className="text-center mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 border border-orange-200 flex items-center justify-center mx-auto mb-3">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center mx-auto mb-3">
                   <User size={22} />
                 </div>
                 <h3 className="text-xl font-black text-slate-900">
@@ -2443,7 +2443,7 @@ export default function ExchangeDevicePage() {
                         placeholder="e.g. Adarsh Sachan"
                         value={authName}
                         onChange={(e) => setAuthName(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500/30"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                       />
                     </div>
                     <div>
@@ -2458,14 +2458,14 @@ export default function ExchangeDevicePage() {
                           placeholder="e.g. 9876543210"
                           value={authPhone}
                           onChange={(e) => setAuthPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                          className="w-full px-4 py-3 rounded-r-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500/30"
+                          className="w-full px-4 py-3 rounded-r-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                         />
                       </div>
                     </div>
                     <button
                       type="submit"
                       disabled={authPhone.length < 10}
-                      className="w-full py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-black text-xs uppercase tracking-wider transition-all cursor-pointer shadow-md shadow-orange-600/20 mt-2"
+                      className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-black text-xs uppercase tracking-wider transition-all cursor-pointer shadow-md shadow-emerald-600/20 mt-2"
                     >
                       Get Verification Code &rarr;
                     </button>
@@ -2481,13 +2481,13 @@ export default function ExchangeDevicePage() {
                         placeholder="• • • •"
                         value={authOtp}
                         onChange={(e) => setAuthOtp(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-center tracking-[1em] text-lg font-black text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500/30"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-center tracking-[1em] text-lg font-black text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                       />
                     </div>
                     <button
                       type="submit"
                       disabled={authOtp.length < 4}
-                      className="w-full py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-black text-xs uppercase tracking-wider transition-all cursor-pointer shadow-md shadow-orange-600/20 mt-2"
+                      className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-black text-xs uppercase tracking-wider transition-all cursor-pointer shadow-md shadow-emerald-600/20 mt-2"
                     >
                       Verify &amp; Confirm Order &rarr;
                     </button>

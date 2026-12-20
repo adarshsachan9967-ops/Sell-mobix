@@ -82,7 +82,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('✅ Device IMEI ${report.imei} verified successfully!'),
-          backgroundColor: const Color(0xFFEA580C),
+          backgroundColor: const Color(0xFF16A34A),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -131,7 +131,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
       return const Color(0xFFD97706);
     }
     if (lower.contains('green') || lower.contains('olive')) {
-      return const Color(0xFFEA580C);
+      return const Color(0xFF16A34A);
     }
     if (lower.contains('red')) {
       return const Color(0xFFDC2626);
@@ -249,7 +249,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
               borderRadius: BorderRadius.circular(18),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFFEA580C).withValues(alpha: 0.15),
+                  color: const Color(0xFF16A34A).withValues(alpha: 0.15),
                   blurRadius: 14,
                   offset: const Offset(0, 4),
                 ),
@@ -357,7 +357,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
             children: [
               const Row(
                 children: [
-                  Icon(Icons.sd_storage_rounded, size: 16, color: Color(0xFFEA580C)),
+                  Icon(Icons.sd_storage_rounded, size: 16, color: Color(0xFF16A34A)),
                   SizedBox(width: 6),
                   Text(
                     'Storage & Configuration',
@@ -416,7 +416,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
             children: [
               const Row(
                 children: [
-                  Icon(Icons.palette_rounded, size: 16, color: Color(0xFFEA580C)),
+                  Icon(Icons.palette_rounded, size: 16, color: Color(0xFF16A34A)),
                   SizedBox(width: 6),
                   Text(
                     'Device Color & Finish',
@@ -531,7 +531,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
                             height: 14,
                             child: CircularProgressIndicator(
                               strokeWidth: 1.8,
-                              color: Color(0xFFEA580C),
+                              color: Color(0xFF16A34A),
                             ),
                           ),
                         )
@@ -539,7 +539,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFFEDD5),
+                            color: const Color(0xFFDCFCE7),
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(color: const Color(0xFF86EFAC), width: 0.8),
                           ),
@@ -561,7 +561,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFF7ED),
+                      color: const Color(0xFFF0FDF4),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: const Color(0xFFBBF7D0)),
                     ),
@@ -618,14 +618,14 @@ class _SellVariantStepState extends State<SellVariantStep> {
                             borderRadius: BorderRadius.circular(14),
                             border: Border.all(
                               color: isSelected
-                                  ? const Color(0xFFEA580C)
+                                  ? const Color(0xFF16A34A)
                                   : const Color(0xFFE2E8F0),
                               width: isSelected ? 1.6 : 1.0,
                             ),
                             boxShadow: isSelected
                                 ? [
                                     BoxShadow(
-                                      color: const Color(0xFFEA580C).withValues(alpha: 0.1),
+                                      color: const Color(0xFF16A34A).withValues(alpha: 0.1),
                                       blurRadius: 6,
                                       offset: const Offset(0, 2),
                                     ),
@@ -666,7 +666,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
                                           style: TextStyle(
                                             fontSize: 9.5,
                                             fontWeight: FontWeight.w700,
-                                            color: Color(0xFFEA580C),
+                                            color: Color(0xFF16A34A),
                                           ),
                                         ),
                                       ],
@@ -692,12 +692,12 @@ class _SellVariantStepState extends State<SellVariantStep> {
                                 height: 20,
                                 decoration: BoxDecoration(
                                   color: isSelected
-                                      ? const Color(0xFFEA580C)
+                                      ? const Color(0xFF16A34A)
                                       : Colors.white,
                                   borderRadius: BorderRadius.circular(6),
                                   border: Border.all(
                                     color: isSelected
-                                        ? const Color(0xFFEA580C)
+                                        ? const Color(0xFF16A34A)
                                         : const Color(0xFFCBD5E1),
                                     width: 1.5,
                                   ),
@@ -725,14 +725,14 @@ class _SellVariantStepState extends State<SellVariantStep> {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.add_rounded, size: 16, color: Color(0xFFEA580C)),
+                            Icon(Icons.add_rounded, size: 16, color: Color(0xFF16A34A)),
                             SizedBox(width: 4),
                             Text(
                               '+ Have another lens? Add custom lens',
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFFEA580C),
+                                color: Color(0xFF16A34A),
                               ),
                             ),
                           ],
@@ -745,7 +745,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: const Color(0xFFEA580C), width: 1.2),
+                        border: Border.all(color: const Color(0xFF16A34A), width: 1.2),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -770,7 +770,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
                               ElevatedButton(
                                 onPressed: _addCustomLens,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFFEA580C),
+                                  backgroundColor: const Color(0xFF16A34A),
                                   foregroundColor: Colors.white,
                                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                                   shape: RoundedRectangleBorder(
@@ -867,7 +867,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
                         style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFFEA580C),
+                          color: Color(0xFF16A34A),
                         ),
                       ),
                       const Text(
@@ -876,7 +876,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
                           fontSize: 13,
                           fontWeight: FontWeight.w900,
                           letterSpacing: 1,
-                          color: Color(0xFFEA580C),
+                          color: Color(0xFF16A34A),
                         ),
                       ),
                     ],
@@ -917,14 +917,14 @@ class _SellVariantStepState extends State<SellVariantStep> {
             height: 50,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFFEA580C), Color(0xFF10B981)],
+                colors: [Color(0xFF16A34A), Color(0xFF10B981)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFFEA580C).withValues(alpha: 0.35),
+                  color: const Color(0xFF16A34A).withValues(alpha: 0.35),
                   blurRadius: 12,
                   offset: const Offset(0, 4),
                 ),
@@ -984,7 +984,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.verified_rounded, size: 13, color: Color(0xFFEA580C)),
+                Icon(Icons.verified_rounded, size: 13, color: Color(0xFF16A34A)),
                 SizedBox(width: 4),
                 Text(
                   'Guaranteed price match with zero doorstep renegotiation',
@@ -1014,7 +1014,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
       return Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: const Color(0xFFFFF7ED),
+          color: const Color(0xFFF0FDF4),
           borderRadius: BorderRadius.circular(18),
           border: Border.all(color: const Color(0xFF10B981), width: 1.5),
           boxShadow: [
@@ -1035,11 +1035,11 @@ class _SellVariantStepState extends State<SellVariantStep> {
                   width: 34,
                   height: 34,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFEDD5),
+                    color: const Color(0xFFDCFCE7),
                     shape: BoxShape.circle,
                     border: Border.all(color: const Color(0xFF86EFAC), width: 1),
                   ),
-                  child: const Icon(Icons.check_circle_rounded, color: Color(0xFFEA580C), size: 20),
+                  child: const Icon(Icons.check_circle_rounded, color: Color(0xFF16A34A), size: 20),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -1061,7 +1061,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFFFEDD5),
+                              color: const Color(0xFFDCFCE7),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: const Text(
@@ -1069,7 +1069,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
                               style: TextStyle(
                                 fontSize: 9.5,
                                 fontWeight: FontWeight.w900,
-                                color: Color(0xFFC2410C),
+                                color: Color(0xFF15803D),
                               ),
                             ),
                           ),
@@ -1090,7 +1090,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFEDD5),
+                    color: const Color(0xFFDCFCE7),
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(color: const Color(0xFF86EFAC), width: 0.8),
                   ),
@@ -1166,7 +1166,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
                   style: const TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFFC2410C),
+                    color: Color(0xFF15803D),
                   ),
                 ),
                 InkWell(
@@ -1204,7 +1204,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
       decoration: BoxDecoration(
         color: const Color(0xFFF8FAFC),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFEA580C).withValues(alpha: 0.35), width: 1.5),
+        border: Border.all(color: const Color(0xFF16A34A).withValues(alpha: 0.35), width: 1.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -1222,10 +1222,10 @@ class _SellVariantStepState extends State<SellVariantStep> {
                 width: 32,
                 height: 32,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEA580C).withValues(alpha: 0.12),
+                  color: const Color(0xFF16A34A).withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(Icons.shield_rounded, color: Color(0xFFEA580C), size: 18),
+                child: const Icon(Icons.shield_rounded, color: Color(0xFF16A34A), size: 18),
               ),
               const SizedBox(width: 10),
               const Expanded(
@@ -1234,7 +1234,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w900,
-                    color: Color(0xFFEA580C),
+                    color: Color(0xFF16A34A),
                     letterSpacing: 0.5,
                   ),
                 ),
@@ -1288,7 +1288,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
             height: 44,
             child: ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFEA580C),
+                backgroundColor: const Color(0xFF16A34A),
                 foregroundColor: Colors.white,
                 elevation: 1,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -1310,17 +1310,17 @@ class _SellVariantStepState extends State<SellVariantStep> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFEDD5),
+        color: const Color(0xFFDCFCE7),
         borderRadius: BorderRadius.circular(6),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.check_rounded, size: 11, color: Color(0xFFC2410C)),
+          const Icon(Icons.check_rounded, size: 11, color: Color(0xFF15803D)),
           const SizedBox(width: 3),
           Text(
             text,
-            style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Color(0xFFC2410C)),
+            style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Color(0xFF15803D)),
           ),
         ],
       ),
@@ -1331,7 +1331,7 @@ class _SellVariantStepState extends State<SellVariantStep> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.check_circle_outline_rounded, size: 13, color: Color(0xFFEA580C)),
+        const Icon(Icons.check_circle_outline_rounded, size: 13, color: Color(0xFF16A34A)),
         const SizedBox(width: 4),
         Text(
           text,
@@ -1363,16 +1363,16 @@ class _ModernStorageChip extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFEA580C) : Colors.white,
+          color: isSelected ? const Color(0xFF16A34A) : Colors.white,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
+            color: isSelected ? const Color(0xFF16A34A) : const Color(0xFFE2E8F0),
             width: isSelected ? 1.6 : 1.2,
           ),
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: const Color(0xFFEA580C).withValues(alpha: 0.25),
+                    color: const Color(0xFF16A34A).withValues(alpha: 0.25),
                     blurRadius: 8,
                     offset: const Offset(0, 3),
                   ),
@@ -1425,13 +1425,13 @@ class _ModernColorChip extends StatelessWidget {
           color: isSelected ? const Color(0xFFECFDF5) : Colors.white,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
+            color: isSelected ? const Color(0xFF16A34A) : const Color(0xFFE2E8F0),
             width: isSelected ? 1.8 : 1.2,
           ),
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: const Color(0xFFEA580C).withValues(alpha: 0.18),
+                    color: const Color(0xFF16A34A).withValues(alpha: 0.18),
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),

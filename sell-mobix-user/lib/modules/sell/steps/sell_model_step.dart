@@ -81,7 +81,7 @@ class _SellModelStepState extends State<SellModelStep> {
               children: [
                 const Row(
                   children: [
-                    Icon(Icons.camera_rounded, size: 14, color: Color(0xFFEA580C)),
+                    Icon(Icons.camera_rounded, size: 14, color: Color(0xFF16A34A)),
                     SizedBox(width: 4),
                     Text(
                       'Select Lens Mount:',
@@ -110,14 +110,14 @@ class _SellModelStepState extends State<SellModelStep> {
                           ),
                         ),
                         selected: isSelected,
-                        selectedColor: const Color(0xFFEA580C),
+                        selectedColor: const Color(0xFF16A34A),
                         backgroundColor: Colors.white,
                         showCheckmark: false,
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
                           side: BorderSide(
-                            color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
+                            color: isSelected ? const Color(0xFF16A34A) : const Color(0xFFE2E8F0),
                           ),
                         ),
                         onSelected: (val) {
@@ -190,7 +190,7 @@ class _SellModelStepState extends State<SellModelStep> {
               ),
               const Text(
                 'Instant Doorstep Valuation',
-                style: TextStyle(fontSize: 10.5, color: Color(0xFFEA580C), fontWeight: FontWeight.w600),
+                style: TextStyle(fontSize: 10.5, color: Color(0xFF16A34A), fontWeight: FontWeight.w600),
               ),
             ],
           ),
@@ -199,7 +199,7 @@ class _SellModelStepState extends State<SellModelStep> {
         // Models List
         Expanded(
           child: widget.isLoading
-              ? const Center(child: CircularProgressIndicator(color: Color(0xFFEA580C)))
+              ? const Center(child: CircularProgressIndicator(color: Color(0xFF16A34A)))
               : filtered.isEmpty
                   ? Center(
                       child: Padding(
@@ -303,7 +303,7 @@ class _SellModelStepState extends State<SellModelStep> {
                                     const Text('Up to', style: TextStyle(fontSize: 10, color: Color(0xFF64748B))),
                                     Text(
                                       formatCurrency(basePrice),
-                                      style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFFEA580C), fontSize: 14),
+                                      style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFF16A34A), fontSize: 14),
                                     ),
                                   ],
                                 ),

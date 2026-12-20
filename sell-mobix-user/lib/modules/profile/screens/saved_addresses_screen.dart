@@ -65,7 +65,7 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Selected "${selected.tag}" as default doorstep address'),
-          backgroundColor: const Color(0xFFEA580C),
+          backgroundColor: const Color(0xFF16A34A),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -156,7 +156,7 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Address added successfully!'),
-            backgroundColor: Color(0xFFEA580C),
+            backgroundColor: Color(0xFF16A34A),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -200,7 +200,7 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Address updated successfully!'),
-            backgroundColor: Color(0xFFEA580C),
+            backgroundColor: Color(0xFF16A34A),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -226,7 +226,7 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
           children: [
             Expanded(
               child: _isLoading
-                  ? const Center(child: CircularProgressIndicator(color: Color(0xFFEA580C)))
+                  ? const Center(child: CircularProgressIndicator(color: Color(0xFF16A34A)))
                   : _addresses.isEmpty
                       ? _buildEmptyState()
                       : ListView.builder(
@@ -254,7 +254,7 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                 height: 50,
                 child: ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFEA580C),
+                    backgroundColor: const Color(0xFF16A34A),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     elevation: 0,
@@ -284,13 +284,13 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
             Container(
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
-                color: const Color(0xFFEA580C).withValues(alpha: 0.08),
+                color: const Color(0xFF16A34A).withValues(alpha: 0.08),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
                 Icons.location_off_outlined,
                 size: 56,
-                color: Color(0xFFEA580C),
+                color: Color(0xFF16A34A),
               ),
             ),
             const SizedBox(height: 20),
@@ -323,7 +323,7 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFE2E8F0),
+          color: isSelected ? const Color(0xFF16A34A) : const Color(0xFFE2E8F0),
           width: isSelected ? 1.8 : 1,
         ),
         boxShadow: [
@@ -348,7 +348,7 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
                       color: addr.tag == 'Home'
-                          ? const Color(0xFFFFEDD5)
+                          ? const Color(0xFFDCFCE7)
                           : addr.tag == 'Office'
                               ? const Color(0xFFEDE9FE)
                               : const Color(0xFFFEF3C7),
@@ -365,7 +365,7 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                                   : Icons.location_on,
                           size: 13,
                           color: addr.tag == 'Home'
-                              ? const Color(0xFFEA580C)
+                              ? const Color(0xFF16A34A)
                               : addr.tag == 'Office'
                                   ? const Color(0xFF7C3AED)
                                   : const Color(0xFFD97706),
@@ -377,7 +377,7 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                             fontSize: 11,
                             fontWeight: FontWeight.bold,
                             color: addr.tag == 'Home'
-                                ? const Color(0xFFEA580C)
+                                ? const Color(0xFF16A34A)
                                 : addr.tag == 'Office'
                                     ? const Color(0xFF7C3AED)
                                     : const Color(0xFFD97706),
@@ -391,7 +391,7 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEA580C),
+                        color: const Color(0xFF16A34A),
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: const Text(
@@ -411,9 +411,9 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
                     height: 22,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: isSelected ? const Color(0xFFEA580C) : Colors.transparent,
+                      color: isSelected ? const Color(0xFF16A34A) : Colors.transparent,
                       border: Border.all(
-                        color: isSelected ? const Color(0xFFEA580C) : const Color(0xFFCBD5E1),
+                        color: isSelected ? const Color(0xFF16A34A) : const Color(0xFFCBD5E1),
                         width: 2,
                       ),
                     ),

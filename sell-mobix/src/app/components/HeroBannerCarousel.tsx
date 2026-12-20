@@ -46,7 +46,7 @@ const slides: HeroSlide[] = [
     ctaLink: '/sell-device-get-quote?cat=cat-smartphone',
     categoryFilter: 'cat-smartphone',
     bgGradient: 'from-[#0B2545] via-[#0F3460] to-[#134E4A]',
-    accentColor: '#ea580c',
+    accentColor: '#16a34a',
     image: '/assets/images/categories/smartphone-banner.png',
     imageAlt: 'Sell Used Smartphones and iPhones on Sell Mobix',
     stats: [
@@ -67,7 +67,7 @@ const slides: HeroSlide[] = [
     ctaLink: '/sell-device-get-quote?cat=cat-laptop',
     categoryFilter: 'cat-laptop',
     bgGradient: 'from-[#0B2545] via-[#0F3460] to-[#14532D]',
-    accentColor: '#ea580c',
+    accentColor: '#16a34a',
     image: '/assets/images/refurbished/macbook-pro-14.png',
     imageAlt: 'Sell Laptops and MacBooks on Sell Mobix',
     stats: [
@@ -87,8 +87,8 @@ const slides: HeroSlide[] = [
     ctaText: 'Sell iPad / Tablet',
     ctaLink: '/sell-device-get-quote?cat=cat-tablet',
     categoryFilter: 'cat-tablet',
-    bgGradient: 'from-[#0B2545] via-[#134E4A] to-[#c2410c]',
-    accentColor: '#fb923c',
+    bgGradient: 'from-[#0B2545] via-[#134E4A] to-[#15803d]',
+    accentColor: '#22c55e',
     image: '/assets/images/refurbished/ipad-pro-m2.jpg',
     imageAlt: 'Sell Apple iPad and Android Tablets on Sell Mobix',
     stats: [
@@ -108,8 +108,8 @@ const slides: HeroSlide[] = [
     ctaText: 'Book Doorstep Repair',
     ctaLink: '/repair-device',
     categoryFilter: 'cat-smartphone',
-    bgGradient: 'from-[#0B2545] via-[#0E3B2E] to-[#c2410c]',
-    accentColor: '#ea580c',
+    bgGradient: 'from-[#0B2545] via-[#0E3B2E] to-[#15803d]',
+    accentColor: '#16a34a',
     image: '/assets/images/refurbished/galaxy-s24-ultra.png',
     imageAlt: 'Doorstep Smartphone and Laptop Repair on SellMobix',
     stats: [
@@ -158,7 +158,7 @@ export default function HeroBannerCarousel() {
       <div className={`relative rounded-2xl sm:rounded-3xl min-h-[155px] sm:min-h-[245px] lg:min-h-[285px] bg-gradient-to-br ${activeSlide.bgGradient} transition-all duration-700 flex items-center overflow-hidden shadow-lg`}>
         {/* Subtle Decorative Glows */}
         <div className="absolute -top-24 -left-24 w-72 h-72 bg-teal-500/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-orange-500/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="px-4 sm:px-8 lg:px-12 py-4 sm:py-6 w-full relative z-10">
           <div className="grid grid-cols-12 gap-3 sm:gap-8 items-center">
@@ -173,7 +173,7 @@ export default function HeroBannerCarousel() {
               {/* Title */}
               <h1 className="text-base sm:text-3xl lg:text-4xl font-black text-white leading-tight tracking-tight text-balance">
                 {activeSlide.titlePrefix}
-                <span className="bg-gradient-to-r from-[#4ADE80] via-[#84CC16] to-[#fb923c] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#4ADE80] via-[#84CC16] to-[#22c55e] bg-clip-text text-transparent">
                   {activeSlide.titleHighlight}
                 </span>
                 {activeSlide.titleSuffix}
@@ -200,7 +200,7 @@ export default function HeroBannerCarousel() {
             <div className="col-span-4 sm:col-span-5 flex justify-center items-center relative animate-in fade-in zoom-in-95 duration-500">
               <div className="relative w-full max-w-[110px] sm:max-w-[230px] lg:max-w-[260px] aspect-square flex items-center justify-center mx-auto">
                 <div className="absolute inset-0 rounded-full border border-green-500/20 animate-spin [animation-duration:30s] pointer-events-none" />
-                <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-green-600/20 to-orange-500/10 blur-xl pointer-events-none" />
+                <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-green-600/20 to-emerald-500/10 blur-xl pointer-events-none" />
 
                 <div className="relative z-10 float-3d w-full h-full flex items-center justify-center p-1 sm:p-2">
                   <img
@@ -237,7 +237,7 @@ export default function HeroBannerCarousel() {
               key={s.id}
               onClick={() => setCurrent(index)}
               className={`h-2 rounded-full transition-all duration-300 ${
-                index === current ? 'w-8 bg-[#ea580c]' : 'w-2.5 bg-white/30 hover:bg-white/50'
+                index === current ? 'w-8 bg-[#16a34a]' : 'w-2.5 bg-white/30 hover:bg-white/50'
               }`}
               aria-label={`Go to slide ${index + 1}`}
             />

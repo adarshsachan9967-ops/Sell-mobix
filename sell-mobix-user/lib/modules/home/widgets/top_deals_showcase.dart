@@ -140,13 +140,13 @@ class TopDealsShowcase extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 5.5, vertical: 2.5),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFFEDD5),
+                            color: const Color(0xFFDCFCE7),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
                             '$discount% OFF',
                             style: const TextStyle(
-                              color: Color(0xFFEA580C),
+                              color: Color(0xFF16A34A),
                               fontSize: 9,
                               fontWeight: FontWeight.w900,
                             ),
@@ -228,7 +228,7 @@ class TopDealsShowcase extends StatelessWidget {
                           style: const TextStyle(
                             fontWeight: FontWeight.w900,
                             fontSize: 14,
-                            color: Color(0xFFEA580C),
+                            color: Color(0xFF16A34A),
                             letterSpacing: -0.2,
                           ),
                         ),

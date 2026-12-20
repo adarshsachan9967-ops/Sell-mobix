@@ -122,7 +122,7 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
               border: Border.all(color: Colors.white.withValues(alpha: 0.15), width: 1.2),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFFEA580C).withValues(alpha: 0.2),
+                  color: const Color(0xFF16A34A).withValues(alpha: 0.2),
                   blurRadius: 18,
                   offset: const Offset(0, 6),
                 ),
@@ -146,7 +146,7 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFEA580C).withValues(alpha: 0.22),
+                              color: const Color(0xFF16A34A).withValues(alpha: 0.22),
                               borderRadius: BorderRadius.circular(6),
                               border: Border.all(color: const Color(0xFF34D399).withValues(alpha: 0.4), width: 0.8),
                             ),
@@ -337,7 +337,7 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: _verificationReport != null ? const Color(0xFFFFF7ED) : Colors.white,
+                color: _verificationReport != null ? const Color(0xFFF0FDF4) : Colors.white,
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
                   color: _verificationReport != null ? const Color(0xFF86EFAC) : const Color(0xFFE2E8F0),
@@ -356,13 +356,13 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                   Container(
                     padding: const EdgeInsets.all(9),
                     decoration: BoxDecoration(
-                      color: (_verificationReport != null ? const Color(0xFFEA580C) : const Color(0xFFEA580C))
+                      color: (_verificationReport != null ? const Color(0xFF16A34A) : const Color(0xFF16A34A))
                           .withValues(alpha: 0.12),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
                       _verificationReport != null ? Icons.verified_rounded : Icons.phonelink_setup_rounded,
-                      color: _verificationReport != null ? const Color(0xFFEA580C) : const Color(0xFFEA580C),
+                      color: _verificationReport != null ? const Color(0xFF16A34A) : const Color(0xFF16A34A),
                       size: 20,
                     ),
                   ),
@@ -384,7 +384,7 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                               : 'Validate IMEI to lock in expedited doorstep handover',
                           style: TextStyle(
                             fontSize: 10.5,
-                            color: _verificationReport != null ? const Color(0xFFC2410C) : const Color(0xFF64748B),
+                            color: _verificationReport != null ? const Color(0xFF15803D) : const Color(0xFF64748B),
                           ),
                         ),
                       ],
@@ -392,8 +392,8 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                   ),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: _verificationReport != null ? const Color(0xFFFFEDD5) : const Color(0xFFEA580C),
-                      foregroundColor: _verificationReport != null ? const Color(0xFFC2410C) : Colors.white,
+                      backgroundColor: _verificationReport != null ? const Color(0xFFDCFCE7) : const Color(0xFF16A34A),
+                      foregroundColor: _verificationReport != null ? const Color(0xFF15803D) : Colors.white,
                       elevation: _verificationReport != null ? 0 : 2,
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                       minimumSize: const Size(60, 30),
@@ -428,7 +428,7 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
             children: [
               const Row(
                 children: [
-                  Icon(Icons.receipt_long_rounded, size: 16, color: Color(0xFFEA580C)),
+                  Icon(Icons.receipt_long_rounded, size: 16, color: Color(0xFF16A34A)),
                   SizedBox(width: 6),
                   Text(
                     'Itemized Valuation Statement',
@@ -520,7 +520,7 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                                 fontSize: 13,
                                 fontWeight: FontWeight.w900,
                                 letterSpacing: 1,
-                                color: Color(0xFFEA580C),
+                                color: Color(0xFF16A34A),
                               ),
                             ),
                           ],
@@ -548,7 +548,7 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                                       fontSize: 11,
                                       fontWeight: FontWeight.w800,
                                       letterSpacing: 1,
-                                      color: Color(0xFFEA580C),
+                                      color: Color(0xFF16A34A),
                                     ),
                                   ),
                                 ],
@@ -601,7 +601,7 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                                     adj >= 0 ? Icons.check_circle_outline_rounded : Icons.remove_circle_outline_rounded,
                                     size: 13,
                                     color: adj > 0
-                                        ? const Color(0xFFEA580C)
+                                        ? const Color(0xFF16A34A)
                                         : adj < 0
                                             ? const Color(0xFFEF4444)
                                             : const Color(0xFF94A3B8),
@@ -627,7 +627,7 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                             else if (adj > 0)
                               const Text(
                                 '+ * * *',
-                                style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w900, color: Color(0xFFEA580C), letterSpacing: 1.0),
+                                style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w900, color: Color(0xFF16A34A), letterSpacing: 1.0),
                               )
                             else
                               const Text(
@@ -665,7 +665,7 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                           ),
                           Text(
                             'Zero deduction guarantee at doorstep',
-                            style: TextStyle(fontSize: 10, color: Color(0xFFEA580C), fontWeight: FontWeight.w500),
+                            style: TextStyle(fontSize: 10, color: Color(0xFF16A34A), fontWeight: FontWeight.w500),
                           ),
                         ],
                       ),
@@ -718,7 +718,7 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                       end: Alignment.bottomRight,
                     )
                   : const LinearGradient(
-                      colors: [Color(0xFFEA580C), Color(0xFF10B981)],
+                      colors: [Color(0xFF16A34A), Color(0xFF10B981)],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
@@ -727,7 +727,7 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                 BoxShadow(
                   color: (isMobileOrSmartphone && _verificationReport == null
                           ? const Color(0xFFD97706)
-                          : const Color(0xFFEA580C))
+                          : const Color(0xFF16A34A))
                       .withValues(alpha: 0.35),
                   blurRadius: 12,
                   offset: const Offset(0, 4),
@@ -763,7 +763,7 @@ class _SellSummaryStepState extends State<SellSummaryStep> {
                           content: Text(
                             '✅ IMEI ${report.imei} verified successfully! You can now schedule pickup.',
                           ),
-                          backgroundColor: const Color(0xFFEA580C),
+                          backgroundColor: const Color(0xFF16A34A),
                         ),
                       );
                     }
@@ -815,7 +815,7 @@ class _TrustBadge extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 13, color: const Color(0xFFEA580C)),
+        Icon(icon, size: 13, color: const Color(0xFF16A34A)),
         const SizedBox(width: 4),
         Text(
           label,

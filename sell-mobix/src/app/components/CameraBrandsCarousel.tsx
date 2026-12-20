@@ -105,13 +105,13 @@ export default function CameraBrandsCarousel() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-50 border border-green-200 text-[11px] font-black uppercase tracking-wider text-[#c2410c] mb-2.5">
-              <Sparkles size={12} className="text-[#ea580c]" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-50 border border-green-200 text-[11px] font-black uppercase tracking-wider text-[#15803d] mb-2.5">
+              <Sparkles size={12} className="text-[#16a34a]" />
               <span>SUPPORTED MANUFACTURERS</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-[#0B2545] tracking-tight">
               Top Tech Brands We{' '}
-              <span className="bg-gradient-to-r from-[#c2410c] to-[#f97316] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#15803d] to-[#65a30d] bg-clip-text text-transparent">
                 Buy, Sell &amp; Repair
               </span>
             </h2>
@@ -125,7 +125,7 @@ export default function CameraBrandsCarousel() {
               type="button"
               onClick={() => scroll('left')}
               aria-label="Scroll brands left"
-              className="w-10 h-10 rounded-full border border-slate-200 bg-white hover:border-[#ea580c] hover:text-[#c2410c] flex items-center justify-center shadow-sm transition-colors"
+              className="w-10 h-10 rounded-full border border-slate-200 bg-white hover:border-[#16a34a] hover:text-[#15803d] flex items-center justify-center shadow-sm transition-colors"
             >
               <ChevronLeft size={18} />
             </button>
@@ -133,7 +133,7 @@ export default function CameraBrandsCarousel() {
               type="button"
               onClick={() => scroll('right')}
               aria-label="Scroll brands right"
-              className="w-10 h-10 rounded-full border border-slate-200 bg-white hover:border-[#ea580c] hover:text-[#c2410c] flex items-center justify-center shadow-sm transition-colors"
+              className="w-10 h-10 rounded-full border border-slate-200 bg-white hover:border-[#16a34a] hover:text-[#15803d] flex items-center justify-center shadow-sm transition-colors"
             >
               <ChevronRight size={18} />
             </button>
@@ -149,7 +149,7 @@ export default function CameraBrandsCarousel() {
             <Link
               key={brand.id}
               href={`/sell-device-get-quote?cat=${brand.category}`}
-              className="card-3d snap-start shrink-0 w-64 sm:w-72 rounded-2xl bg-white border border-slate-200/90 hover:border-[#ea580c] p-5 shadow-sm hover:shadow-xl hover:shadow-green-900/10 flex flex-col justify-between group"
+              className="card-3d snap-start shrink-0 w-64 sm:w-72 rounded-2xl bg-white border border-slate-200/90 hover:border-[#16a34a] p-5 shadow-sm hover:shadow-xl hover:shadow-green-900/10 flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -167,7 +167,7 @@ export default function CameraBrandsCarousel() {
                   </div>
                 </div>
 
-                <h3 className="font-black text-lg text-[#0B2545] group-hover:text-[#c2410c] transition-colors">
+                <h3 className="font-black text-lg text-[#0B2545] group-hover:text-[#15803d] transition-colors">
                   {brand.name}
                 </h3>
                 <p className="text-xs font-medium text-slate-500 mt-0.5">{brand.tagline}</p>
@@ -175,10 +175,10 @@ export default function CameraBrandsCarousel() {
 
               <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                 <span className="inline-flex items-center gap-1.5 font-semibold text-slate-600">
-                  <Smartphone size={13} className="text-[#ea580c]" />
+                  <Smartphone size={13} className="text-[#16a34a]" />
                   {brand.popularModels}
                 </span>
-                <span className="font-extrabold text-[#c2410c] group-hover:translate-x-0.5 transition-transform">
+                <span className="font-extrabold text-[#15803d] group-hover:translate-x-0.5 transition-transform">
                   Quote →
                 </span>
               </div>

@@ -58,7 +58,7 @@ export default function TermsOfServicePage() {
                 <span>Effective Date: {lastUpdated}</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-orange-400" />
+                <CheckCircle2 size={14} className="text-emerald-400" />
                 <span>Jurisdiction: Mumbai, Maharashtra, India</span>
               </div>
               <div className="flex items-center gap-2">
@@ -86,7 +86,7 @@ export default function TermsOfServicePage() {
                     <li><a href="#ownership" className="hover:text-purple-400 transition-colors block py-1 text-amber-400 font-semibold">2. Ownership &amp; Anti-Theft Warranty</a></li>
                     <li><a href="#selling-process" className="hover:text-purple-400 transition-colors block py-1">3. Selling Process &amp; Doorstep Valuation</a></li>
                     <li><a href="#instant-payout" className="hover:text-purple-400 transition-colors block py-1">4. Instant Payout &amp; Transfer of Title</a></li>
-                    <li><a href="#buy-warranty" className="hover:text-purple-400 transition-colors block py-1 text-orange-400 font-semibold">5. Certified Refurbished Sales &amp; Warranty</a></li>
+                    <li><a href="#buy-warranty" className="hover:text-purple-400 transition-colors block py-1 text-emerald-400 font-semibold">5. Certified Refurbished Sales &amp; Warranty</a></li>
                     <li><a href="#exchange" className="hover:text-purple-400 transition-colors block py-1">6. 1-Step Device Exchange Terms</a></li>
                     <li><a href="#cancellation" className="hover:text-purple-400 transition-colors block py-1">7. Doorstep Pickup &amp; Free Cancellation</a></li>
                     <li><a href="#disclaimers-liability" className="hover:text-purple-400 transition-colors block py-1">8. Limitation of Liability &amp; Indemnity</a></li>
@@ -180,8 +180,8 @@ export default function TermsOfServicePage() {
               </section>
 
               {/* Section 5 - Certified Refurbished */}
-              <section id="buy-warranty" className="p-6 rounded-2xl bg-gradient-to-br from-orange-950/20 via-slate-900 to-slate-900 border border-orange-500/30 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs font-bold border border-orange-500/40">
+              <section id="buy-warranty" className="p-6 rounded-2xl bg-gradient-to-br from-emerald-950/20 via-slate-900 to-slate-900 border border-emerald-500/30 space-y-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/40">
                   <CheckCircle2 size={14} />
                   BUYER ASSURANCE &amp; COVERAGE
                 </div>
@@ -193,11 +193,11 @@ export default function TermsOfServicePage() {
                 </p>
                 <div className="space-y-3 text-xs">
                   <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
-                    <strong className="text-orange-400 block mb-1">Standard Warranty Period:</strong>
+                    <strong className="text-emerald-400 block mb-1">Standard Warranty Period:</strong>
                     Every certified device comes with either a <strong>6-Month</strong> or <strong>1-Year</strong> Sell Mobix Functional Warranty as explicitly designated on the product page.
                   </div>
                   <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
-                    <strong className="text-orange-400 block mb-1">What Is Covered:</strong>
+                    <strong className="text-emerald-400 block mb-1">What Is Covered:</strong>
                     Internal component malfunctions, spontaneous motherboard failures, unexpected display matrix defects (unrelated to physical impact), and battery capacity dropping below certified performance thresholds.
                   </div>
                   <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800">

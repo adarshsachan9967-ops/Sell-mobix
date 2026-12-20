@@ -161,14 +161,14 @@ export default function LoginPage() {
           {/* Back link */}
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-orange-700 mb-6 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-emerald-700 mb-6 transition-colors"
           >
             <ArrowLeft size={14} /> Back to Home
           </Link>
 
           <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden">
             {/* Header */}
-            <div className="bg-gradient-to-r from-orange-600 via-teal-600 to-orange-700 p-7 text-white text-center relative overflow-hidden">
+            <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 p-7 text-white text-center relative overflow-hidden">
               <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none" />
               <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-3 shadow-inner">
                 <ShieldCheck size={28} className="text-white" />
@@ -176,7 +176,7 @@ export default function LoginPage() {
               <h1 className="text-2xl font-black tracking-tight mb-1">
                 {mode === 'register' ? 'Create Sell Mobix Account' : 'Welcome Back'}
               </h1>
-              <p className="text-orange-100 text-xs font-medium max-w-xs mx-auto">
+              <p className="text-emerald-100 text-xs font-medium max-w-xs mx-auto">
                 {mode === 'register'
                   ? 'Join 10 Lakh+ customers selling, buying & exchanging tech'
                   : 'Sign in to access your orders, sell quotes & payouts'}
@@ -223,7 +223,7 @@ export default function LoginPage() {
               )}
 
               {success && (
-                <div className="mb-4 p-3 rounded-xl bg-orange-50 border border-orange-200 text-orange-700 text-xs font-semibold flex items-center gap-2">
+                <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold flex items-center gap-2">
                   <CheckCircle size={15} />
                   <span>{success}</span>
                 </div>
@@ -242,7 +242,7 @@ export default function LoginPage() {
                         onChange={(e) => setName(e.target.value)}
                         placeholder="e.g. Rahul Sharma"
                         required
-                        className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition-all"
+                        className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all"
                       />
                     </div>
                   </div>
@@ -260,7 +260,7 @@ export default function LoginPage() {
                         onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                         placeholder="10-digit mobile number"
                         required
-                        className="w-full pl-20 pr-4 py-3 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition-all"
+                        className="w-full pl-20 pr-4 py-3 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all"
                       />
                     </div>
                   </div>
@@ -275,7 +275,7 @@ export default function LoginPage() {
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="yourname@gmail.com"
                         required
-                        className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition-all"
+                        className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all"
                       />
                     </div>
                   </div>
@@ -290,7 +290,7 @@ export default function LoginPage() {
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="Minimum 6 characters"
                         required
-                        className="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition-all"
+                        className="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all"
                       />
                       <button
                         type="button"
@@ -312,7 +312,7 @@ export default function LoginPage() {
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder="Re-enter your password"
                         required
-                        className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition-all"
+                        className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all"
                       />
                     </div>
                   </div>
@@ -320,7 +320,7 @@ export default function LoginPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3.5 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white rounded-xl font-black text-xs shadow-md shadow-orange-600/20 disabled:opacity-60 flex items-center justify-center gap-2 mt-2 transition-all"
+                    className="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-amber-600 hover:from-emerald-700 hover:to-amber-700 text-white rounded-xl font-black text-xs shadow-md shadow-emerald-600/20 disabled:opacity-60 flex items-center justify-center gap-2 mt-2 transition-all"
                   >
                     {loading ? (
                       <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -354,7 +354,7 @@ export default function LoginPage() {
                         }}
                         placeholder="Enter phone or email address"
                         required
-                        className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition-all"
+                        className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all"
                       />
                     </div>
                   </div>
@@ -365,7 +365,7 @@ export default function LoginPage() {
                       <button
                         type="button"
                         onClick={() => alert('For password reset assistance, contact Sell Mobix support at support@sellmobix.in or +91 8976000010.')}
-                        className="text-[11px] font-bold text-orange-600 hover:underline"
+                        className="text-[11px] font-bold text-emerald-600 hover:underline"
                       >
                         Forgot?
                       </button>
@@ -378,7 +378,7 @@ export default function LoginPage() {
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="Enter your account password"
                         required
-                        className="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition-all"
+                        className="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all"
                       />
                       <button
                         type="button"
@@ -393,7 +393,7 @@ export default function LoginPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3.5 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white rounded-xl font-black text-xs shadow-md shadow-orange-600/20 disabled:opacity-60 flex items-center justify-center gap-2 mt-2 transition-all"
+                    className="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-amber-600 hover:from-emerald-700 hover:to-amber-700 text-white rounded-xl font-black text-xs shadow-md shadow-emerald-600/20 disabled:opacity-60 flex items-center justify-center gap-2 mt-2 transition-all"
                   >
                     {loading ? (
                       <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -413,7 +413,7 @@ export default function LoginPage() {
                         setMode('register');
                         setError('');
                       }}
-                      className="text-orange-700 font-extrabold hover:underline"
+                      className="text-emerald-700 font-extrabold hover:underline"
                     >
                       Create Account
                     </button>
@@ -424,7 +424,7 @@ export default function LoginPage() {
               <div className="mt-6 pt-5 border-t border-slate-100">
                 <p className="text-[11px] text-slate-400 text-center leading-relaxed">
                   By signing in or registering, you agree to Sell Mobix&apos;s{' '}
-                  <Link href="/why-sell-mobix" className="text-orange-700 font-bold hover:underline">
+                  <Link href="/why-sell-mobix" className="text-emerald-700 font-bold hover:underline">
                     Terms &amp; DoD Data Security Policy
                   </Link>
                 </p>

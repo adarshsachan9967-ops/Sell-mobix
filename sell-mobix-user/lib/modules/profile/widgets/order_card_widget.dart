@@ -71,7 +71,7 @@ class OrderCardWidget extends StatelessWidget {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(success ? 'Order cancelled successfully' : 'Failed to cancel order'),
-                      backgroundColor: success ? const Color(0xFFEA580C) : const Color(0xFFEF4444),
+                      backgroundColor: success ? const Color(0xFF16A34A) : const Color(0xFFEF4444),
                     ),
                   );
                 }
@@ -177,7 +177,7 @@ class OrderCardWidget extends StatelessWidget {
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFEA580C),
+                backgroundColor: const Color(0xFF16A34A),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
               onPressed: () async {
@@ -191,7 +191,7 @@ class OrderCardWidget extends StatelessWidget {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(success ? 'Pickup rescheduled to $selectedDate ($selectedSlot)' : 'Failed to reschedule'),
-                      backgroundColor: success ? const Color(0xFFEA580C) : const Color(0xFFEF4444),
+                      backgroundColor: success ? const Color(0xFF16A34A) : const Color(0xFFEF4444),
                     ),
                   );
                 }
@@ -235,7 +235,7 @@ class OrderCardWidget extends StatelessWidget {
                       Icon(
                         isDone ? Icons.check_circle : Icons.radio_button_off,
                         color: isDone
-                            ? const Color(0xFFEA580C)
+                            ? const Color(0xFF16A34A)
                             : const Color(0xFF94A3B8),
                         size: 18,
                       ),
@@ -292,7 +292,7 @@ class OrderCardWidget extends StatelessWidget {
                       ? const Color(0xFFFFE4E6)
                       : (order.type == 'buy'
                           ? const Color(0xFFEDE9FE)
-                          : const Color(0xFFFFEDD5)),
+                          : const Color(0xFFDCFCE7)),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
@@ -302,7 +302,7 @@ class OrderCardWidget extends StatelessWidget {
                         ? const Color(0xFFE11D48)
                         : (order.type == 'buy'
                             ? const Color(0xFF7C3AED)
-                            : const Color(0xFFEA580C)),
+                            : const Color(0xFF16A34A)),
                     fontWeight: FontWeight.bold,
                     fontSize: 10,
                   ),
@@ -315,7 +315,7 @@ class OrderCardWidget extends StatelessWidget {
                       ? const Color(0xFFEF4444)
                       : (order.type == 'rent'
                           ? const Color(0xFFE11D48)
-                          : const Color(0xFFEA580C)),
+                          : const Color(0xFF16A34A)),
                   fontWeight: FontWeight.bold,
                   fontSize: 11,
                 ),
@@ -377,18 +377,18 @@ class OrderCardWidget extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: const Color(0xFFFFF7ED),
+                color: const Color(0xFFF0FDF4),
                 borderRadius: BorderRadius.circular(6),
                 border: Border.all(color: const Color(0xFFBBF7D0)),
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.storefront_rounded, size: 14, color: Color(0xFFEA580C)),
+                  const Icon(Icons.storefront_rounded, size: 14, color: Color(0xFF16A34A)),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
                       'Store Partner: ${order.partnerName}',
-                      style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: Color(0xFFC2410C)),
+                      style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: Color(0xFF15803D)),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -433,7 +433,7 @@ class OrderCardWidget extends StatelessWidget {
                 child: const Text(
                   'Timeline',
                   style: TextStyle(
-                    color: Color(0xFFEA580C),
+                    color: Color(0xFF16A34A),
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
                   ),

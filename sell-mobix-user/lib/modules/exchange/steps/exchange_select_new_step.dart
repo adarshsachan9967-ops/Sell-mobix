@@ -243,7 +243,7 @@ class _ExchangeSelectNewStepState extends State<ExchangeSelectNewStep> {
                     Container(
                       padding: const EdgeInsets.all(4),
                       decoration: const BoxDecoration(
-                        color: Color(0xFFEA580C),
+                        color: Color(0xFF16A34A),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -412,7 +412,7 @@ class _ExchangeSelectNewStepState extends State<ExchangeSelectNewStep> {
                       style: TextStyle(
                         color: diff > 0
                             ? const Color(0xFF6D28D9)
-                            : const Color(0xFFEA580C),
+                            : const Color(0xFF16A34A),
                         fontWeight: FontWeight.w900,
                         fontSize: 11,
                       ),

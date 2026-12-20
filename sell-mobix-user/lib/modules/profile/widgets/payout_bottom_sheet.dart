@@ -65,7 +65,7 @@ class _PayoutBottomSheetState extends State<PayoutBottomSheet> {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text('Payout details updated successfully!'),
-        backgroundColor: Color(0xFFEA580C),
+        backgroundColor: Color(0xFF16A34A),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -107,10 +107,10 @@ class _PayoutBottomSheetState extends State<PayoutBottomSheet> {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEA580C).withValues(alpha: 0.1),
+                      color: const Color(0xFF16A34A).withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Icon(Icons.account_balance_wallet, color: Color(0xFFEA580C), size: 22),
+                    child: const Icon(Icons.account_balance_wallet, color: Color(0xFF16A34A), size: 22),
                   ),
                   const SizedBox(width: 12),
                   const Expanded(
@@ -138,7 +138,7 @@ class _PayoutBottomSheetState extends State<PayoutBottomSheet> {
                   labelText: 'Primary UPI ID (Instant Payout)',
                   hintText: 'e.g. yourname@okhdfcbank or 9876543210@paytm',
                   labelStyle: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
-                  prefixIcon: const Icon(Icons.qr_code_2, size: 20, color: Color(0xFFEA580C)),
+                  prefixIcon: const Icon(Icons.qr_code_2, size: 20, color: Color(0xFF16A34A)),
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -146,7 +146,7 @@ class _PayoutBottomSheetState extends State<PayoutBottomSheet> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: Color(0xFFEA580C), width: 1.5),
+                    borderSide: const BorderSide(color: Color(0xFF16A34A), width: 1.5),
                   ),
                 ),
                 validator: (val) {
@@ -163,7 +163,7 @@ class _PayoutBottomSheetState extends State<PayoutBottomSheet> {
                   labelText: 'Bank Account & IFSC (Optional Backup)',
                   hintText: 'e.g. 5010023456789 (HDFC0001234)',
                   labelStyle: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
-                  prefixIcon: const Icon(Icons.account_balance_outlined, size: 20, color: Color(0xFFEA580C)),
+                  prefixIcon: const Icon(Icons.account_balance_outlined, size: 20, color: Color(0xFF16A34A)),
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -171,7 +171,7 @@ class _PayoutBottomSheetState extends State<PayoutBottomSheet> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: Color(0xFFEA580C), width: 1.5),
+                    borderSide: const BorderSide(color: Color(0xFF16A34A), width: 1.5),
                   ),
                 ),
               ),
@@ -185,7 +185,7 @@ class _PayoutBottomSheetState extends State<PayoutBottomSheet> {
                 ),
                 child: const Row(
                   children: [
-                    Icon(Icons.shield_outlined, size: 16, color: Color(0xFFEA580C)),
+                    Icon(Icons.shield_outlined, size: 16, color: Color(0xFF16A34A)),
                     SizedBox(width: 8),
                     Expanded(
                       child: Text(
@@ -202,7 +202,7 @@ class _PayoutBottomSheetState extends State<PayoutBottomSheet> {
                 height: 48,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFEA580C),
+                    backgroundColor: const Color(0xFF16A34A),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     elevation: 1,
