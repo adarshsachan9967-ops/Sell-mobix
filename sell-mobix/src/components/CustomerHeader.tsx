@@ -310,7 +310,15 @@ export default function CustomerHeader() {
 
               {/* Login / Auth Dropdown or Button */}
               {user ? (
-                <div ref={userDropdownRef} className="relative hidden md:block">
+                <div className="hidden md:flex items-center gap-2">
+                  <Link
+                    href="/my-orders"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-800 text-xs font-extrabold transition-colors"
+                  >
+                    <Package size={14} className="text-emerald-600" />
+                    <span>Order History</span>
+                  </Link>
+                <div ref={userDropdownRef} className="relative">
                   <button
                     type="button"
                     onClick={() => setUserDropdownOpen(!userDropdownOpen)}
@@ -361,14 +369,23 @@ export default function CustomerHeader() {
                     </div>
                   )}
                 </div>
+                </div>
               ) : (
-                <Link
-                  href="/login"
-                  className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 hover:border-purple-300 hover:bg-purple-50/50 text-sm font-semibold text-slate-700 hover:text-purple-700 transition-colors"
-                >
-                  <LogIn size={15} />
-                  <span>Login</span>
-                </Link>
+                <div className="hidden md:flex items-center gap-2">
+                  <Link
+                    href="/partner/login"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100 text-xs font-extrabold text-emerald-800 transition-colors"
+                  >
+                    <span>Become Partner</span>
+                  </Link>
+                  <Link
+                    href="/login"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/50 text-sm font-semibold text-slate-700 hover:text-emerald-700 transition-colors"
+                  >
+                    <LogIn size={15} />
+                    <span>Login</span>
+                  </Link>
+                </div>
               )}
 
               {/* Instant Sell CTA */}

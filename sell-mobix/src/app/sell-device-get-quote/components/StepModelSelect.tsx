@@ -52,6 +52,16 @@ export default function StepModelSelect({ brand, brandId, categoryId, selectedMo
     : deviceModels.filter(m => (brandId ? m.brandId === brandId : true) && m.active);
 
   const [query, setQuery] = useState('');
+  const [selectedSeries, setSelectedSeries] = useState<string>('all');
+
+  const availableSeries = React.useMemo(() => {
+    const set = new Set<string>();
+    models.forEach((m) => {
+      const s = m.specs?.Series?.trim();
+      if (s && s !== '--') set.add(s);
+    });
+    return Array.from(set).sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+  }, [models]);
   
   const initialModel = models.find(m => m.id === selectedModel || m.slug === selectedModel) || null;
   const [chosenModel, setChosenModel] = useState<typeof models[0] | null>(initialModel);
@@ -87,20 +97,35 @@ export default function StepModelSelect({ brand, brandId, categoryId, selectedMo
   const isCamera = categoryId === 'cat-dslr' || categoryId === 'cat-video-camera' || categoryId === 'cat-action-camera' ||
     (chosenModel?.name && /camera|dslr|mirrorless|eos|alpha|lumix|nikon|fuji/i.test(chosenModel.name));
 
-  const filtered = models.filter(m => {
-    const matchesQuery = m.name.toLowerCase().includes(query.toLowerCase());
-    if (!matchesQuery) return false;
+  const filtered = React.useMemo(() => {
+    const list = models.filter(m => {
+      const matchesQuery = m.name.toLowerCase().includes(query.toLowerCase());
+      if (!matchesQuery) return false;
 
-    if (isLensCategory && selectedMount !== 'all') {
-      const mountObj = LENS_MOUNTS.find(x => x.id === selectedMount);
-      if (mountObj) {
-        const text = `${m.name} ${m.alt || ''} ${JSON.stringify(m.specs || '')} ${(m.storages || []).join(' ')}`.toLowerCase();
-        const matchesMount = mountObj.keywords.some(k => text.includes(k.toLowerCase()));
-        return matchesMount;
+      if (selectedSeries !== 'all') {
+        const s = (m.specs?.Series || '').trim();
+        if (s !== selectedSeries) return false;
       }
-    }
-    return true;
-  });
+
+      if (isLensCategory && selectedMount !== 'all') {
+        const mountObj = LENS_MOUNTS.find(x => x.id === selectedMount);
+        if (mountObj) {
+          const text = `${m.name} ${m.alt || ''} ${JSON.stringify(m.specs || '')} ${(m.storages || []).join(' ')}`.toLowerCase();
+          const matchesMount = mountObj.keywords.some(k => text.includes(k.toLowerCase()));
+          return matchesMount;
+        }
+      }
+      return true;
+    });
+
+    return [...list].sort((a, b) => {
+      const sa = (a.specs?.Series || '').trim();
+      const sb = (b.specs?.Series || '').trim();
+      const sCmp = sa.localeCompare(sb, undefined, { numeric: true, sensitivity: 'base' });
+      if (sCmp !== 0) return sCmp;
+      return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' });
+    });
+  }, [models, query, selectedSeries, isLensCategory, selectedMount]);
   const canContinue = chosenModel && chosenStorage;
 
   const totalLensBonus = addedLenses.reduce((acc, l) => acc + l.price, 0);
@@ -175,24 +200,64 @@ export default function StepModelSelect({ brand, brandId, categoryId, selectedMo
           className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary bg-surface transition-all" />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-5 max-h-64 overflow-y-auto scrollbar-hide">
+      {/* Series-wise Filter Pills */}
+      {availableSeries.length > 1 && (
+        <div className="mb-4">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Select Series</span>
+            <span className="text-[11px] font-bold text-primary">{filtered.length} models</span>
+          </div>
+          <div className="flex gap-1.5 overflow-x-auto scrollbar-hide pb-1">
+            <button
+              type="button"
+              onClick={() => setSelectedSeries('all')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${
+                selectedSeries === 'all'
+                  ? 'bg-primary text-white shadow-sm'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              }`}
+            >
+              All Series ({models.length})
+            </button>
+            {availableSeries.map((ser) => (
+              <button
+                key={ser}
+                type="button"
+                onClick={() => setSelectedSeries(ser)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${
+                  selectedSeries === ser
+                    ? 'bg-primary text-white shadow-sm'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                {ser}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mb-5 max-h-[420px] overflow-y-auto scrollbar-hide">
         {filtered.length > 0 ? filtered.map((model) => (
           <button key={`model-btn-${model.id}`} onClick={() => { setChosenModel(model); setChosenStorage(model.storages[0] || null); setChosenColor(model.colors[0] || null); }}
             className={`flex items-center gap-3 p-3 rounded-xl border-2 text-left transition-all duration-150 btn-press ${chosenModel?.id === model.id ? 'border-primary bg-primary-50 shadow-sm ring-1 ring-primary/20' : 'border-border bg-white hover:border-primary/40 hover:bg-primary-50/30'}`}>
-            <div className="w-12 h-12 rounded-lg overflow-hidden bg-muted flex-shrink-0">
+            <div className="w-12 h-12 rounded-lg overflow-hidden bg-slate-50 border border-slate-100 flex-shrink-0 p-1 flex items-center justify-center">
               <img
                 src={model.image}
                 alt={model.alt}
-                className="w-full h-full object-cover"
+                className="max-w-full max-h-full object-contain"
                 onError={(e) => {
                   e.currentTarget.onerror = null;
-                  e.currentTarget.src = '/assets/images/categories/dslr.png';
+                  e.currentTarget.src = '/assets/images/categories/smartphone.png';
                 }}
               />
             </div>
-            <div>
-              <p className="text-sm font-semibold text-foreground">{model.name}</p>
-              <p className="text-xs text-muted-foreground">Up to ₹{model.basePrice.toLocaleString('en-IN')}</p>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-foreground truncate">{model.name}</p>
+              {model.specs?.Series && model.specs.Series !== '--' && (
+                <p className="text-[10px] font-bold text-slate-400 truncate">{model.specs.Series}</p>
+              )}
+              <p className="text-xs font-bold text-primary">Up to ₹{model.basePrice.toLocaleString('en-IN')}</p>
             </div>
           </button>
         )) : (

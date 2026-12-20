@@ -13,6 +13,7 @@ const serviceTiles = [
   { label: 'Repair Phone', href: '/repair-device', img: '/assets/images/services/repair-phone.png' },
   { label: 'Repair Laptop', href: '/repair-device', img: '/assets/images/services/repair-laptop.png' },
   { label: 'Free Pickup & Drop', href: '/sell-device-get-quote', img: '/assets/images/services/track-order.png' },
+  { label: 'Become Partner', href: '/partner/login', img: '/assets/images/services/nearby-store.png' },
   { label: 'Nearby Stores', href: '#exclusive-stores', img: '/assets/images/services/nearby-store.png' },
   { label: 'Track Order', href: '/track-order', img: '/assets/images/services/track-order.png' },
 ];
@@ -41,7 +42,7 @@ export default function QuickActionHub() {
             href={tile.href}
             className="group flex flex-col items-center text-center"
           >
-            <div className="w-full h-20 sm:h-24 rounded-xl sm:rounded-2xl bg-[#f0fdf4] group-hover:bg-[#dcfce7] border border-[#dcfce7] group-hover:border-[#16a34a] flex items-center justify-center p-2.5 overflow-hidden transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-md">
+            <div className="card-3d w-full h-20 sm:h-24 rounded-xl sm:rounded-2xl bg-[#f0fdf4] group-hover:bg-[#dcfce7] border border-[#dcfce7] group-hover:border-[#16a34a] flex items-center justify-center p-2.5 overflow-hidden transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-md">
               <img
                 src={tile.img}
                 alt={tile.label}

@@ -396,7 +396,15 @@ export default function RepairWorkflow() {
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [bookingId, setBookingId] = useState<string>('');
 
-  const repairCategories = useMemo(() => categories.filter((c) => c.active), []);
+  const repairCategories = useMemo(
+    () =>
+      categories.filter(
+        (c) =>
+          c.active &&
+          !['cat-dslr', 'cat-lens', 'cat-action-camera', 'cat-gaming-console', 'cat-video-camera', 'cat-gimbal'].includes(c.id)
+      ),
+    []
+  );
 
   const selectedCategory = useMemo(
     () => repairCategories.find((c) => c.id === selectedCategoryId) || repairCategories[0],

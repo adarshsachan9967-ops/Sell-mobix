@@ -2,6 +2,7 @@ import React from 'react';
 import CustomerHeader from '@/components/CustomerHeader';
 import CustomerFooter from '@/components/CustomerFooter';
 import HeroBannerCarousel from '@/app/components/HeroBannerCarousel';
+import LoggedInOrderHistoryBanner from '@/app/components/LoggedInOrderHistoryBanner';
 import QuickActionHub from '@/app/components/QuickActionHub';
 import CameraCategoryBar from '@/app/components/CameraCategoryBar';
 import TopDealsShowcase from '@/app/components/TopDealsShowcase';
@@ -15,6 +16,7 @@ import SafeAndReliableSection from '@/app/components/SafeAndReliableSection';
 import CameraBrandsCarousel from '@/app/components/CameraBrandsCarousel';
 import CompetitiveComparisonTable from '@/app/components/CompetitiveComparisonTable';
 import SellMobixFaqSection from '@/app/components/SellMobixFaqSection';
+import BecomePartnerSection from '@/app/components/BecomePartnerSection';
 import AppDownloadCTA from '@/app/components/AppDownloadCTA';
 
 export default function CustomerHomePage() {
@@ -24,6 +26,9 @@ export default function CustomerHomePage() {
       
       {/* 1. Hero Banner Promo Carousel with search & live navigation */}
       <HeroBannerCarousel />
+
+      {/* 1.5. Logged-in Customer Order History Bar */}
+      <LoggedInOrderHistoryBanner />
 
       {/* 2. Three Action Hub: Sell, Buy, Repair */}
       <QuickActionHub />
@@ -63,6 +68,9 @@ export default function CustomerHomePage() {
 
       {/* 13. Comprehensive FAQs on Selling, Refurbished Warranties & Exchange */}
       <SellMobixFaqSection />
+
+      {/* 13.5. Become a SellMobix Partner CTA */}
+      <BecomePartnerSection />
 
       {/* 14. Official Sell Mobix App Download Banner */}
       <AppDownloadCTA />

@@ -29,7 +29,7 @@ export default function CameraCategoryBar() {
               href={`/sell-device-get-quote?cat=${cat.id}`}
               className="group flex flex-col items-center text-center"
             >
-              <div className="w-full h-20 sm:h-24 rounded-xl sm:rounded-2xl bg-[#f0fdf4] group-hover:bg-[#dcfce7] border border-[#dcfce7] group-hover:border-[#16a34a] flex items-center justify-center p-2.5 overflow-hidden transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-md">
+              <div className="card-3d w-full h-20 sm:h-24 rounded-xl sm:rounded-2xl bg-[#f0fdf4] group-hover:bg-[#dcfce7] border border-[#dcfce7] group-hover:border-[#16a34a] flex items-center justify-center p-2.5 overflow-hidden transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-md">
                 <img
                   src={cat.image}
                   alt={cat.alt}
