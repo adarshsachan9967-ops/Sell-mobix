@@ -592,18 +592,22 @@ export default function CustomerHeader() {
                 <span>Repair Device</span>
                 <span className="px-1.5 py-0.5 rounded-md bg-emerald-100 text-[10px] font-black text-emerald-700 uppercase">NEW</span>
               </Link>
-              <Link
-                href="/my-orders"
-                className="px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-purple-600 hover:bg-purple-50/60 transition-colors"
-              >
-                My Orders
-              </Link>
-              <Link
-                href="/track-order"
-                className="px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-purple-600 hover:bg-purple-50/60 transition-colors"
-              >
-                Track Order
-              </Link>
+              {user && (
+                <>
+                  <Link
+                    href="/my-orders"
+                    className="px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-emerald-600 hover:bg-emerald-50/60 transition-colors"
+                  >
+                    My Orders
+                  </Link>
+                  <Link
+                    href="/track-order"
+                    className="px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-emerald-600 hover:bg-emerald-50/60 transition-colors"
+                  >
+                    Track Order
+                  </Link>
+                </>
+              )}
               <Link
                 href="/how-it-works"
                 className="px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-sm font-semibold text-slate-700 hover:text-purple-600 hover:bg-purple-50/60 transition-colors whitespace-nowrap"
@@ -813,20 +817,24 @@ export default function CustomerHeader() {
                   <span>Repair Device</span>
                   <span className="px-1.5 py-0.5 rounded-md bg-emerald-100 text-[10px] font-black text-emerald-700 ml-auto">NEW</span>
                 </Link>
-                <Link
-                  href="/my-orders"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-3 p-2.5 rounded-xl text-sm font-medium text-purple-700 hover:bg-purple-50 font-bold"
-                >
-                  My Orders
-                </Link>
-                <Link
-                  href="/track-order"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-3 p-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-purple-50"
-                >
-                  Track Order
-                </Link>
+                {user && (
+                  <>
+                    <Link
+                      href="/my-orders"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center gap-3 p-2.5 rounded-xl text-sm font-medium text-emerald-700 hover:bg-emerald-50 font-bold"
+                    >
+                      My Orders
+                    </Link>
+                    <Link
+                      href="/track-order"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center gap-3 p-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50"
+                    >
+                      Track Order
+                    </Link>
+                  </>
+                )}
                 <Link
                   href="/how-it-works"
                   onClick={() => setMobileOpen(false)}

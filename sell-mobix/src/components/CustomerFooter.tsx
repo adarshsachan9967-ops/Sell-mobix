@@ -1,6 +1,8 @@
-import React from 'react';
+'use client';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { MapPin, Phone, Mail, Camera, ShieldCheck, Truck, RefreshCw, Zap } from 'lucide-react';
+import { getCurrentUser } from '@/lib/auth';
 
 const FacebookIcon = ({ size = 15 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
@@ -75,6 +77,15 @@ const popularCities = [
 ];
 
 export default function CustomerFooter() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    setIsLoggedIn(!!getCurrentUser());
+    const onAuthChange = () => setIsLoggedIn(!!getCurrentUser());
+    window.addEventListener('sellmobix_auth_changed', onAuthChange);
+    return () => window.removeEventListener('sellmobix_auth_changed', onAuthChange);
+  }, []);
+
   return (
     <footer className="bg-slate-50 text-slate-700 border-t border-slate-200">
       {/* Feature Strip */}
@@ -177,25 +188,30 @@ export default function CustomerFooter() {
           </div>
 
           {/* Dynamic Link Columns */}
-          {Object.entries(footerLinks).map(([title, links]) => (
-            <div key={title}>
-              <h4 className="font-black text-[#0B2545] text-xs uppercase tracking-wider mb-4 border-b border-slate-200 pb-2">
-                {title}
-              </h4>
-              <ul className="space-y-2.5">
-                {links.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-xs font-medium text-slate-600 hover:text-[#15803d] transition-colors block leading-relaxed"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {Object.entries(footerLinks).map(([title, links]) => {
+            const visibleLinks = isLoggedIn
+              ? links
+              : links.filter((l) => l.href !== '/track-order' && l.href !== '/my-orders');
+            return (
+              <div key={title}>
+                <h4 className="font-black text-[#0B2545] text-xs uppercase tracking-wider mb-4 border-b border-slate-200 pb-2">
+                  {title}
+                </h4>
+                <ul className="space-y-2.5">
+                  {visibleLinks.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="text-xs font-medium text-slate-600 hover:text-[#15803d] transition-colors block leading-relaxed"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
 
         {/* Operating Cities Tag Cloud */}

@@ -1,7 +1,8 @@
 'use client';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { getCurrentUser } from '@/lib/auth';
 
 const serviceTiles = [
   { label: 'Buy Gadgets', href: '/buy-refurbished', img: '/assets/images/services/buy-gadgets.png' },
@@ -19,6 +20,19 @@ const serviceTiles = [
 ];
 
 export default function QuickActionHub() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    setIsLoggedIn(!!getCurrentUser());
+    const onAuthChange = () => setIsLoggedIn(!!getCurrentUser());
+    window.addEventListener('sellmobix_auth_changed', onAuthChange);
+    return () => window.removeEventListener('sellmobix_auth_changed', onAuthChange);
+  }, []);
+
+  const visibleTiles = isLoggedIn
+    ? serviceTiles
+    : serviceTiles.filter((t) => t.href !== '/track-order');
+
   return (
     <section className="w-full bg-white py-4 sm:py-6">
       <div className="max-w-screen-2xl mx-auto px-3 sm:px-6 lg:px-8 xl:px-10">
@@ -36,7 +50,7 @@ export default function QuickActionHub() {
 
       {/* Exact Cashify-style 4-col mobile / 6-8-col desktop square-tile grid */}
       <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-2.5 sm:gap-4">
-        {serviceTiles.map((tile) => (
+        {visibleTiles.map((tile) => (
           <Link
             key={tile.label}
             href={tile.href}
