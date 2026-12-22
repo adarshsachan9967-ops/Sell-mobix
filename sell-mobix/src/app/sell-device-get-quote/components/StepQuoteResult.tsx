@@ -43,7 +43,11 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
   const [pinCode, setPinCode] = useState('');
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedSlot, setSelectedSlot] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState('UPI');
+  const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'IMPS' | 'CASH'>('UPI');
+  const [upiId, setUpiId] = useState('');
+  const [bankAccount, setBankAccount] = useState('');
+  const [bankIfsc, setBankIfsc] = useState('');
+  const [bankHolder, setBankHolder] = useState('');
   const [bookedOrderNumber, setBookedOrderNumber] = useState('');
   const [showReceiptModal, setShowReceiptModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -385,20 +389,75 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
             </div>
             <div>
               <label className="block text-sm font-semibold text-foreground mb-2">Payment Method</label>
-              <div className="p-3.5 rounded-xl border-2 border-primary bg-primary-50/60 flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-black text-xs shadow-sm">
-                    COD
-                  </div>
-                  <div>
-                    <p className="text-xs font-black text-slate-900">Cash / Spot Payout on Handover</p>
-                    <p className="text-[11px] text-slate-500">Receive cash or spot IMPS/UPI at doorstep right upon verification</p>
-                  </div>
-                </div>
-                <span className="text-[11px] font-bold text-emerald-800 bg-emerald-200/80 px-2 py-0.5 rounded-full">
-                  Guaranteed
-                </span>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
+                {[
+                  { id: 'UPI' as const, badge: 'UPI', title: 'UPI Instant Transfer', sub: 'Instant GPay / PhonePe / Paytm' },
+                  { id: 'IMPS' as const, badge: 'BANK', title: 'Instant Bank Transfer', sub: 'Direct IMPS / NEFT to account' },
+                  { id: 'CASH' as const, badge: 'COD', title: 'Cash on Handover', sub: 'Spot cash at your doorstep' },
+                ].map((opt) => {
+                  const active = paymentMethod === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setPaymentMethod(opt.id)}
+                      className={`p-3 rounded-xl border-2 text-left transition-all cursor-pointer ${
+                        active
+                          ? 'border-primary bg-primary-50/70 shadow-sm'
+                          : 'border-border bg-white hover:border-primary/40'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between mb-1">
+                        <span className={`px-2 py-0.5 rounded-md text-[10px] font-black ${active ? 'bg-primary text-white' : 'bg-slate-100 text-slate-700'}`}>
+                          {opt.badge}
+                        </span>
+                        {active && <span className="text-[10px] font-bold text-primary">Selected ✓</span>}
+                      </div>
+                      <p className="text-xs font-black text-slate-900">{opt.title}</p>
+                      <p className="text-[11px] text-slate-500 mt-0.5">{opt.sub}</p>
+                    </button>
+                  );
+                })}
               </div>
+
+              {paymentMethod === 'UPI' && (
+                <div className="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-2">
+                  <label className="block text-xs font-bold text-slate-700">Enter UPI ID (Optional — can also share at doorstep)</label>
+                  <input
+                    type="text"
+                    value={upiId}
+                    onChange={(e) => setUpiId(e.target.value)}
+                    placeholder="e.g. yourname@okaxis or 9876543210@ybl"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  />
+                </div>
+              )}
+
+              {paymentMethod === 'IMPS' && (
+                <div className="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <input
+                    type="text"
+                    value={bankHolder}
+                    onChange={(e) => setBankHolder(e.target.value)}
+                    placeholder="Account Holder Name"
+                    className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  />
+                  <input
+                    type="text"
+                    value={bankAccount}
+                    onChange={(e) => setBankAccount(e.target.value)}
+                    placeholder="Bank Account Number"
+                    className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  />
+                  <input
+                    type="text"
+                    value={bankIfsc}
+                    onChange={(e) => setBankIfsc(e.target.value.toUpperCase())}
+                    placeholder="IFSC Code (e.g. HDFC0001234)"
+                    className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  />
+                </div>
+              )}
             </div>
           </div>
         </div>

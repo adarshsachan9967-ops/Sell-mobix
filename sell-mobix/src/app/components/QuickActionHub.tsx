@@ -14,7 +14,7 @@ const serviceTiles = [
   { label: 'Repair Phone', href: '/repair-device', img: '/assets/images/services/repair-phone.png' },
   { label: 'Repair Laptop', href: '/repair-device', img: '/assets/images/services/repair-laptop.png' },
   { label: 'Free Pickup & Drop', href: '/sell-device-get-quote', img: '/assets/images/services/track-order.png' },
-  { label: 'Become Partner', href: '/partner/login', img: '/assets/images/services/nearby-store.png' },
+  { label: 'Become Partner', href: '/become-partner', img: '/assets/images/services/nearby-store.png' },
   { label: 'Nearby Stores', href: '#exclusive-stores', img: '/assets/images/services/nearby-store.png' },
   { label: 'Track Order', href: '/track-order', img: '/assets/images/services/track-order.png' },
 ];

@@ -373,7 +373,7 @@ export default function CustomerHeader() {
               ) : (
                 <div className="hidden md:flex items-center gap-2">
                   <Link
-                    href="/partner/login"
+                    href="/become-partner"
                     className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100 text-xs font-extrabold text-emerald-800 transition-colors"
                   >
                     <span>Become Partner</span>

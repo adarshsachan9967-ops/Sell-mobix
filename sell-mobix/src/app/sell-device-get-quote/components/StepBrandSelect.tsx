@@ -54,9 +54,6 @@ export default function StepBrandSelect({ selected, categoryId, onSelect, onBack
               />
             </div>
             <span className="text-xs font-semibold text-foreground text-center leading-tight">{brand.name}</span>
-            <span className="text-xs text-muted-foreground">
-              {deviceModels.filter(m => m.brandId === brand.id && m.active).length || brand.modelCount} models
-            </span>
           </button>
         ))}
       </div>

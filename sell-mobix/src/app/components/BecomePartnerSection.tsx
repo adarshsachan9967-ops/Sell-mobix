@@ -42,7 +42,7 @@ export default function BecomePartnerSection() {
 
             <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end justify-center">
               <Link
-                href="/partner/login"
+                href="/become-partner"
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-lime-400 hover:from-emerald-300 hover:to-lime-300 text-slate-950 font-black text-sm shadow-xl transition-all hover:-translate-y-1"
               >
                 <Sparkles size={16} />

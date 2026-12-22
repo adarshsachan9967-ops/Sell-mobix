@@ -49,7 +49,7 @@ const footerLinks = {
     { label: 'Customer Order History', href: '/my-orders' },
   ],
   'Company & Trust': [
-    { label: 'Become SellMobix Partner', href: '/partner/login' },
+    { label: 'Become SellMobix Partner', href: '/become-partner' },
     { label: 'About Sell Mobix ReCommerce', href: '/why-sell-mobix' },
     { label: 'How Sell Mobix Works', href: '/how-it-works' },
     { label: 'Why People Choose Sell Mobix', href: '/why-sell-mobix' },
