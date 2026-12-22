@@ -144,7 +144,7 @@ export default function CustomerFooter() {
               <img
                 src="/assets/images/app_logo.png"
                 alt="SellMobix — Buy Smart. Sell Easy. Repair Better."
-                className="h-11 sm:h-12 w-auto object-contain"
+                className="h-14 sm:h-16 w-auto object-contain"
               />
             </Link>
             <p className="text-sm text-slate-600 leading-relaxed mb-6">

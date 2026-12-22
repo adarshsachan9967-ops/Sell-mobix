@@ -176,17 +176,14 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
 
   const SidebarContent = () => (
     <>
-      <div className={`flex items-center h-16 border-b border-white/10 flex-shrink-0 ${collapsed ? 'justify-center px-2' : 'px-4 gap-2.5'}`}>
+      <div className={`flex items-center h-20 border-b border-white/10 flex-shrink-0 ${collapsed ? 'justify-center px-2' : 'px-3'}`}>
         {collapsed ? (
-          <div className="w-9 h-9 rounded-xl bg-white flex items-center justify-center p-1 flex-shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center p-1 flex-shrink-0">
             <img src="/assets/images/app_logo.png" alt="SellMobix" className="w-full h-full object-contain" />
           </div>
         ) : (
-          <div className="flex items-center gap-2.5 w-full">
-            <div className="bg-white rounded-xl px-2.5 py-1 flex items-center justify-center flex-shrink-0">
-              <img src="/assets/images/app_logo.png" alt="SellMobix" className="h-7 w-auto object-contain" />
-            </div>
-            <p className="text-[10px] font-bold text-white/60 uppercase tracking-wider leading-none">Admin</p>
+          <div className="bg-white rounded-xl px-3 py-1.5 flex items-center justify-center w-full">
+            <img src="/assets/images/app_logo.png" alt="SellMobix" className="h-10 w-auto max-w-full object-contain" />
           </div>
         )}
       </div>

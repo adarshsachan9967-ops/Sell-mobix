@@ -128,8 +128,8 @@ export default function DeliveryLayout({ activeSection, onSectionChange, childre
       <aside className="hidden lg:flex flex-col w-72 bg-white border-r border-slate-200/80 flex-shrink-0 z-30 shadow-sm">
         {/* Brand Header */}
         <div className="p-4 border-b border-slate-100">
-          <Link href="/delivery" className="flex flex-col gap-1 group">
-            <img src="/assets/images/app_logo.png" alt="SellMobix" className="h-9 w-auto object-contain object-left" />
+          <Link href="/delivery" className="flex flex-col gap-1.5 group">
+            <img src="/assets/images/app_logo.png" alt="SellMobix" className="h-11 w-auto object-contain object-left" />
             <div className="flex items-center gap-1.5">
               <span className="px-1.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800">Fleet</span>
               <p className="text-xs text-slate-500 font-medium">Delivery Executive Portal</p>

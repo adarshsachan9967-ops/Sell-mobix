@@ -206,7 +206,7 @@ export default function CustomerHeader() {
               <img
                 src="/assets/images/app_logo.png"
                 alt="SellMobix — Buy Smart. Sell Easy. Repair Better."
-                className="h-10 sm:h-12 w-auto object-contain group-hover:scale-[1.02] transition-transform duration-200"
+                className="h-12 sm:h-14 w-auto object-contain group-hover:scale-[1.02] transition-transform duration-200"
               />
             </Link>
 
@@ -760,7 +760,7 @@ export default function CustomerHeader() {
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
                 <div className="flex items-center">
-                  <img src="/assets/images/app_logo.png" alt="SellMobix" className="h-9 w-auto object-contain" />
+                  <img src="/assets/images/app_logo.png" alt="SellMobix" className="h-11 w-auto object-contain" />
                 </div>
                 <button
                   onClick={() => setMobileOpen(false)}
