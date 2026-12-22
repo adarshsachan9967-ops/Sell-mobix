@@ -42,17 +42,13 @@ const getInitialAgents = (): DeliveryAgent[] => {
       const saved = localStorage.getItem('sellmobix_delivery_agents_v1');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
-          const clean = parsed.filter((a: any) => !a.id?.startsWith('agent-10') && !a.id?.startsWith('delivery-00'));
-          if (clean.length !== parsed.length) {
-            localStorage.setItem('sellmobix_delivery_agents_v1', JSON.stringify(clean));
-          }
-          return clean;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
         }
       }
     } catch {}
   }
-  return [];
+  return deliveryAgents;
 };
 
 const getStoredOrders = (): Order[] => {

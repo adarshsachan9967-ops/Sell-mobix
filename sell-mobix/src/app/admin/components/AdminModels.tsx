@@ -10,7 +10,7 @@ const getInitialModels = (): typeof deviceModels => {
       const saved = localStorage.getItem('sellmobix_models_v1');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed) && parsed.length >= deviceModels.length) return parsed;
       }
     } catch {}
   }

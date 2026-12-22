@@ -17,17 +17,13 @@ const getInitialPartners = (): Partner[] => {
       const saved = localStorage.getItem('sellmobix_partners_v1');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
-          const clean = parsed.filter((p: any) => !p.id?.startsWith('partner-00'));
-          if (clean.length !== parsed.length) {
-            localStorage.setItem('sellmobix_partners_v1', JSON.stringify(clean));
-          }
-          return clean;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
         }
       }
     } catch {}
   }
-  return [];
+  return partners;
 };
 
 export default function AdminPartners() {

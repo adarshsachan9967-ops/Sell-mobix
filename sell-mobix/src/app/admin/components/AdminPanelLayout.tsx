@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { AdminSection } from '../page';
@@ -14,46 +14,62 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
   const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [orderCount, setOrderCount] = useState<number>(50);
+  const [orderCount, setOrderCount] = useState<number>(0);
   const [rentalOrderCount, setRentalOrderCount] = useState<number>(0);
-  const [partnerCount, setPartnerCount] = useState<number>(3);
-  const [supportCount, setSupportCount] = useState<number>(5);
+  const [partnerCount, setPartnerCount] = useState<number>(0);
+  const [walletBadge, setWalletBadge] = useState<string>('₹0');
+  const [supportCount, setSupportCount] = useState<number>(0);
   const [unreadNotifCount, setUnreadNotifCount] = useState<number>(0);
+  const mainContentRef = useRef<HTMLElement>(null);
+
+  // Auto-scroll to top whenever admin left-menu section changes
+  useEffect(() => {
+    if (mainContentRef.current) {
+      mainContentRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [activeSection]);
 
   useEffect(() => {
-    const updateCounts = () => {
+    const updateCounts = async () => {
       try {
-        const rawOrders = localStorage.getItem('sellmobix_orders_v1');
-        if (rawOrders) {
-          const list = JSON.parse(rawOrders);
-          if (Array.isArray(list)) setOrderCount(list.length);
-        }
-        const rawRental = localStorage.getItem('sellmobix_rental_orders_v1');
-        if (rawRental) {
-          const list = JSON.parse(rawRental);
-          if (Array.isArray(list)) {
-            setRentalOrderCount(list.length);
-          } else {
-            setRentalOrderCount(0);
-          }
+        const [ordersRes, partnersRes, payoutsRes] = await Promise.all([
+          fetch('/api/orders').then(r => r.json()).catch(() => null),
+          fetch('/api/partners').then(r => r.json()).catch(() => null),
+          fetch('/api/payouts').then(r => r.json()).catch(() => null),
+        ]);
+
+        if (ordersRes?.success && Array.isArray(ordersRes.orders)) {
+          setOrderCount(ordersRes.orders.length);
+          setRentalOrderCount(ordersRes.orders.filter((o: any) => o.type === 'rent' || o.orderType === 'Rent').length);
         } else {
-          // Check if any rent orders exist in sellmobix_orders_v1
-          if (rawOrders) {
-            const list = JSON.parse(rawOrders);
-            if (Array.isArray(list)) {
-              setRentalOrderCount(list.filter((o: any) => o.type === 'rent').length);
-            } else {
-              setRentalOrderCount(0);
-            }
-          } else {
-            setRentalOrderCount(0);
-          }
+          const rawOrders = localStorage.getItem('sellmobix_orders_v1');
+          const list = rawOrders ? JSON.parse(rawOrders) : [];
+          setOrderCount(Array.isArray(list) ? list.length : 0);
         }
-        const rawPartners = localStorage.getItem('sellmobix_partners_v1');
-        if (rawPartners) {
-          const list = JSON.parse(rawPartners);
-          if (Array.isArray(list)) setPartnerCount(list.length);
+
+        let escrow = 0;
+        if (partnersRes?.success && Array.isArray(partnersRes.partners)) {
+          setPartnerCount(partnersRes.partners.length);
+          escrow = partnersRes.partners.reduce((s: number, p: any) => s + Number(p.availableBalance || 0), 0);
         }
+
+        let payoutSum = 0;
+        if (payoutsRes?.success && Array.isArray(payoutsRes.payouts)) {
+          payoutSum = payoutsRes.payouts.reduce((s: number, p: any) => s + Number(p.amount || 0), 0);
+        }
+
+        const totalFinance = escrow > 0 ? escrow : payoutSum;
+        if (totalFinance >= 100000) {
+          setWalletBadge(`₹${(totalFinance / 100000).toFixed(1)}L`);
+        } else if (totalFinance >= 1000) {
+          setWalletBadge(`₹${(totalFinance / 1000).toFixed(0)}K`);
+        } else {
+          setWalletBadge(`₹${totalFinance}`);
+        }
+
         const rawTickets = localStorage.getItem('sellmobix_tickets_v1');
         if (rawTickets) {
           const list = JSON.parse(rawTickets);
@@ -123,7 +139,7 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
       { id: 'delivery', icon: Truck, label: 'Delivery Agents' },
     ]},
     { group: 'Finance', items: [
-      { id: 'payouts', icon: CreditCard, label: 'Wallet & Payouts', badge: '₹2.4L', badgeColor: 'bg-emerald-500' },
+      { id: 'payouts', icon: CreditCard, label: 'Wallet & Payouts', badge: walletBadge, badgeColor: 'bg-emerald-500' },
       { id: 'coupons', icon: Percent, label: 'Coupons & Offers' },
     ]},
     { group: 'Support', items: [
@@ -162,7 +178,7 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
     <>
       <div className={`flex items-center h-16 border-b border-white/10 flex-shrink-0 ${collapsed ? 'justify-center px-0' : 'px-4 gap-3'}`}>
         <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">
-          <span className="text-white font-black text-sm">C</span>
+          <span className="text-white font-black text-sm">S</span>
         </div>
         {!collapsed && (
           <div>
@@ -265,7 +281,7 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
             </button>
           </div>
         </header>
-        <main className="flex-1 overflow-y-auto p-4 lg:p-6">{children}</main>
+        <main ref={mainContentRef} className="flex-1 overflow-y-auto p-4 lg:p-6">{children}</main>
       </div>
     </div>
   );

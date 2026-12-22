@@ -89,10 +89,14 @@ export async function getAllPartners(): Promise<Partner[]> {
     // MongoDB optional/fallback
   }
 
-  // If MongoDB is connected and responded, MongoDB is the single source of truth
-  if (mongoList !== null) {
+  // Merge MongoDB, local file, and default partners so Partner Management is never blank
+  if (mongoList !== null && mongoList.length > 0) {
     return mongoList;
   }
+  if (localList.length > 0) {
+    return localList;
+  }
+  return defaultPartners;
 
   // Fallback only if MongoDB is unreachable
   return localList;

@@ -206,11 +206,11 @@ const initialBanners: BannerItem[] = [
   {
     id: 6,
     portal: 'website',
-    category: 'Exchange',
-    title: 'Exchange & Save More',
-    subtitle: 'Trade your old tech & pay only the difference with guaranteed best trade-in value',
-    cta: 'Exchange Now',
-    ctaLink: '/exchange-device',
+    category: 'Repair',
+    title: 'Doorstep Device Repair in 45 Mins',
+    subtitle: 'Free doorstep pickup & drop with 6-month warranty on OEM-grade parts',
+    cta: 'Book Repair',
+    ctaLink: '/repair-device',
     image: 'https://images.unsplash.com/photo-1561154464-82e9adf32764?w=400&q=80',
     active: true,
   },
@@ -266,13 +266,13 @@ const initialBanners: BannerItem[] = [
 const initialHeroData: Record<CMSSection, HeroData> = {
   website: {
     headline: 'Turn Your Old Devices Into Instant Cash',
-    subtext: 'Sell your Smartphone, Laptop, Tablet & Camera for the guaranteed best price. Free doorstep pickup & instant bank transfer in 15 minutes.',
+    subtext: 'Sell, Buy or Repair Smartphones, Laptops, Tablets, Smartwatches, Gaming Consoles & Camera + Lenses. Free doorstep pickup & drop with instant UPI/IMPS transfer.',
     primaryCta: 'Sell My Device',
     primaryCtaLink: '/sell-device-get-quote',
     secondaryCta: 'Explore Refurbished',
     secondaryCtaLink: '/buy-refurbished',
     badge: 'India’s Most Trusted Re-Commerce Platform',
-    trustNote: 'Zero pickup fees · 100% Data privacy guaranteed · Spot UPI/IMPS payment',
+    trustNote: 'Free doorstep pickup & drop · 100% Data privacy · Instant UPI / Bank Transfer',
   },
   app: {
     headline: 'Sell Old Tech in 3 Simple Steps on App',

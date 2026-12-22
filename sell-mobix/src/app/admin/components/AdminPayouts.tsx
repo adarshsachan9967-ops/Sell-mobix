@@ -35,16 +35,68 @@ const verificationTickets: { id: string; partner: string; partnerName: string; a
 
 export default function AdminPayouts() {
   const [activeTab, setActiveTab] = useState<'gateway' | 'bank' | 'tickets'>('tickets');
-  const [tickets, setTickets] = useState(verificationTickets);
+  const [tickets, setTickets] = useState<any[]>([]);
+  const [partnersList, setPartnersList] = useState<any[]>(partners);
+  const [loading, setLoading] = useState(false);
   const [receiptModal, setReceiptModal] = useState<string | null>(null);
 
-  const totalEscrow = partners.reduce((s, p) => s + p.availableBalance, 0);
-  const totalGateway = gatewayPayments.filter(g => g.status === 'success').reduce((s, g) => s + g.amount, 0);
-  const approvedBank = bankTransfers.filter(b => b.status === 'resolved').reduce((s, b) => s + b.amount, 0);
+  const loadLiveFinance = async () => {
+    setLoading(true);
+    try {
+      const [payoutRes, partnerRes] = await Promise.all([
+        fetch('/api/payouts').then(r => r.json()).catch(() => null),
+        fetch('/api/partners').then(r => r.json()).catch(() => null),
+      ]);
+      if (payoutRes?.success && Array.isArray(payoutRes.payouts)) {
+        const mapped = payoutRes.payouts.map((p: any) => ({
+          id: p.id,
+          partner: p.requesterName,
+          partnerName: p.requesterType === 'rider' ? 'Delivery Rider' : 'Partner Store',
+          amount: Number(p.amount || 0),
+          date: p.requestedAt ? new Date(p.requestedAt).toLocaleDateString('en-IN') : 'Today',
+          method: p.paymentMethod || 'IMPS/UPI',
+          ref: p.transactionRef || p.accountDetails || null,
+          receipt: null,
+          status: p.status === 'approved' || p.status === 'completed' ? 'resolved' : p.status === 'rejected' ? 'rejected' : 'open',
+        }));
+        setTickets(mapped);
+      }
+      if (partnerRes?.success && Array.isArray(partnerRes.partners)) {
+        setPartnersList(partnerRes.partners);
+      }
+    } catch {}
+    setLoading(false);
+  };
+
+  React.useEffect(() => {
+    loadLiveFinance();
+  }, []);
+
+  const totalEscrow = partnersList.reduce((s, p) => s + Number(p.availableBalance || 0), 0);
+  const totalGateway = tickets.filter(g => g.method === 'UPI' && g.status === 'resolved').reduce((s, g) => s + g.amount, 0);
+  const approvedBank = tickets.filter(b => b.status === 'resolved').reduce((s, b) => s + b.amount, 0);
   const openTickets = tickets.filter(t => t.status === 'open' || t.status === 'awaiting').length;
 
-  const handleApprove = (id: string) => setTickets(prev => prev.map(t => t.id === id ? { ...t, status: 'resolved' } : t));
-  const handleReject = (id: string) => setTickets(prev => prev.map(t => t.id === id ? { ...t, status: 'rejected' } : t));
+  const handleApprove = async (id: string) => {
+    setTickets(prev => prev.map(t => t.id === id ? { ...t, status: 'resolved' } : t));
+    try {
+      await fetch('/api/payouts', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, status: 'approved' }),
+      });
+    } catch {}
+  };
+  const handleReject = async (id: string) => {
+    setTickets(prev => prev.map(t => t.id === id ? { ...t, status: 'rejected' } : t));
+    try {
+      await fetch('/api/payouts', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, status: 'rejected' }),
+      });
+    } catch {}
+  };
 
   const statusBadge = (status: string) => {
     const map: Record<string, string> = {
@@ -79,8 +131,12 @@ export default function AdminPayouts() {
           </h2>
           <p className="text-sm text-gray-500">Manage partner fund refills, verify manual bank transfers, and resolve validation tickets.</p>
         </div>
-        <button className="flex items-center gap-2 px-4 py-2.5 bg-gray-100 text-gray-700 rounded-xl text-sm font-semibold hover:bg-gray-200">
-          <RefreshCw size={14} /> Refresh
+        <button
+          onClick={loadLiveFinance}
+          disabled={loading}
+          className="flex items-center gap-2 px-4 py-2.5 bg-gray-100 text-gray-700 rounded-xl text-sm font-semibold hover:bg-gray-200 cursor-pointer disabled:opacity-50"
+        >
+          <RefreshCw size={14} className={loading ? 'animate-spin' : ''} /> {loading ? 'Refreshing...' : 'Refresh'}
         </button>
       </div>
 

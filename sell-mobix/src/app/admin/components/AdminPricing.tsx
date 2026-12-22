@@ -31,7 +31,7 @@ export default function AdminPricing({ initialTab = 'lenses' }: { initialTab?: '
   const [saveSuccessMsg, setSaveSuccessMsg] = useState<string | null>(null);
 
   // ── QUESTIONS STATE ──
-  const [selectedCategory, setSelectedCategory] = useState<string>('cat-dslr');
+  const [selectedCategory, setSelectedCategory] = useState<string>('cat-smartphone');
   const [loadingQuestions, setLoadingQuestions] = useState<boolean>(false);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [expandedQ, setExpandedQ] = useState<string | null>(null);

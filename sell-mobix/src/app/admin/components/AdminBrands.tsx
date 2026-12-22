@@ -10,7 +10,12 @@ const getInitialBrands = (): typeof brands => {
       const saved = localStorage.getItem('sellmobix_brands_v1');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const map = new Map<string, typeof brands[0]>();
+          brands.forEach(b => map.set(b.id, b));
+          parsed.forEach((b: any) => map.set(b.id, b));
+          return Array.from(map.values());
+        }
       }
     } catch {}
   }
