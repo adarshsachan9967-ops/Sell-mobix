@@ -143,14 +143,13 @@ export default function PartnerLayout({ activeSection, onSectionChange, children
 
   const SidebarContent = () => (
     <>
-      <div className={`flex items-center h-16 border-b border-gray-100 flex-shrink-0 ${collapsed ? 'justify-center px-0' : 'px-4 gap-3'}`}>
-        <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">
-          <span className="text-white font-black text-sm">C</span>
-        </div>
-        {!collapsed && (
-          <div>
-            <p className="font-black text-gray-900 text-sm leading-none">SELL MOBIX</p>
-            <p className="text-xs text-gray-400 leading-none mt-0.5">Partner Portal</p>
+      <div className={`flex items-center h-16 border-b border-gray-100 flex-shrink-0 ${collapsed ? 'justify-center px-1' : 'px-3.5 gap-2'}`}>
+        {collapsed ? (
+          <img src="/assets/images/app_logo.png" alt="SellMobix" className="w-10 h-10 object-contain" />
+        ) : (
+          <div className="flex flex-col">
+            <img src="/assets/images/app_logo.png" alt="SellMobix" className="h-8 w-auto object-contain object-left" />
+            <p className="text-[10px] font-bold text-gray-400 leading-none mt-0.5">Partner Portal</p>
           </div>
         )}
       </div>

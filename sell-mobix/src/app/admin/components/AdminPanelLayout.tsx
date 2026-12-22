@@ -176,14 +176,17 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
 
   const SidebarContent = () => (
     <>
-      <div className={`flex items-center h-16 border-b border-white/10 flex-shrink-0 ${collapsed ? 'justify-center px-0' : 'px-4 gap-3'}`}>
-        <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">
-          <span className="text-white font-black text-sm">S</span>
-        </div>
-        {!collapsed && (
-          <div>
-            <p className="font-black text-white text-sm leading-none">SELL MOBIX</p>
-            <p className="text-xs text-white/40 leading-none mt-0.5">Super Admin</p>
+      <div className={`flex items-center h-16 border-b border-white/10 flex-shrink-0 ${collapsed ? 'justify-center px-2' : 'px-4 gap-2.5'}`}>
+        {collapsed ? (
+          <div className="w-9 h-9 rounded-xl bg-white flex items-center justify-center p-1 flex-shrink-0">
+            <img src="/assets/images/app_logo.png" alt="SellMobix" className="w-full h-full object-contain" />
+          </div>
+        ) : (
+          <div className="flex items-center gap-2.5 w-full">
+            <div className="bg-white rounded-xl px-2.5 py-1 flex items-center justify-center flex-shrink-0">
+              <img src="/assets/images/app_logo.png" alt="SellMobix" className="h-7 w-auto object-contain" />
+            </div>
+            <p className="text-[10px] font-bold text-white/60 uppercase tracking-wider leading-none">Admin</p>
           </div>
         )}
       </div>
@@ -214,10 +217,10 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
         ))}
       </nav>
       <div className={`border-t border-white/10 p-3 flex items-center flex-shrink-0 ${collapsed ? 'flex-col gap-2 justify-center' : 'gap-3'}`}>
-        <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 text-white text-xs font-bold shadow-sm shadow-primary/40">A</div>
+        <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 text-white text-xs font-bold shadow-sm shadow-primary/40">V</div>
         {!collapsed && (
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-semibold text-white truncate">Adarsh Kumar</p>
+            <p className="text-xs font-semibold text-white truncate">Varun</p>
             <p className="text-xs text-white/40 truncate">Super Admin</p>
           </div>
         )}

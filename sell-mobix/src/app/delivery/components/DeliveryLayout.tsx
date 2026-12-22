@@ -127,16 +127,11 @@ export default function DeliveryLayout({ activeSection, onSectionChange, childre
       {/* ─── DESKTOP SLEEK SIDEBAR (lg+) ────────────────────────────────────── */}
       <aside className="hidden lg:flex flex-col w-72 bg-white border-r border-slate-200/80 flex-shrink-0 z-30 shadow-sm">
         {/* Brand Header */}
-        <div className="p-5 border-b border-slate-100">
-          <Link href="/delivery" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-primary to-emerald-500 flex items-center justify-center text-white font-black text-lg shadow-md shadow-primary/20 group-hover:scale-105 transition-transform">
-              C
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-black text-lg text-slate-900 tracking-tight">SELL MOBIX</span>
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800">Fleet</span>
-              </div>
+        <div className="p-4 border-b border-slate-100">
+          <Link href="/delivery" className="flex flex-col gap-1 group">
+            <img src="/assets/images/app_logo.png" alt="SellMobix" className="h-9 w-auto object-contain object-left" />
+            <div className="flex items-center gap-1.5">
+              <span className="px-1.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800">Fleet</span>
               <p className="text-xs text-slate-500 font-medium">Delivery Executive Portal</p>
             </div>
           </Link>
