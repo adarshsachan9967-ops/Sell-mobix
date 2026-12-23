@@ -158,25 +158,38 @@ export async function POST(request: Request) {
         100000 + Math.random() * 900000
       )}`;
 
+    const rawType = String(body.type || body.orderType || 'sell').toLowerCase().trim();
+    const normalizedType = rawType.includes('repair')
+      ? 'repair'
+      : rawType.includes('buy')
+        ? 'buy'
+        : rawType.includes('rent')
+          ? 'rent'
+          : 'sell';
+
+    const resolvedAmount = Number(body.quotedPrice ?? body.finalPrice ?? body.estimatedPrice ?? body.amount ?? 0) || 0;
+    const resolvedFinal = Number(body.finalPrice ?? body.quotedPrice ?? body.estimatedPrice ?? body.amount ?? resolvedAmount) || resolvedAmount;
+
     const newOrder = {
+      ...body,
       id: body.id || `ord-${Date.now()}`,
       orderNumber,
-      type: body.type || 'sell',
-      status: body.status || 'created',
+      type: normalizedType,
+      status: body.status === 'Confirmed' ? 'assigned' : (body.status || 'created'),
       createdAt: body.createdAt || new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       customerName: body.customerName || body.name || 'Valued Customer',
       customerPhone: body.customerPhone || body.phone || '',
       customerEmail: body.customerEmail || body.email || '',
       customerAddress: body.customerAddress || body.address || '',
-      city: body.city || 'Mumbai',
-      pinCode: body.pincode || body.pinCode || '401107',
-      pickupDate: body.pickupDate || 'Tomorrow',
-      pickupSlot: body.pickupSlot || '11:00 AM – 1:00 PM',
+      city: body.city || 'India',
+      pinCode: body.pinCode || body.pincode || '401107',
+      pickupDate: body.pickupDate || body.preferredDate || 'Tomorrow',
+      pickupSlot: body.pickupSlot || body.timeSlot || '11:00 AM – 1:00 PM',
       paymentMethod: body.paymentMethod || 'UPI / Instant Bank Transfer',
       paymentStatus: body.paymentStatus || 'pending',
-      quotedPrice: body.quotedPrice || body.amount || 0,
-      finalPrice: body.finalPrice || body.quotedPrice || body.amount || 0,
+      quotedPrice: resolvedAmount,
+      finalPrice: resolvedFinal,
       deviceName: body.deviceName || body.device || 'Tech Device',
       deviceBrand: body.deviceBrand || '',
       deviceModel: body.deviceModel || '',
@@ -198,7 +211,6 @@ export async function POST(request: Request) {
       inspectionScore: body.inspectionScore || null,
       otp: body.otp || `${Math.floor(1000 + Math.random() * 9000)}`,
       notes: body.notes || '',
-      ...body,
     };
 
     ordersCache.unshift(newOrder);

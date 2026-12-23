@@ -489,23 +489,37 @@ export default function RepairWorkflow() {
     }
 
     setSubmitting(true);
-    const generatedId = `REP-${Date.now().toString().slice(-6)}`;
+    const generatedId = `CSM-REP-${Date.now().toString().slice(-6)}`;
+    const deviceLabel = `${selectedBrand?.name || ''} ${selectedModel?.name || selectedCategory?.name || 'Device'}`.trim();
 
     const orderPayload = {
       id: generatedId,
+      orderNumber: generatedId,
+      type: 'repair',
       orderType: 'Repair',
-      status: 'Confirmed',
+      status: 'assigned',
       customerName: customerName.trim(),
       customerPhone: customerPhone.trim(),
+      customerAddress: `${address.trim()}${pincode ? ` - ${pincode.trim()}` : ''}`,
       address: `${address.trim()}${pincode ? ` - ${pincode.trim()}` : ''}`,
-      deviceName: `${selectedBrand?.name || ''} ${selectedModel?.name || selectedCategory?.name || 'Device'}`.trim(),
+      pinCode: pincode.trim() || '401107',
+      city: 'India',
+      deviceName: deviceLabel,
+      deviceBrand: selectedBrand?.name || '',
+      deviceModel: selectedModel?.name || '',
       category: selectedCategory?.name || 'Smartphones',
       issues: selectedIssues.map((i) => ({ id: i.id, title: i.title, price: i.price })),
-      estimatedPrice: totalEstimate,
+      quotedPrice: Number(totalEstimate) || 0,
+      finalPrice: Number(totalEstimate) || 0,
+      estimatedPrice: Number(totalEstimate) || 0,
+      pickupDate: preferredDate,
+      pickupSlot: timeSlot,
       preferredDate,
       timeSlot,
-      notes: notes.trim(),
+      paymentStatus: 'pending',
+      notes: `${notes.trim() ? notes.trim() + ' · ' : ''}Repair Issues: ${selectedIssues.map((i) => i.title).join(', ')}`,
       createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
     };
 
     try {

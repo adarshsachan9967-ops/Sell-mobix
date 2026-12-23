@@ -49,8 +49,13 @@ export async function GET(request: Request) {
 
     let list = loadPincodesFromFile();
 
+    let panIndiaEnabled = true;
     try {
       const db = await getDatabase();
+      const settingsDoc = await db.collection('platform_settings').findOne({ key: 'integrations' });
+      if (settingsDoc && settingsDoc.panIndiaServiceable === false) {
+        panIndiaEnabled = false;
+      }
       const col = db.collection('serviceable_pincodes');
       const dbPins = await col.find({}).toArray();
       if (dbPins && dbPins.length > 0) {
@@ -64,19 +69,22 @@ export async function GET(request: Request) {
     } catch {}
 
     if (checkPin) {
-      const isServiceable = list.some(
-        (p) => p.pincode === checkPin && p.active !== false
-      );
+      const matched = list.find((p) => p.pincode === checkPin && p.active !== false);
+      const isValidIndianPin = /^[1-9][0-9]{5}$/.test(checkPin);
+      const isServiceable = Boolean(matched) || (panIndiaEnabled && isValidIndianPin);
       return NextResponse.json({
         success: true,
         pincode: checkPin,
         serviceable: isServiceable,
+        panIndia: panIndiaEnabled,
+        city: matched?.city || (isServiceable ? 'India (Pan-India Serviceable)' : ''),
       });
     }
 
     return NextResponse.json({
       success: true,
       pincodes: list,
+      panIndiaServiceable: panIndiaEnabled,
       count: list.length,
     });
   } catch (err: any) {

@@ -217,7 +217,18 @@ export default function AdminModels() {
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center overflow-hidden flex-shrink-0">
                         {model.image ? (
-                          <img src={model.image} alt={model.alt} className="w-full h-full object-contain" />
+                          <img
+                            src={model.image}
+                            alt={model.alt}
+                            onError={(e) => {
+                              const img = e.currentTarget as HTMLImageElement;
+                              if (!img.dataset.fallbackApplied) {
+                                img.dataset.fallbackApplied = '1';
+                                img.src = '/assets/images/refurbished/iphone-13-pro-max.png';
+                              }
+                            }}
+                            className="w-full h-full object-contain"
+                          />
                         ) : (
                           <Package size={18} className="text-gray-400" />
                         )}

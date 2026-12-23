@@ -164,30 +164,44 @@ export default function BuyRefurbishedPage() {
       return;
     }
 
-    const randomId = 'CAM-ORD-' + Math.floor(100000 + Math.random() * 900000);
+    const randomId = 'CSM-BUY-' + Math.floor(100000 + Math.random() * 900000);
+    const sellingPrice = Number(selectedProduct?.sellingPrice) || 0;
+    const deviceLabel = selectedProduct ? `${selectedProduct.brand} ${selectedProduct.model}` : 'Refurbished Device';
+
+    const buyOrder = {
+      id: randomId,
+      orderNumber: randomId,
+      type: 'buy',
+      status: 'assigned',
+      customerName: fullName || 'Valued Customer',
+      customerPhone: phone || '',
+      customerAddress: address,
+      pinCode: pincode.trim(),
+      city: 'India',
+      deviceName: deviceLabel,
+      deviceBrand: selectedProduct?.brand || '',
+      deviceModel: selectedProduct?.model || '',
+      deviceStorage: selectedProduct?.storage || '',
+      quotedPrice: sellingPrice,
+      finalPrice: sellingPrice,
+      paymentStatus: 'pending',
+      notes: `Refurbished purchase order placed (${selectedProduct?.condition || 'Superb'}). PIN: ${pincode}.`,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
 
     // Verify PIN code serviceability
     try {
       const pinRes = await fetch(`/api/pincodes?pincode=${encodeURIComponent(pincode.trim())}`);
       const pinData = await pinRes.json();
+      if (pinData.success && pinData.city) {
+        buyOrder.city = pinData.city;
+      }
       if (pinData.success && pinData.serviceable === false) {
-        // Record as unserviceable order
         const unserviceableOrder = {
-          id: randomId,
-          orderNumber: randomId,
-          type: 'buy',
+          ...buyOrder,
           status: 'unserviceable',
-          customerName: fullName || 'Valued Customer',
-          customerPhone: phone || '',
-          customerAddress: address,
-          pinCode: pincode.trim(),
-          city: 'Customer Location',
-          deviceName: selectedProduct ? `${selectedProduct.brand} ${selectedProduct.model}` : 'Refurbished Device',
-          quotedPrice: selectedProduct?.sellingPrice || 0,
-          finalPrice: selectedProduct?.sellingPrice || 0,
-          paymentStatus: 'pending',
           notes: `Unserviceable Area Buy Order. PIN: ${pincode}. Coverage requested.`,
-          createdAt: new Date().toISOString(),
         };
 
         if (typeof window !== 'undefined') {
@@ -209,6 +223,20 @@ export default function BuyRefurbishedPage() {
     } catch (err) {
       console.warn('Pincode check error:', err);
     }
+
+    if (typeof window !== 'undefined') {
+      try {
+        const list = JSON.parse(localStorage.getItem('sellmobix_orders_v1') || '[]');
+        localStorage.setItem('sellmobix_orders_v1', JSON.stringify([buyOrder, ...list]));
+        window.dispatchEvent(new Event('sellmobix_orders_updated'));
+      } catch {}
+    }
+
+    await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(buyOrder),
+    }).catch(() => {});
 
     setConfirmedOrderId(randomId);
     setCurrentView('confirmed');

@@ -12,13 +12,19 @@ export default function AdminSettings() {
   const [newCity, setNewCity] = useState('');
   const [pincodeLoading, setPincodeLoading] = useState(false);
 
-  // ZegoCloud IVR & Google Maps Integration Settings
+  // ZegoCloud IVR, Google Maps, Pan-India & Payment Gateway Settings
   const [zegoAppId, setZegoAppId] = useState('');
   const [zegoServerSecret, setZegoServerSecret] = useState('');
   const [zegoIvrCallerId, setZegoIvrCallerId] = useState('+91-80-4568-XXXX');
   const [enableMaskedCalling, setEnableMaskedCalling] = useState(true);
   const [googleMapsApiKey, setGoogleMapsApiKey] = useState('');
   const [enableLiveTracking, setEnableLiveTracking] = useState(true);
+  const [panIndiaServiceable, setPanIndiaServiceable] = useState(true);
+  const [paymentGatewayProvider, setPaymentGatewayProvider] = useState('razorpay');
+  const [paymentGatewayKeyId, setPaymentGatewayKeyId] = useState('');
+  const [paymentGatewayKeySecret, setPaymentGatewayKeySecret] = useState('');
+  const [upiVerificationEnabled, setUpiVerificationEnabled] = useState(true);
+  const [upiVerificationApiKey, setUpiVerificationApiKey] = useState('');
   const [savingIntegrations, setSavingIntegrations] = useState(false);
 
   const fetchPincodes = async () => {
@@ -27,6 +33,9 @@ export default function AdminSettings() {
       const data = await res.json();
       if (data.success && Array.isArray(data.pincodes)) {
         setPincodesList(data.pincodes);
+        if (typeof data.panIndiaServiceable === 'boolean') {
+          setPanIndiaServiceable(data.panIndiaServiceable);
+        }
       }
     } catch {}
   };
@@ -43,6 +52,12 @@ export default function AdminSettings() {
           setEnableMaskedCalling(data.settings.enableMaskedCalling ?? true);
           setGoogleMapsApiKey(data.settings.googleMapsApiKey || '');
           setEnableLiveTracking(data.settings.enableLiveTracking ?? true);
+          setPanIndiaServiceable(data.settings.panIndiaServiceable ?? true);
+          setPaymentGatewayProvider(data.settings.paymentGatewayProvider || 'razorpay');
+          setPaymentGatewayKeyId(data.settings.paymentGatewayKeyId || '');
+          setPaymentGatewayKeySecret(data.settings.paymentGatewayKeySecret || '');
+          setUpiVerificationEnabled(data.settings.upiVerificationEnabled ?? true);
+          setUpiVerificationApiKey(data.settings.upiVerificationApiKey || '');
           if (typeof window !== 'undefined') {
             localStorage.setItem('sellmobix_integrations_v1', JSON.stringify(data.settings));
           }
@@ -92,7 +107,7 @@ export default function AdminSettings() {
   };
 
   const handleSave = async () => {
-    if (activeTab === 'integrations') {
+    if (activeTab === 'integrations' || activeTab === 'pincodes') {
       setSavingIntegrations(true);
       try {
         const payload = {
@@ -102,6 +117,12 @@ export default function AdminSettings() {
           enableMaskedCalling,
           googleMapsApiKey,
           enableLiveTracking,
+          panIndiaServiceable,
+          paymentGatewayProvider,
+          paymentGatewayKeyId,
+          paymentGatewayKeySecret,
+          upiVerificationEnabled,
+          upiVerificationApiKey,
         };
         const res = await fetch('/api/settings', {
           method: 'POST',
@@ -215,9 +236,57 @@ export default function AdminSettings() {
                 </div>
               </form>
 
+              {/* Pan-India Serviceability Banner */}
+              <div className="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <p className="font-extrabold text-emerald-950 text-sm flex items-center gap-2">
+                    <span>🇮🇳</span> All India Serviceable (Pan-India Mode)
+                  </p>
+                  <p className="text-xs text-emerald-800 mt-0.5">
+                    When enabled, all 28 Indian States & 8 Union Territories (all valid 6-digit Indian PIN codes) are automatically serviceable with zero area blocks.
+                  </p>
+                </div>
+                <label className="relative inline-flex items-center cursor-pointer shrink-0">
+                  <input
+                    type="checkbox"
+                    checked={panIndiaServiceable}
+                    onChange={async (e) => {
+                      const val = e.target.checked;
+                      setPanIndiaServiceable(val);
+                      await fetch('/api/settings', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ panIndiaServiceable: val }),
+                      }).catch(() => {});
+                    }}
+                    className="sr-only peer"
+                  />
+                  <div className="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:after:translate-x-5 peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                </label>
+              </div>
+
+              {panIndiaServiceable && (
+                <div className="p-4 rounded-2xl border border-slate-200 bg-white space-y-2">
+                  <p className="text-xs font-black text-slate-700 uppercase tracking-wider">Active Pan-India Coverage (28 States & 8 UTs)</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      'Maharashtra', 'Delhi NCR', 'Karnataka', 'Tamil Nadu', 'Telangana', 'Gujarat', 'Uttar Pradesh',
+                      'Rajasthan', 'West Bengal', 'Madhya Pradesh', 'Punjab', 'Haryana', 'Kerala', 'Bihar', 'Odisha',
+                      'Assam', 'Jharkhand', 'Chhattisgarh', 'Uttarakhand', 'Himachal Pradesh', 'Goa', 'Andhra Pradesh',
+                      'Chandigarh', 'Jammu & Kashmir', 'Puducherry', 'Tripura', 'Meghalaya', 'Manipur', 'Nagaland',
+                      'Arunachal Pradesh', 'Mizoram', 'Sikkim', 'Ladakh', 'Andaman & Nicobar', 'Dadra & Nagar Haveli', 'Lakshadweep'
+                    ].map((state) => (
+                      <span key={state} className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
+                        ✓ {state}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* Pincodes Grid */}
               <div className="space-y-2">
-                <p className="text-xs font-black text-gray-700 uppercase tracking-wider">Currently Active Serviceable Areas ({pincodesList.length})</p>
+                <p className="text-xs font-black text-gray-700 uppercase tracking-wider">Priority Hub PIN Codes ({pincodesList.length})</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-96 overflow-y-auto pr-1">
                   {pincodesList.map((item) => (
                     <div
@@ -558,6 +627,76 @@ export default function AdminSettings() {
                   <p className="text-[11px] text-gray-500 mt-1">
                     Leave blank to use OpenStreetMap / live telemetry view; add your Google Maps key for Google Maps rendering.
                   </p>
+                </div>
+              </div>
+
+              {/* Payment Gateway & UPI Verification Card */}
+              <div className="p-5 rounded-2xl border border-blue-200 bg-blue-50/40 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <span className="text-2xl">💳</span>
+                    <div>
+                      <p className="font-extrabold text-gray-900 text-sm">Payment Gateway & UPI Verification API</p>
+                      <p className="text-xs text-gray-500">
+                        Configure Razorpay / Cashfree API keys for instant UPI ID verification and automated payouts.
+                      </p>
+                    </div>
+                  </div>
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={upiVerificationEnabled}
+                      onChange={(e) => setUpiVerificationEnabled(e.target.checked)}
+                      className="sr-only peer"
+                    />
+                    <div className="w-10 h-5 bg-gray-200 rounded-full peer peer-checked:after:translate-x-5 peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+                  </label>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-xs font-bold text-gray-700 mb-1 block">Payment Gateway Provider</label>
+                    <select
+                      value={paymentGatewayProvider}
+                      onChange={(e) => setPaymentGatewayProvider(e.target.value)}
+                      className="w-full px-3 py-2.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    >
+                      <option value="razorpay">Razorpay (UPI & Payouts)</option>
+                      <option value="cashfree">Cashfree Verification & Payouts</option>
+                      <option value="payu">PayU India</option>
+                      <option value="phonepe">PhonePe Business PG</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold text-gray-700 mb-1 block">Gateway Key ID / Client ID</label>
+                    <input
+                      type="text"
+                      value={paymentGatewayKeyId}
+                      onChange={(e) => setPaymentGatewayKeyId(e.target.value)}
+                      placeholder="rzp_live_xxxxxxxxxx"
+                      className="w-full px-3 py-2.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold text-gray-700 mb-1 block">Gateway Key Secret / Client Secret</label>
+                    <input
+                      type="password"
+                      value={paymentGatewayKeySecret}
+                      onChange={(e) => setPaymentGatewayKeySecret(e.target.value)}
+                      placeholder="Enter Gateway Secret Key"
+                      className="w-full px-3 py-2.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold text-gray-700 mb-1 block">UPI VPA Verification API Key (Optional)</label>
+                    <input
+                      type="password"
+                      value={upiVerificationApiKey}
+                      onChange={(e) => setUpiVerificationApiKey(e.target.value)}
+                      placeholder="Enter UPI VPA Verify Key"
+                      className="w-full px-3 py-2.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    />
+                  </div>
                 </div>
               </div>
 

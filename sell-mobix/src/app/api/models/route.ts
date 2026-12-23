@@ -26,7 +26,13 @@ export async function GET(request: Request) {
       allModels = [...deviceModels];
     }
 
-    let filtered = allModels.filter((m) => m.active !== false);
+    const modelImageMap = new Map(deviceModels.map((m) => [m.id, m.image]));
+    let filtered = allModels
+      .filter((m) => m.active !== false && m.id !== 'xl-phone-apple-iphone-11-older')
+      .map((m) => {
+        const canonicalImg = modelImageMap.get(m.id);
+        return canonicalImg ? { ...m, image: canonicalImg } : m;
+      });
 
     if (categoryId && categoryId !== 'all') {
       filtered = filtered.filter((m) => m.categoryId === categoryId);

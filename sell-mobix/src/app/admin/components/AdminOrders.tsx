@@ -320,9 +320,25 @@ export default function AdminOrders({
       const res = await fetch('/api/orders');
       const json = await res.json();
       if (json.success && Array.isArray(json.orders)) {
-        setOrderList(json.orders);
+        const normalized = json.orders.map((o: any) => {
+          const rawType = String(o.type || o.orderType || 'sell').toLowerCase();
+          const normType = rawType.includes('repair') ? 'repair' : rawType.includes('buy') ? 'buy' : rawType.includes('rent') ? 'rent' : 'sell';
+          const amt = Number(o.quotedPrice ?? o.finalPrice ?? o.estimatedPrice ?? o.amount ?? 0) || 0;
+          return {
+            ...o,
+            orderNumber: o.orderNumber || o.id,
+            type: normType,
+            quotedPrice: amt,
+            finalPrice: Number(o.finalPrice ?? amt) || amt,
+            pinCode: o.pinCode || o.pincode || '',
+            customerAddress: o.customerAddress || o.address || '',
+            pickupDate: o.pickupDate || o.preferredDate || '',
+            pickupSlot: o.pickupSlot || o.timeSlot || '',
+          };
+        });
+        setOrderList(normalized);
         if (typeof window !== 'undefined') {
-          localStorage.setItem('sellmobix_orders_v1', JSON.stringify(json.orders));
+          localStorage.setItem('sellmobix_orders_v1', JSON.stringify(normalized));
         }
         setIsConnected(true);
         setLoading(false);
@@ -875,6 +891,33 @@ export default function AdminOrders({
               </button>
             </div>
           )}
+
+          {/* Order Type Bifurcation Tabs */}
+          <div className="flex flex-wrap items-center gap-2">
+            {[
+              { id: 'all', label: 'All Orders', count: orderList.length },
+              { id: 'sell', label: 'Sell Leads', count: orderList.filter(o => (o.type || '').toLowerCase() === 'sell').length },
+              { id: 'buy', label: 'Buy Orders', count: orderList.filter(o => (o.type || '').toLowerCase() === 'buy').length },
+              { id: 'repair', label: 'Repair Leads', count: orderList.filter(o => (o.type || '').toLowerCase() === 'repair').length },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setFilterType(tab.id)}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-all flex items-center gap-2 ${
+                  filterType === tab.id
+                    ? 'bg-primary text-white border-primary shadow-sm'
+                    : 'bg-white text-gray-700 border-gray-200 hover:border-primary/40'
+                }`}
+              >
+                <span>{tab.label}</span>
+                <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-black ${
+                  filterType === tab.id ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-700'
+                }`}>
+                  {tab.count}
+                </span>
+              </button>
+            ))}
+          </div>
 
           {/* Filters */}
           <div className="flex flex-wrap gap-3">

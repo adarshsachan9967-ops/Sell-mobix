@@ -8,6 +8,12 @@ export interface PlatformIntegrations {
   enableMaskedCalling: boolean;
   googleMapsApiKey: string;
   enableLiveTracking: boolean;
+  panIndiaServiceable: boolean;
+  paymentGatewayProvider: string;
+  paymentGatewayKeyId: string;
+  paymentGatewayKeySecret: string;
+  upiVerificationEnabled: boolean;
+  upiVerificationApiKey: string;
   updatedAt: string;
 }
 
@@ -18,6 +24,12 @@ const DEFAULT_SETTINGS: PlatformIntegrations = {
   enableMaskedCalling: true,
   googleMapsApiKey: '',
   enableLiveTracking: true,
+  panIndiaServiceable: true,
+  paymentGatewayProvider: 'razorpay',
+  paymentGatewayKeyId: '',
+  paymentGatewayKeySecret: '',
+  upiVerificationEnabled: true,
+  upiVerificationApiKey: '',
   updatedAt: new Date().toISOString(),
 };
 
@@ -35,6 +47,12 @@ export async function GET() {
         enableMaskedCalling: doc.enableMaskedCalling ?? true,
         googleMapsApiKey: doc.googleMapsApiKey || '',
         enableLiveTracking: doc.enableLiveTracking ?? true,
+        panIndiaServiceable: doc.panIndiaServiceable ?? true,
+        paymentGatewayProvider: doc.paymentGatewayProvider || 'razorpay',
+        paymentGatewayKeyId: doc.paymentGatewayKeyId || '',
+        paymentGatewayKeySecret: doc.paymentGatewayKeySecret || '',
+        upiVerificationEnabled: doc.upiVerificationEnabled ?? true,
+        upiVerificationApiKey: doc.upiVerificationApiKey || '',
         updatedAt: doc.updatedAt || new Date().toISOString(),
       };
     }
@@ -58,6 +76,12 @@ export async function POST(request: Request) {
       enableMaskedCalling: body.enableMaskedCalling !== undefined ? Boolean(body.enableMaskedCalling) : inMemorySettings.enableMaskedCalling,
       googleMapsApiKey: String(body.googleMapsApiKey ?? inMemorySettings.googleMapsApiKey).trim(),
       enableLiveTracking: body.enableLiveTracking !== undefined ? Boolean(body.enableLiveTracking) : inMemorySettings.enableLiveTracking,
+      panIndiaServiceable: body.panIndiaServiceable !== undefined ? Boolean(body.panIndiaServiceable) : inMemorySettings.panIndiaServiceable,
+      paymentGatewayProvider: String(body.paymentGatewayProvider ?? inMemorySettings.paymentGatewayProvider).trim() || 'razorpay',
+      paymentGatewayKeyId: String(body.paymentGatewayKeyId ?? inMemorySettings.paymentGatewayKeyId).trim(),
+      paymentGatewayKeySecret: String(body.paymentGatewayKeySecret ?? inMemorySettings.paymentGatewayKeySecret).trim(),
+      upiVerificationEnabled: body.upiVerificationEnabled !== undefined ? Boolean(body.upiVerificationEnabled) : inMemorySettings.upiVerificationEnabled,
+      upiVerificationApiKey: String(body.upiVerificationApiKey ?? inMemorySettings.upiVerificationApiKey).trim(),
       updatedAt: new Date().toISOString(),
     };
 

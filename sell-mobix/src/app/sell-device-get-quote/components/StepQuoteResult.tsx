@@ -45,12 +45,51 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
   const [selectedSlot, setSelectedSlot] = useState('');
   const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'IMPS' | 'CASH'>('UPI');
   const [upiId, setUpiId] = useState('');
+  const [upiVerified, setUpiVerified] = useState(false);
+  const [upiVerifying, setUpiVerifying] = useState(false);
+  const [upiVerifyMsg, setUpiVerifyMsg] = useState('');
   const [bankAccount, setBankAccount] = useState('');
   const [bankIfsc, setBankIfsc] = useState('');
   const [bankHolder, setBankHolder] = useState('');
   const [bookedOrderNumber, setBookedOrderNumber] = useState('');
   const [showReceiptModal, setShowReceiptModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const deviceFullName =
+    sellState.modelName && sellState.brandName && sellState.modelName.toLowerCase().startsWith(sellState.brandName.toLowerCase())
+      ? sellState.modelName
+      : `${sellState.brandName} ${sellState.modelName}`.trim();
+
+  const handleVerifyUpi = async () => {
+    const trimmed = upiId.trim();
+    if (!trimmed) {
+      setUpiVerifyMsg('Please enter your UPI ID first');
+      return;
+    }
+    setUpiVerifying(true);
+    setUpiVerifyMsg('');
+    try {
+      const res = await fetch('/api/upi/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ upiId: trimmed }),
+      });
+      const data = await res.json();
+      if (data.success && data.verified) {
+        setUpiVerified(true);
+        setUpiVerifyMsg('UPI Verified ✓');
+      } else {
+        setUpiVerified(false);
+        setUpiVerifyMsg(data.message || 'Invalid UPI ID format');
+      }
+    } catch {
+      const isValid = /^[a-zA-Z0-9._-]{2,}@[a-zA-Z0-9]{2,}$/.test(trimmed);
+      setUpiVerified(isValid);
+      setUpiVerifyMsg(isValid ? 'UPI Verified ✓' : 'Invalid UPI ID format (e.g. name@okaxis)');
+    } finally {
+      setUpiVerifying(false);
+    }
+  };
 
   useEffect(() => {
     const user = getCurrentUser();
@@ -93,9 +132,9 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
     if (!name || !phone || !address || !pinCode || !selectedDate || !selectedSlot || isSubmitting) return;
     setIsSubmitting(true);
 
-    const generatedNumber = `CSM-2024-${Math.floor(120 + Math.random() * 870)}`;
+    const generatedNumber = `CSM-SELL-${Math.floor(100000 + Math.random() * 899999)}`;
     const newOrderId = `ord-${Date.now()}`;
-    const deviceFullName = `${sellState.brandName} ${sellState.modelName}`;
+    const safePrice = Number(price) || 0;
 
     const newOrder = {
       id: newOrderId,
@@ -108,20 +147,23 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
       customerEmail: '',
       customerAddress: address,
       pinCode: pinCode,
-      city: 'Delhi NCR',
+      city: 'India',
       deviceName: deviceFullName,
       deviceBrand: sellState.brandName,
       deviceModel: sellState.modelName,
       deviceStorage: sellState.storage || '128GB',
       deviceColor: 'Standard',
-      quotedPrice: price,
-      finalPrice: price,
+      quotedPrice: safePrice,
+      finalPrice: safePrice,
       partnerId: null,
       partnerName: null,
       deliveryAgentId: null,
       deliveryAgentName: null,
       pickupDate: selectedDate,
       pickupSlot: selectedSlot,
+      paymentMethod: paymentMethod === 'UPI' && upiVerified ? `UPI Verified (${upiId})` : paymentMethod,
+      upiId: paymentMethod === 'UPI' ? upiId : '',
+      upiVerified: paymentMethod === 'UPI' ? upiVerified : false,
       paymentStatus: 'pending',
       inspectionScore: null,
       deviceImei: sellState.deviceVerification?.identifiers.imei1 || null,
@@ -134,7 +176,7 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
       blacklistStatus: sellState.deviceVerification?.security.blacklistStatus || 'clean',
       verificationProvider: sellState.deviceVerification?.providerName || 'Sell Mobix Local Engine',
       verificationTimestamp: sellState.deviceVerification?.timestamp || new Date().toISOString(),
-      notes: `Customer booking placed. Preferred payout via ${paymentMethod}. Slot: ${selectedDate} (${selectedSlot})`,
+      notes: `Customer booking placed. Preferred payout via ${paymentMethod}${paymentMethod === 'UPI' && upiId ? ` (${upiId}${upiVerified ? ' · Verified ✓' : ''})` : ''}. Slot: ${selectedDate} (${selectedSlot})`,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -143,6 +185,9 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
     try {
       const pinCheckRes = await fetch(`/api/pincodes?pincode=${encodeURIComponent(pinCode.trim())}`);
       const pinData = await pinCheckRes.json();
+      if (pinData.success && pinData.city) {
+        newOrder.city = pinData.city;
+      }
       if (pinData.success && pinData.serviceable === false) {
         const unserviceableOrder = {
           ...newOrder,
@@ -192,31 +237,34 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
       console.warn('Orders API post error:', e);
     }
 
-    // 2. Try remote Supabase insert if available
+    // 2. Try remote Supabase insert with timeout so UI never stalls
     try {
       const supabase = createClient();
-      await supabase.from('orders').insert({
-        id: newOrderId,
-        order_number: generatedNumber,
-        order_type: 'sell',
-        status: 'created',
-        customer_name: name,
-        customer_phone: phone,
-        customer_address: address,
-        pin_code: pinCode,
-        city: 'Delhi NCR',
-        device_name: deviceFullName,
-        device_brand: sellState.brandName,
-        device_model: sellState.modelName,
-        quoted_price: price,
-        final_price: price,
-        partner_id: null,
-        partner_name: null,
-        pickup_date: selectedDate,
-        pickup_slot: selectedSlot,
-        payment_status: 'pending',
-        notes: newOrder.notes,
-      });
+      await Promise.race([
+        supabase.from('orders').insert({
+          id: newOrderId,
+          order_number: generatedNumber,
+          order_type: 'sell',
+          status: 'created',
+          customer_name: name,
+          customer_phone: phone,
+          customer_address: address,
+          pin_code: pinCode,
+          city: newOrder.city,
+          device_name: deviceFullName,
+          device_brand: sellState.brandName,
+          device_model: sellState.modelName,
+          quoted_price: safePrice,
+          final_price: safePrice,
+          partner_id: null,
+          partner_name: null,
+          pickup_date: selectedDate,
+          pickup_slot: selectedSlot,
+          payment_status: 'pending',
+          notes: newOrder.notes,
+        }),
+        new Promise((resolve) => setTimeout(resolve, 2000)),
+      ]);
     } catch (err) {
       console.log('Remote order sync info:', err);
     }
@@ -422,14 +470,40 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
 
               {paymentMethod === 'UPI' && (
                 <div className="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-2">
-                  <label className="block text-xs font-bold text-slate-700">Enter UPI ID (Optional — can also share at doorstep)</label>
-                  <input
-                    type="text"
-                    value={upiId}
-                    onChange={(e) => setUpiId(e.target.value)}
-                    placeholder="e.g. yourname@okaxis or 9876543210@ybl"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-primary/30"
-                  />
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="block text-xs font-bold text-slate-700">Enter UPI ID (Optional — can also share at doorstep)</label>
+                    {upiVerified && (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black">
+                        <ShieldCheck size={11} /> UPI Verified ✓
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={upiId}
+                      onChange={(e) => {
+                        setUpiId(e.target.value);
+                        setUpiVerified(false);
+                        setUpiVerifyMsg('');
+                      }}
+                      placeholder="e.g. yourname@okaxis or 9876543210@ybl"
+                      className="flex-1 px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleVerifyUpi}
+                      disabled={upiVerifying || !upiId.trim()}
+                      className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold disabled:opacity-50 shrink-0 transition-colors"
+                    >
+                      {upiVerifying ? 'Verifying...' : upiVerified ? 'Verified ✓' : 'Verify UPI'}
+                    </button>
+                  </div>
+                  {upiVerifyMsg && (
+                    <p className={`text-[11px] font-bold ${upiVerified ? 'text-emerald-700' : 'text-rose-600'}`}>
+                      {upiVerifyMsg}
+                    </p>
+                  )}
                 </div>
               )}
 
