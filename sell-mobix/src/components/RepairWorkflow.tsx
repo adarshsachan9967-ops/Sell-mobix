@@ -497,7 +497,7 @@ export default function RepairWorkflow() {
       orderNumber: generatedId,
       type: 'repair',
       orderType: 'Repair',
-      status: 'assigned',
+      status: 'created',
       customerName: customerName.trim(),
       customerPhone: customerPhone.trim(),
       customerAddress: `${address.trim()}${pincode ? ` - ${pincode.trim()}` : ''}`,

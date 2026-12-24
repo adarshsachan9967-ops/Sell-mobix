@@ -157,10 +157,11 @@ function getStoredDeliveryTasks(): Order[] {
     }
     const raw = localStorage.getItem('sellmobix_orders_v1') || localStorage.getItem('sellmobix_partner_orders_v1');
     const all: Order[] = raw ? JSON.parse(raw) : orders;
-    return all.filter(o => 
-      Boolean(o.deliveryAgentId) && (
-        o.deliveryAgentId === agentId || 
-        o.deliveryAgentId === DELIVERY_AGENT_ID || 
+    return all.filter((o: any) =>
+      Boolean(o.deliveryAgentId || o.assignedRiderId) && (
+        o.deliveryAgentId === agentId ||
+        o.assignedRiderId === agentId ||
+        o.deliveryAgentId === DELIVERY_AGENT_ID ||
         o.deliveryAgentId === 'agent-101'
       )
     );
@@ -244,11 +245,44 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
   const supabase = createClient();
 
   const fetchTasks = useCallback(async () => {
+    let activeAgentId = DELIVERY_AGENT_ID;
+    if (typeof window !== 'undefined') {
+      try {
+        const sess = localStorage.getItem('sellmobix_delivery_session');
+        if (sess) {
+          const parsed = JSON.parse(sess);
+          if (parsed.id) activeAgentId = parsed.id;
+        }
+      } catch {}
+    }
+
+    try {
+      const res = await fetch(`/api/orders?deliveryAgentId=${encodeURIComponent(activeAgentId)}`);
+      if (res.ok) {
+        const json = await res.json();
+        if (json.success && Array.isArray(json.orders)) {
+          const localTasks = getStoredDeliveryTasks();
+          const mergedMap = new Map<string, Order>();
+          localTasks.forEach((o) => mergedMap.set(o.id, o));
+          json.orders.forEach((o: Order) => mergedMap.set(o.id, o));
+          const merged = Array.from(mergedMap.values()).sort((a, b) => {
+            const ta = new Date(b.updatedAt || b.createdAt || 0).getTime();
+            const tb = new Date(a.updatedAt || a.createdAt || 0).getTime();
+            return ta - tb;
+          });
+          setTaskList(merged);
+          setIsConnected(true);
+          setLoading(false);
+          return;
+        }
+      }
+    } catch {}
+
     try {
       const { data, error } = await supabase
         .from('orders')
         .select('*')
-        .eq('delivery_agent_id', DELIVERY_AGENT_ID)
+        .eq('delivery_agent_id', activeAgentId)
         .order('created_at', { ascending: false });
       if (error) {
         if (error.code?.startsWith('42')) throw error;
@@ -269,6 +303,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
 
   useEffect(() => {
     fetchTasks();
+    const pollInterval = setInterval(fetchTasks, 8000);
 
     const handleSync = () => {
       setTaskList(getStoredDeliveryTasks());
@@ -293,6 +328,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
       .subscribe(status => setIsConnected(status === 'SUBSCRIBED'));
 
     return () => { 
+      clearInterval(pollInterval);
       supabase.removeChannel(channel); 
       window.removeEventListener('sellmobix_orders_updated', handleSync);
       window.removeEventListener('sellmobix_partner_orders_updated', handleSync);
@@ -345,6 +381,7 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          orderId: task.id,
           id: task.id,
           orderNumber: task.orderNumber,
           status: newStatus,

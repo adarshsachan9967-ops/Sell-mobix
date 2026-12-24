@@ -228,10 +228,24 @@ export default function AdminOrders({
       setOrderList(fresh);
       setSelectedOrder(prev => prev ? (fresh.find(o => o.id === prev.id) || prev) : null);
     };
+    const pollInterval = setInterval(() => {
+      fetch('/api/orders')
+        .then(r => r.json())
+        .then(json => {
+          if (json.success && Array.isArray(json.orders)) {
+            setOrderList(json.orders);
+            if (typeof window !== 'undefined') {
+              localStorage.setItem('sellmobix_orders_v1', JSON.stringify(json.orders));
+            }
+          }
+        })
+        .catch(() => {});
+    }, 10000);
     window.addEventListener('sellmobix_orders_updated', handleSync);
     window.addEventListener('sellmobix_partner_orders_updated', handleSync);
     window.addEventListener('storage', handleSync);
     return () => {
+      clearInterval(pollInterval);
       window.removeEventListener('sellmobix_orders_updated', handleSync);
       window.removeEventListener('sellmobix_partner_orders_updated', handleSync);
       window.removeEventListener('storage', handleSync);

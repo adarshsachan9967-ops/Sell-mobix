@@ -140,7 +140,7 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
       id: newOrderId,
       orderNumber: generatedNumber,
       type: 'sell',
-      status: 'assigned',
+      status: 'created',
       customerId: `cust-${Date.now()}`,
       customerName: name,
       customerPhone: phone,

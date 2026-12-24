@@ -82,7 +82,11 @@ export default function MyOrdersPage() {
     window.addEventListener('sellmobix_orders_updated', handleOrdersChange);
     window.addEventListener('sellmobix_partner_orders_updated', handleOrdersChange);
     window.addEventListener('storage', handleOrdersChange);
+    const pollInterval = setInterval(() => {
+      syncRemoteOrders(getCurrentUser());
+    }, 8000);
     return () => {
+      clearInterval(pollInterval);
       window.removeEventListener('sellmobix_auth_change', handleAuthChange);
       window.removeEventListener('sellmobix_orders_updated', handleOrdersChange);
       window.removeEventListener('sellmobix_partner_orders_updated', handleOrdersChange);

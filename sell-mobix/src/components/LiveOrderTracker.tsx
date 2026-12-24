@@ -17,7 +17,9 @@ interface LiveOrder {
   device_name: string;
   quoted_price: number;
   final_price: number;
+  partner_id?: string | null;
   partner_name: string | null;
+  delivery_agent_id?: string | null;
   delivery_agent_name: string | null;
   pickup_date: string | null;
   pickup_slot: string | null;
@@ -40,28 +42,32 @@ interface LiveOrderTrackerProps {
   title?: string;
 }
 
-function orderToLiveOrder(o: Order): LiveOrder {
+function orderToLiveOrder(o: any): LiveOrder {
+  const rawType = String(o.type || o.order_type || o.orderType || 'sell').toLowerCase();
+  const normType = rawType.includes('repair') ? 'repair' : rawType.includes('buy') ? 'buy' : rawType.includes('rent') ? 'rent' : 'sell';
   return {
     id: o.id,
-    order_number: o.orderNumber,
-    order_type: o.type,
-    status: o.status,
-    customer_name: o.customerName,
-    customer_phone: o.customerPhone,
-    device_name: o.deviceName,
-    quoted_price: o.quotedPrice,
-    final_price: o.finalPrice,
-    partner_name: o.partnerName,
-    delivery_agent_name: o.deliveryAgentName,
-    pickup_date: o.pickupDate,
-    pickup_slot: o.pickupSlot,
-    city: o.city,
-    pin_code: o.pinCode,
-    payment_status: o.paymentStatus,
-    inspection_score: o.inspectionScore,
-    notes: o.notes,
-    updated_at: o.updatedAt,
-    created_at: o.createdAt,
+    order_number: o.orderNumber || o.order_number || o.id,
+    order_type: normType,
+    status: o.status || 'created',
+    customer_name: o.customerName || o.customer_name || 'Customer',
+    customer_phone: o.customerPhone || o.customer_phone || '',
+    device_name: o.deviceName || o.device_name || 'Device',
+    quoted_price: Number(o.quotedPrice ?? o.quoted_price ?? o.estimatedPrice ?? 0) || 0,
+    final_price: Number(o.finalPrice ?? o.final_price ?? o.quotedPrice ?? o.quoted_price ?? 0) || 0,
+    partner_id: o.partnerId || o.assignedPartnerId || o.partner_id || null,
+    partner_name: o.partnerName || o.assignedPartnerName || o.partner_name || null,
+    delivery_agent_id: o.deliveryAgentId || o.assignedRiderId || o.delivery_agent_id || null,
+    delivery_agent_name: o.deliveryAgentName || o.assignedRiderName || o.delivery_agent_name || null,
+    pickup_date: o.pickupDate || o.pickup_date || null,
+    pickup_slot: o.pickupSlot || o.pickup_slot || null,
+    city: o.city || null,
+    pin_code: o.pinCode || o.pin_code || null,
+    payment_status: o.paymentStatus || o.payment_status || 'pending',
+    inspection_score: o.inspectionScore ?? o.inspection_score ?? null,
+    notes: o.notes || null,
+    updated_at: o.updatedAt || o.updated_at || o.createdAt || new Date().toISOString(),
+    created_at: o.createdAt || o.created_at || new Date().toISOString(),
   };
 }
 
@@ -161,6 +167,27 @@ export default function LiveOrderTracker({
 
   const fetchOrders = useCallback(async () => {
     try {
+      const params = new URLSearchParams();
+      if (partnerId) params.set('partnerId', partnerId);
+      if (deliveryAgentId) params.set('deliveryAgentId', deliveryAgentId);
+      const apiRes = await fetch(`/api/orders?${params.toString()}`);
+      if (apiRes.ok) {
+        const json = await apiRes.json();
+        if (json.success && Array.isArray(json.orders)) {
+          let mapped = json.orders.map(orderToLiveOrder);
+          if (customerId) {
+            mapped = mapped.filter((o: LiveOrder) => o.customer_phone?.includes(customerId) || o.id === customerId);
+          }
+          setOrders(mapped.slice(0, maxItems));
+          setError(null);
+          setIsConnected(true);
+          setLoading(false);
+          return;
+        }
+      }
+    } catch {}
+
+    try {
       let q = supabase.from('orders').select('*').order('updated_at', { ascending: false }).limit(maxItems);
 
       if (partnerId) q = q.eq('partner_id', partnerId);
@@ -182,14 +209,18 @@ export default function LiveOrderTracker({
 
     // Seamlessly load fallback orders
     let fallback = getFallbackLiveOrders();
-    if (partnerId) fallback = fallback.filter(o => o.partner_name && o.partner_name.toLowerCase().includes(partnerId.toLowerCase()));
-    if (deliveryAgentId) fallback = fallback.filter(o => o.delivery_agent_name && o.delivery_agent_name.toLowerCase().includes(deliveryAgentId.toLowerCase()));
+    if (partnerId) fallback = fallback.filter(o => o.partner_id === partnerId || (o.partner_name && o.partner_name.toLowerCase().includes(partnerId.toLowerCase())));
+    if (deliveryAgentId) fallback = fallback.filter(o => o.delivery_agent_id === deliveryAgentId || (o.delivery_agent_name && o.delivery_agent_name.toLowerCase().includes(deliveryAgentId.toLowerCase())));
     setOrders(fallback.slice(0, maxItems));
     setError(null);
   }, [partnerId, deliveryAgentId, customerId, maxItems, supabase]);
 
   useEffect(() => {
     fetchOrders();
+    const interval = setInterval(fetchOrders, 6000);
+    const handleSync = () => fetchOrders();
+    window.addEventListener('sellmobix_orders_updated', handleSync);
+    window.addEventListener('sellmobix_partner_orders_updated', handleSync);
 
     const channelName = `live-orders-${panel}-${Date.now()}`;
     const channel = supabase
@@ -219,6 +250,9 @@ export default function LiveOrderTracker({
       });
 
     return () => {
+      clearInterval(interval);
+      window.removeEventListener('sellmobix_orders_updated', handleSync);
+      window.removeEventListener('sellmobix_partner_orders_updated', handleSync);
       supabase.removeChannel(channel);
     };
   }, [panel, partnerId, deliveryAgentId, customerId, maxItems, fetchOrders]);

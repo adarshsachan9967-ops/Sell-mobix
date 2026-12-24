@@ -234,7 +234,18 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
           if (agentsRes.ok) {
             const agentsData = await agentsRes.json();
             if (agentsData.success && Array.isArray(agentsData.agents) && isMounted) {
-              setPartnerRidersList(agentsData.agents);
+              if (agentsData.agents.length > 0) {
+                setPartnerRidersList(agentsData.agents);
+              } else {
+                // Fallback to platform riders if partner hasn't added custom riders yet
+                const allAgentsRes = await fetch('/api/delivery-agents');
+                if (allAgentsRes.ok) {
+                  const allAgentsData = await allAgentsRes.json();
+                  if (allAgentsData.success && Array.isArray(allAgentsData.agents) && isMounted) {
+                    setPartnerRidersList(allAgentsData.agents);
+                  }
+                }
+              }
             }
           }
         } catch {}
@@ -244,6 +255,7 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
     };
 
     fetchFreshOrders();
+    const pollInterval = setInterval(fetchFreshOrders, 8000);
 
     const handleSync = () => {
       fetchFreshOrders();
@@ -256,6 +268,7 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
 
     return () => {
       isMounted = false;
+      clearInterval(pollInterval);
       window.removeEventListener('sellmobix_partner_orders_updated', handleSync);
       window.removeEventListener('sellmobix_orders_updated', handleSync);
       window.removeEventListener('sellmobix_delivery_agents_updated', handleSync);

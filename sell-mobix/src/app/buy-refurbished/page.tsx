@@ -172,7 +172,7 @@ export default function BuyRefurbishedPage() {
       id: randomId,
       orderNumber: randomId,
       type: 'buy',
-      status: 'assigned',
+      status: 'created',
       customerName: fullName || 'Valued Customer',
       customerPhone: phone || '',
       customerAddress: address,
