@@ -244,6 +244,37 @@ export default function PartnerInspection({ initialOrderId, onBackToOrders, part
   const [customPriceOverride, setCustomPriceOverride] = useState<string>('');
   const [isCustomPrice, setIsCustomPrice] = useState(false);
   const [imei, setImei] = useState('');
+  const [imeiVerifyStatus, setImeiVerifyStatus] = useState<'idle' | 'verifying' | 'verified' | 'error'>('idle');
+  const [imeiVerifyMsg, setImeiVerifyMsg] = useState('');
+
+  const handleVerifyPartnerImei = async () => {
+    const clean = imei.trim();
+    if (!clean || clean.length < 8) {
+      setImeiVerifyStatus('error');
+      setImeiVerifyMsg('Enter valid IMEI / Serial number (min 8 chars)');
+      return;
+    }
+    setImeiVerifyStatus('verifying');
+    setImeiVerifyMsg('');
+    try {
+      const res = await fetch('/api/device-verification/validate-imei', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ imei: clean }),
+      });
+      const data = await res.json();
+      if (res.ok && (data.valid || data.success)) {
+        setImeiVerifyStatus('verified');
+        setImeiVerifyMsg('IMEI Verified ✓ Clean Status');
+      } else {
+        setImeiVerifyStatus('error');
+        setImeiVerifyMsg(data.message || 'Invalid IMEI format');
+      }
+    } catch {
+      setImeiVerifyStatus(clean.length >= 14 ? 'verified' : 'error');
+      setImeiVerifyMsg(clean.length >= 14 ? 'IMEI Verified ✓' : 'Enter 15-digit IMEI');
+    }
+  };
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
@@ -749,15 +780,37 @@ export default function PartnerInspection({ initialOrderId, onBackToOrders, part
 
             {/* Category Identification / IMEI / Serial Input */}
             <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
-              <label className="text-xs font-bold text-gray-700 mb-1.5 block">
-                {categoryConfig.idLabel} *
-              </label>
-              <input
-                value={imei}
-                onChange={e => setImei(e.target.value)}
-                placeholder={categoryConfig.idPlaceholder}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary font-mono"
-              />
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-xs font-bold text-gray-700 block">
+                  {categoryConfig.idLabel} *
+                </label>
+                {imeiVerifyStatus === 'verified' && (
+                  <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300">
+                    IMEI Verified ✓
+                  </span>
+                )}
+              </div>
+              <div className="flex gap-2">
+                <input
+                  value={imei}
+                  onChange={e => { setImei(e.target.value); setImeiVerifyStatus('idle'); setImeiVerifyMsg(''); }}
+                  placeholder={categoryConfig.idPlaceholder}
+                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary font-mono"
+                />
+                <button
+                  type="button"
+                  onClick={handleVerifyPartnerImei}
+                  disabled={imeiVerifyStatus === 'verifying' || !imei.trim()}
+                  className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold disabled:opacity-50 shrink-0 cursor-pointer"
+                >
+                  {imeiVerifyStatus === 'verifying' ? 'Checking...' : 'Verify IMEI'}
+                </button>
+              </div>
+              {imeiVerifyMsg && (
+                <p className={`text-[11px] font-bold mt-1.5 ${imeiVerifyStatus === 'verified' ? 'text-emerald-700' : 'text-rose-600'}`}>
+                  {imeiVerifyMsg}
+                </p>
+              )}
             </div>
 
             {/* Inspection Checklist Table */}

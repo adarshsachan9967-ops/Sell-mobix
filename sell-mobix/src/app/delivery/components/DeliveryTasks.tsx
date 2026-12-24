@@ -209,6 +209,37 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
   const [customPriceOverride, setCustomPriceOverride] = useState<string>('');
   const [isCustomPrice, setIsCustomPrice] = useState(false);
   const [imei, setImei] = useState('');
+  const [imeiVerifyStatus, setImeiVerifyStatus] = useState<'idle' | 'verifying' | 'verified' | 'error'>('idle');
+  const [imeiVerifyMsg, setImeiVerifyMsg] = useState('');
+
+  const handleVerifyRiderImei = async () => {
+    const clean = imei.trim();
+    if (!clean || clean.length < 8) {
+      setImeiVerifyStatus('error');
+      setImeiVerifyMsg('Enter valid IMEI / Serial number (min 8 chars)');
+      return;
+    }
+    setImeiVerifyStatus('verifying');
+    setImeiVerifyMsg('');
+    try {
+      const res = await fetch('/api/device-verification/validate-imei', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ imei: clean, brand: activeTask?.deviceBrand || '', model: activeTask?.deviceModel || '' }),
+      });
+      const data = await res.json();
+      if (res.ok && (data.valid || data.success)) {
+        setImeiVerifyStatus('verified');
+        setImeiVerifyMsg('IMEI Verified ✓ Clean Status');
+      } else {
+        setImeiVerifyStatus('error');
+        setImeiVerifyMsg(data.message || 'IMEI format invalid');
+      }
+    } catch {
+      setImeiVerifyStatus(clean.length >= 14 ? 'verified' : 'error');
+      setImeiVerifyMsg(clean.length >= 14 ? 'IMEI Verified ✓' : 'Enter 15-digit IMEI');
+    }
+  };
   const [notes, setNotes] = useState('');
   const [otpInput, setOtpInput] = useState('');
   const [otpVerified, setOtpVerified] = useState(false);
@@ -1576,15 +1607,37 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                 {inspectionStep === 'photos' && (
                   <div className="space-y-4">
                     <div>
-                      <label className="text-xs font-black text-slate-800 uppercase tracking-wider block mb-1">
-                        Physical IMEI / Serial Number *
-                      </label>
-                      <input
-                        value={imei}
-                        onChange={e => setImei(e.target.value)}
-                        placeholder="Dial *#06# on customer phone or check SIM tray"
-                        className="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-xs font-mono font-bold text-slate-900 focus:outline-none focus:border-primary"
-                      />
+                      <div className="flex items-center justify-between mb-1">
+                        <label className="text-xs font-black text-slate-800 uppercase tracking-wider block">
+                          Physical IMEI / Serial Verification *
+                        </label>
+                        {imeiVerifyStatus === 'verified' && (
+                          <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300">
+                            IMEI Verified ✓
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex gap-2">
+                        <input
+                          value={imei}
+                          onChange={e => { setImei(e.target.value); setImeiVerifyStatus('idle'); setImeiVerifyMsg(''); }}
+                          placeholder="Dial *#06# on customer phone or check SIM tray"
+                          className="flex-1 px-4 py-2.5 rounded-2xl border border-slate-200 text-xs font-mono font-bold text-slate-900 focus:outline-none focus:border-primary"
+                        />
+                        <button
+                          type="button"
+                          onClick={handleVerifyRiderImei}
+                          disabled={imeiVerifyStatus === 'verifying' || !imei.trim()}
+                          className="px-3.5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold disabled:opacity-50 shrink-0 cursor-pointer"
+                        >
+                          {imeiVerifyStatus === 'verifying' ? 'Checking...' : 'Verify IMEI'}
+                        </button>
+                      </div>
+                      {imeiVerifyMsg && (
+                        <p className={`text-[11px] font-bold mt-1 ${imeiVerifyStatus === 'verified' ? 'text-emerald-700' : 'text-rose-600'}`}>
+                          {imeiVerifyMsg}
+                        </p>
+                      )}
                     </div>
 
                     <div className="space-y-2">

@@ -115,10 +115,6 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
       setShowAuthModal(true);
       return;
     }
-    if (isPhone && !sellState.deviceVerification) {
-      setShowImeiModal(true);
-      return;
-    }
     setView('schedule');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -661,30 +657,14 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <button
           onClick={handleProceedToSchedule}
-          className={`${
-            isPhone && !sellState.deviceVerification
-              ? 'bg-amber-600 hover:bg-amber-700 shadow-amber-500/20'
-              : 'gradient-green hover:opacity-95 shadow-green'
-          } text-white rounded-2xl p-5 flex items-center gap-4 btn-press text-left transition-all`}
+          className="gradient-green hover:opacity-95 shadow-green text-white rounded-2xl p-5 flex items-center gap-4 btn-press text-left transition-all"
         >
           <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
-            {isPhone && !sellState.deviceVerification ? (
-              <ShieldCheck size={22} className="text-white" />
-            ) : (
-              <Truck size={22} className="text-white" />
-            )}
+            <Truck size={22} className="text-white" />
           </div>
           <div>
-            <p className="font-bold text-base">
-              {isPhone && !sellState.deviceVerification
-                ? 'Verify Phone IMEI to Schedule Pickup'
-                : 'Schedule Free Pickup'}
-            </p>
-            <p className="text-white/80 text-sm mt-0.5">
-              {isPhone && !sellState.deviceVerification
-                ? 'IMEI verification is required (*#06#) before pickup'
-                : "We'll pickup your device from your location"}
-            </p>
+            <p className="font-bold text-base">Schedule Free Pickup</p>
+            <p className="text-white/80 text-sm mt-0.5">We&apos;ll pickup your device from your location</p>
           </div>
         </button>
         <div className="bg-white border border-border rounded-2xl p-5 flex items-start gap-3">
