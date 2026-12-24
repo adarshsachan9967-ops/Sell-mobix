@@ -218,7 +218,17 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
             const matched = data.orders.filter((o: Order) => 
               !currentId || o.partnerId === currentId || o.assignedPartnerId === currentId
             );
-            const sorted = matched.sort((a: Order, b: Order) => {
+            const localStored = getStoredPartnerOrders(currentId);
+            const mergedMap = new Map<string, Order>();
+            localStored.forEach((o: Order) => { if (o && o.id) mergedMap.set(o.id, o); });
+            matched.forEach((o: Order) => {
+              if (!o || !o.id) return;
+              const existing = mergedMap.get(o.id);
+              if (!existing || new Date(o.updatedAt || o.createdAt || 0).getTime() >= new Date(existing.updatedAt || existing.createdAt || 0).getTime()) {
+                mergedMap.set(o.id, o);
+              }
+            });
+            const sorted = Array.from(mergedMap.values()).sort((a: Order, b: Order) => {
               const timeA = Math.max(new Date(a.createdAt || 0).getTime(), new Date(a.updatedAt || 0).getTime());
               const timeB = Math.max(new Date(b.createdAt || 0).getTime(), new Date(b.updatedAt || 0).getTime());
               return timeB - timeA;

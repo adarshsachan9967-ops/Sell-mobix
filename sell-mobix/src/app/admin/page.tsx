@@ -25,7 +25,7 @@ import AdminSupportTickets from './components/AdminSupportTickets';
 import AdminCoupons from './components/AdminCoupons';
 import AdminRentalCameras from './components/AdminRentalCameras';
 
-export type AdminSection = 'overview' | 'orders' | 'categories' | 'brands' | 'models' | 'lenses' | 'pricing' | 'partners' | 'delivery' | 'customers' | 'payouts' | 'cms' | 'reports' | 'settings' | 'notifications' | 'push_notifications' | 'refurbished' | 'repair_issues' | 'inventory' | 'support_tickets' | 'coupons' | 'rental_cameras' | 'rental_orders';
+export type AdminSection = 'overview' | 'orders' | 'categories' | 'brands' | 'models' | 'lenses' | 'pricing' | 'partners' | 'delivery' | 'customers' | 'payouts' | 'cms' | 'reports' | 'settings' | 'notifications' | 'push_notifications' | 'refurbished' | 'repair_issues' | 'inventory' | 'support_tickets' | 'coupons' | 'rental_cameras';
 
 export interface AdminNavigationOptions {
   filterStatus?: string;
@@ -131,8 +131,6 @@ export default function AdminPage() {
       case 'coupons': return <AdminCoupons />;
       case 'rental_cameras':
         return <AdminRentalCameras initialTab="fleet" />;
-      case 'rental_orders':
-        return <AdminRentalCameras initialTab="orders" />;
       default: return <AdminOverview onNavigate={handleNavigate} />;
     }
   };

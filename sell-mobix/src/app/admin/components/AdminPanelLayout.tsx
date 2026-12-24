@@ -115,7 +115,6 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
     { group: 'Overview', items: [{ id: 'overview', icon: LayoutDashboard, label: 'Dashboard' }] },
     { group: 'Orders', items: [
       { id: 'orders', icon: ShoppingBag, label: 'All Orders', badge: orderCount, badgeColor: 'bg-red-500' },
-      { id: 'rental_orders', icon: Camera, label: 'Rental Bookings', badge: rentalOrderCount > 0 ? rentalOrderCount : undefined, badgeColor: 'bg-rose-500' },
     ]},
     { group: 'Catalog', items: [
       { id: 'categories', icon: Tag, label: 'Categories' },
@@ -166,7 +165,6 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
       overview: 'Dashboard', push_notifications: 'Push Notifications', repair_issues: 'Repair Issues',
       support_tickets: 'Support Tickets', refurbished: 'Refurbished Devices', inventory: 'Inventory',
       coupons: 'Coupons & Offers', models: 'Device Models', rental_cameras: 'Rental Cameras (Fleet)',
-      rental_orders: 'Rental Bookings',
     };
     return map[s] || s.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   };
