@@ -608,12 +608,24 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
       status: newStatus,
     });
 
-    // 5. Try remote supabase update
-    try {
-      await supabase.from('orders').update({ status: newStatus }).eq('id', orderId);
-    } catch (err: any) {
-      console.log('Remote status update note:', err.message);
-    }
+    // 5. Persist status update to MongoDB via /api/orders
+    fetch('/api/orders', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        orderId,
+        id: orderId,
+        orderNumber: currentOrder.orderNumber,
+        status: newStatus,
+        updatedAt: nowIso,
+      }),
+    }).catch((e) => console.warn('Partner PATCH order status warning:', e));
+
+    // 6. Try remote supabase update
+    Promise.race([
+      supabase.from('orders').update({ status: newStatus, updated_at: nowIso }).eq('id', orderId),
+      new Promise((r) => setTimeout(r, 1500)),
+    ]).catch(() => {});
   };
 
   // Complete Payout & Lock Order permanently with Partner Wallet Deduction
@@ -682,14 +694,33 @@ export default function PartnerOrders({ onStartInspection, partner }: PartnerOrd
       } catch {}
     }
 
-    try {
-      await supabase.from('orders').update({
+    // Persist payout completion to MongoDB via /api/orders
+    fetch('/api/orders', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        orderId: payoutOrder.id,
+        id: payoutOrder.id,
+        orderNumber: payoutOrder.orderNumber,
         status: 'completed',
-        payment_status: 'paid',
-        final_price: amount,
+        paymentStatus: 'paid',
+        finalPrice: amount,
         notes: updatedOrder.notes,
-        updated_at: updatedOrder.updatedAt,
-      }).eq('id', payoutOrder.id);
+        updatedAt: updatedOrder.updatedAt,
+      }),
+    }).catch(() => {});
+
+    try {
+      await Promise.race([
+        supabase.from('orders').update({
+          status: 'completed',
+          payment_status: 'paid',
+          final_price: amount,
+          notes: updatedOrder.notes,
+          updated_at: updatedOrder.updatedAt,
+        }).eq('id', payoutOrder.id),
+        new Promise((r) => setTimeout(r, 1500)),
+      ]);
     } catch (err: any) {
       console.log('Remote payout update note:', err.message);
     }

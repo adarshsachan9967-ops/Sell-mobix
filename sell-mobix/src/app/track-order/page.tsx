@@ -151,7 +151,7 @@ function OrderTrackerContent() {
     // 2. Fetch from backend /api/orders (covers MongoDB & in-memory cache)
     try {
       const apiParam = isPhoneNumber ? `phone=${encodeURIComponent(cleanDigits.slice(-10))}` : `search=${encodeURIComponent(q)}`;
-      const res = await fetch(`/api/orders?${apiParam}`);
+      const res = await fetch(`/api/orders?${apiParam}`, { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
         if (data.success && Array.isArray(data.orders)) {
@@ -168,7 +168,7 @@ function OrderTrackerContent() {
         }
       }
       if (!isPhoneNumber) {
-        const resId = await fetch(`/api/orders?orderId=${encodeURIComponent(q)}`);
+        const resId = await fetch(`/api/orders?orderId=${encodeURIComponent(q)}`, { cache: 'no-store' });
         if (resId.ok) {
           const dataId = await resId.json();
           if (dataId.success && Array.isArray(dataId.orders)) {
