@@ -306,7 +306,7 @@ export const defaultRefurbishedProducts: RefurbishedProduct[] = [
     rating: 4.6,
     reviews: 180,
     deliveryDays: 2,
-    image: '/assets/images/iphone/iPhone_14_Pro.png',
+    image: '/assets/images/iphone/iPhone_14_Pro_Max.png',
     gallery: [
       '/assets/images/iphone/iPhone_14_Pro.png',
       '/assets/images/iphone/iPhone_14_Pro.png',

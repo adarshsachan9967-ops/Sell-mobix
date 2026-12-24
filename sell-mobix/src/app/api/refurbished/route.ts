@@ -44,7 +44,9 @@ export async function GET(request: Request) {
     const defaultImgMap = new Map(defaultRefurbishedProducts.map((p) => [p.id, { image: p.image, images: p.images }]));
     const cleanItems = items.map(({ _id, ...rest }: any) => {
       const def = defaultImgMap.get(rest.id);
-      if (def && (!rest.image || String(rest.image).includes('/assets/images/refurbished/iphone-'))) {
+      const isCustomUploaded = rest.image && String(rest.image).startsWith('https://ik.imagekit.io/');
+      const isIphone = String(rest.model || '').toLowerCase().includes('iphone');
+      if (def && !isCustomUploaded && (isIphone || !rest.image || String(rest.image).includes('/assets/images/refurbished/iphone-'))) {
         return { ...rest, image: def.image, images: def.images };
       }
       return rest;

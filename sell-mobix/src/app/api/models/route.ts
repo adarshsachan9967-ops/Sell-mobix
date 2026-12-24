@@ -31,8 +31,12 @@ export async function GET(request: Request) {
       .filter((m) => m.active !== false && m.id !== 'xl-phone-apple-iphone-11-older')
       .map((m) => {
         const canonicalImg = modelImageMap.get(m.id);
-        const isStaleRefurb = !m.image || m.image.includes('/assets/images/refurbished/iphone-');
-        return canonicalImg && isStaleRefurb ? { ...m, image: canonicalImg } : m;
+        const isCustomUploaded = m.image && m.image.startsWith('https://ik.imagekit.io/');
+        const isIphone = (m.name || '').toLowerCase().includes('iphone');
+        if (canonicalImg && !isCustomUploaded && (isIphone || !m.image || m.image.includes('/assets/images/refurbished/iphone-'))) {
+          return { ...m, image: canonicalImg };
+        }
+        return m;
       });
 
     if (categoryId && categoryId !== 'all') {
