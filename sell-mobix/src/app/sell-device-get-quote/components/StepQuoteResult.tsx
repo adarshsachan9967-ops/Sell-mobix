@@ -579,11 +579,22 @@ export default function StepQuoteResult({ sellState, onSchedulePickup, onBack, o
             </div>
             <div className="bg-surface rounded-xl p-4">
               <div className="flex items-start gap-4">
-                <div className="w-16 h-16 rounded-xl bg-muted overflow-hidden flex-shrink-0">
-                  <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=64&h=64&fit=crop" alt={`${sellState.modelName} device photo`} className="w-full h-full object-cover" />
+                <div className="w-16 h-16 rounded-xl bg-white border border-border overflow-hidden flex-shrink-0 flex items-center justify-center p-1">
+                  <img
+                    src={sellState.modelImage || '/assets/images/iphone/iPhone_15_Pro.png'}
+                    alt={`${deviceFullName} device photo`}
+                    onError={(e) => {
+                      const img = e.currentTarget as HTMLImageElement;
+                      if (!img.dataset.fallback) {
+                        img.dataset.fallback = '1';
+                        img.src = '/assets/images/iphone/iPhone_15_Pro.png';
+                      }
+                    }}
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-bold text-foreground text-sm">{sellState.brandName} {sellState.modelName}</p>
+                  <p className="font-bold text-foreground text-sm">{deviceFullName}</p>
                   {sellState.storage && <span className="inline-block mt-1 px-2 py-0.5 rounded-lg bg-primary/10 text-primary text-xs font-semibold">{sellState.storage}</span>}
                   {sellState.color && <p className="text-xs text-muted-foreground mt-1">🎨 {sellState.color}</p>}
                   <div className="flex items-center gap-1.5 mt-2 text-xs text-primary font-semibold">
