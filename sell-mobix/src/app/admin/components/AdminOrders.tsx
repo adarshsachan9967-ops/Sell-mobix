@@ -367,6 +367,17 @@ export default function AdminOrders({
           };
         });
         const localStored = getStoredOrders();
+        const serverIds = new Set(normalized.map((o: Order) => o.id));
+        // Auto-sync any local-only orders up to MongoDB now that DB is connected
+        localStored.forEach((o: Order) => {
+          if (o && o.id && !serverIds.has(o.id) && !isMockOrder(o)) {
+            fetch('/api/orders', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(o),
+            }).catch(() => {});
+          }
+        });
         const mergedMap = new Map<string, Order>();
         localStored.forEach((o: Order) => { if (o && o.id) mergedMap.set(o.id, o); });
         normalized.forEach((o: Order) => {

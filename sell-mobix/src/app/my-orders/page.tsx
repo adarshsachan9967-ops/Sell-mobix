@@ -68,6 +68,17 @@ export default function MyOrdersPage() {
             // merge into local sellmobix_orders_v1 so getCustomerOrders picks it up
             const raw = localStorage.getItem('sellmobix_orders_v1');
             const localOrders: any[] = raw ? JSON.parse(raw) : [];
+            const serverIds = new Set(data.orders.map((o: any) => o.orderNumber || o.id));
+            localOrders.forEach((o: any) => {
+              const key = o?.orderNumber || o?.id;
+              if (key && !serverIds.has(key)) {
+                fetch('/api/orders', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(o),
+                }).catch(() => {});
+              }
+            });
             const mergedMap = new Map();
             localOrders.forEach(o => mergedMap.set(o.orderNumber || o.id, o));
             data.orders.forEach((o: any) => mergedMap.set(o.orderNumber || o.id, o));
