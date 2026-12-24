@@ -111,8 +111,17 @@ const REPAIR_STEPS = [
   { key: 'completed', label: 'Completed', icon: CheckCircle },
 ];
 
+const BUY_STEPS = [
+  { key: 'created', label: 'Order Placed', icon: Package },
+  { key: 'assigned', label: 'Dispatched', icon: CheckCircle },
+  { key: 'accepted', label: 'Confirmed', icon: CheckCircle },
+  { key: 'pickup_scheduled', label: 'Out for Delivery', icon: Truck },
+  { key: 'picked_up', label: 'Handed Over', icon: CheckCircle },
+  { key: 'completed', label: 'Delivered', icon: CheckCircle },
+];
+
 function OrderProgressBar({ status, orderType }: { status: string; orderType: string }) {
-  const steps = orderType === 'repair' ? REPAIR_STEPS : STATUS_STEPS;
+  const steps = orderType === 'repair' ? REPAIR_STEPS : orderType === 'buy' ? BUY_STEPS : STATUS_STEPS;
   const currentIdx = steps.findIndex(s => s.key === status);
   const isTerminal = ['completed', 'cancelled', 'rejected'].includes(status);
 

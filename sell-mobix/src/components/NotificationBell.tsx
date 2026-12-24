@@ -216,6 +216,25 @@ export default function NotificationBell({ role, onNavigateToOrder, onNavigateSe
       handleShiftToRead(notif.id);
     }
 
+    const isChatNotif =
+      (notif.title || '').toLowerCase().includes('message') ||
+      (notif.title || '').toLowerCase().includes('chat') ||
+      (notif.shortDetails || '').toLowerCase().includes('replied') ||
+      (notif.shortDetails || '').toLowerCase().includes('message');
+
+    if (role === 'user' && typeof window !== 'undefined') {
+      if (isChatNotif && notif.orderNumber) {
+        window.location.href = `/my-orders?chatOrder=${encodeURIComponent(notif.orderNumber)}`;
+        setIsOpen(false);
+        return;
+      }
+      if (notif.orderNumber) {
+        window.location.href = `/track-order?orderId=${encodeURIComponent(notif.orderNumber)}`;
+        setIsOpen(false);
+        return;
+      }
+    }
+
     if (notif.orderNumber && onNavigateToOrder) {
       onNavigateToOrder(notif.orderNumber);
       setIsOpen(false);

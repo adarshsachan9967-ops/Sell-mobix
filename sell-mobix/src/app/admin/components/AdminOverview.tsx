@@ -82,16 +82,39 @@ export default function AdminOverview({ onNavigate }: AdminOverviewProps) {
   });
 
   useEffect(() => {
-    // Live fetches from APIs
-    fetch('/api/orders')
-      .then(r => r.json())
-      .then(data => {
-        if (data.success && Array.isArray(data.orders)) {
-          setOrderList(data.orders);
-          if (typeof window !== 'undefined') localStorage.setItem('sellmobix_orders_v1', JSON.stringify(data.orders));
-        }
-      })
-      .catch(() => {});
+    const syncOverviewOrders = () => {
+      fetch('/api/orders')
+        .then(r => r.json())
+        .then(data => {
+          if (data.success && Array.isArray(data.orders)) {
+            setOrderList(prev => {
+              const mergedMap = new Map<string, Order>();
+              prev.forEach(o => { if (o && o.id && !isMockOrder(o)) mergedMap.set(o.id, o); });
+              try {
+                const raw = localStorage.getItem('sellmobix_orders_v1');
+                if (raw) {
+                  const local = JSON.parse(raw);
+                  if (Array.isArray(local)) local.forEach((o: Order) => { if (o && o.id && !isMockOrder(o)) mergedMap.set(o.id, o); });
+                }
+              } catch {}
+              data.orders.forEach((o: Order) => {
+                if (!o || !o.id || isMockOrder(o)) return;
+                const existing = mergedMap.get(o.id);
+                if (!existing || new Date(o.updatedAt || o.createdAt || 0).getTime() >= new Date(existing.updatedAt || existing.createdAt || 0).getTime()) {
+                  mergedMap.set(o.id, o);
+                }
+              });
+              const merged = Array.from(mergedMap.values()).sort(
+                (a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
+              );
+              if (typeof window !== 'undefined') localStorage.setItem('sellmobix_orders_v1', JSON.stringify(merged));
+              return merged;
+            });
+          }
+        })
+        .catch(() => {});
+    };
+    syncOverviewOrders();
 
     fetch('/api/partners')
       .then(r => r.json())

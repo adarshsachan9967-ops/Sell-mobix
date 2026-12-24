@@ -995,24 +995,52 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
                           <span>1. On The Way</span>
                         </button>
 
-                        {/* Step 2: Diagnostic */}
-                        <button
-                          type="button"
-                          disabled={Boolean(task.deviceCollected) || task.paymentStatus === 'paid' || task.status === 'completed'}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleStepDiagnostic(task);
-                          }}
-                          className={`py-1.5 px-2 rounded-xl text-[10px] font-black flex items-center justify-center gap-1 transition-all ${
-                            Boolean(task.deviceCollected) || task.paymentStatus === 'paid' || task.status === 'completed'
-                              ? 'bg-indigo-100 text-indigo-900 border border-indigo-300 opacity-90 cursor-not-allowed'
-                              : 'bg-white text-slate-700 hover:bg-indigo-50 border border-slate-200 shadow-sm cursor-pointer'
-                          }`}
-                          title="Step 2: 12-Point Doorstep Diagnostic"
-                        >
-                          <ClipboardCheck size={11} className="text-indigo-600" />
-                          <span>2. Diagnostic</span>
-                        </button>
+                        {/* Step 2: Diagnostic (Sell / Repair) OR Handed Over (Buy Refurbished) */}
+                        {task.type === 'buy' ? (
+                          <button
+                            type="button"
+                            disabled={task.status === 'picked_up' || task.status === 'completed'}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleUpdateOrderStatus(
+                                task,
+                                'picked_up',
+                                { deviceCollected: true },
+                                {
+                                  title: '📦 Refurbished Device Handed Over',
+                                  details: `Executive delivered ${task.deviceName} to ${task.customerName}.`
+                                }
+                              );
+                            }}
+                            className={`py-1.5 px-2 rounded-xl text-[10px] font-black flex items-center justify-center gap-1 transition-all ${
+                              task.status === 'picked_up' || task.status === 'completed'
+                                ? 'bg-indigo-100 text-indigo-900 border border-indigo-300 opacity-90 cursor-not-allowed'
+                                : 'bg-white text-slate-700 hover:bg-indigo-50 border border-slate-200 shadow-sm cursor-pointer'
+                            }`}
+                            title="Step 2: Mark Device Handed Over to Customer"
+                          >
+                            <CheckCircle size={11} className="text-indigo-600" />
+                            <span>2. Handed Over</span>
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={Boolean(task.deviceCollected) || task.status === 'completed'}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleStepDiagnostic(task);
+                            }}
+                            className={`py-1.5 px-2 rounded-xl text-[10px] font-black flex items-center justify-center gap-1 transition-all ${
+                              Boolean(task.deviceCollected) || task.status === 'completed'
+                                ? 'bg-indigo-100 text-indigo-900 border border-indigo-300 opacity-90 cursor-not-allowed'
+                                : 'bg-white text-slate-700 hover:bg-indigo-50 border border-slate-200 shadow-sm cursor-pointer'
+                            }`}
+                            title="Step 2: 12-Point Doorstep Diagnostic"
+                          >
+                            <ClipboardCheck size={11} className="text-indigo-600" />
+                            <span>2. Diagnostic</span>
+                          </button>
+                        )}
 
                         {/* Step 3: Amount Paid */}
                         <button

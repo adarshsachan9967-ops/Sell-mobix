@@ -129,7 +129,6 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
       { id: 'models', icon: Package, label: 'Models' },
       { id: 'lenses', icon: Aperture, label: 'Camera Lenses', badge: 'Live', badgeColor: 'bg-emerald-600' },
       { id: 'refurbished', icon: RefreshCw, label: 'Refurbished Devices' },
-      { id: 'rental_cameras', icon: Camera, label: 'Rental Cameras (Fleet)', badge: 'Pro', badgeColor: 'bg-rose-600' },
       { id: 'repair_issues', icon: Wrench, label: 'Repair Issues' },
       { id: 'pricing', icon: Calculator, label: 'Pricing Engine' },
     ]},
@@ -171,7 +170,7 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
     const map: Partial<Record<AdminSection, string>> = {
       overview: 'Dashboard', push_notifications: 'Push Notifications', repair_issues: 'Repair Issues',
       support_tickets: 'Support Tickets', refurbished: 'Refurbished Devices', inventory: 'Inventory',
-      coupons: 'Coupons & Offers', models: 'Device Models', rental_cameras: 'Rental Cameras (Fleet)',
+      coupons: 'Coupons & Offers', models: 'Device Models',
     };
     return map[s] || s.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   };

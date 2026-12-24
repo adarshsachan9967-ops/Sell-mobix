@@ -57,6 +57,15 @@ const REPAIR_STEPS = [
   { key: 'completed', label: 'Completed', icon: CheckCircle, desc: 'Repair done, device returned' },
 ];
 
+const BUY_STEPS = [
+  { key: 'created', label: 'Order Placed', icon: Package, desc: 'Your refurbished order is confirmed' },
+  { key: 'assigned', label: 'Assigned & Packed', icon: CheckCircle, desc: 'Device QC passed & ready for dispatch' },
+  { key: 'accepted', label: 'Dispatch Confirmed', icon: CheckCircle, desc: 'Delivery executive assigned' },
+  { key: 'pickup_scheduled', label: 'Out for Delivery', icon: Truck, desc: 'Executive is on the way to deliver your device' },
+  { key: 'picked_up', label: 'Handed Over', icon: CheckCircle, desc: 'Device handed over at doorstep' },
+  { key: 'completed', label: 'Delivered', icon: CheckCircle, desc: 'Order delivered successfully' },
+];
+
 function orderObjToLiveOrder(o: any): LiveOrder {
   return {
     id: o.id || o.orderNumber || `ord-${Date.now()}`,
@@ -282,7 +291,7 @@ function OrderTrackerContent() {
     }
   };
 
-  const getSteps = (orderType: string) => orderType === 'repair' ? REPAIR_STEPS : STATUS_STEPS;
+  const getSteps = (orderType: string) => orderType === 'repair' ? REPAIR_STEPS : orderType === 'buy' ? BUY_STEPS : STATUS_STEPS;
   const getStepIndex = (steps: typeof STATUS_STEPS, status: string) => steps.findIndex(s => s.key === status);
 
   return (

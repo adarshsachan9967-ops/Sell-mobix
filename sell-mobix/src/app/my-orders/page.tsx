@@ -41,6 +41,20 @@ export default function MyOrdersPage() {
     const initialOrders = getCustomerOrders(currentUser?.phone, currentUser?.email);
     setOrders(initialOrders);
 
+    // Auto-open chat modal if redirected from a chat notification (?chatOrder=...)
+    if (typeof window !== 'undefined') {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const chatOrderParam = params.get('chatOrder');
+        if (chatOrderParam && initialOrders.length > 0) {
+          const matched = initialOrders.find(
+            (o) => o.orderNumber === chatOrderParam || o.id === chatOrderParam
+          );
+          if (matched) setChatOrder(matched);
+        }
+      } catch {}
+    }
+
     // Also fetch from /api/orders in background to ensure any server-side orders are pulled
     const syncRemoteOrders = async (u: CustomerUser | null) => {
       if (!u) return;
