@@ -28,6 +28,10 @@ export default function UserProfilePage() {
   const [upiId, setUpiId] = useState('');
   const [savedUpi, setSavedUpi] = useState('adarsh@okhdfcbank');
   const [isEditingUpi, setIsEditingUpi] = useState(false);
+  const [isEditingProfile, setIsEditingProfile] = useState(false);
+  const [editName, setEditName] = useState('');
+  const [editEmail, setEditEmail] = useState('');
+  const [profileSavedMsg, setProfileSavedMsg] = useState('');
   const [addresses, setAddresses] = useState([
     { id: 1, title: 'Home', address: 'Flat 402, Sunshine Heights, Andheri West', city: 'Mumbai', pincode: '400053', isDefault: true },
     { id: 2, title: 'Office / Studio', address: 'Plot 12, Sector 18, Udyog Vihar', city: 'Gurgaon', pincode: '122015', isDefault: false }
@@ -36,6 +40,10 @@ export default function UserProfilePage() {
   useEffect(() => {
     const u = getCurrentUser();
     setUser(u);
+    if (u) {
+      setEditName(u.name || '');
+      setEditEmail(u.email || '');
+    }
     const ords = getCustomerOrders(u?.phone);
     setOrders(ords);
 
@@ -44,6 +52,29 @@ export default function UserProfilePage() {
       if (storedUpi) setSavedUpi(storedUpi);
     } catch {}
   }, []);
+
+  const handleSaveProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user) return;
+    const updatedUser: CustomerUser = {
+      ...user,
+      name: editName.trim() || user.name,
+      email: editEmail.trim() || user.email,
+    };
+    setUser(updatedUser);
+    try {
+      localStorage.setItem('sellmobix_customer_user', JSON.stringify(updatedUser));
+      window.dispatchEvent(new CustomEvent('sellmobix_auth_change', { detail: updatedUser }));
+    } catch {}
+    await fetch('/api/customers', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone: updatedUser.phone, name: updatedUser.name, email: updatedUser.email }),
+    }).catch(() => {});
+    setIsEditingProfile(false);
+    setProfileSavedMsg('Profile updated successfully!');
+    setTimeout(() => setProfileSavedMsg(''), 3000);
+  };
 
   const handleSaveUpi = (e: React.FormEvent) => {
     e.preventDefault();
@@ -85,21 +116,67 @@ export default function UserProfilePage() {
                 <h1 className="text-2xl sm:text-3xl font-black text-white">{user?.name || 'Valued Customer'}</h1>
                 <p className="text-xs sm:text-sm text-slate-400 flex items-center gap-2 mt-1">
                   <span>{user?.phone ? `+91 ${user.phone}` : '+91 98765 43210'}</span>
+                  {user?.email && (
+                    <>
+                      <span>•</span>
+                      <span>{user.email}</span>
+                    </>
+                  )}
                   <span>•</span>
                   <span className="inline-flex items-center gap-1 text-emerald-400 font-semibold">
                     <ShieldCheck size={14} /> KYC Verified
                   </span>
                 </p>
+                {profileSavedMsg && (
+                  <p className="text-xs font-bold text-emerald-400 mt-1">{profileSavedMsg}</p>
+                )}
               </div>
             </div>
 
-            <button
-              onClick={handleLogout}
-              className="self-start sm:self-auto px-4 py-2 rounded-xl bg-slate-800 hover:bg-red-500/20 text-slate-300 hover:text-red-300 border border-slate-700 text-xs font-bold transition-all flex items-center gap-1.5"
-            >
-              <LogOut size={14} /> Sign Out
-            </button>
+            <div className="flex items-center gap-2 self-start sm:self-auto">
+              <button
+                onClick={() => setIsEditingProfile((v) => !v)}
+                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all flex items-center gap-1.5"
+              >
+                <Edit3 size={14} /> {isEditingProfile ? 'Cancel Edit' : 'Edit Profile'}
+              </button>
+              <button
+                onClick={handleLogout}
+                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-red-500/20 text-slate-300 hover:text-red-300 border border-slate-700 text-xs font-bold transition-all flex items-center gap-1.5"
+              >
+                <LogOut size={14} /> Sign Out
+              </button>
+            </div>
           </div>
+
+          {isEditingProfile && (
+            <form onSubmit={handleSaveProfile} className="mt-6 p-5 rounded-2xl bg-slate-800/80 border border-slate-700 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label className="text-[11px] font-bold text-slate-300 mb-1 block">Full Name</label>
+                <input
+                  type="text"
+                  required
+                  value={editName}
+                  onChange={(e) => setEditName(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] font-bold text-slate-300 mb-1 block">Email Address</label>
+                <input
+                  type="email"
+                  value={editEmail}
+                  onChange={(e) => setEditEmail(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+              </div>
+              <div className="flex items-end">
+                <button type="submit" className="w-full py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                  Save Profile Changes
+                </button>
+              </div>
+            </form>
+          )}
         </div>
       </section>
 

@@ -33,34 +33,54 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
   const [agent, setAgent] = useState(deliveryAgents[0]);
 
   useEffect(() => {
+    let activeAgentId = agent?.id || 'agent-101';
     try {
       const savedSession = localStorage.getItem('sellmobix_delivery_session');
       if (savedSession) {
-        setAgent(JSON.parse(savedSession));
+        const parsedSess = JSON.parse(savedSession);
+        if (parsedSess?.id) activeAgentId = parsedSess.id;
+        setAgent(parsedSess);
       }
     } catch {}
 
-    const loadDashboardData = () => {
+    const loadDashboardData = async () => {
+      const localMap = new Map<string, Order>();
       try {
         const savedOrders = localStorage.getItem('sellmobix_orders_v1');
-        const agentId = agent?.id || 'agent-101';
         if (savedOrders) {
           const parsed = JSON.parse(savedOrders);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            const myTasks = parsed.filter((o: Order) => Boolean(o.deliveryAgentId) && (o.deliveryAgentId === agentId || o.deliveryAgentId === 'agent-101' || o.deliveryAgentId === 'delivery-001'));
-            setTaskList(myTasks);
-            return;
+          if (Array.isArray(parsed)) {
+            parsed
+              .filter((o: any) => Boolean(o.deliveryAgentId || o.assignedRiderId) && (o.deliveryAgentId === activeAgentId || o.assignedRiderId === activeAgentId || o.deliveryAgentId === 'agent-101' || o.deliveryAgentId === 'delivery-001'))
+              .forEach((o: Order) => localMap.set(o.id, o));
           }
         }
       } catch {}
-      setTaskList(orders.filter(o => Boolean(o.deliveryAgentId) && (o.deliveryAgentId === 'agent-101' || o.deliveryAgentId === 'delivery-001')));
+
+      try {
+        const res = await fetch(`/api/orders?deliveryAgentId=${encodeURIComponent(activeAgentId)}`);
+        if (res.ok) {
+          const json = await res.json();
+          if (json.success && Array.isArray(json.orders)) {
+            json.orders.forEach((o: Order) => localMap.set(o.id, o));
+          }
+        }
+      } catch {}
+
+      if (localMap.size > 0) {
+        setTaskList(Array.from(localMap.values()));
+      } else {
+        setTaskList(orders.filter(o => Boolean(o.deliveryAgentId) && (o.deliveryAgentId === activeAgentId || o.deliveryAgentId === 'agent-101' || o.deliveryAgentId === 'delivery-001')));
+      }
     };
 
     loadDashboardData();
+    const pollTimer = setInterval(loadDashboardData, 8000);
     window.addEventListener('sellmobix_orders_updated', loadDashboardData);
     window.addEventListener('sellmobix_partner_orders_updated', loadDashboardData);
     window.addEventListener('storage', loadDashboardData);
     return () => {
+      clearInterval(pollTimer);
       window.removeEventListener('sellmobix_orders_updated', loadDashboardData);
       window.removeEventListener('sellmobix_partner_orders_updated', loadDashboardData);
       window.removeEventListener('storage', loadDashboardData);

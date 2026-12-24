@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { categories } from '@/lib/sellMobixData';
 import { Plus, Edit2, ToggleLeft, ToggleRight, Search, Package } from 'lucide-react';
 import ImageUploadField from '@/components/ui/ImageUploadField';
@@ -24,12 +24,32 @@ export default function AdminCategories() {
   const [editingCat, setEditingCat] = useState<typeof categories[0] | null>(null);
   const [form, setForm] = useState({ name: '', description: '', icon: '📱', image: '' });
 
+  useEffect(() => {
+    fetch('/api/categories?all=true')
+      .then(r => r.json())
+      .then(data => {
+        if (data.success && Array.isArray(data.categories) && data.categories.length > 0) {
+          setCats(data.categories);
+          if (typeof window !== 'undefined') localStorage.setItem('sellmobix_categories_v1', JSON.stringify(data.categories));
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   const filtered = cats.filter(c => c.name.toLowerCase().includes(query.toLowerCase()));
 
   const handleToggle = (id: string) => {
     setCats(prev => {
+      const target = prev.find(c => c.id === id);
       const updated = prev.map(c => c.id === id ? { ...c, active: !c.active } : c);
       if (typeof window !== 'undefined') localStorage.setItem('sellmobix_categories_v1', JSON.stringify(updated));
+      if (target) {
+        fetch('/api/categories', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, active: !target.active }),
+        }).catch(() => {});
+      }
       return updated;
     });
   };
@@ -43,10 +63,21 @@ export default function AdminCategories() {
   const handleSave = () => {
     let updated: typeof categories;
     if (editingCat) {
-      updated = cats.map(c => c.id === editingCat.id ? { ...c, ...form } : c);
+      const patched = { ...editingCat, ...form };
+      updated = cats.map(c => c.id === editingCat.id ? patched : c);
+      fetch('/api/categories', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(patched),
+      }).catch(() => {});
     } else {
       const newCat = { ...form, id: `cat-${Date.now()}`, slug: form.name.toLowerCase().replace(/\s+/g, '-'), alt: form.name, brandCount: 0, modelCount: 0, active: true, sortOrder: cats.length + 1 };
       updated = [...cats, newCat];
+      fetch('/api/categories', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newCat),
+      }).catch(() => {});
     }
     setCats(updated);
     if (typeof window !== 'undefined') localStorage.setItem('sellmobix_categories_v1', JSON.stringify(updated));

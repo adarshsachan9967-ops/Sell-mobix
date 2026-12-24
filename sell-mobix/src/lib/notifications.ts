@@ -267,6 +267,13 @@ export function triggerNotification(
 
     // 5. Dispatch CustomEvent for active window listeners
     window.dispatchEvent(new CustomEvent('sellmobix_notification_received', { detail: newNotif }));
+
+    // 6. Persist to backend /api/notifications for cross-browser / cross-panel delivery
+    fetch('/api/notifications', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(newNotif),
+    }).catch(() => {});
   }
 
   return newNotif;

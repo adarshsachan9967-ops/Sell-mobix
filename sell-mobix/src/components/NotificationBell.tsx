@@ -60,6 +60,59 @@ export default function NotificationBell({ role, onNavigateToOrder, onNavigateSe
     refreshNotifications();
     requestBrowserNotificationPermission().catch(() => {});
 
+    // Poll backend /api/notifications every 5s for cross-panel / cross-browser alerts with beep
+    const syncRemoteNotifications = async () => {
+      try {
+        const res = await fetch(`/api/notifications?role=${encodeURIComponent(role)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data.success || !Array.isArray(data.notifications)) return;
+
+        const raw = localStorage.getItem('sellmobix_notifications_v1');
+        const localList: SellMobixNotification[] = raw ? JSON.parse(raw) : [];
+        const existingIds = new Set(localList.map((n) => n.id));
+        const newOnes: SellMobixNotification[] = [];
+
+        for (const remote of data.notifications) {
+          if (!existingIds.has(remote.id)) {
+            newOnes.push({
+              id: remote.id,
+              type: remote.type || 'general',
+              targetRole: remote.targetRole || 'all',
+              title: remote.title || 'Sell Mobix Update',
+              shortDetails: remote.shortDetails || remote.body || '',
+              orderId: remote.orderId,
+              orderNumber: remote.orderNumber,
+              deviceName: remote.deviceName,
+              customerName: remote.customerName,
+              customerPhone: remote.phone,
+              price: remote.price,
+              status: remote.status,
+              timestamp: remote.timestamp || new Date().toISOString(),
+              read: Boolean(remote.read),
+            });
+          }
+        }
+
+        if (newOnes.length > 0) {
+          const merged = [...newOnes, ...localList].slice(0, 80);
+          localStorage.setItem('sellmobix_notifications_v1', JSON.stringify(merged));
+          refreshNotifications();
+          const newestUnread = newOnes.find((n) => !n.read);
+          if (newestUnread) {
+            setHasNewAlert(true);
+            setToastAlert(newestUnread);
+            playNotificationSound();
+            setTimeout(() => setHasNewAlert(false), 3000);
+            setTimeout(() => setToastAlert(null), 6500);
+          }
+        }
+      } catch {}
+    };
+
+    syncRemoteNotifications();
+    const pollTimer = setInterval(syncRemoteNotifications, 5000);
+
     // BroadcastChannel listener across tabs
     let channel: BroadcastChannel | null = null;
     if (typeof window !== 'undefined' && 'BroadcastChannel' in window) {
@@ -106,6 +159,7 @@ export default function NotificationBell({ role, onNavigateToOrder, onNavigateSe
     return () => {
       if (channel) channel.close();
       window.removeEventListener('sellmobix_notification_received', handleLocalNotif);
+      clearInterval(pollTimer);
       window.removeEventListener('sellmobix_notification_updated', handleUpdate);
       window.removeEventListener('sellmobix_sound_setting_changed', handleUpdate);
       document.removeEventListener('mousedown', handleOutsideClick);

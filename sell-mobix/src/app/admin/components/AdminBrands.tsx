@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { brands, categories } from '@/lib/sellMobixData';
 import { Plus, Edit2, Search, ToggleLeft, ToggleRight } from 'lucide-react';
 import ImageUploadField from '@/components/ui/ImageUploadField';
@@ -30,6 +30,18 @@ export default function AdminBrands() {
   const [editingBrand, setEditingBrand] = useState<typeof brands[0] | null>(null);
   const [form, setForm] = useState({ name: '', categoryId: 'cat-smartphone', logo: '' });
 
+  useEffect(() => {
+    fetch('/api/brands?all=true')
+      .then(r => r.json())
+      .then(data => {
+        if (data.success && Array.isArray(data.brands) && data.brands.length > 0) {
+          setBrandList(data.brands);
+          if (typeof window !== 'undefined') localStorage.setItem('sellmobix_brands_v1', JSON.stringify(data.brands));
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   const filtered = brandList.filter(b =>
     b.name.toLowerCase().includes(query.toLowerCase()) &&
     (filterCat === 'all' || b.categoryId === filterCat)
@@ -37,8 +49,16 @@ export default function AdminBrands() {
 
   const handleToggle = (id: string) => {
     setBrandList(prev => {
+      const target = prev.find(b => b.id === id);
       const updated = prev.map(b => b.id === id ? { ...b, active: !b.active } : b);
       if (typeof window !== 'undefined') localStorage.setItem('sellmobix_brands_v1', JSON.stringify(updated));
+      if (target) {
+        fetch('/api/brands', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, active: !target.active }),
+        }).catch(() => {});
+      }
       return updated;
     });
   };
@@ -49,12 +69,24 @@ export default function AdminBrands() {
     setShowModal(true);
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     let updated: typeof brands;
     if (editingBrand) {
-      updated = brandList.map(b => b.id === editingBrand.id ? { ...b, ...form } : b);
+      const patched = { ...editingBrand, ...form };
+      updated = brandList.map(b => b.id === editingBrand.id ? patched : b);
+      fetch('/api/brands', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(patched),
+      }).catch(() => {});
     } else {
-      updated = [...brandList, { ...form, id: `brand-${Date.now()}`, slug: form.name.toLowerCase(), alt: form.name, modelCount: 0, active: true }];
+      const newBrand = { ...form, id: `brand-${Date.now()}`, slug: form.name.toLowerCase().replace(/\s+/g, '-'), alt: form.name, modelCount: 0, active: true };
+      updated = [...brandList, newBrand];
+      fetch('/api/brands', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newBrand),
+      }).catch(() => {});
     }
     setBrandList(updated);
     if (typeof window !== 'undefined') localStorage.setItem('sellmobix_brands_v1', JSON.stringify(updated));

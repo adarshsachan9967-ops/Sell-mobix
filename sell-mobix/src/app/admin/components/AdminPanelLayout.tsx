@@ -22,13 +22,10 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
   const [unreadNotifCount, setUnreadNotifCount] = useState<number>(0);
   const mainContentRef = useRef<HTMLElement>(null);
 
-  // Auto-scroll to top whenever admin left-menu section changes
+  // Auto-scroll main content area to top without resetting sidebar scroll position
   useEffect(() => {
     if (mainContentRef.current) {
       mainContentRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [activeSection]);
 
@@ -174,7 +171,7 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
     return map[s] || s.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   };
 
-  const SidebarContent = () => (
+  const renderSidebarContent = () => (
     <>
       <div className={`flex items-center h-20 border-b border-white/10 flex-shrink-0 ${collapsed ? 'justify-center px-2' : 'px-3'}`}>
         {collapsed ? (
@@ -236,7 +233,7 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
     <div className="flex h-screen bg-[#f8f9fb] overflow-hidden font-sans">
       {/* Desktop sidebar */}
       <aside className={`relative flex-shrink-0 bg-[#0f1117] text-white flex flex-col transition-all duration-300 hidden md:flex ${collapsed ? 'w-16' : 'w-60'}`}>
-        <SidebarContent />
+        {renderSidebarContent()}
         <button onClick={() => setCollapsed(c => !c)}
           className="absolute -right-3 top-20 w-6 h-6 rounded-full bg-white border border-gray-200 shadow-md flex items-center justify-center text-gray-500 hover:text-gray-800 z-10">
           {collapsed ? <ChevronRight size={12} /> : <ChevronLeft size={12} />}
@@ -248,7 +245,7 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
         <div className="fixed inset-0 z-50 md:hidden">
           <div className="absolute inset-0 bg-black/50" onClick={() => setMobileOpen(false)} />
           <aside className="absolute left-0 top-0 bottom-0 w-64 bg-[#0f1117] text-white flex flex-col">
-            <SidebarContent />
+            {renderSidebarContent()}
           </aside>
         </div>
       )}

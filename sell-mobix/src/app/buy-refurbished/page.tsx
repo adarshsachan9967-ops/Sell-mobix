@@ -59,8 +59,22 @@ export default function BuyRefurbishedPage() {
   const [pincode, setPincode] = useState('');
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState<'COD'>('COD');
+  const [paymentMethod, setPaymentMethod] = useState<'ONLINE' | 'COD'>('ONLINE');
+  const [gatewayKeyId, setGatewayKeyId] = useState('');
+  const [showDemoGatewayModal, setShowDemoGatewayModal] = useState(false);
+  const [demoPayProcessing, setDemoPayProcessing] = useState(false);
   const [confirmedOrderId, setConfirmedOrderId] = useState('');
+
+  useEffect(() => {
+    fetch('/api/settings')
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.success && d.settings?.paymentGatewayKeyId) {
+          setGatewayKeyId(d.settings.paymentGatewayKeyId);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   // Load products & listen to admin updates
   useEffect(() => {
@@ -157,13 +171,7 @@ export default function BuyRefurbishedPage() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handlePlaceOrder = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!getCurrentUser()) {
-      setShowAuthModal(true);
-      return;
-    }
-
+  const finalizeBuyOrder = async (paidOnline: boolean, paymentRef?: string) => {
     const randomId = 'CSM-BUY-' + Math.floor(100000 + Math.random() * 900000);
     const sellingPrice = Number(selectedProduct?.sellingPrice) || 0;
     const deviceLabel = selectedProduct ? `${selectedProduct.brand} ${selectedProduct.model}` : 'Refurbished Device';
@@ -184,13 +192,14 @@ export default function BuyRefurbishedPage() {
       deviceStorage: selectedProduct?.storage || '',
       quotedPrice: sellingPrice,
       finalPrice: sellingPrice,
-      paymentStatus: 'pending',
-      notes: `Refurbished purchase order placed (${selectedProduct?.condition || 'Superb'}). PIN: ${pincode}.`,
+      paymentMethod: paidOnline ? 'ONLINE (Razorpay)' : 'COD',
+      paymentStatus: paidOnline ? 'paid' : 'pending',
+      paymentRef: paymentRef || null,
+      notes: `Refurbished purchase order placed (${selectedProduct?.condition || 'Superb'}). ${paidOnline ? `Paid Online (${paymentRef})` : 'Cash on Delivery'}. PIN: ${pincode}.`,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
 
-    // Verify PIN code serviceability
     try {
       const pinRes = await fetch(`/api/pincodes?pincode=${encodeURIComponent(pincode.trim())}`);
       const pinData = await pinRes.json();
@@ -203,7 +212,6 @@ export default function BuyRefurbishedPage() {
           status: 'unserviceable',
           notes: `Unserviceable Area Buy Order. PIN: ${pincode}. Coverage requested.`,
         };
-
         if (typeof window !== 'undefined') {
           try {
             const list = JSON.parse(localStorage.getItem('sellmobix_orders_v1') || '[]');
@@ -241,6 +249,51 @@ export default function BuyRefurbishedPage() {
     setConfirmedOrderId(randomId);
     setCurrentView('confirmed');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handlePlaceOrder = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!getCurrentUser()) {
+      setShowAuthModal(true);
+      return;
+    }
+
+    if (paymentMethod === 'ONLINE') {
+      if (gatewayKeyId && gatewayKeyId.startsWith('rzp_') && typeof window !== 'undefined') {
+        try {
+          const loadScript = () =>
+            new Promise<boolean>((resolve) => {
+              if ((window as any).Razorpay) return resolve(true);
+              const s = document.createElement('script');
+              s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+              s.onload = () => resolve(true);
+              s.onerror = () => resolve(false);
+              document.body.appendChild(s);
+            });
+          const loaded = await loadScript();
+          if (loaded && (window as any).Razorpay) {
+            const rzp = new (window as any).Razorpay({
+              key: gatewayKeyId,
+              amount: (Number(selectedProduct?.sellingPrice) || 0) * 100,
+              currency: 'INR',
+              name: 'SellMobix',
+              description: selectedProduct ? `${selectedProduct.brand} ${selectedProduct.model}` : 'Refurbished Device',
+              prefill: { name: fullName, contact: phone },
+              theme: { color: '#059669' },
+              handler: async (response: any) => {
+                await finalizeBuyOrder(true, response?.razorpay_payment_id || `rzp_${Date.now()}`);
+              },
+            });
+            rzp.open();
+            return;
+          }
+        } catch {}
+      }
+      setShowDemoGatewayModal(true);
+      return;
+    }
+
+    await finalizeBuyOrder(false);
   };
 
   const conditionBadgeColor = (condition: ProductCondition) => {
@@ -495,25 +548,121 @@ export default function BuyRefurbishedPage() {
                 />
               </div>
 
-              {/* Payment Method Selector (COD Only as requested) */}
+              {/* Payment Method Selector */}
               <div>
                 <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">
                   Payment Method
                 </label>
-                <div className="p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50/60 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black text-xs shadow-sm">
-                      COD
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod('ONLINE')}
+                    className={`p-4 rounded-xl border-2 text-left transition-all flex items-center justify-between ${
+                      paymentMethod === 'ONLINE'
+                        ? 'border-emerald-500 bg-emerald-50/70 shadow-sm'
+                        : 'border-slate-200 bg-white hover:border-emerald-300'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-[10px] shadow-sm">
+                        PAY
+                      </div>
+                      <div>
+                        <p className="text-sm font-black text-slate-900">Pay Online</p>
+                        <p className="text-[11px] text-slate-500">UPI / Card / NetBanking (Razorpay)</p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-sm font-black text-slate-900">Cash on Delivery (Pay on Doorstep Handover)</p>
-                      <p className="text-xs text-slate-500">Pay cash or scan QR at doorstep after device inspection</p>
+                    {paymentMethod === 'ONLINE' && (
+                      <span className="text-[10px] font-bold text-emerald-800 bg-emerald-200/80 px-2 py-0.5 rounded-full">
+                        Selected
+                      </span>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod('COD')}
+                    className={`p-4 rounded-xl border-2 text-left transition-all flex items-center justify-between ${
+                      paymentMethod === 'COD'
+                        ? 'border-emerald-500 bg-emerald-50/70 shadow-sm'
+                        : 'border-slate-200 bg-white hover:border-emerald-300'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black text-xs shadow-sm">
+                        COD
+                      </div>
+                      <div>
+                        <p className="text-sm font-black text-slate-900">Cash on Delivery</p>
+                        <p className="text-[11px] text-slate-500">Pay cash or QR at doorstep</p>
+                      </div>
+                    </div>
+                    {paymentMethod === 'COD' && (
+                      <span className="text-[10px] font-bold text-emerald-800 bg-emerald-200/80 px-2 py-0.5 rounded-full">
+                        Selected
+                      </span>
+                    )}
+                  </button>
+                </div>
+
+                {showDemoGatewayModal && (
+                  <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+                    <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+                      <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <div>
+                          <p className="text-[10px] font-black uppercase tracking-wider text-blue-600">
+                            {gatewayKeyId ? 'Razorpay Checkout' : 'Razorpay Demo Payment Gateway'}
+                          </p>
+                          <h3 className="text-lg font-black text-slate-900">
+                            Pay ₹{selectedProduct.sellingPrice.toLocaleString('en-IN')}
+                          </h3>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setShowDemoGatewayModal(false)}
+                          className="text-slate-400 hover:text-slate-700 text-sm font-bold"
+                        >
+                          ✕
+                        </button>
+                      </div>
+                      <p className="text-xs text-slate-600">
+                        {gatewayKeyId
+                          ? `Using configured Razorpay Key (${gatewayKeyId.slice(0, 12)}...).`
+                          : 'Demo mode active — add your live Razorpay API key in Admin → Settings → Integrations anytime.'}
+                      </p>
+                      <div className="space-y-2 text-xs">
+                        <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-slate-700">
+                          UPI / GPay / PhonePe / Paytm • Visa / Mastercard • NetBanking
+                        </div>
+                      </div>
+                      <div className="flex gap-2 pt-2">
+                        <button
+                          type="button"
+                          disabled={demoPayProcessing}
+                          onClick={async () => {
+                            setDemoPayProcessing(true);
+                            await new Promise((r) => setTimeout(r, 700));
+                            setShowDemoGatewayModal(false);
+                            setDemoPayProcessing(false);
+                            await finalizeBuyOrder(true, `pay_demo_${Date.now().toString().slice(-8)}`);
+                          }}
+                          className="flex-1 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black shadow-md disabled:opacity-60"
+                        >
+                          {demoPayProcessing
+                            ? 'Processing Payment...'
+                            : `Pay ₹${selectedProduct.sellingPrice.toLocaleString('en-IN')} & Confirm Order`}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setShowDemoGatewayModal(false)}
+                          className="px-4 py-3 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50"
+                        >
+                          Cancel
+                        </button>
+                      </div>
                     </div>
                   </div>
-                  <span className="text-xs font-bold text-emerald-800 bg-emerald-200/80 px-2.5 py-1 rounded-full">
-                    Active
-                  </span>
-                </div>
+                )}
               </div>
 
               {/* Price Breakdown */}

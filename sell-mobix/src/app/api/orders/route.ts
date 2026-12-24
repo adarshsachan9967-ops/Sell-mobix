@@ -56,8 +56,41 @@ export async function GET(request: Request) {
 
       const query = conditions.length > 0 ? { $and: conditions } : {};
 
-      const dbOrders = await collection.find(query).sort({ createdAt: -1 }).limit(100).toArray();
-      let results = dbOrders || [];
+      const dbOrders = await collection.find(query).sort({ createdAt: -1 }).limit(200).toArray();
+      const mergedMap = new Map<string, any>();
+      for (const o of ordersCache) {
+        if (o && o.id) mergedMap.set(o.id, o);
+      }
+      for (const d of dbOrders || []) {
+        const { _id, ...rest } = d as any;
+        if (rest && rest.id) mergedMap.set(rest.id, rest);
+      }
+      let results = Array.from(mergedMap.values()).sort(
+        (a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
+      );
+      if (phone) {
+        const clean = phone.replace(/\D/g, '').slice(-10);
+        results = results.filter(
+          (o: any) =>
+            (o.customerPhone && String(o.customerPhone).replace(/\D/g, '').slice(-10).includes(clean)) ||
+            (o.phone && String(o.phone).replace(/\D/g, '').slice(-10).includes(clean))
+        );
+      }
+      if (orderId) {
+        results = results.filter((o: any) => o.id === orderId || o.orderNumber === orderId);
+      }
+      if (partnerId && partnerId !== 'all') {
+        results = results.filter((o: any) => o.partnerId === partnerId || o.assignedPartnerId === partnerId);
+      }
+      if (deliveryAgentId && deliveryAgentId !== 'all') {
+        results = results.filter((o: any) => o.deliveryAgentId === deliveryAgentId || o.assignedRiderId === deliveryAgentId);
+      }
+      if (status && status !== 'all') {
+        results = results.filter((o: any) => o.status === status);
+      }
+      if (type && type !== 'all') {
+        results = results.filter((o: any) => o.type === type);
+      }
       if (search) {
         results = results.filter(
           (o: any) =>
@@ -344,13 +377,16 @@ export async function PATCH(request: Request) {
       await collection.updateOne(
         { $or: [{ id: orderId }, { orderNumber: orderId }] },
         { $set: updateData },
-        { upsert: false }
+        { upsert: true }
       );
 
       if (!updatedOrder) {
         updatedOrder = await collection.findOne({
           $or: [{ id: orderId }, { orderNumber: orderId }],
         });
+      }
+      if (updatedOrder && index === -1) {
+        ordersCache.unshift(updatedOrder);
       }
     } catch (mongoErr) {
       console.warn('MongoDB update warning:', mongoErr);

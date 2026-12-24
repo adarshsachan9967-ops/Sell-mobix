@@ -31,7 +31,8 @@ export async function GET(request: Request) {
       .filter((m) => m.active !== false && m.id !== 'xl-phone-apple-iphone-11-older')
       .map((m) => {
         const canonicalImg = modelImageMap.get(m.id);
-        return canonicalImg ? { ...m, image: canonicalImg } : m;
+        const isStaleRefurb = !m.image || m.image.includes('/assets/images/refurbished/iphone-');
+        return canonicalImg && isStaleRefurb ? { ...m, image: canonicalImg } : m;
       });
 
     if (categoryId && categoryId !== 'all') {
@@ -161,7 +162,7 @@ export async function PUT(request: Request) {
 
     try {
       const col = await getCollection<DeviceModel>('device_models');
-      await col.updateOne({ id }, { $set: updateFields });
+      await col.updateOne({ id }, { $set: updateFields }, { upsert: true });
     } catch (e) {
       console.warn('MongoDB model update warning:', e);
     }

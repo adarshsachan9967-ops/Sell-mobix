@@ -340,6 +340,14 @@ export default function CustomerHeader() {
                         <p className="text-[11px] text-slate-500 truncate">{user.phone}</p>
                       </div>
                       <Link
+                        href="/user/profile"
+                        onClick={() => setUserDropdownOpen(false)}
+                        className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition-colors"
+                      >
+                        <User size={15} className="text-emerald-600" />
+                        <span>My Profile & Edit</span>
+                      </Link>
+                      <Link
                         href="/my-orders"
                         onClick={() => setUserDropdownOpen(false)}
                         className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition-colors"

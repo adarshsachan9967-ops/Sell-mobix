@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Plus, Edit2, Trash2, Search, Wrench } from 'lucide-react';
 
 interface RepairIssue {
@@ -51,6 +51,17 @@ export default function AdminRepairIssues() {
   const [editIssue, setEditIssue] = useState<RepairIssue | null>(null);
   const [form, setForm] = useState({ title: '', category: 'Smartphones', description: '', estimatedPrice: '', maxPrice: '', estimatedTime: '', warranty: '3 Months', icon: '🔧' });
 
+  useEffect(() => {
+    fetch('/api/repair-issues')
+      .then(r => r.json())
+      .then(data => {
+        if (data.success && Array.isArray(data.issues)) {
+          setIssues(data.issues);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   const filtered = issues.filter(i => {
     const matchSearch = i.title.toLowerCase().includes(search.toLowerCase()) || i.description.toLowerCase().includes(search.toLowerCase());
     const matchCat = filterCategory === 'All' || i.category === filterCategory;
@@ -62,16 +73,40 @@ export default function AdminRepairIssues() {
 
   const handleSave = () => {
     if (editIssue) {
-      setIssues(prev => prev.map(i => i.id === editIssue.id ? { ...i, ...form, estimatedPrice: Number(form.estimatedPrice), maxPrice: Number(form.maxPrice) } : i));
+      const patched = { ...editIssue, ...form, estimatedPrice: Number(form.estimatedPrice), maxPrice: Number(form.maxPrice) };
+      setIssues(prev => prev.map(i => i.id === editIssue.id ? patched : i));
+      fetch('/api/repair-issues', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(patched),
+      }).catch(() => {});
     } else {
       const newIssue: RepairIssue = { id: `rep-${Date.now()}`, ...form, estimatedPrice: Number(form.estimatedPrice), maxPrice: Number(form.maxPrice), active: true, bookings: 0 };
       setIssues(prev => [...prev, newIssue]);
+      fetch('/api/repair-issues', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newIssue),
+      }).catch(() => {});
     }
     setShowModal(false);
   };
 
-  const toggleActive = (id: string) => setIssues(prev => prev.map(i => i.id === id ? { ...i, active: !i.active } : i));
-  const deleteIssue = (id: string) => setIssues(prev => prev.filter(i => i.id !== id));
+  const toggleActive = (id: string) => {
+    const target = issues.find(i => i.id === id);
+    setIssues(prev => prev.map(i => i.id === id ? { ...i, active: !i.active } : i));
+    if (target) {
+      fetch('/api/repair-issues', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, active: !target.active }),
+      }).catch(() => {});
+    }
+  };
+  const deleteIssue = (id: string) => {
+    setIssues(prev => prev.filter(i => i.id !== id));
+    fetch(`/api/repair-issues?id=${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => {});
+  };
 
   return (
     <div className="space-y-5">

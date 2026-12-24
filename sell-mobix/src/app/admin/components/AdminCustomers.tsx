@@ -9,35 +9,11 @@ export default function AdminCustomers() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/api/orders')
+    fetch('/api/customers')
       .then(r => r.json())
       .then(data => {
-        if (data.success && Array.isArray(data.orders)) {
-          const map = new Map<string, Customer>();
-          data.orders.forEach((o: any) => {
-            const phone = (o.customerPhone || o.phone || '').trim();
-            if (!phone) return;
-            if (!map.has(phone)) {
-              map.set(phone, {
-                id: `cust-${phone}`,
-                name: o.customerName || 'Customer',
-                phone: phone,
-                email: o.customerEmail || `${phone}@sellmobix.in`,
-                city: o.city || 'Mumbai',
-                pinCode: o.pinCode || '400001',
-                totalOrders: 1,
-                totalValue: o.finalPrice || o.quotedPrice || 0,
-                joinedAt: o.createdAt || new Date().toISOString(),
-                status: 'active',
-                avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&q=80',
-              });
-            } else {
-              const existing = map.get(phone)!;
-              existing.totalOrders += 1;
-              existing.totalValue += (o.finalPrice || o.quotedPrice || 0);
-            }
-          });
-          setCustomerList(Array.from(map.values()));
+        if (data.success && Array.isArray(data.customers)) {
+          setCustomerList(data.customers);
         }
       })
       .catch(() => {})
@@ -47,11 +23,20 @@ export default function AdminCustomers() {
   const filtered = customerList.filter(c =>
     c.name.toLowerCase().includes(query.toLowerCase()) ||
     c.email.toLowerCase().includes(query.toLowerCase()) ||
+    c.phone.includes(query) ||
     c.city.toLowerCase().includes(query.toLowerCase())
   );
 
-  const handleToggle = (id: string) => {
-    setCustomerList(prev => prev.map(c => c.id === id ? { ...c, status: c.status === 'active' ? 'blocked' as const : 'active' as const } : c));
+  const handleToggle = async (id: string) => {
+    const target = customerList.find(c => c.id === id);
+    if (!target) return;
+    const nextStatus = target.status === 'active' ? ('blocked' as const) : ('active' as const);
+    setCustomerList(prev => prev.map(c => c.id === id ? { ...c, status: nextStatus } : c));
+    await fetch('/api/customers', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: target.id, phone: target.phone, status: nextStatus }),
+    }).catch(() => {});
   };
 
   return (
