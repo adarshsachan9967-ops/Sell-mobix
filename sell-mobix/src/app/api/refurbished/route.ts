@@ -41,7 +41,14 @@ export async function GET(request: Request) {
     }
 
     const items = await col.find(query).toArray();
-    const cleanItems = items.map(({ _id, ...rest }: any) => rest);
+    const defaultImgMap = new Map(defaultRefurbishedProducts.map((p) => [p.id, { image: p.image, images: p.images }]));
+    const cleanItems = items.map(({ _id, ...rest }: any) => {
+      const def = defaultImgMap.get(rest.id);
+      if (def && (!rest.image || String(rest.image).includes('/assets/images/refurbished/iphone-'))) {
+        return { ...rest, image: def.image, images: def.images };
+      }
+      return rest;
+    });
 
     return NextResponse.json({
       success: true,

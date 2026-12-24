@@ -368,11 +368,11 @@ export default function AdminOverview({ onNavigate }: AdminOverviewProps) {
             role="button"
             tabIndex={0}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); kpi.onClick(); } }}
-            className={`bg-white rounded-2xl p-4 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 cursor-pointer group ${kpi.borderHover}`}
+            className={`card-3d bg-white rounded-2xl p-4 border border-gray-100 shadow-sm cursor-pointer group ${kpi.borderHover}`}
             title={`Click to open ${kpi.label}`}
           >
             <div className="flex items-start justify-between mb-3">
-              <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${kpi.color} group-hover:scale-110 transition-transform`}>
+              <div className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-sm ${kpi.color} group-hover:scale-110 transition-transform`}>
                 <kpi.icon size={18} />
               </div>
               {kpi.trend === 'up' && <TrendingUp size={14} className="text-green-500 mt-1" />}

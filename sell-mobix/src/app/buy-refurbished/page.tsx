@@ -78,8 +78,17 @@ export default function BuyRefurbishedPage() {
 
   // Load products & listen to admin updates
   useEffect(() => {
+    const healIphoneImgs = (list: RefurbishedProduct[]) =>
+      list.map((p) => {
+        if (p.brand === 'Apple' && p.model.toLowerCase().includes('iphone') && p.image?.includes('/assets/images/refurbished/iphone-')) {
+          const def = defaultRefurbishedProducts.find((d) => d.id === p.id);
+          if (def) return { ...p, image: def.image, images: def.images };
+        }
+        return p;
+      });
+
     // 1. Initial fast local render
-    const loaded = getRefurbishedProducts();
+    const loaded = healIphoneImgs(getRefurbishedProducts());
     setProducts(loaded);
     setSelectedProduct((prev) => {
       if (!prev) return null;

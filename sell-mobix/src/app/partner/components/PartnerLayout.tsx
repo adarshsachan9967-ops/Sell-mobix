@@ -203,9 +203,9 @@ export default function PartnerLayout({ activeSection, onSectionChange, children
   );
 
   return (
-    <div className="flex h-screen bg-[#f8f9fb] overflow-hidden font-sans">
+    <div className="flex h-screen bg-gradient-to-br from-slate-50 via-white to-emerald-50/40 overflow-hidden font-sans">
       {/* Desktop sidebar */}
-      <aside className={`relative flex-shrink-0 bg-white border-r border-gray-100 flex flex-col transition-all duration-300 hidden md:flex ${collapsed ? 'w-16' : 'w-56'}`}>
+      <aside className={`relative flex-shrink-0 bg-white/95 backdrop-blur-md border-r border-emerald-100 shadow-xl flex flex-col transition-all duration-300 hidden md:flex ${collapsed ? 'w-16' : 'w-56'}`}>
         <SidebarContent />
         <button onClick={() => setCollapsed(c => !c)}
           className="absolute -right-3 top-20 w-6 h-6 rounded-full bg-white border border-gray-200 shadow-md flex items-center justify-center text-gray-500 hover:text-gray-800 z-10">

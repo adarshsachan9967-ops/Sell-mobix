@@ -234,9 +234,9 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
   );
 
   return (
-    <div className="flex h-screen bg-[#f8f9fb] overflow-hidden font-sans">
+    <div className="flex h-screen bg-gradient-to-br from-slate-50 via-white to-emerald-50/40 overflow-hidden font-sans">
       {/* Desktop sidebar */}
-      <aside className={`relative flex-shrink-0 bg-[#0f1117] text-white flex flex-col transition-all duration-300 hidden md:flex ${collapsed ? 'w-16' : 'w-60'}`}>
+      <aside className={`relative flex-shrink-0 bg-gradient-to-b from-slate-950 via-[#0d1526] to-[#064e3b] shadow-2xl text-white flex flex-col transition-all duration-300 hidden md:flex ${collapsed ? 'w-16' : 'w-60'}`}>
         {renderSidebarContent()}
         <button onClick={() => setCollapsed(c => !c)}
           className="absolute -right-3 top-20 w-6 h-6 rounded-full bg-white border border-gray-200 shadow-md flex items-center justify-center text-gray-500 hover:text-gray-800 z-10">
@@ -248,7 +248,7 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
       {mobileOpen && (
         <div className="fixed inset-0 z-50 md:hidden">
           <div className="absolute inset-0 bg-black/50" onClick={() => setMobileOpen(false)} />
-          <aside className="absolute left-0 top-0 bottom-0 w-64 bg-[#0f1117] text-white flex flex-col">
+          <aside className="absolute left-0 top-0 bottom-0 w-64 bg-gradient-to-b from-slate-950 via-[#0d1526] to-[#064e3b] shadow-2xl text-white flex flex-col">
             {renderSidebarContent()}
           </aside>
         </div>

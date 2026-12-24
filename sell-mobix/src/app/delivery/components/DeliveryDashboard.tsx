@@ -258,7 +258,7 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
         </div>
 
         {/* Card 2: In-Transit / Inspection */}
-        <div className="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
+        <div className="card-3d bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Devices In Transit</span>
             <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">

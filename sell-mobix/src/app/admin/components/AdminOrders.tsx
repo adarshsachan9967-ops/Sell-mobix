@@ -140,13 +140,14 @@ const isMockOrder = (o: any) => {
 const getStoredOrders = (): Order[] => {
   if (typeof window !== 'undefined') {
     try {
-      const saved = localStorage.getItem('sellmobix_orders_v1');
+      const saved = localStorage.getItem('sellmobix_orders_v1') || localStorage.getItem('sellmobix_orders_backup_v1');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) {
           const clean = parsed.filter(o => !isMockOrder(o));
-          if (clean.length !== parsed.length) {
+          if (clean.length > 0) {
             localStorage.setItem('sellmobix_orders_v1', JSON.stringify(clean));
+            localStorage.setItem('sellmobix_orders_backup_v1', JSON.stringify(clean));
           }
           return clean;
         }
@@ -379,8 +380,9 @@ export default function AdminOrders({
           (a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
         );
         setOrderList(merged);
-        if (typeof window !== 'undefined') {
+        if (typeof window !== 'undefined' && merged.length > 0) {
           localStorage.setItem('sellmobix_orders_v1', JSON.stringify(merged));
+          localStorage.setItem('sellmobix_orders_backup_v1', JSON.stringify(merged));
         }
         setIsConnected(true);
         setLoading(false);
@@ -899,7 +901,7 @@ export default function AdminOrders({
               <div
                 key={s.label}
                 onClick={() => setFilterStatus(s.statusKey)}
-                className={`bg-white rounded-2xl p-4 border shadow-sm cursor-pointer hover:shadow-md transition-all hover:scale-[1.02] ${
+                className={`card-3d bg-white rounded-2xl p-4 border shadow-sm cursor-pointer transition-all ${
                   filterStatus === s.statusKey
                     ? 'border-primary ring-2 ring-primary/20 bg-primary/5'
                     : 'border-gray-100 hover:border-gray-300'

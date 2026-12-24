@@ -27,9 +27,6 @@ export default function CustomerHomePage() {
       {/* 1. Hero Banner Promo Carousel with search & live navigation */}
       <HeroBannerCarousel />
 
-      {/* 1.5. Logged-in Customer Order History Bar */}
-      <LoggedInOrderHistoryBanner />
-
       {/* 2. Three Action Hub: Sell, Buy, Repair */}
       <QuickActionHub />
 
