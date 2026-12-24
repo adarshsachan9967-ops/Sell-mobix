@@ -403,17 +403,108 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
     });
   };
 
-  // Step 1: On the way to collect the device
+  // Auto-broadcast Rider live GPS whenever an order is Out for Delivery / En Route, and stop once Completed
+  useEffect(() => {
+    const activeEnRouteTasks = taskList.filter(
+      (t) => ['pickup_scheduled', 'picked_up', 'in_transit'].includes(t.status)
+    );
+    if (activeEnRouteTasks.length === 0) return;
+
+    const pushGpsUpdate = (lat: number, lng: number, speedKmh = 28) => {
+      activeEnRouteTasks.forEach((task) => {
+        fetch('/api/tracking', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            orderId: task.id,
+            orderNumber: task.orderNumber,
+            riderId: task.deliveryAgentId || DELIVERY_AGENT_ID,
+            riderName: currentAgentName,
+            riderPhone: currentAgentPhone,
+            serviceType: task.type === 'repair' ? 'repair' : task.type === 'buy' ? 'deliver' : 'pickup',
+            lat,
+            lng,
+            speedKmh,
+            scheduledSlot: task.pickupSlot || '10:00 AM - 01:00 PM',
+            status: 'en_route',
+          }),
+        }).catch(() => {});
+      });
+    };
+
+    let watchId: number | null = null;
+    if (typeof navigator !== 'undefined' && navigator.geolocation) {
+      watchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          const spd = pos.coords.speed ? Math.max(5, Math.round(pos.coords.speed * 3.6)) : 26;
+          pushGpsUpdate(pos.coords.latitude, pos.coords.longitude, spd);
+        },
+        () => {},
+        { enableHighAccuracy: true, maximumAge: 5000, timeout: 10000 }
+      );
+    }
+
+    const heartbeat = setInterval(() => {
+      if (typeof navigator !== 'undefined' && navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => pushGpsUpdate(pos.coords.latitude, pos.coords.longitude),
+          () => {}
+        );
+      }
+    }, 8000);
+
+    return () => {
+      if (watchId !== null && typeof navigator !== 'undefined' && navigator.geolocation) {
+        navigator.geolocation.clearWatch(watchId);
+      }
+      clearInterval(heartbeat);
+    };
+  }, [taskList, currentAgentName, currentAgentPhone]);
+
+  // Step 1: On the way to collect the device / Out for Delivery
   const handleStepOnTheWay = async (task: Order) => {
+    const isBuy = task.type === 'buy';
     await handleUpdateOrderStatus(
       task,
       'pickup_scheduled',
       { pickupDate: task.pickupDate || 'Today' },
       {
-        title: '🚚 Executive On The Way To Collect Device',
-        details: `Delivery Executive is en route to collect ${task.deviceName} from ${task.customerName}. Live tracking enabled.`
+        title: isBuy ? '🚚 Rider Out for Delivery' : '🚚 Executive On The Way To Collect Device',
+        details: isBuy
+          ? `Rider ${currentAgentName} is out for delivery of ${task.deviceName} to ${task.customerName}. Live GPS tracking is active.`
+          : `Delivery Executive is en route to collect ${task.deviceName} from ${task.customerName}. Live tracking enabled.`
       }
     );
+
+    const postTracking = (lat: number, lng: number) => {
+      fetch('/api/tracking', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderId: task.id,
+          orderNumber: task.orderNumber,
+          riderId: task.deliveryAgentId || DELIVERY_AGENT_ID,
+          riderName: currentAgentName,
+          riderPhone: currentAgentPhone,
+          serviceType: task.type === 'repair' ? 'repair' : isBuy ? 'deliver' : 'pickup',
+          lat,
+          lng,
+          speedKmh: 28,
+          etaMinutes: 18,
+          scheduledSlot: task.pickupSlot || '10:00 AM - 01:00 PM',
+          status: 'en_route',
+        }),
+      }).catch(() => {});
+    };
+
+    if (typeof navigator !== 'undefined' && navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => postTracking(pos.coords.latitude, pos.coords.longitude),
+        () => postTracking(28.6139, 77.209)
+      );
+    } else {
+      postTracking(28.6139, 77.209);
+    }
   };
 
   const handleStartPickup = handleStepOnTheWay;
@@ -504,17 +595,30 @@ export default function DeliveryTasks({ onOpenInspection }: DeliveryTasksProps) 
 
   // Step 4: Complete Order
   const handleCompleteOrder = async (task: Order) => {
+    fetch('/api/tracking', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        orderId: task.id,
+        orderNumber: task.orderNumber,
+        riderId: task.deliveryAgentId || DELIVERY_AGENT_ID,
+        riderName: currentAgentName,
+        status: 'completed',
+        etaMinutes: 0,
+      }),
+    }).catch(() => {});
+
     await handleUpdateOrderStatus(
       task,
       'completed',
       {
         paymentStatus: 'paid',
         deviceCollected: true,
-        notes: `${task.notes ? task.notes + ' | ' : ''}Order finalized & deposited to partner hub.`
+        notes: `${task.notes ? task.notes + ' | ' : ''}Order finalized & completed.`
       },
       {
         title: '✅ Order Completed by Delivery Executive',
-        details: `Order #${task.orderNumber} (${task.deviceName}) is fully completed and deposited to partner hub. All portals synchronized.`
+        details: `Order #${task.orderNumber} (${task.deviceName}) is now completed! All portals synchronized.`
       }
     );
   };

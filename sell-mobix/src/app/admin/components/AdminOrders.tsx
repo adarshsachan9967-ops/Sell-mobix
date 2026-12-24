@@ -1118,9 +1118,21 @@ export default function AdminOrders({
                           )}
 
                           {order.deliveryAgentName ? (
-                            <div className="flex items-center gap-1 text-[11px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-lg border border-blue-200/70 w-fit">
-                              <Truck size={11} className="text-blue-600" />
-                              <span>{order.deliveryAgentName}</span>
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <div className="flex items-center gap-1 text-[11px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-lg border border-blue-200/70 w-fit">
+                                <Truck size={11} className="text-blue-600" />
+                                <span>{order.deliveryAgentName}</span>
+                              </div>
+                              {order.status !== 'completed' && (
+                                <button
+                                  type="button"
+                                  onClick={(e) => { e.stopPropagation(); setTrackingOrder(order); }}
+                                  className="text-[10px] font-black px-2 py-0.5 rounded-lg bg-[#0B2545] text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                                  title="Track Rider Live Location"
+                                >
+                                  📍 Track Live
+                                </button>
+                              )}
                             </div>
                           ) : (
                             <div className="flex items-center gap-1 text-[11px] font-semibold text-gray-400">

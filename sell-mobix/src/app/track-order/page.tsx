@@ -487,13 +487,19 @@ function OrderTrackerContent() {
                               <Truck size={13} className="text-blue-600 flex-shrink-0" />
                               <span>Rider: <strong>{order.delivery_agent_name}</strong></span>
                             </div>
-                            <button
-                              type="button"
-                              onClick={() => setTrackingOrder(order)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0B2545] text-white font-bold hover:bg-slate-800 transition-colors cursor-pointer"
-                            >
-                              <MapPin size={12} /> Live Track Rider
-                            </button>
+                            {order.status !== 'completed' ? (
+                              <button
+                                type="button"
+                                onClick={() => setTrackingOrder(order)}
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0B2545] text-white font-bold hover:bg-slate-800 transition-colors cursor-pointer"
+                              >
+                                <MapPin size={12} /> Live Track Rider
+                              </button>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold">
+                                <CheckCircle size={12} /> Order Completed
+                              </span>
+                            )}
                             <button
                               type="button"
                               onClick={() =>

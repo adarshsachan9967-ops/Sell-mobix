@@ -302,7 +302,23 @@ export default function MyOrdersPage() {
                       </div>
 
                       <div className="flex items-center gap-3">
-                        {order.balanceOwedToUser && order.balanceOwedToUser > 0 ? (
+                        {order.type === 'buy' ? (
+                          <>
+                            <div className="text-right">
+                              <span className="text-[10px] text-slate-500 font-bold block">Order Total</span>
+                              <span className="text-base font-black text-slate-900">
+                                ₹{(order.netPayable || 0).toLocaleString('en-IN')}
+                              </span>
+                            </div>
+                            <span className={`text-[10px] font-black uppercase px-2.5 py-1 rounded-lg border ${
+                              order.paymentStatus === 'paid'
+                                ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                                : 'bg-amber-100 text-amber-800 border-amber-300'
+                            }`}>
+                              {order.paymentStatus === 'paid' ? 'Paid Online ✓' : 'Cash on Delivery'}
+                            </span>
+                          </>
+                        ) : order.balanceOwedToUser && order.balanceOwedToUser > 0 ? (
                           <>
                             <div className="text-right">
                               <span className="text-[10px] text-emerald-700 font-bold block">Balance to Receive</span>
@@ -454,11 +470,11 @@ export default function MyOrdersPage() {
                           </button>
 
                           <Link
-                            href={`/track-order?phone=${order.customerPhone}`}
+                            href={`/track-order?orderId=${encodeURIComponent(order.orderNumber)}`}
                             className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition-all shadow-xs"
                           >
                             <Truck size={13} />
-                            <span>Track Live</span>
+                            <span>{order.status === 'completed' ? 'View Completed' : 'Track Live'}</span>
                             <ArrowRight size={12} />
                           </Link>
                         </div>
