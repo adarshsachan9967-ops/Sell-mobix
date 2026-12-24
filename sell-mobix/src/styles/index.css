@@ -1,1 +1,21 @@
 @import './tailwind.css';
+
+/* 3D Animated UI Enhancements across User, Partner, Rider & Admin Panels */
+@keyframes float3d {
+  0%, 100% { transform: translateY(0px) rotateX(0deg); }
+  50% { transform: translateY(-4px) rotateX(2deg); }
+}
+
+.card-3d {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+  transform-style: preserve-3d;
+}
+
+.card-3d:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 20px 35px -12px rgba(15, 23, 42, 0.14), 0 8px 16px -8px rgba(16, 185, 129, 0.18);
+}
+
+.float-3d {
+  animation: float3d 4s ease-in-out infinite;
+}

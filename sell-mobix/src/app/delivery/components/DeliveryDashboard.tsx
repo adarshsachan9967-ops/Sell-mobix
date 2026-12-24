@@ -113,8 +113,8 @@ export default function DeliveryDashboard({ onNavigateToTasks, onNavigateToEarni
     return !isNaN(d.getTime()) && d.toDateString() === t.toDateString();
   };
 
-  const completedOrders = taskList.filter(o => o.status === 'completed' || o.paymentStatus === 'paid');
-  const activeOrders = taskList.filter(o => !['completed', 'paid'].includes(o.status) && o.paymentStatus !== 'paid');
+  const completedOrders = taskList.filter(o => o.status === 'completed');
+  const activeOrders = taskList.filter(o => !['completed', 'cancelled'].includes(o.status));
 
   const todayPickups = activeOrders
     .filter(o => !isTmrw(o.pickupDate))

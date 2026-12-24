@@ -38,14 +38,19 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
           fetch('/api/payouts').then(r => r.json()).catch(() => null),
         ]);
 
-        if (ordersRes?.success && Array.isArray(ordersRes.orders)) {
-          setOrderCount(ordersRes.orders.length);
-          setRentalOrderCount(ordersRes.orders.filter((o: any) => o.type === 'rent' || o.orderType === 'Rent').length);
-        } else {
-          const rawOrders = localStorage.getItem('sellmobix_orders_v1');
-          const list = rawOrders ? JSON.parse(rawOrders) : [];
-          setOrderCount(Array.isArray(list) ? list.length : 0);
+        const rawOrders = localStorage.getItem('sellmobix_orders_v1');
+        const localOrdersList = rawOrders ? JSON.parse(rawOrders) : [];
+        const serverOrdersList = ordersRes?.success && Array.isArray(ordersRes.orders) ? ordersRes.orders : [];
+        const mergedMap = new Map<string, any>();
+        if (Array.isArray(localOrdersList)) {
+          localOrdersList.forEach((o: any) => { if (o && (o.id || o.orderNumber)) mergedMap.set(o.id || o.orderNumber, o); });
         }
+        serverOrdersList.forEach((o: any) => {
+          if (o && (o.id || o.orderNumber)) mergedMap.set(o.id || o.orderNumber, o);
+        });
+        const mergedOrders = Array.from(mergedMap.values());
+        setOrderCount(mergedOrders.length);
+        setRentalOrderCount(mergedOrders.filter((o: any) => o.type === 'rent' || o.orderType === 'Rent').length);
 
         let escrow = 0;
         if (partnersRes?.success && Array.isArray(partnersRes.partners)) {
@@ -91,6 +96,7 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
     };
 
     updateCounts();
+    const countInterval = setInterval(updateCounts, 8000);
     window.addEventListener('sellmobix_orders_updated', updateCounts);
     window.addEventListener('sellmobix_rental_orders_updated', updateCounts);
     window.addEventListener('sellmobix_partner_orders_updated', updateCounts);
@@ -100,6 +106,7 @@ export default function AdminPanelLayout({ activeSection, onSectionChange, child
     window.addEventListener('sellmobix_notification_received', updateCounts);
     window.addEventListener('storage', updateCounts);
     return () => {
+      clearInterval(countInterval);
       window.removeEventListener('sellmobix_orders_updated', updateCounts);
       window.removeEventListener('sellmobix_rental_orders_updated', updateCounts);
       window.removeEventListener('sellmobix_partner_orders_updated', updateCounts);

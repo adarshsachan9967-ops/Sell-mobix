@@ -65,7 +65,7 @@ function orderObjToLiveOrder(o: any): LiveOrder {
     status: o.status || 'created',
     customer_name: o.customerName || o.customer_name || 'Customer',
     customer_phone: o.customerPhone || o.customer_phone || o.phone || '',
-    device_name: o.deviceName || o.device_name || o.device || 'Camera / Tech Device',
+    device_name: o.deviceName || o.device_name || o.device || 'SellMobix Device',
     quoted_price: Number(o.quotedPrice ?? o.quoted_price ?? o.price ?? 0),
     final_price: Number(o.finalPrice ?? o.final_price ?? o.quotedPrice ?? o.price ?? 0),
     partner_name: o.partnerName || o.partner_name || null,
@@ -148,7 +148,13 @@ function OrderTrackerContent() {
         if (data.success && Array.isArray(data.orders)) {
           data.orders.forEach((o: any) => {
             const mapped = orderObjToLiveOrder(o);
-            orderMap.set(mapped.order_number, mapped);
+            const prev = orderMap.get(mapped.order_number);
+            if (!prev || new Date(mapped.updated_at).getTime() >= new Date(prev.updated_at).getTime()) {
+              orderMap.set(mapped.order_number, {
+                ...mapped,
+                device_name: mapped.device_name !== 'SellMobix Device' ? mapped.device_name : (prev?.device_name || mapped.device_name),
+              });
+            }
           });
         }
       }

@@ -219,6 +219,7 @@ export default function AdminOrders({
   const [adminVerificationReport, setAdminVerificationReport] = useState<any | null>(null);
 
   const [activeTab, setActiveTab] = useState<'list' | 'live'>('list');
+  const [dispatchToast, setDispatchToast] = useState<string | null>(null);
   const supabase = createClient();
 
   // Listen for storage and custom events for instant cross-tab & cross-role reactive updates
@@ -587,45 +588,47 @@ export default function AdminOrders({
       window.dispatchEvent(new Event('sellmobix_partner_orders_updated'));
     }
 
-    try {
-      await fetch('/api/orders', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          orderId: assignModal.id,
-          partnerId: selectedPartner,
-          partnerName: partner?.storeName || '',
-          status: updatedOrder.status,
-        }),
-      });
-    } catch (e) {
-      console.warn('API partner assign warning:', e);
-    }
+    // Close modal & show instant confirmation immediately
+    const assignedOrderNum = assignModal.orderNumber;
+    const assignedPartnerName = partner?.storeName || 'Sell Mobix Partner';
+    setAssignModal(null);
+    setSelectedPartner('');
+    setDispatchToast(`✓ Order #${assignedOrderNum} assigned to Partner "${assignedPartnerName}"!`);
+    setTimeout(() => setDispatchToast(null), 4500);
 
-    try {
-      await supabase
+    fetch('/api/orders', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        orderId: updatedOrder.id,
+        partnerId: selectedPartner,
+        partnerName: assignedPartnerName,
+        status: updatedOrder.status,
+      }),
+    }).catch((e) => console.warn('API partner assign warning:', e));
+
+    Promise.race([
+      supabase
         .from('orders')
-        .update({ partner_id: selectedPartner, partner_name: partner?.storeName || '', status: updatedOrder.status })
-        .eq('id', assignModal.id);
-    } catch (err: any) {
-      console.log('Assign error:', err.message);
-    }
+        .update({ partner_id: selectedPartner, partner_name: assignedPartnerName, status: updatedOrder.status })
+        .eq('id', updatedOrder.id),
+      new Promise((r) => setTimeout(r, 1500)),
+    ]).catch(() => {});
 
     // Trigger notification to partner, admin and customer
     triggerNotification({
       type: 'status_update',
       targetRole: 'all',
-      title: `Order #${assignModal.orderNumber} Assigned to Partner`,
-      shortDetails: `Admin assigned Order #${assignModal.orderNumber} (${assignModal.deviceName}) to partner "${partner?.storeName || 'Sell Mobix Partner'}" for pickup & processing.`,
-      orderNumber: assignModal.orderNumber,
-      deviceName: assignModal.deviceName,
-      customerName: assignModal.customerName,
-      price: assignModal.quotedPrice,
+      title: `Order #${assignedOrderNum} Assigned to Partner`,
+      shortDetails: `Admin assigned Order #${assignedOrderNum} (${updatedOrder.deviceName}) to partner "${assignedPartnerName}" for pickup & processing.`,
+      orderId: updatedOrder.id,
+      orderNumber: assignedOrderNum,
+      deviceName: updatedOrder.deviceName,
+      customerName: updatedOrder.customerName,
+      customerPhone: updatedOrder.customerPhone,
+      price: updatedOrder.quotedPrice,
       status: 'assigned',
     });
-
-    setAssignModal(null);
-    setSelectedPartner('');
   };
 
   const handleUnassignPartner = async (orderId: string) => {
@@ -741,26 +744,30 @@ export default function AdminOrders({
       window.dispatchEvent(new Event('sellmobix_partner_orders_updated'));
     }
 
-    try {
-      await fetch('/api/orders', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          orderId: assignDeliveryModal.id,
-          deliveryAgentId: agent.id,
-          deliveryAgentName: agent.name,
-          deliveryAgentPhone: agent.phone,
-          status: 'pickup_scheduled',
-          pickupDate,
-          pickupSlot,
-        }),
-      });
-    } catch (e) {
-      console.warn('API update notice:', e);
-    }
+    // Close modal & show instant confirmation immediately
+    const assignedOrderNum = assignDeliveryModal.orderNumber;
+    const assignedAgentName = agent.name;
+    setAssignDeliveryModal(null);
+    setSelectedDeliveryAgentId('');
+    setDispatchToast(`✓ Order #${assignedOrderNum} dispatched & assigned to Rider "${assignedAgentName}"!`);
+    setTimeout(() => setDispatchToast(null), 4500);
 
-    try {
-      await supabase
+    fetch('/api/orders', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        orderId: updatedOrder.id,
+        deliveryAgentId: agent.id,
+        deliveryAgentName: agent.name,
+        deliveryAgentPhone: agent.phone,
+        status: 'pickup_scheduled',
+        pickupDate,
+        pickupSlot,
+      }),
+    }).catch((e) => console.warn('API update notice:', e));
+
+    Promise.race([
+      supabase
         .from('orders')
         .update({
           delivery_agent_id: agent.id,
@@ -769,25 +776,23 @@ export default function AdminOrders({
           pickup_date: pickupDate,
           pickup_slot: pickupSlot,
         })
-        .eq('id', assignDeliveryModal.id);
-    } catch (err: any) {
-      console.log('Supabase delivery assign notice:', err.message);
-    }
+        .eq('id', updatedOrder.id),
+      new Promise((r) => setTimeout(r, 1500)),
+    ]).catch(() => {});
 
     triggerNotification({
       type: 'status_update',
       targetRole: 'all',
-      title: `Order #${assignDeliveryModal.orderNumber} Assigned to Delivery Agent`,
-      shortDetails: `Admin assigned Order #${assignDeliveryModal.orderNumber} (${assignDeliveryModal.deviceName}) to delivery executive "${agent.name}" (${agent.phone}) for doorstep pickup.`,
-      orderNumber: assignDeliveryModal.orderNumber,
-      deviceName: assignDeliveryModal.deviceName,
-      customerName: assignDeliveryModal.customerName,
-      price: assignDeliveryModal.quotedPrice,
+      title: `Order #${assignedOrderNum} Assigned to Delivery Rider`,
+      shortDetails: `Admin assigned Order #${assignedOrderNum} (${updatedOrder.deviceName}) to rider "${assignedAgentName}" (${agent.phone}) for doorstep pickup.`,
+      orderId: updatedOrder.id,
+      orderNumber: assignedOrderNum,
+      deviceName: updatedOrder.deviceName,
+      customerName: updatedOrder.customerName,
+      customerPhone: updatedOrder.customerPhone,
+      price: updatedOrder.quotedPrice,
       status: 'pickup_scheduled',
     });
-
-    setAssignDeliveryModal(null);
-    setSelectedDeliveryAgentId('');
   };
 
   const handleStatusChange = async (orderId: string, newStatus: OrderStatus) => {
@@ -934,6 +939,12 @@ export default function AdminOrders({
           )}
 
           {/* Order Type Bifurcation Tabs */}
+          {dispatchToast && (
+            <div className="px-4 py-3 rounded-2xl bg-emerald-600 text-white text-xs sm:text-sm font-black shadow-lg flex items-center justify-between animate-in fade-in duration-200">
+              <span>{dispatchToast}</span>
+              <button onClick={() => setDispatchToast(null)} className="text-white/80 hover:text-white ml-3">✕</button>
+            </div>
+          )}
           <div className="flex flex-wrap items-center gap-2">
             {[
               { id: 'all', label: 'All Orders', count: orderList.length },

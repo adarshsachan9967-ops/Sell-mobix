@@ -281,30 +281,41 @@ export default function NotificationBell({ role, onNavigateToOrder, onNavigateSe
         )}
       </button>
 
-      {/* FLOATING IN-APP POPUP TOAST (WHEN NEW ALERT ARRIVES) */}
+      {/* OLA/UBER STYLE FLOATING ORDER ALERT WITH BEEP */}
       {toastAlert && (
-        <div 
+        <div
           onClick={() => {
             handleItemClick(toastAlert);
             setToastAlert(null);
           }}
-          className="fixed top-5 right-5 z-[99999] max-w-sm w-full bg-slate-900/95 backdrop-blur-md text-white p-4 rounded-2xl shadow-2xl border-2 border-emerald-500 animate-in fade-in slide-in-from-top-4 cursor-pointer hover:bg-slate-800 transition-all font-sans"
+          className="fixed top-5 right-5 z-[99999] max-w-sm w-full bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 backdrop-blur-md text-white p-4 rounded-2xl shadow-2xl border-2 border-emerald-400 animate-in fade-in slide-in-from-top-4 cursor-pointer transition-all font-sans"
         >
           <div className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-xl bg-primary/20 text-primary flex items-center justify-center flex-shrink-0 mt-0.5">
-              <Bell size={16} className="animate-wiggle" />
+            <div className="relative w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span className="absolute inset-0 rounded-xl bg-emerald-400/30 animate-ping" />
+              <Bell size={18} className="relative z-10" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1 mb-0.5">
-                <p className="text-xs font-black text-white truncate">{toastAlert.title}</p>
+                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400">Live Order Alert</span>
                 <span className="text-[10px] text-gray-400 flex-shrink-0">Just now</span>
               </div>
-              <p className="text-xs text-gray-300 leading-snug line-clamp-2">{toastAlert.shortDetails}</p>
-              <div className="mt-2 flex items-center justify-between">
-                <span className="text-[10px] font-bold text-primary flex items-center gap-1 hover:underline">
-                  View & Shift to Read <ExternalLink size={10} />
+              <p className="text-xs font-black text-white truncate">{toastAlert.title}</p>
+              <p className="text-xs text-gray-300 leading-snug line-clamp-2 mt-0.5">{toastAlert.shortDetails}</p>
+              <div className="mt-2.5 flex items-center gap-2">
+                <span className="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-black inline-flex items-center gap-1 shadow-sm">
+                  {(role === 'delivery' || role === 'partner') ? 'Accept / Open Order' : 'View Update'} <ExternalLink size={10} />
                 </span>
-                <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded text-gray-300">Click to read</span>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    playNotificationSound(true);
+                  }}
+                  className="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-gray-200"
+                >
+                  🔔 Beep
+                </button>
               </div>
             </div>
             <button

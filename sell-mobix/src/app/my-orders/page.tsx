@@ -20,9 +20,11 @@ import {
   User,
   Phone,
   Tag,
+  MessageSquare,
 } from 'lucide-react';
 import CustomerHeader from '@/components/CustomerHeader';
 import CustomerFooter from '@/components/CustomerFooter';
+import OrderChatModal from '@/components/OrderChatModal';
 import { getCurrentUser, getCustomerOrders, CustomerUser, CustomerOrderRecord } from '@/lib/auth';
 
 export default function MyOrdersPage() {
@@ -31,6 +33,7 @@ export default function MyOrdersPage() {
   const [activeTab, setActiveTab] = useState<'all' | 'exchange' | 'buy' | 'sell' | 'rent'>('all');
   const [phoneSearch, setPhoneSearch] = useState('');
   const [selectedReceiptOrder, setSelectedReceiptOrder] = useState<CustomerOrderRecord | null>(null);
+  const [chatOrder, setChatOrder] = useState<CustomerOrderRecord | null>(null);
 
   useEffect(() => {
     const currentUser = getCurrentUser();
@@ -416,6 +419,15 @@ export default function MyOrdersPage() {
                             <span>View Breakdown</span>
                           </button>
 
+                          <button
+                            type="button"
+                            onClick={() => setChatOrder(order)}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold transition-all cursor-pointer"
+                          >
+                            <MessageSquare size={13} />
+                            <span>Chat / Reply</span>
+                          </button>
+
                           <Link
                             href={`/track-order?phone=${order.customerPhone}`}
                             className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition-all shadow-xs"
@@ -539,6 +551,47 @@ export default function MyOrdersPage() {
           </div>
         )}
       </div>
+
+      {chatOrder && (
+        <OrderChatModal
+          isOpen={Boolean(chatOrder)}
+          onClose={() => setChatOrder(null)}
+          order={{
+            id: chatOrder.id,
+            orderNumber: chatOrder.orderNumber,
+            type: chatOrder.type as any,
+            status: chatOrder.status as any,
+            customerId: user?.id || '',
+            customerName: chatOrder.customerName || user?.name || 'Customer',
+            customerPhone: chatOrder.customerPhone || user?.phone || '',
+            customerEmail: user?.email || '',
+            customerAddress: chatOrder.customerAddress || '',
+            city: chatOrder.city || 'India',
+            pinCode: chatOrder.pincode || '',
+            deviceName: chatOrder.deviceName || 'Device',
+            deviceBrand: '',
+            deviceModel: '',
+            deviceStorage: '',
+            deviceColor: '',
+            quotedPrice: chatOrder.netPayable || 0,
+            finalPrice: chatOrder.netPayable || 0,
+            partnerId: null,
+            partnerName: (chatOrder as any).partnerName || 'SellMobix Partner',
+            deliveryAgentId: null,
+            deliveryAgentName: (chatOrder as any).deliveryAgentName || 'Assigned Rider',
+            pickupDate: chatOrder.pickupDate || '',
+            pickupSlot: chatOrder.pickupSlot || '',
+            paymentStatus: (chatOrder.paymentStatus as any) || 'pending',
+            inspectionScore: null,
+            notes: '',
+            createdAt: chatOrder.createdAt,
+            updatedAt: chatOrder.createdAt,
+          }}
+          currentRole="user"
+          currentUserName={user?.name || 'Customer'}
+          currentUserPhone={user?.phone}
+        />
+      )}
 
       <CustomerFooter />
     </main>

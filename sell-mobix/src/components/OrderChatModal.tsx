@@ -30,7 +30,7 @@ export default function OrderChatModal({
   onOpenCall,
 }: OrderChatModalProps) {
   // If delivery person: toggle between chatting with Partner vs chatting with Customer
-  const [activeTab, setActiveTab] = useState<'partner' | 'user'>('user');
+  const [activeTab, setActiveTab] = useState<'partner' | 'user' | 'delivery'>('user');
   const [messages, setMessages] = useState<OrderChatMessage[]>([]);
   const [inputText, setInputText] = useState('');
   const [loading, setLoading] = useState(false);
@@ -41,7 +41,7 @@ export default function OrderChatModal({
     if (currentRole === 'partner') {
       setActiveTab('partner');
     } else if (currentRole === 'user') {
-      setActiveTab('user');
+      setActiveTab('delivery');
     }
   }, [currentRole]);
 
@@ -62,7 +62,20 @@ export default function OrderChatModal({
       });
     });
 
+    const interval = setInterval(() => {
+      fetchOrderChatMessages(order.id, order.orderNumber).then((data) => {
+        setMessages((prev) => {
+          const map = new Map(prev.map((m) => [m.id, m]));
+          data.forEach((m) => map.set(m.id, m));
+          return Array.from(map.values()).sort(
+            (a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
+          );
+        });
+      });
+    }, 4000);
+
     return () => {
+      clearInterval(interval);
       unsubscribe();
     };
   }, [isOpen, order]);
@@ -102,11 +115,19 @@ export default function OrderChatModal({
     counterpartBadge = 'Delivery Executive';
     counterpartIcon = Truck;
   } else if (currentRole === 'user') {
-    recipientRole = 'delivery';
-    counterpartName = order.deliveryAgentName || 'Delivery Executive';
-    counterpartPhone = order.deliveryAgentPhone || '9820123456';
-    counterpartBadge = 'Delivery Executive';
-    counterpartIcon = Truck;
+    if (activeTab === 'partner') {
+      recipientRole = 'partner';
+      counterpartName = order.partnerName || 'Partner Store';
+      counterpartPhone = (order as any).partnerPhone || '9845067890';
+      counterpartBadge = 'Partner Store';
+      counterpartIcon = Store;
+    } else {
+      recipientRole = 'delivery';
+      counterpartName = order.deliveryAgentName || 'Delivery Executive';
+      counterpartPhone = order.deliveryAgentPhone || '9820123456';
+      counterpartBadge = 'Delivery Executive';
+      counterpartIcon = Truck;
+    }
   }
 
   // Filter messages relevant to this conversation thread
@@ -125,14 +146,15 @@ export default function OrderChatModal({
       }
     } else if (currentRole === 'partner') {
       return (
-        (m.senderRole === 'partner' && m.recipientRole === 'delivery') ||
-        (m.senderRole === 'delivery' && (m.recipientRole === 'partner' || m.recipientRole === 'all'))
+        (m.senderRole === 'partner' && (m.recipientRole === 'delivery' || m.recipientRole === 'user')) ||
+        ((m.senderRole === 'delivery' || m.senderRole === 'user') && (m.recipientRole === 'partner' || m.recipientRole === 'all'))
       );
     } else {
       // user
+      const target = activeTab === 'partner' ? 'partner' : 'delivery';
       return (
-        (m.senderRole === 'user' && m.recipientRole === 'delivery') ||
-        (m.senderRole === 'delivery' && (m.recipientRole === 'user' || m.recipientRole === 'all'))
+        (m.senderRole === 'user' && m.recipientRole === target) ||
+        (m.senderRole === target && (m.recipientRole === 'user' || m.recipientRole === 'all'))
       );
     }
   });
@@ -235,6 +257,32 @@ export default function OrderChatModal({
               >
                 <Store size={13} />
                 <span>Chat with Partner</span>
+              </button>
+            </div>
+          )}
+
+          {/* Customer Role: Dual Tabs (Rider vs Partner) */}
+          {currentRole === 'user' && (
+            <div className="mt-3 grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-800/80 border border-slate-700 text-xs font-bold">
+              <button
+                type="button"
+                onClick={() => setActiveTab('delivery')}
+                className={`py-1.5 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                  activeTab !== 'partner' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                <Truck size={13} />
+                <span>Reply to Rider</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('partner')}
+                className={`py-1.5 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                  activeTab === 'partner' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                <Store size={13} />
+                <span>Reply to Partner</span>
               </button>
             </div>
           )}
